@@ -2,7 +2,6 @@
 title: "My Fannie Farmer Cranberry Sauce & Raw Chutney Variants"
 description: "My homemade variations on two Fannie Farmer classics: a 10-minute boiled ginger-cardamom cranberry sauce and a raw chili-citrus cranberry chutney."
 date: 2026-11-25T20:04:00-05:00
-draft: true
 prepTime: "PT10M"
 cookTime: "PT10M"
 totalTime: "PT20M"
