@@ -45,6 +45,25 @@ const isDraft = data.draft === true;
 const prevHref = prevPost ? `/recipes/${prevPost.id}/` : undefined;
 const nextHref = nextPost ? `/recipes/${nextPost.id}/` : undefined;
 
+function groupSections(lines: string[]) {
+  const groups: { header: string | null; items: string[] }[] = [];
+  for (const line of lines) {
+    const m = line.match(/^===\s*(.+?)\s*===$/);
+    if (m) {
+      groups.push({ header: m[1], items: [] });
+    } else if (groups.length > 0) {
+      groups[groups.length - 1].items.push(line);
+    } else {
+      groups.push({ header: null, items: [line] });
+    }
+  }
+  return groups;
+}
+
+const ingredientGroups = groupSections(data.recipeIngredient);
+const instructionGroups = groupSections(data.recipeInstructions);
+const hasInstructionSections = instructionGroups.some((g) => g.header !== null);
+
 const ldJson = {
   '@context': 'https://schema.org/',
   '@type': 'Recipe',
@@ -65,8 +84,14 @@ const ldJson = {
   recipeCategory: data.recipeCategory,
   recipeCuisine: data.recipeCuisine,
   keywords: data.keywords?.join(', '),
-  recipeIngredient: data.recipeIngredient,
-  recipeInstructions: data.recipeInstructions.map((text) => ({ '@type': 'HowToStep', text })),
+  recipeIngredient: data.recipeIngredient.filter((line) => !/^===\s*.+?\s*===$/.test(line)),
+  recipeInstructions: hasInstructionSections
+    ? instructionGroups.map((g) => ({
+        '@type': 'HowToSection',
+        name: g.header || 'Instructions',
+        itemListElement: g.items.map((text) => ({ '@type': 'HowToStep', text })),
+      }))
+    : data.recipeInstructions.map((text) => ({ '@type': 'HowToStep', text })),
 };
 ---
 
@@ -129,42 +154,32 @@ const ldJson = {
       }
 
       <h2>Ingredients</h2>
-      <ul>
-        {
-          (() => {
-            const groups: { header: string | null; items: string[] }[] = [];
-            for (const line of data.recipeIngredient) {
-              const m = line.match(/^===\s*(.+?)\s*===$/);
-              if (m) {
-                groups.push({ header: m[1], items: [] });
-              } else if (groups.length > 0) {
-                groups[groups.length - 1].items.push(line);
-              } else {
-                groups.push({ header: null, items: [line] });
-              }
-            }
-            return groups.map((g) =>
-              g.header ? (
-                <li>
-                  <strong>{g.header}</strong>
-                  <ul>
-                    {g.items.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                </li>
-              ) : (
-                g.items.map((item) => <li>{item}</li>)
-              )
-            );
-          })()
-        }
-      </ul>
+      {
+        ingredientGroups.map((g) => (
+          <>
+            {g.header && <h3>{g.header}</h3>}
+            <ul>
+              {g.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
 
       <h2>Instructions</h2>
-      <ol>
-        {data.recipeInstructions.map((instruction) => <li>{instruction}</li>)}
-      </ol>
+      {
+        instructionGroups.map((g) => (
+          <>
+            {g.header && <h3>{g.header}</h3>}
+            <ol>
+              {g.items.map((instruction) => (
+                <li>{instruction}</li>
+              ))}
+            </ol>
+          </>
+        ))
+      }
 
       <Content />
       <div class="mt-24">
