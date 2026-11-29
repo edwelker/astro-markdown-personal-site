@@ -36,12 +36,12 @@ recipeInstructions:
   - "Transfer to a bowl or jar, cover, and refrigerate for at least 2–3 hours—ideally overnight—so the sugar dissolves and the raw cranberry bite mellows."
 ---
 
-I like making both of these for the same table: one warm-spiced, jammy boiled sauce, and one bright, uncooked citrus-chili chutney with crisp berry pops. Keeping the two processes completely separate makes them easy to prep back-to-back in about 20 minutes.
+I like making both of these for the same table: one warm-spiced sauce, and one bright with crisp berry pops.
 
 ## Notes and Optional Variations
 
-- **Sweetness:** Both recipes sit on the lower-sugar end of traditional ratios. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw chutney to 200g (1 cup).
-- **Cardamom & ginger swaps (boiled sauce):** If you do not have a spice grinder, use a scant 1/4 tsp (0.5g) pre-ground cardamom, or lightly crack 3 whole pods and fish them out after cooling. Thin ginger coins can also be simmered and removed instead of microplaned.
+- **Sweetness:** Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw chutney to 200g (1 cup).
+- **Cardamom & ginger swaps (boiled sauce):** If you don't have a spice grinder, use a scant 1/4 tsp (0.5g) pre-ground cardamom, or lightly crack 3 whole pods and fish them out after cooling. Thin ginger coins can also be simmered and removed instead of microplaned.
 - **Extra depth (boiled sauce):** Simmer a wide strip of orange peel in the sugar water for 3 minutes before adding the berries, swap half the water (120 mL) for apple cider or fresh orange juice, or finish off-heat with a pinch (1/8 tsp) of fine salt.
 - **Extra brightness (raw chutney):** Add 1/4 tsp fine salt and 1 tbsp fresh lime juice or apple cider vinegar during the first pulse to speed up maceration and cut through rich gravy.
 
@@ -49,12 +49,10 @@ I like making both of these for the same table: one warm-spiced, jammy boiled sa
 
 ## On the Original Fannie Farmer Recipes
 
-Both preparations trace back to Fannie Merritt Farmer's enduring American kitchen canon. The boiled sauce is adapted from *The Boston Cooking-School Cook Book* (Boston: Little, Brown, and Company, 1896; public domain via [Project Gutenberg #65061](https://www.gutenberg.org/ebooks/65061) and the [Internet Archive](https://archive.org/details/bostoncookingsch00farm_0)), where she wrote it with remarkable economy:
+Both recipes trace back to Fannie Merritt Farmer's *The Boston Cooking-School Cook Book* (Boston: Little, Brown, and Company, 1896; public domain via [Project Gutenberg #65061](https://www.gutenberg.org/ebooks/65061) and the [Internet Archive](https://archive.org/details/bostoncookingsch00farm_0)), where she simply wrote:
 
 > "Pick over and wash three cups cranberries. Put in a stewpan, add one and one-fourth cups sugar and one cup boiling water. Cover, and boil ten minutes. Care must be taken that they do not boil over. Skim and cool."
 >
 > — Fannie Merritt Farmer, *The Boston Cooking-School Cook Book* (1896)
 
-The uncooked cranberry-orange relish was popularized in later revised editions of *The Fannie Farmer Cookbook*, originally ground through a hand-cranked meat chopper with whole unpeeled orange and sugar. Splitting the cranberries into a three-stage food-processor pulse keeps that clean, old-fashioned texture without turning the berries into mush.
-
-*(Draft reminder before publishing: confirm the exact edition of your physical copy of The Fannie Farmer Cookbook for the uncooked relish citation before setting `draft: false`.)*
+The uncooked cranberry-orange relish comes from later editions of *The Fannie Farmer Cookbook* (including my 13th edition, revised by Marion Cunningham, Alfred A. Knopf, 1990), originally ground through a hand-cranked meat chopper with whole unpeeled orange and sugar. Splitting the cranberries into a three-stage food-processor pulse keeps that clean, old-fashioned texture.
