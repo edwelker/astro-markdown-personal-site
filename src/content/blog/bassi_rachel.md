@@ -100,6 +100,7 @@ Because the mixte frame has no horizontal top tube, I can't hang this bike on my
 * Longer brake levers: the Boscomoose bars are long enough that I slide my hands ahead of the shifters for comfort, so slightly longer levers would be easier to reach.
 * Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals to widen my stance, same as on my blue Trek in NY.
 * Mudflaps: this needs mudflaps.
+* Dynamo taillight: the current rear light is battery powered, so I want to swap it for a dynamo taillight since I already have the dynamo hub and front light.
 * 24-spoke front wheel: the dynamo front wheel only has 24 spokes. On paper that's light for a heavy steel bike, but this isn't a bike I'm thrashing around, so it should hold up fine.
 
 <figure>
