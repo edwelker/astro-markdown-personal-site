@@ -8,9 +8,10 @@ coverImageAlt: "Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoos
 tags: ["cycling"]
 ---
 
-My 2021 maroon (formally colored "Beaujolais") 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I scored it for $450 with the Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including $10 for both sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened rubber for fresh Kool-Stop Mountain pads made them insanely good.
+My 2021 maroon (formally colored "Beaujolais") 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I bought it for $450, and added a Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including a pair of $10 sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened pads for fresh Kool-Stop Mountain pads made them shockingly good. Really. It brakes way better than 180mm disc rotors with hydro. 
 
-With its stretched-out rear end (490mm chainstays) and fat 700c x 45mm tires, it rides like my grandfather's old Cadillac. The long-setback seatpost and Brooks saddle keep it upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually settles it down. The only real catch is that the gearing is way too tall for Maryland hills.
+With its stretched-out rear end (490mm chainstays) and semi-wide 700c x 45mm tires, it rides like my grandfather's old Cadillac. The long-setback seatpost and Brooks saddle keep it upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually calm it down a bit. The only real catch is that the gearing isn't right for Maryland hills and a bike and rider this size. 
+
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/54643079414/" target="_blank">
@@ -61,9 +62,9 @@ With its stretched-out rear end (490mm chainstays) and fat 700c x 45mm tires, it
 
 ## The Gearing Problem
 
-On fat 45mm tires, my current lowest gear (24 teeth up front, 32 in the back) works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too tall. I spend almost all my time stuck in the smallest front ring and barely touch the middle ring.
+On 45mm tires, my current lowest gear (24 teeth up front, 32 in the back) works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too tall. I spend almost all my time stuck in the smallest front ring and barely touch the middle ring.
 
-My plan is to spend about $160 on a 9-speed 11-36t setup and give that a go first, only stepping up to the $200 11-42t option if I still need lower gears. Either way, I'll ditch the sticky trigger shifters for friction thumb shifters, keep the silver look, and re-use as much from my parts bin as I can.
+My plan is to spend about $160 on a 9-speed 11-36t setup as an early experiment, only stepping up to the $200 11-42t option if I still need lower gears. Either way, I'll be able to ditch the sticky trigger shifters for friction thumb shifters, keep the silver look, and re-use as much from my parts bin as I can.
 
 | Setup | Gear Inches | Climbing Effort | Est. Cost | Notes |
 | :--- | :---: | :---: | :---: | :--- |
