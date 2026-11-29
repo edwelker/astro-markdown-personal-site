@@ -36,7 +36,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Grips | PNW Loam (black) |
 | | Seatpost | Velo Orange Grand Cru Long Setback (silver) |
 | | Saddle | Brooks B17 Special (brown leather, copper rivets) |
-| *Drivetrain* | Shifters | Shimano 3x8 integrated brake/shift combo levers *(converting to friction thumbies, see below)* |
+| *Drivetrain* | Shifters | Shimano 3x8 trigger shifters *(converting to friction thumbies, see below)* |
 | | Front Derailleur | Shimano Triple |
 | | Rear Derailleur | Shimano Deore `RD-M591-SGS` (34t official / 36t real-world max cog; 45t wrap capacity; 1.7 pull ratio) |
 | | Crankset | [New Albion XDT](https://newalbioncycles.com/xdt-crankset) (110/74mm 5-bolt BCD, 46/36/24t with upgraded 24t inner ring) |
@@ -44,8 +44,8 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
 | | Pedals | MKS Lambda / Gamma platforms |
-| *Brakes* | Calipers | Promax linear-pull V-brakes with Kool-Stop Mountain pads *(parts-bin find from Velocity Bicycle Cooperative in Alexandria)* |
-| | Levers | Shimano 3x8 integrated combo levers *(will need standalone long-pull levers with thumbies)* |
+| *Brakes* | Calipers | Promax linear-pull V-brakes with Kool-Stop Mountain pads *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
+| | Levers | Shimano long-pull V-brake levers (silver body, black handle; separate from shifters) |
 | *Wheels* | | |
 | | Rims | Velocity Quill (front), Alexrims DC19 (rear) |
 | | Front hub | SONdelux dynamo hub (24h, black) |
@@ -57,6 +57,8 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Rear Rack | Tubus Cargo (black) |
 | | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
 | | Lights | SON Edelux II dynamo headlight (black), battery-powered rack-mounted taillight |
+| | Bottle Cage | Silver stainless bottle cage (downtube) |
+| | Wheel Stabilizer | Velo Orange spring steerer stabilizer (fork to downtube) |
 | | Saddlebag | Carradice waxed canvas saddlebag |
 
 ---
@@ -88,7 +90,7 @@ Keeping the 24t inner ring is the only way to get a real climbing improvement. M
 
 ### Why I Picked Certain Parts (and Skipped Others)
 
-* **No microSHIFT (aesthetic veto):** microSHIFT ADVENT cassettes (11-42t) come up constantly as the cheapest wide-range option, but they're finished in black and clash badly with a maroon steel frame, silver Nitto bars and rack, polished New Albion cranks, and silver wheels. I'm sticking to silver or nickel-plated cassettes: Shimano `CS-HG400-9` (11-36t) for the zero-adapter path, or a silver nickel SunRace `CSM980` (11-42t or 11-40t) if I add a RoadLink.
+* **No microSHIFT (aesthetic veto):** microSHIFT ADVENT cassettes (11-42t) come up constantly as the cheapest wide-range option, but they're finished in black and clash badly with a maroon steel frame, silver Nitto bars and rack, silver fenders, and polished New Albion cranks. I'm sticking to silver or nickel-plated cassettes: Shimano `CS-HG400-9` (11-36t) for the zero-adapter path, or a silver nickel SunRace `CSM980` (11-42t or 11-40t) if I add a RoadLink.
 * **Reusing gray rubber Shimano bar-end pods in friction mode (skipping `SL-BS79`):** I have a pair of Shimano Dura-Ace `SL-BS79` 10-speed bar-ends on my desk, but Shimano removed the friction toggle on the `BS79`, so they're indexed-only. I also have a pair of gray rubber-coated Shimano bar-ends with the D-ring Index/Friction toggle (`SL-BS77` style). In friction mode, they sweep cleanly across 8-, 9-, or 10-speed cassettes on a Shimano HG freehub.
 * **9-speed over 10-speed for friction shifting:** On an 11-36t block, 9-speed (11-13-15-18-21-24-28-32-36) and 10-speed (11-13-15-17-19-21-24-28-32-36) only differ in one middle step. With friction shifters, 9-speed's wider physical cog spacing is much easier to trim by feel without ghost-shifting or chatter. Name-brand 8-speed 11-36t cassettes don't exist from major makers (they jump from 11-34t straight to 11-40t/12-42t).
 * **Rivendell Silver thumb mounts ($90/pair) over Paul Thumbies (~$140-160/pair):** Paul Thumbies have a hinged clamp, which is convenient, but Rivendell's Silver mounts (22.2mm with shims) save $50-70 and add a 16-position rotating cable-housing stop that dials in clean housing lines along the Boscomoose sweep. Pulling grips and brake levers off once to install non-hinged mounts is an easy trade.
