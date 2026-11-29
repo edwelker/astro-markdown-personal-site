@@ -3,11 +3,12 @@ title: "Bikes: All-City Space Horse"
 description: "A look at my All City Space Horse bike setup. After several long tours on the GAP and C&O, here is why this rose colored bike is still my favorite."
 date: '2025-12-05T17:30:00-05:00'
 slug: "2025/12/05/all_city_space_horse"
-coverImage: https://live.staticflickr.com/65535/54542368037_d912326138_b.jpg
+coverImage: "https://live.staticflickr.com/65535/54542368037_d912326138_b.jpg"
+coverImageAlt: "All-City Dusty Rose Space Horse post C&O tour at mile 0"
 tags: ["cycling"]
 ---
 
-Though [All City ceased this year](https://theradavist.com/all-city-cycles-closing), my All City Dusty Rose Space Horse is still my favorite current bike. I've done three tours of the GAP/C&O, one of the Erie Canal, and many shorter adventures on it.  It fits me like a glove.
+Though [All-City ceased this year](https://theradavist.com/all-city-cycles-closing), my Dusty Rose Space Horse is still my favorite current bike. I've done three tours of the GAP and C&O, one of the Erie Canal, and many shorter adventures on it. It fits me like a glove.
 
 <figure>
   <a href="https://flickr.com/photos/ed_welker/54697029505/" target="_blank">
@@ -20,7 +21,7 @@ Though [All City ceased this year](https://theradavist.com/all-city-cycles-closi
   <a href="https://flickr.com/photos/ed_welker/54198132135/" target="_blank">
     <img src="https://live.staticflickr.com/65535/54198132135_ba053c18c5_b.jpg" alt="Loaded for camping, 2024" />
   </a>
-  <figcaption>Loaded for camping at the start of the GAP/C&O, 2024</figcaption>
+  <figcaption>Loaded for camping at the start of the GAP and C&O, 2024</figcaption>
 </figure>
 
 ---
@@ -31,54 +32,57 @@ Though [All City ceased this year](https://theradavist.com/all-city-cycles-closi
 | :--- | :--- | :--- |
 | *Frameset* | | All-City Space Horse, size 58 |
 | | Headset | [Cane Creek 40 Series](https://www.canecreek.com/products/40) |
-| | Stem | Shimano PRO LT Road (70mm x 17 deg) |
-| | Handlebar | [Ritchey Road WCS Ergomax](https://ritcheylogic.com/bike/handlebars/wcs-ergomax-handlebar) (44cm, Di2 Routing, Matte Black) |
-| | Bar Tape | Currently [Tanglefoot Blazer Wool tape](https://analogcycles.com/products/tanglefoot-woolen-tape) |
+| | Stem | Shimano PRO LT Road (70mm, 17-degree rise) |
+| | Handlebar | [Ritchey Road WCS Ergomax](https://ritcheylogic.com/bike/handlebars/wcs-ergomax-handlebar) (44cm, Di2 routing, matte black) |
+| | Bar Tape | [Tanglefoot Blazer Wool tape](https://analogcycles.com/products/tanglefoot-woolen-tape) |
 | | Seatpost | [Nitto S83 Silver](https://www.rivbike.com/products/nitto-s83-seat-post-26-8-or-27-2) |
 | | Saddle | [Berthoud Aspin Black](https://berthoudcycles.fr/en/520-leather-saddle-aspin-black.html) |
-| *Drivetrain* | Shifters/Brake Levers | Shimano GRX 10-speed (Flat-mount Hydro) |
-| | Front Derailleur | Shimano GRX RX400 |
-| | Rear Derailleur | Shimano GRX RX400 |
-| | Crankset | Shimano GRX FC-RX800-10 (170mm, 46-28T [see below]) |
-| | Bottom Bracket | Shimano BBR60 Ultegra BSA |
-| | Cassette | SunRace 10-speed, 11-36t |
-| | Chain | KMC X10, EPT Anti-Rust |
-| *Brakes* | Calipers | Shimano GRX (Flat-mount) |
-| | Rotors | [180mm Rever Front](https://analogcycles.com/products/rever-rotors), 160mm rear |
+| *Drivetrain* | Shifters / Brake Levers | Shimano GRX 10-speed (flat-mount hydraulic) |
+| | Front Derailleur | [Shimano GRX FD-RX400](https://productinfo.shimano.com/en/product/FD-RX400) |
+| | Rear Derailleur | [Shimano GRX RD-RX400](https://productinfo.shimano.com/en/product/RD-RX400) |
+| | Crankset | Shimano GRX FC-RX800-10 (170mm, 46-28t with [28t Spécialités TA inner ring](https://specialites-ta.com/double/442-1816-double-plateau-gravel-specialites-ta-x80-grx-2-10-11-12v-interieur-specialites-ta-pl480801g9.html#/11,denture,28-dts)) |
+| | Bottom Bracket | [Shimano Ultegra SM-BBR60](https://productinfo.shimano.com/en/product/SM-BBR60) BSA |
+| | Cassette | SunRace 10-speed, 11-40t *(currently running the 40t; swap in a 32t for flatter tours)* |
+| | Chain | [KMC X10](https://kmcchain.us/products/x10), EPT anti-rust |
+| | Pedals | [Deity Flat Trak](https://www.deitycomponents.com/store/p544/DEITY_FLAT_TRAK_MTB_PEDALS.html) |
+| *Brakes* | Calipers | Shimano GRX (flat-mount) |
+| | Rotors | [180mm Rever front](https://analogcycles.com/products/rever-rotors), 160mm rear |
+| | Housing | Shimano hydraulic brake lines, Jagwire LEX-SL black shift housing |
 | *Wheels* | | |
-| | Rims | [Astral Wanderlust Gen 1 650b 32h](https://astralcycling.com/) |
-| | Front hub | [SON 28 Dynamo hub](https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/) |
-| | Rear hub | [Onyx Vesper](https://onyxrp.com/product-category/road-gravel-hubs/) |
+| | Rims | [Astral Wanderlust](https://astralcycling.com/products/wanderlust) Gen 1 650b 32h (front); rear swapped to a [DT Swiss GR 1600 Spline](https://www.dtswiss.com/en/wheels/wheels-road/gravel/gr-1600-spline) *(rebuilding onto a [Velocity Cliffhanger](https://velocityusa.com/products/cliffhanger-rim-650b), see below)* |
+| | Front Hub | [SON 28 Dynamo hub](https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/) |
+| | Rear Hub | [Onyx Vesper](https://onyxrp.com/product-category/road-gravel-hubs/) *(currently sidelined with the cracked rear rim)* |
 | | Spokes | Sapim Laser |
-| | Tires | Panaracer Gravelking, 650b x 48mm front, 42mm rear (I love how quiet the new versions are) |
-| | Axles (Front) | 12 x 119.5 P1.5 (100x12) |
-| | Axles (Rear) | 12 x 161.5 P1.5 (142x12) |
+| | Tires | Panaracer GravelKing, 650b x 48mm front and rear *(I love how quiet the new versions are)* |
+| | Axles | 12 x 119.5 P1.5 front (100x12), 12 x 161.5 P1.5 rear (142x12) |
 | *Accessories* | | |
-| | Front Rack | Nitto Campee 32F Front Rack |
-| | Front Rack | [Tubus Tara Titan](https://www.tubus.com/en/products/front-carriers/tubus-product/tara-edelstahl) |
+| | Front Racks | Nitto Campee 32F + [Tubus Tara Titan](https://www.tubus.com/en/products/front-carriers/tubus-product/tara-edelstahl) *(both mounted at the same time at different attachment points)* |
+| | Front Basket | [Wald 137 half-basket](https://waldsports.com/1372-front-basket/) *(held on with reusable zip ties)* |
 | | Fenders | Portland Design Works |
-| | Bottle Cages | Arundel Looney Bin, Widefoot Liter cage |
-| | Lights | [SON Edelux II headlight](https://nabendynamo.de/en/products/headlights/edelux-2/), [B&M Secuzed Taillight](https://www.rivbike.com/products/xfhz66816) | 
-| | Stem bags | Two [Needle and Axe stembags](https://www.needleandaxe.com/store-1) which are my absolute fav |
+| | Bottle Cages | [Arundel Looney Bin](https://arundelbike.com/products/looney-bin), [Widefoot LiterCage](https://widefoot.com/product/litercage/) |
+| | Lights | [SON Edelux II headlight](https://nabendynamo.de/en/products/headlights/edelux-2/), [B&M Secuzed taillight](https://www.rivbike.com/products/xfhz66816) |
+| | Stem Bags | Two [Needle and Axe stem bags](https://www.needleandaxe.com/store-1), which are my absolute fav |
 
 ---
 
-### Setup Notes & Customizations
+## Gearing and Fit
 
-There are a few specific tweaks I made to this build to get the fit and gearing just right:
+Most of what makes this bike work for loaded touring comes down to lowering the gearing past what Shimano ships stock. I swapped the inner chainring to a [28-tooth Spécialités TA ring](https://specialites-ta.com/double/442-1816-double-plateau-gravel-specialites-ta-x80-grx-2-10-11-12v-interieur-specialites-ta-pl480801g9.html#/11,denture,28-dts) on the lighter RX800 crank, which meant shaving down the small chain-slip tab behind the crank arm so the smaller ring would clear. Out back, I'm running an 11-40t cassette right now for climbing, though I'll swap to a tighter 32-tooth cassette for flatter touring.
 
-* Gearing: for climbing, I throw a 36 cassette in back.  For general touring, a 32 is preferred.
-* Crankset Mods: I am running a [28-tooth Spécialités TA chainring](https://specialites-ta.com/double/442-1816-double-plateau-gravel-specialites-ta-x80-grx-2-10-11-12v-interieur-specialites-ta-pl480801g9.html#/11,denture,28-dts). The RX800 crank is lighter, and I shaved down the chain slip guide to fit the inner chainring.
-* Fit Data:
-    * Saddle Setup: 9% angle on the non-drive side; phone aligned with the nose.
-    * Stem: I am using the 70mm / 17-degree version of the Shimano PRO LT.
-* Cabling:
-    * Brake Housing: Shimano Hydro
-    * Shift Housing: Jagwire LEX-SL Black
+For fit, I run a short 70mm stem angled up 17 degrees to keep the bars comfortable over long days, and tilt the Berthoud saddle nose slightly up (a 9% angle on the non-drive side, measured with my phone aligned with the nose).
 
-<figure>
-  <a href="https://flickr.com/photos/ed_welker/54542368037/" target="_blank">
-    <img src="https://live.staticflickr.com/65535/54542368037_d912326138_b.jpg" alt="Post C&O, mile 0" />
-  </a>
-  <figcaption>Post C&O, mile 0</figcaption>
-</figure>
+## Fall 2026 Update
+
+A lot happened to this bike over the last month and a half.
+
+### The Cracked Rim
+
+After years of loaded miles, the rear [Astral Wanderlust](https://astralcycling.com/products/wanderlust) rim finally started cracking straight down the middle. The crack is crazy (I still need to photograph it before tearing the wheel apart), and it showed up right before [Nutmeg Nor'easter](https://ronsbikes.com/pages/events) this fall, so I had to throw a [DT Swiss GR 1600](https://www.dtswiss.com/en/wheels/wheels-road/gravel/gr-1600-spline) rear wheel on at the last second just to make the ride.
+
+To get my silent Onyx hub back on the bike, I'm planning to lace it onto a [Velocity Cliffhanger](https://velocityusa.com/products/cliffhanger-rim-650b) rim. Its inner rim diameter (558mm ERD vs. about 558.5mm on the Astral) is close enough that I can reuse the existing spokes, and it's a much stouter touring rim even if it isn't technically rated for my size.
+
+### Small Stuff
+
+* Pedals: I rebuilt my [Deity Flat Trak](https://www.deitycomponents.com/store/p544/DEITY_FLAT_TRAK_MTB_PEDALS.html) pedals to get rid of a click, and the Deity folks were great to deal with. They're a little less robust than [Deity Black Kats](https://www.deitycomponents.com/store/p33/DEITY_BLACK_KAT_PEDALS.html) with smaller bearings, but I love the flat profile because it lets me move my foot around on long rides.
+* Tires: I'm running 650b x 48mm GravelKings front and rear right now, and I should probably drop down a size to cut some rotating weight.
+* Basket zip tie: One of the five reusable zip ties holding the [Wald 137 half-basket](https://waldsports.com/1372-front-basket/) finally broke after many years, so I need to replace it.
