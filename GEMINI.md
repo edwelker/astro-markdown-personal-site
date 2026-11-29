@@ -11,6 +11,15 @@
 - **Keep `npm test` gating `astro build`** in `npm run build` (runs in tandem with Cloudflare Workers Builds; `npm run test:smoke` runs locally and in GitHub Actions CI, and auto-skips when `WORKERS_CI=1` or `CF_PAGES=1`).
 - **Analytics & Search Console:** Both `google-analytics` (GA4 property `392365637`) and `google-search-console` (`sc-domain:eddiewelker.com`) MCP servers are configured in `~/.gemini/config/mcp_config.json`. When pulling GA4 data, exclude `trafficheap.cc` ghost referral spam. `Analytics.astro` only loads GA4 on prod hostnames and supports `?notrack=1` / `?notrack=0` (`localStorage.ga_opt_out`) for excluding Eddie's own devices.
 
+## Flickr Photo Publishing Workflow (`npm run flickr:public`)
+- **Tooling:** `scripts/flickr-public.mjs` (`npm run flickr:public`) uses Flickr OAuth 1.0a write credentials from `.env` (`FLICKR_API_KEY`, `FLICKR_API_SECRET`, `FLICKR_OAUTH_TOKEN`, `FLICKR_OAUTH_TOKEN_SECRET`; run `npm run flickr:public -- --auth` if re-authorizing).
+- **Workflow when Eddie shares candidate Flickr URLs:**
+  1. Flip candidate photos to public and get their direct `live.staticflickr.com` URLs: `npm run flickr:public -- <url-or-id> [...]` (note: `/gp/` guest-pass links don't contain the photo ID, so ask for the `/photos/ed_welker/<id>/` URL if needed).
+  2. Download the returned `_b.jpg` URLs to `/tmp/`, inspect them visually, and pick the best `coverPhoto` and inline images.
+  3. Set clean descriptive titles on Flickr for the selected photos: `npm run flickr:public -- --title "Descriptive Title" <id>`.
+  4. Add the `https://live.staticflickr.com/..._b.jpg` URLs to the post (Astro pre-optimizes `live.staticflickr.com` images to local WebP at build time).
+  5. **Always flip unused candidate photos back to private at the end:** `npm run flickr:public -- --private <unused-id> [...]`.
+
 ## Deployment, Secrets & External Trigger Topology
 - **Production Worker (`eddiewelker-com`):** Astro 7 + `@astrojs/cloudflare` with Static Assets (`dist/client/` + `dist/server/entry.mjs`). Custom domains (`eddiewelker.com`, `www.eddiewelker.com`) are declared in `wrangler.jsonc`. Cloudflare Workers Builds auto-deploys branch `astro`.
 - **Runtime Secrets vs. Build Variables (configured separately in Cloudflare):**
