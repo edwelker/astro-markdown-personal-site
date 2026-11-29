@@ -57,7 +57,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Rear Rack | Tubus Cargo (black) |
 | | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
 | | Lights | SON Edelux II dynamo headlight (black), battery-powered rack-mounted taillight |
-| | Bottle Cage | King Cage Nalgene cage (downtube) |
+| | Bottle Cage | Widefoot LiterCage (downtube) |
 | | Wheel Stabilizer | Velo Orange spring steerer stabilizer (fork to downtube) |
 | | Saddlebag | Carradice waxed canvas saddlebag |
 
