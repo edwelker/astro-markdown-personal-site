@@ -10,13 +10,13 @@ recipeYield: "About 2 1/2 cups boiled sauce and 3 cups raw chutney"
 recipeCategory: "Side Dish"
 recipeCuisine: "American"
 keywords: ["cranberry sauce", "cranberry chutney", "cranberry relish", "fannie farmer", "ginger", "cardamom", "fresno chili", "make-ahead"]
-coverPhoto: "https://live.staticflickr.com/65535/55679243264_2846df1e7d_b.jpg"
+coverPhoto: "https://live.staticflickr.com/65535/50722971183_7835e5eea5_b.jpg"
 recipeIngredient:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
   - "3-4 green cardamom pods, seeds shelled and finely ground"
   - "240 mL (1 cup) water"
   - "225g (1 cup + 2 tbsp) granulated sugar"
-  - "340g (12-oz bag) fresh cranberries, rinsed and picked over"
+  - "340g (12-oz bag) fresh cranberries, rinsed and picked over, divided (285g + 55g / generous handful)"
   - "15g (about 1 tbsp) fresh ginger, peeled and microplaned"
   - "=== Raw Chili-Citrus Cranberry Chutney ==="
   - "1 medium-large navel orange (about 230g), scrubbed, ends trimmed, cut into 8 wedges, seeds removed, peel intact"
@@ -28,8 +28,8 @@ recipeInstructions:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
   - "Shell the seeds from 3-4 green cardamom pods and grind them finely in a spice grinder (use about 5 pods if they have been in the pantry a while)."
   - "Bring 240 mL (1 cup) water and 225g granulated sugar to a full boil in a 2-3 qt saucepan over medium-high heat, stirring once to dissolve the sugar."
-  - "Add 340g cranberries, the microplaned ginger, and the ground cardamom. Reduce heat to medium, cover (leaving a slight crack if it foams), and boil gently for 10 minutes until the berries burst and collapse."
-  - "Remove from the heat, skim any pale foam if you like, and let cool completely so the natural pectin thickens the sauce."
+  - "Add 285g of the cranberries (holding back a generous handful), the microplaned ginger, and the ground cardamom. Reduce heat to medium, cover (leaving a slight crack if it foams), and boil gently for 8 minutes until most of the berries burst and collapse."
+  - "Stir in the reserved handful of cranberries (55g) and simmer 2 minutes more so they soften and just begin to pop while keeping their shape. Remove from the heat, skim any pale foam if you like, and let cool completely so the natural pectin thickens the sauce."
   - "=== Raw Chili-Citrus Cranberry Chutney ==="
   - "Add the navel orange wedges, Fresno chili (leave seeds in for sharper heat, or scrape them out for milder fruitiness), microplaned thumb of ginger, and 150g sugar to a food processor. Pulse in 6-8 short 1-second bursts until finely minced (about 1/8-inch bits) with no large chunks of bitter peel."
   - "Add 255g (about 3/4 of the bag) of the cranberries. Pulse 6-8 times in short bursts, scraping down the bowl once halfway, until finely chopped and juicy enough to begin dissolving the sugar."
@@ -43,6 +43,7 @@ I like making both of these for the same table: one warm-spiced boiled sauce, an
 
 ## Notes and Optional Variations
 
+- **Holding berries back (both recipes):** Tossing a reserved handful into the boiled sauce for the last 2 minutes does the same job as the final pulse in the raw chutney. You get intact berries for texture and a brighter hit of acid against the jammy base.
 - **Sweetness:** Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw chutney to 200g (1 cup).
 - **Cardamom & ginger swaps (boiled sauce):** If you don't have a spice grinder, use a scant 1/4 tsp (0.5g) pre-ground cardamom, or lightly crack 3 whole pods and fish them out after cooling. Thin ginger coins can also be simmered and removed instead of microplaned.
 - **Extra depth (boiled sauce):** Simmer a wide strip of orange peel in the sugar water for 3 minutes before adding the berries, swap half the water (120 mL) for apple cider or fresh orange juice, or finish off-heat with a pinch (1/8 tsp) of fine salt.
