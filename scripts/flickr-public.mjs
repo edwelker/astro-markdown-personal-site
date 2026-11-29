@@ -224,23 +224,26 @@ async function runAuthFlow() {
   }
 }
 
-async function updatePhotoVisibility(photoId, makePublic, creds, newTitle = null) {
-  const permsData = await callFlickrJson('flickr.photos.getPerms', { photo_id: photoId }, creds, 'GET');
-  const p = permsData.perms;
+async function updatePhotoVisibility(photoId, visibilityMode, creds, newTitle = null, tags = null) {
+  if (visibilityMode !== 'keep') {
+    const makePublic = visibilityMode === 'public';
+    const permsData = await callFlickrJson('flickr.photos.getPerms', { photo_id: photoId }, creds, 'GET');
+    const p = permsData.perms;
 
-  await callFlickrJson(
-    'flickr.photos.setPerms',
-    {
-      photo_id: photoId,
-      is_public: makePublic ? '1' : '0',
-      is_friend: String(p.isfriend ?? 0),
-      is_family: String(p.isfamily ?? 0),
-      perm_comment: String(p.permcomment ?? 3),
-      perm_addmeta: String(p.permaddmeta ?? 2),
-    },
-    creds,
-    'POST'
-  );
+    await callFlickrJson(
+      'flickr.photos.setPerms',
+      {
+        photo_id: photoId,
+        is_public: makePublic ? '1' : '0',
+        is_friend: String(p.isfriend ?? 0),
+        is_family: String(p.isfamily ?? 0),
+        perm_comment: String(p.permcomment ?? 3),
+        perm_addmeta: String(p.permaddmeta ?? 2),
+      },
+      creds,
+      'POST'
+    );
+  }
 
   if (newTitle) {
     const infoData = await callFlickrJson('flickr.photos.getInfo', { photo_id: photoId }, creds, 'GET');
@@ -257,8 +260,20 @@ async function updatePhotoVisibility(photoId, makePublic, creds, newTitle = null
     );
   }
 
+  if (tags) {
+    await callFlickrJson(
+      'flickr.photos.addTags',
+      {
+        photo_id: photoId,
+        tags,
+      },
+      creds,
+      'POST'
+    );
+  }
+
   let imageUrl = null;
-  if (makePublic) {
+  if (visibilityMode === 'public') {
     const sizesData = await callFlickrJson('flickr.photos.getSizes', { photo_id: photoId }, creds, 'GET');
     const sizes = sizesData.sizes?.size || [];
     const preferred =
@@ -268,15 +283,16 @@ async function updatePhotoVisibility(photoId, makePublic, creds, newTitle = null
     imageUrl = preferred?.source || null;
   }
 
-  return { photoId, makePublic, imageUrl, title: newTitle };
+  return { photoId, visibilityMode, imageUrl, title: newTitle, tags };
 }
 
 function printUsage() {
   console.log(`Usage:
   npm run flickr:public -- --auth
   npm run flickr:public -- <flickr-url-or-id> [more urls or ids...]
-  npm run flickr:public -- --title "My Photo Title" <flickr-url-or-id>
-  npm run flickr:public -- --private <flickr-url-or-id> [...]
+  npm run flickr:public -- --title "My Photo Title" --tags "cycling, \"bassi rachel\"" <flickr-url-or-id>
+  npm run flickr:public -- --private [--title "..."] [--tags "..."] <flickr-url-or-id> [...]
+  npm run flickr:public -- --meta-only [--title "..."] [--tags "..."] <flickr-url-or-id> [...]
 
 Requires in .env:
   FLICKR_API_KEY
@@ -297,12 +313,19 @@ export async function run() {
     return;
   }
 
-  const makePublic = !args.includes('--private');
+  const visibilityMode = args.includes('--meta-only')
+    ? 'keep'
+    : args.includes('--private')
+      ? 'private'
+      : 'public';
   let newTitle = null;
+  let tags = null;
   const inputs = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--title' && i + 1 < args.length) {
       newTitle = args[++i];
+    } else if (args[i] === '--tags' && i + 1 < args.length) {
+      tags = args[++i];
     } else if (!args[i].startsWith('--')) {
       inputs.push(args[i]);
     }
@@ -341,10 +364,14 @@ export async function run() {
     }
 
     try {
-      const result = await updatePhotoVisibility(id, makePublic, creds, newTitle);
-      const state = makePublic ? 'PUBLIC' : 'PRIVATE';
+      const result = await updatePhotoVisibility(id, visibilityMode, creds, newTitle, tags);
+      const state =
+        visibilityMode === 'keep' ? 'UPDATED' : visibilityMode === 'public' ? 'PUBLIC' : 'PRIVATE';
       const titleSuffix = result.title ? `  "${result.title}"` : '';
-      console.log(`${state}  ${result.photoId}${result.imageUrl ? `  ${result.imageUrl}` : ''}${titleSuffix}`);
+      const tagSuffix = result.tags ? `  [${result.tags}]` : '';
+      console.log(
+        `${state}  ${result.photoId}${result.imageUrl ? `  ${result.imageUrl}` : ''}${titleSuffix}${tagSuffix}`
+      );
     } catch (err) {
       console.error(`FAIL  ${id}: ${err.message}`);
       process.exitCode = 1;

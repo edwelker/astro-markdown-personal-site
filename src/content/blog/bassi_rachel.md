@@ -3,13 +3,26 @@ title: "Bikes: Bassi Rachel"
 description: "A look at my maroon 59cm Bassi Rachel setup, current specs, and the planned friction-thumbie and wide-range gearing upgrades."
 date: 2026-11-28T10:00:00-05:00
 slug: "2026/11/28/bassi_rachel"
+coverImage: "https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg"
 draft: true
 tags: ["cycling"]
 ---
 
 My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Maryland fleet. I picked it up for $450 already set up with a SON dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 42mm tires, it rides like a sofa, though out of the box the gearing is way too tall for Maryland hills.
 
-<!-- TODO: Add Flickr <figure> photos matching all_city_space_horse.md -->
+<figure>
+  <a href="https://www.flickr.com/photos/ed_welker/54643091613/" target="_blank">
+    <img src="https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg" alt="Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag" />
+  </a>
+  <figcaption>Drive-side profile, June 2025</figcaption>
+</figure>
+
+<figure>
+  <a href="https://www.flickr.com/photos/ed_welker/54643079414/" target="_blank">
+    <img src="https://live.staticflickr.com/65535/54643079414_0d98929fc7_b.jpg" alt="Close-up of the Bassi Rachel headbadge, Nitto front rack, dynamo headlight, SON hub, and New Albion crankset" />
+  </a>
+  <figcaption>Front-end details: Nitto rack, SON dynamo hub, and New Albion crankset</figcaption>
+</figure>
 
 ---
 
@@ -82,4 +95,9 @@ Keeping the 24t inner ring is the only way to get a real climbing improvement. M
 * **Two identical 9-speed chains with quick links (no reusing the 8-speed chain):** Even though 8- and 9-speed chains share 3/32" internal width, an 8-speed chain is ~7.1mm wide externally vs. ~6.6mm for 9-speed, so on a tighter 9-speed cassette it will constantly rub adjacent cogs. To span the 490mm stays safely, I'll buy two identical 9-speed chains that include quick links (SRAM `PC-951` or KMC `X9`, skipping basic Shimano press-pin chains), size Big-Big (46t x largest cog) + 2 full links so an accidental cross-chain never rips the derailleur off, and simply avoid small-small (24 x 11/13t), where the chain will sag past the 45t wrap limit.
 * **Middle chainring (36t vs. 34t):** Keeping the stock 36t preserves the New Albion crank's factory shift ramps (dropping to 34t is only a 5.5% reduction). If I ever decide to drop to 34t later for flatter cruising, I'll use an Origin8 Alloy Ramped & Pinned 110 BCD 34t (8/9/10-speed rated with lift gates) rather than a 10-speed-only SRAM compact-double inner ring that lacks ramps and pins for lifting off a 24t granny ring.
 
-<!-- TODO: Add closing Flickr <figure> photo -->
+<figure>
+  <a href="https://www.flickr.com/photos/ed_welker/55644794736/" target="_blank">
+    <img src="https://live.staticflickr.com/65535/55644794736_06d5238d33_b.jpg" alt="Bassi Rachel locked up at the bike rack on Election Day 2026 with a front basket and canvas saddlebag" />
+  </a>
+  <figcaption>At the polls with the front basket added, Election Day 2026</figcaption>
+</figure>
