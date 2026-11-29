@@ -76,13 +76,13 @@ The goal is simple: get the low gear low enough that I can cruise in the 34t mid
 | 24 x 36t (9-speed) | 18.7" | 11% easier | Clears RD-M591 natively; needs spliced chain (~120L) |
 | 24 x 42t (9-speed) | 16.1" | 24% easier | Needs [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) + spliced chain (~123-124L); sags in small-small |
 
-The plan to get there:
+The plan is to re-use what I already have, keep costs down, and only buy parts when I actually have to. That's the whole point of a parts-bin bike, and it's better for the world anyway:
 
-* No microSHIFT: both microSHIFT cassettes and shifters are black, which clashes with a maroon frame, silver Nitto bars, silver rack, and silver fenders, and I just think the shifters are... kinda ugly. So I'm gonna try to stick with silver or nickel 9-speed cassettes: Shimano CS-HG400-9 (11-36t) or SunRace CSM980 (11-42t).
-* Friction thumbies on Rivendell Silver mounts: I'm reusing a pair of gray rubber Shimano bar-end pods I already have lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). Mounting them on [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies) gets me a 16-position rotating cable stop, so I can get clean housing angles along the Boscomoose sweep.
-* Why 9-speed: wider cog spacing than 10-speed makes friction shifting easy to trim by feel, and nobody really makes a decent 8-speed 11-36t cassette anyway.
-* Keeping the Deore RD-M591-SGS: it clears a 36t cog on its own (with the B-screw turned in) and handles 42t with a ~$24 Wolf Tooth RoadLink. Even a modern RD-M5120 actually has less chain wrap capacity (41t vs. 45t).
-* Splicing two 9-speed chains: an 8-speed chain is too wide externally for a 9-speed cassette, and the Rachel's 490mm chainstays are longer than a normal 114-116 link chain anyway (I already had to splice extra links for the 11-32t). Going to a 36t or 42t means splicing two identical 9-speed quick-link chains (SRAM PC-951 or KMC X9), sized Big-Big + 2 links, and just staying out of small-small.
+* Re-use the shifters I already own: I have a pair of gray rubber Shimano bar-end pods lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). All I need to buy are [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies), which also have a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
+* Keep the Deore RD-M591-SGS already on the bike: no reason to buy a new derailleur when this one clears a 36t cog on its own (or 42t with a ~$24 Wolf Tooth RoadLink) and actually has more chain wrap capacity than a modern RD-M5120 (45t vs. 41t).
+* Move to 9-speed to avoid the 8-speed dead end: nobody really makes a decent 8-speed 11-36t cassette, and 9-speed's wider cog spacing is easy to trim by feel in friction mode.
+* Skip microSHIFT: it's cheap, but both the cassettes and shifters are black (wrong for a maroon frame with silver Nitto bars, rack, and fenders), and I just think the shifters are... kinda ugly. Re-using my Shimano pods with a silver or nickel 9-speed cassette (Shimano CS-HG400-9 11-36t or SunRace CSM980 11-42t) keeps cost down, re-uses what I own, and looks right.
+* Spliced 9-speed chain: because of the 490mm chainstays, I'll need to splice two 9-speed chains together (an 8-speed chain is too wide externally for a 9-speed cassette).
 
 ## The Rack Problem
 
