@@ -23,7 +23,7 @@ Treat these as strong defaults rather than mechanical dogma. Apply them thoughtf
 
 - **Default to contractions** ("don't", "it's", "I'll", "we've"). Uncontracted forms read stiff.
 - **Prose vs. bullets:** Prose for reasoning or narrative; bullets for discrete parallel items. Never use a three-bullet summary where one sentence works better.
-- **Team vs. personal voice:** Use "we" and "let's" in team contexts and review comments ("we've had 8 alerts", "let's keep just one"). On `eddiewelker.com`, explain the "why" plainly in first person ("Both my recipes use less sugar than is traditional").
+- **Team vs. personal voice:** Use "we" and "let's" in team contexts and review comments ("we've had 8 alerts", "let's keep just one"). On `eddiewelker.com`, write like you're talking to a friend: plain first person, short punchy asides ("this needs mudflaps", "kinda ugly", "so I need to figure that out"), and real specifics instead of polished blog-template phrasing.
 - **Own actions explicitly:** Name the person and action together ("Tommy, I'll create a Jira ticket for that").
 - **Parentheticals for supporting context:** Tuck secondary facts inline ("the all-time peak was 1,663 (`max_connections` is 3,428)") instead of breaking flow.
 - **Name exact technical identifiers; simplify surrounding prose.** Keep literal names verbatim (`s3:GetEncryptionConfiguration`, `http.request.id`), and explain around them in everyday words ("watches traffic but blocks nothing yet", not "runs in log-only mode"; "turn auth on", not "enforce auth"; "easy to get wrong", not "fragile").

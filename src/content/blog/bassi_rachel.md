@@ -39,7 +39,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | *Drivetrain* | Shifters | Shimano 3x8 trigger shifters *(converting to friction thumbies, see below)* |
 | | Front Derailleur | Shimano Triple |
 | | Rear Derailleur | Shimano Deore RD-M591-SGS (34t official / 36t real-world max cog; 45t wrap capacity) |
-| | Crankset | [New Albion XDT](https://newalbioncycles.com/xdt-crankset) (110/74mm 5-bolt BCD, 46/36/24t with upgraded 24t inner ring) |
+| | Crankset | [New Albion XDT](https://newalbioncycles.com/xdt-crankset) (110/74mm 5-bolt BCD, 46/34/24t with Origin8 Alloy Ramped 110mm x 34t middle ring and Dimension Multi Speed 24t x 74mm inner ring) |
 | | Bottom Bracket | [Velo Orange English Threaded Bottom Bracket](https://velo-orange.com/products/grand-cru-bottom-brackets-hollow-axle-alloy-cups) |
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
@@ -60,12 +60,13 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Bottle Cage | [Widefoot LiterCage](https://widefoot.com/product/litercage/) (downtube) |
 | | Wheel Stabilizer | [Velo Orange Wheel Stabilizer](https://velo-orange.com/products/vo-wheel-stabilizer) (spring steerer corrector, fork to downtube) |
 | | Saddlebag | [Carradice Barley](https://carradice.co.uk/products/originals-barley-saddlebag) waxed canvas saddlebag |
+| | Bell | [Spurcycle](https://www.spurcycle.com/) Frankenbell (their October-only discounted, slightly imperfect bell) |
 
 ---
 
 ### Setup Notes and Current Baseline
 
-* The gearing problem: on 700c x 45mm tires, the current 24 x 32t low gear works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too high. I spend almost all my time stuck in the 24t inner ring and rarely even shift into the 36t middle ring.
+* The gearing problem: on 700c x 45mm tires, the current 24 x 32t low gear works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too high. I spend almost all my time stuck in the 24t inner ring and rarely even shift into the 34t middle ring.
 * 490mm chainstays: the Rachel's chainstays are long enough that a standard 114-116 link chain won't span the 46t big ring and a wide rear cog. Even with the current 11-32t cassette, I had to add extra links; any 36t or 42t upgrade requires splicing two chains together.
 * 24-spoke front wheel: the SONdelux dynamo front wheel is only 24 spokes. On paper that isn't ideal for a heavy steel bike, but it should hold up fine given the relaxed, less aggressive riding the Rachel naturally lends itself to.
 
@@ -73,7 +74,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 
 ## Planned Improvements
 
-The goal is simple: drop the low gear enough that I can actually cruise in the 36t middle ring and save the 24t inner ring for real climbs, switch to friction thumbies, and keep the silver classic look intact.
+The goal is simple: drop the low gear enough that I can actually cruise in the 34t middle ring and save the 24t inner ring for real climbs, switch to friction thumbies, and keep the silver classic look intact.
 
 ### Gearing Options (700c x 45mm Tires)
 
@@ -85,15 +86,14 @@ The goal is simple: drop the low gear enough that I can actually cruise in the 3
 
 ### Key Part Decisions & TODOs
 
-* No microSHIFT: both microSHIFT cassettes and shifters are black, which clashes with a maroon frame, silver Nitto bars, silver rack, and silver fenders, and I just think the shifters are ugly. I'm sticking to silver or nickel 9-speed cassettes: Shimano CS-HG400-9 (11-36t) or SunRace CSM980 (11-42t).
+* No microSHIFT: both microSHIFT cassettes and shifters are black, which clashes with a maroon frame, silver Nitto bars, silver rack, and silver fenders, and I just think the shifters are... kinda ugly. So I'm gonna try to stick with silver or nickel 9-speed cassettes: Shimano CS-HG400-9 (11-36t) or SunRace CSM980 (11-42t).
 * Friction thumbies on Rivendell Silver mounts: I'm reusing a pair of gray rubber Shimano bar-end pods I already own (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79 pair is indexed-only). Putting them on [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies) gives me a 16-position rotating cable stop, so I can dial in clean housing angles along the Boscomoose sweep.
 * Why 9-speed: wider cog spacing than 10-speed makes friction shifting easy to trim by feel, and major brands don't really make an 8-speed 11-36t cassette.
 * Keeping the Deore RD-M591-SGS: it clears a 36t cog natively (with the B-screw turned in) and handles 42t with a ~$24 Wolf Tooth RoadLink. Swapping to a modern RD-M5120 actually loses chain wrap capacity (41t vs. 45t).
 * Splicing two 9-speed chains: an 8-speed chain is too wide externally for a 9-speed cassette, and 490mm chainstays are longer than a single chain. I'll splice two identical 9-speed quick-link chains (SRAM PC-951 or KMC X9), size Big-Big + 2 links, and stay out of small-small.
-* Keeping the 36t middle ring: dropping to a 34t is only a 5.5% change, and keeping the stock 36t preserves the New Albion shift ramps.
-* Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals, same as I put on the blue Trek.
-* Mudflaps: want to add mudflaps to the SKS fenders.
-* Solving the Thule rear rack problem (big TODO): because the mixte frame has no horizontal top tube, I can't put this bike on my Thule rear rack. A temporary top-tube adapter bar is the usual workaround, but my friend Leila at Northampton Bicycle in Northampton, MA told me she's heard of those falling off, so I still need to find a reliable way to haul it.
+* Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals, same as I put on the blue Trek in NY.
+* Mudflaps: this needs mudflaps. 
+* Solving the Thule rear rack problem (big TODO): because the mixte frame has no horizontal top tube, I can't put this bike on my Thule rear rack. A temporary top-tube adapter bar is the usual workaround, but my friend Leila, who manages Northampton Bicycle in Northampton, MA has told me horror stories about these falling off, so I need to figure that out.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55644794736/" target="_blank">
