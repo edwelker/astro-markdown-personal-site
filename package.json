@@ -22,6 +22,7 @@
     "clean": "rm -rf dist .astro src/data/*.json",
     "mvdata": "mkdir -p public/data; cp src/data/*.json public/data",
     "ideas": "node scripts/ideas.mjs",
+    "flickr:public": "node scripts/flickr-public.mjs",
     "knip": "knip"
   },
   "dependencies": {
