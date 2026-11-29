@@ -8,7 +8,7 @@ draft: true
 tags: ["cycling"]
 ---
 
-My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Maryland fleet. I picked it up for $450 already set up with a SON dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 42mm tires, it rides like a sofa, though out of the box the gearing is way too tall for Maryland hills.
+My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Maryland fleet. I picked it up for $450 already set up with a SON dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 43mm tires, it rides like a sofa, though out of the box the gearing is way too tall for Maryland hills.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/54643091613/" target="_blank">
@@ -31,35 +31,39 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
 | *Frameset* | | Bassi Rachel, Maroon, size 59cm (490mm chainstays) |
-| | Headset | *TBD* |
+| | Headset | Velo Orange 1" Threaded (silver) |
 | | Stem / Handlebar | Nitto Boscomoose (22.2mm MTB clamp, integrated bullmoose) |
-| | Grips | *TBD* |
-| | Seatpost | *TBD* |
-| | Saddle | *TBD* |
-| *Drivetrain* | Shifters | Current 8-speed shifters *(converting to friction thumbies, see below)* |
+| | Grips | PNW Loam (black) |
+| | Seatpost | Velo Orange Grand Cru Long Setback (silver) |
+| | Saddle | Brooks B17 Special (brown leather, copper rivets) |
+| *Drivetrain* | Shifters | Shimano 3x8 integrated brake/shift combo levers *(converting to friction thumbies, see below)* |
 | | Front Derailleur | *TBD* |
 | | Rear Derailleur | Shimano Deore `RD-M591-SGS` (34t official / 36t real-world max cog; 45t wrap capacity; 1.7 pull ratio) |
 | | Crankset | [New Albion XDT](https://newalbioncycles.com/xdt-crankset) (110/74mm 5-bolt BCD, 46/36/24t with upgraded 24t inner ring) |
 | | Bottom Bracket | *TBD* |
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
-| *Brakes* | Calipers / Levers | *TBD* |
+| | Pedals | MKS Lambda / Gamma platforms |
+| *Brakes* | Calipers | Promax linear-pull V-brakes *(parts-bin find from Velocity Bicycle Cooperative in Alexandria)* |
+| | Levers | Shimano 3x8 integrated combo levers *(will need standalone long-pull levers with thumbies)* |
 | *Wheels* | | |
-| | Rims | *TBD* (700c) |
-| | Front hub | SON Dynamo hub (24h) |
+| | Rims | Alexrims DC19 (rear); *TBD* (front) |
+| | Front hub | SON Dynamo hub (24h, black) |
 | | Rear hub | Shimano HG freehub (8/9/10-speed compatible) |
 | | Spokes | 24-spoke front wheel *(see notes below)* |
-| | Tires | 700c x 42mm (~28.1" effective wheel diameter) |
+| | Tires | Panaracer GravelKing SK, 700c x 43mm tanwall (~28.2" effective wheel diameter) |
 | *Accessories* | | |
-| | Rack | Nitto rack |
-| | Fenders | *TBD* |
-| | Lights | *TBD* |
+| | Front Rack | Nitto front rack + Wald 137 half-basket |
+| | Rear Rack | Tubus rear rack *(model TBD)* |
+| | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
+| | Lights | SON Edelux II headlight, Busch & Müller Toplight taillight *(to verify)* |
+| | Saddlebag | Carradice waxed canvas saddlebag |
 
 ---
 
 ### Setup Notes and Current Baseline
 
-* **The gearing problem:** On 700c x 42mm tires, the current 24 x 32t low gear works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too high. I spend almost all my time stuck in the 24t inner ring and rarely even shift into the 36t middle ring.
+* **The gearing problem:** On 700c x 43mm tires, the current 24 x 32t low gear works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too high. I spend almost all my time stuck in the 24t inner ring and rarely even shift into the 36t middle ring.
 * **490mm chainstays:** The Rachel's chainstays are long enough that a standard 114-116 link chain won't span the 46t big ring and a wide rear cog. Even with the current 11-32t cassette, I had to add extra links; any 36t or 42t upgrade requires splicing two chains together.
 * **24-spoke front wheel:** The SON dynamo front wheel is only 24 spokes. On paper that isn't ideal for a heavy steel bike, but it should hold up fine given the relaxed, less aggressive riding the Rachel naturally lends itself to.
 
@@ -69,7 +73,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 
 The goal is simple: drop the low gear enough that I can actually use the middle chainring on flats and save the 24t inner ring for real climbs, convert the Boscomoose cockpit to clean friction thumbies, and keep the silver classic look intact on a reasonable budget.
 
-### Gearing Math (700c x 42mm / ~28.1" Wheel Diameter)
+### Gearing Math (700c x 43mm / ~28.2" Wheel Diameter)
 
 | Setup | Gear Inches | vs. Current (21.1") | Chain and Capacity Notes |
 | :--- | :---: | :---: | :--- |
