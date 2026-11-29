@@ -58,6 +58,17 @@
     {
       "City": "Scaggsville / Laurel",
       "Zip": "20723",
+      "Station": "Shell",
+      "Address": "9280 All Saints Rd, 20723",
+      "Base": "3.59",
+      "Discount": "Shell",
+      "Lat": "39.1195226",
+      "Long": "-76.8519516",
+      "Net": "3.54"
+    },
+    {
+      "City": "Scaggsville / Laurel",
+      "Zip": "20723",
       "Station": "7-Eleven",
       "Address": "9651 Washington Blvd N, 20723",
       "Base": "3.49",
@@ -69,24 +80,13 @@
     {
       "City": "Fulton",
       "Zip": "20759",
-      "Station": "High's",
-      "Address": "11840 Lime Kiln Rd, 20759",
-      "Base": "3.79",
-      "Discount": "High's",
-      "Lat": "39.1513419",
-      "Long": "-76.9241758",
-      "Net": "3.74"
-    },
-    {
-      "City": "Fulton",
-      "Zip": "20759",
       "Station": "BP",
       "Address": "8181 Maple Lawn Blvd, 20759",
-      "Base": "3.79",
+      "Base": "3.99",
       "Discount": "BP",
       "Lat": "39.1471556",
       "Long": "-76.9052212",
-      "Net": "3.74"
+      "Net": "3.94"
     },
     {
       "City": "Jessup",
@@ -120,17 +120,6 @@
       "Lat": "39.142357",
       "Long": "-76.7631093",
       "Net": "3.42"
-    },
-    {
-      "City": "Jessup",
-      "Zip": "20794",
-      "Station": "BP",
-      "Address": "7879 Pocomoke Dr, 20794",
-      "Base": "3.58",
-      "Discount": "BP",
-      "Lat": "39.1682121",
-      "Long": "-76.7831573",
-      "Net": "3.53"
     },
     {
       "City": "Jessup",
@@ -177,15 +166,26 @@
       "Net": "3.47"
     },
     {
+      "City": "Spencerville",
+      "Zip": "20868",
+      "Station": "Mobil",
+      "Address": "16201 New Hampshire Ave, 20868",
+      "Base": "3.95",
+      "Discount": "Mobil",
+      "Lat": "39.1217595",
+      "Long": "-76.989073",
+      "Net": "3.92"
+    },
+    {
       "City": "Clarksville",
       "Zip": "21029",
       "Station": "Exxon",
       "Address": "12405 Clarksville Pike, 21029",
-      "Base": "3.89",
+      "Base": "3.79",
       "Discount": "Exxon",
       "Lat": "39.2065148",
       "Long": "-76.9427277",
-      "Net": "3.86"
+      "Net": "3.76"
     },
     {
       "City": "Clarksville",
@@ -203,11 +203,11 @@
       "Zip": "21042",
       "Station": "Exxon",
       "Address": "10193 Baltimore National Pike, 21042",
-      "Base": "3.79",
+      "Base": "3.69",
       "Discount": "Exxon",
       "Lat": "39.2793591",
       "Long": "-76.8636316",
-      "Net": "3.76"
+      "Net": "3.66"
     },
     {
       "City": "Ellicott City (West)",
@@ -245,6 +245,17 @@
     {
       "City": "Ellicott City (West)",
       "Zip": "21042",
+      "Station": "Carroll Motor Fuels",
+      "Address": "9109 BALTIMORE NATIONAL PIKE, 21042",
+      "Base": "3.57",
+      "Discount": "-",
+      "Lat": "39.2771741",
+      "Long": "-76.8262007",
+      "Net": "3.57"
+    },
+    {
+      "City": "Ellicott City (West)",
+      "Zip": "21042",
       "Station": "Mobil",
       "Address": "9320 Baltimore National Pike, 21042",
       "Base": "3.55",
@@ -252,17 +263,6 @@
       "Lat": "39.2779163",
       "Long": "-76.8325436",
       "Net": "3.52"
-    },
-    {
-      "City": "Ellicott City (West)",
-      "Zip": "21042",
-      "Station": "Sunoco",
-      "Address": "9395 Baltimore National Pike, 21042",
-      "Base": "3.69",
-      "Discount": "Sunoco",
-      "Lat": "39.2772371",
-      "Long": "-76.8350415",
-      "Net": "3.66"
     },
     {
       "City": "Ellicott City (East)",
@@ -274,17 +274,6 @@
       "Lat": "39.2874075",
       "Long": "-76.8091156",
       "Net": "3.52"
-    },
-    {
-      "City": "Ellicott City (East)",
-      "Zip": "21043",
-      "Station": "Carroll Motor Fuels",
-      "Address": "4132 Old Columbia Pike, 21043",
-      "Base": "3.61",
-      "Discount": "-",
-      "Lat": "39.2565046",
-      "Long": "-76.8197592",
-      "Net": "3.61"
     },
     {
       "City": "Ellicott City (East)",
@@ -312,12 +301,23 @@
       "City": "Ellicott City (East)",
       "Zip": "21043",
       "Station": "Shell",
+      "Address": "5651 Waterloo Rd, 21043",
+      "Base": "3.65",
+      "Discount": "Shell",
+      "Lat": "39.2170938",
+      "Long": "-76.806013",
+      "Net": "3.6"
+    },
+    {
+      "City": "Ellicott City (East)",
+      "Zip": "21043",
+      "Station": "Shell",
       "Address": "64 Frederick Rd, 21043",
-      "Base": "3.51",
+      "Base": "3.57",
       "Discount": "Shell",
       "Lat": "39.2654947",
       "Long": "-76.7906258",
-      "Net": "3.46"
+      "Net": "3.52"
     },
     {
       "City": "Ellicott City (East)",
@@ -445,11 +445,11 @@
       "Zip": "21045",
       "Station": "Shell",
       "Address": "7248 Cradlerock Way, 21045",
-      "Base": "3.59",
+      "Base": "3.55",
       "Discount": "Shell",
       "Lat": "39.1862523",
       "Long": "-76.8457193",
-      "Net": "3.54"
+      "Net": "3.5"
     },
     {
       "City": "Columbia (East)",
@@ -472,6 +472,17 @@
       "Lat": "39.1973061",
       "Long": "-76.8530941",
       "Net": "3.52"
+    },
+    {
+      "City": "Columbia (South)",
+      "Zip": "21046",
+      "Station": "Royal Farms",
+      "Address": "7084 Minstrel Way, 21046",
+      "Base": "3.49",
+      "Discount": "Royal Farms",
+      "Lat": "39.1759477",
+      "Long": "-76.8444624",
+      "Net": "3.39"
     },
     {
       "City": "Columbia (South)",
@@ -533,11 +544,22 @@
       "Zip": "21075",
       "Station": "Marathon",
       "Address": "6315 Washington Blvd, 21075",
-      "Base": "3.59",
+      "Base": "3.49",
       "Discount": "-",
       "Lat": "39.2062192",
       "Long": "-76.7275618",
-      "Net": "3.59"
+      "Net": "3.49"
+    },
+    {
+      "City": "Elkridge",
+      "Zip": "21075",
+      "Station": "Exxon",
+      "Address": "7311 Washington Blvd, 21075",
+      "Base": "3.49",
+      "Discount": "Exxon",
+      "Lat": "39.1832133",
+      "Long": "-76.7640327",
+      "Net": "3.46"
     },
     {
       "City": "Elkridge",
@@ -555,22 +577,33 @@
       "Zip": "21076",
       "Station": "7-Eleven",
       "Address": "1075 Dorsey Rd, 21076",
-      "Base": "3.45",
+      "Base": "3.39",
       "Discount": "7-Eleven",
       "Lat": "39.1599143",
       "Long": "-76.6836798",
-      "Net": "3.42"
+      "Net": "3.36"
     },
     {
       "City": "Hanover (Arundel Mills)",
       "Zip": "21076",
       "Station": "Shell",
       "Address": "1356 Dorsey Rd, 21076",
-      "Base": "3.83",
+      "Base": "3.79",
       "Discount": "Shell",
       "Lat": "39.1588425",
       "Long": "-76.7114914",
-      "Net": "3.78"
+      "Net": "3.74"
+    },
+    {
+      "City": "Hanover (Arundel Mills)",
+      "Zip": "21076",
+      "Station": "7-Eleven",
+      "Address": "1401 Dorsey Rd, 21076",
+      "Base": "3.47",
+      "Discount": "7-Eleven",
+      "Lat": "39.160101",
+      "Long": "-76.715098",
+      "Net": "3.44"
     },
     {
       "City": "Hanover (Arundel Mills)",
@@ -621,11 +654,11 @@
       "Zip": "21113",
       "Station": "Shell",
       "Address": "1144 MD-175, 21113",
-      "Base": "3.55",
+      "Base": "3.49",
       "Discount": "Shell",
       "Lat": "39.082546",
       "Long": "-76.690855",
-      "Net": "3.5"
+      "Net": "3.44"
     },
     {
       "City": "Odenton",
@@ -731,6 +764,28 @@
     {
       "City": "Riverhead",
       "Zip": "11901",
+      "Station": "Shell",
+      "Address": "1733 Old Country Rd, 11901",
+      "Base": "3.49",
+      "Discount": "Shell",
+      "Lat": "40.9239801",
+      "Long": "-72.7023482",
+      "Net": "3.44"
+    },
+    {
+      "City": "Riverhead",
+      "Zip": "11901",
+      "Station": "Shell",
+      "Address": "626 W Main St, 11901",
+      "Base": "3.59",
+      "Discount": "Shell",
+      "Lat": "40.9184063",
+      "Long": "-72.6731535",
+      "Net": "3.54"
+    },
+    {
+      "City": "Riverhead",
+      "Zip": "11901",
       "Station": "76",
       "Address": "7 Peconic Ave, 11901",
       "Base": "3.59",
@@ -760,6 +815,17 @@
       "Lat": "40.9142638",
       "Long": "-72.6632928",
       "Net": "3.64"
+    },
+    {
+      "City": "East Hampton",
+      "Zip": "11937",
+      "Station": "Exxon",
+      "Address": "2 Montauk Hwy, 11937",
+      "Base": "4.29",
+      "Discount": "Exxon",
+      "Lat": "40.9635684",
+      "Long": "-72.1848179",
+      "Net": "4.26"
     },
     {
       "City": "East Hampton",
@@ -795,6 +861,17 @@
       "Net": "4.04"
     },
     {
+      "City": "Montauk",
+      "Zip": "11954",
+      "Station": "Mobil",
+      "Address": "701 Montauk Hwy, 11954",
+      "Base": "4.66",
+      "Discount": "Mobil",
+      "Lat": "41.0338098",
+      "Long": "-71.9463966",
+      "Net": "4.63"
+    },
+    {
       "City": "Quogue",
       "Zip": "11959",
       "Station": "7-Eleven",
@@ -815,6 +892,17 @@
       "Lat": "40.9957393",
       "Long": "-72.2839455",
       "Net": "4.29"
+    },
+    {
+      "City": "Southampton",
+      "Zip": "11968",
+      "Station": "Shell",
+      "Address": "1630 CR-39, 11968",
+      "Base": "3.79",
+      "Discount": "Shell",
+      "Lat": "40.8949342",
+      "Long": "-72.4534478",
+      "Net": "3.74"
     },
     {
       "City": "Southampton",
@@ -865,17 +953,6 @@
     {
       "City": "Agawam",
       "Zip": "01001",
-      "Station": "Gulf",
-      "Address": "18 Springfield St, 01001",
-      "Base": "3.75",
-      "Discount": "-",
-      "Lat": "42.0897213",
-      "Long": "-72.6280116",
-      "Net": "3.75"
-    },
-    {
-      "City": "Agawam",
-      "Zip": "01001",
       "Station": "Mobil",
       "Address": "308 Suffield St, 01001",
       "Base": "3.69",
@@ -883,17 +960,6 @@
       "Lat": "42.0790669",
       "Long": "-72.6300928",
       "Net": "3.66"
-    },
-    {
-      "City": "Agawam",
-      "Zip": "01001",
-      "Station": "Shell",
-      "Address": "325 Main St, 01001",
-      "Base": "3.75",
-      "Discount": "Shell",
-      "Lat": "42.082285",
-      "Long": "-72.6158119",
-      "Net": "3.7"
     },
     {
       "City": "Agawam",
@@ -922,11 +988,11 @@
       "Zip": "01001",
       "Station": "CITGO",
       "Address": "650 Suffield St, 01001",
-      "Base": "3.49",
+      "Base": "3.54",
       "Discount": "-",
       "Lat": "42.0675744",
       "Long": "-72.6317643",
-      "Net": "3.49"
+      "Net": "3.54"
     },
     {
       "City": "Agawam",
@@ -938,6 +1004,17 @@
       "Lat": "42.0606701",
       "Long": "-72.6315678",
       "Net": "3.42"
+    },
+    {
+      "City": "Amherst",
+      "Zip": "01002",
+      "Station": "Cumberland Farms",
+      "Address": "389 College St, 01002",
+      "Base": "3.78",
+      "Discount": "Cumberland",
+      "Lat": "42.373216",
+      "Long": "-72.5193521",
+      "Net": "3.68"
     },
     {
       "City": "Amherst",
@@ -960,17 +1037,6 @@
       "Lat": "42.3420911",
       "Long": "-72.5198559",
       "Net": "3.74"
-    },
-    {
-      "City": "Chicopee",
-      "Zip": "01020",
-      "Station": "Cumberland Farms",
-      "Address": "1061 Memorial Dr, 01020",
-      "Base": "3.54",
-      "Discount": "Cumberland",
-      "Lat": "42.1870792",
-      "Long": "-72.5769006",
-      "Net": "3.44"
     },
     {
       "City": "Chicopee",
@@ -1063,46 +1129,46 @@
     {
       "City": "Chicopee",
       "Zip": "01020",
+      "Station": "Cumberland Farms",
+      "Address": "37 Montcalm St, 01020",
+      "Base": "3.52",
+      "Discount": "Cumberland",
+      "Lat": "42.2021333",
+      "Long": "-72.5807318",
+      "Net": "3.42"
+    },
+    {
+      "City": "Chicopee",
+      "Zip": "01020",
       "Station": "CITGO",
       "Address": "451 Grattan St, 01020",
-      "Base": "3.63",
+      "Base": "3.59",
       "Discount": "-",
       "Lat": "42.1684674",
       "Long": "-72.5940776",
-      "Net": "3.63"
+      "Net": "3.59"
     },
     {
       "City": "Chicopee",
       "Zip": "01020",
       "Station": "Sunoco",
       "Address": "500 Montgomery St, 01020",
-      "Base": "3.59",
+      "Base": "3.39",
       "Discount": "Sunoco",
       "Lat": "42.1743862",
       "Long": "-72.5869497",
-      "Net": "3.56"
-    },
-    {
-      "City": "Chicopee",
-      "Zip": "01020",
-      "Station": "Gulf",
-      "Address": "646 Grattan Street, 01020",
-      "Base": "3.59",
-      "Discount": "-",
-      "Lat": "42.1730203",
-      "Long": "-72.5984727",
-      "Net": "3.59"
+      "Net": "3.36"
     },
     {
       "City": "Chicopee",
       "Zip": "01020",
       "Station": "Stop & Shop",
       "Address": "672 Memorial Dr, 01020",
-      "Base": "3.54",
+      "Base": "3.49",
       "Discount": "Stop & Shop",
       "Lat": "42.1759775",
       "Long": "-72.5763068",
-      "Net": "3.44"
+      "Net": "3.39"
     },
     {
       "City": "Easthampton",
@@ -1252,11 +1318,11 @@
       "Zip": "01060",
       "Station": "Cumberland Farms",
       "Address": "134 King St, 01060",
-      "Base": "3.79",
+      "Base": "3.76",
       "Discount": "Cumberland",
       "Lat": "42.3374727",
       "Long": "-72.6373027",
-      "Net": "3.69"
+      "Net": "3.66"
     },
     {
       "City": "Northampton",
@@ -1305,34 +1371,12 @@
     {
       "City": "Northampton",
       "Zip": "01060",
-      "Station": "King Street Convenience",
-      "Address": "60 King St, 01060",
-      "Base": "3.64",
-      "Discount": "-",
-      "Lat": "42.3205763",
-      "Long": "-72.6313212",
-      "Net": "3.64"
-    },
-    {
-      "City": "Northampton",
-      "Zip": "01060",
       "Station": "Sunoco",
       "Address": "776 N King St, 01060",
       "Base": "3.79",
       "Discount": "Sunoco",
       "Lat": "42.3622644",
       "Long": "-72.6390352",
-      "Net": "3.76"
-    },
-    {
-      "City": "South Hadley",
-      "Zip": "01075",
-      "Station": "Mobil",
-      "Address": "483 Granby Rd, 01075",
-      "Base": "3.79",
-      "Discount": "Mobil",
-      "Lat": "42.2350955",
-      "Long": "-72.5629626",
       "Net": "3.76"
     },
     {
@@ -1406,11 +1450,11 @@
       "Zip": "01085",
       "Station": "Mobil",
       "Address": "181 Elm St, 01085",
-      "Base": "3.55",
+      "Base": "3.53",
       "Discount": "Mobil",
       "Lat": "42.1244206",
       "Long": "-72.7476514",
-      "Net": "3.52"
+      "Net": "3.5"
     },
     {
       "City": "Westfield",
@@ -1479,6 +1523,17 @@
       "Net": "3.55"
     },
     {
+      "City": "Westfield",
+      "Zip": "01085",
+      "Station": "Cumberland Farms",
+      "Address": "69 Main St, 01085",
+      "Base": "3.63",
+      "Discount": "Cumberland",
+      "Lat": "42.1202361",
+      "Long": "-72.7456415",
+      "Net": "3.53"
+    },
+    {
       "City": "West Springfield",
       "Zip": "01089",
       "Station": "Shell",
@@ -1488,17 +1543,6 @@
       "Lat": "42.1348232",
       "Long": "-72.6261928",
       "Net": "3.6"
-    },
-    {
-      "City": "West Springfield",
-      "Zip": "01089",
-      "Station": "Pride",
-      "Address": "1247 Riverdale St, 01089",
-      "Base": "3.75",
-      "Discount": "Pride",
-      "Lat": "42.1379202",
-      "Long": "-72.6252571",
-      "Net": "3.65"
     },
     {
       "City": "West Springfield",
@@ -1703,22 +1747,11 @@
       "Zip": "01301",
       "Station": "Irving",
       "Address": "223 Mohawk Tr, 01301",
-      "Base": "3.6",
+      "Base": "3.65",
       "Discount": "-",
       "Lat": "41.6586025",
       "Long": "-74.807643",
-      "Net": "3.6"
-    },
-    {
-      "City": "Greenfield",
-      "Zip": "01301",
-      "Station": "Shell",
-      "Address": "242 Mohawk Tr, 01301",
-      "Base": "3.6",
-      "Discount": "Shell",
-      "Lat": "41.6585158",
-      "Long": "-74.8076132",
-      "Net": "3.55"
+      "Net": "3.65"
     },
     {
       "City": "Greenfield",
@@ -1857,6 +1890,17 @@
     {
       "City": "Scaggsville / Laurel",
       "Zip": "20723",
+      "Station": "Shell",
+      "Address": "9280 All Saints Rd, 20723",
+      "Base": "3.59",
+      "Discount": "Shell",
+      "Lat": "39.1195226",
+      "Long": "-76.8519516",
+      "Net": "3.54"
+    },
+    {
+      "City": "Scaggsville / Laurel",
+      "Zip": "20723",
       "Station": "7-Eleven",
       "Address": "9651 Washington Blvd N, 20723",
       "Base": "3.49",
@@ -1868,46 +1912,35 @@
     {
       "City": "Fulton",
       "Zip": "20759",
-      "Station": "High's",
-      "Address": "11840 Lime Kiln Rd, 20759",
-      "Base": "3.79",
-      "Discount": "High's",
-      "Lat": "39.1513419",
-      "Long": "-76.9241758",
-      "Net": "3.74"
-    },
-    {
-      "City": "Fulton",
-      "Zip": "20759",
       "Station": "BP",
       "Address": "8181 Maple Lawn Blvd, 20759",
-      "Base": "3.79",
+      "Base": "3.99",
       "Discount": "BP",
       "Lat": "39.1471556",
       "Long": "-76.9052212",
-      "Net": "3.74"
+      "Net": "3.94"
     },
     {
       "City": "Damascus",
       "Zip": "20872",
       "Station": "Carroll Motor Fuels",
       "Address": "26234 Ridge Rd, 20872",
-      "Base": "3.33",
+      "Base": "3.29",
       "Discount": "-",
       "Lat": "39.2879879",
       "Long": "-77.207233",
-      "Net": "3.33"
+      "Net": "3.29"
     },
     {
       "City": "Damascus",
       "Zip": "20872",
       "Station": "Liberty",
       "Address": "26241 Ridge Rd, 20872",
-      "Base": "3.31",
+      "Base": "3.27",
       "Discount": "-",
       "Lat": "39.2879496",
       "Long": "-77.2062264",
-      "Net": "3.31"
+      "Net": "3.27"
     },
     {
       "City": "Damascus",
@@ -1921,15 +1954,26 @@
       "Net": "3.31"
     },
     {
+      "City": "Damascus",
+      "Zip": "20872",
+      "Station": "Zoom Fuel",
+      "Address": "9871 Main St, 20872",
+      "Base": "3.37",
+      "Discount": "-",
+      "Lat": "39.288635",
+      "Long": "-77.2033016",
+      "Net": "3.37"
+    },
+    {
       "City": "Clarksville",
       "Zip": "21029",
       "Station": "Exxon",
       "Address": "12405 Clarksville Pike, 21029",
-      "Base": "3.89",
+      "Base": "3.79",
       "Discount": "Exxon",
       "Lat": "39.2065148",
       "Long": "-76.9427277",
-      "Net": "3.86"
+      "Net": "3.76"
     },
     {
       "City": "Clarksville",
@@ -1947,11 +1991,11 @@
       "Zip": "21042",
       "Station": "Exxon",
       "Address": "10193 Baltimore National Pike, 21042",
-      "Base": "3.79",
+      "Base": "3.69",
       "Discount": "Exxon",
       "Lat": "39.2793591",
       "Long": "-76.8636316",
-      "Net": "3.76"
+      "Net": "3.66"
     },
     {
       "City": "Ellicott City (West)",
@@ -1989,6 +2033,17 @@
     {
       "City": "Ellicott City (West)",
       "Zip": "21042",
+      "Station": "Carroll Motor Fuels",
+      "Address": "9109 BALTIMORE NATIONAL PIKE, 21042",
+      "Base": "3.57",
+      "Discount": "-",
+      "Lat": "39.2771741",
+      "Long": "-76.8262007",
+      "Net": "3.57"
+    },
+    {
+      "City": "Ellicott City (West)",
+      "Zip": "21042",
       "Station": "Mobil",
       "Address": "9320 Baltimore National Pike, 21042",
       "Base": "3.55",
@@ -1996,17 +2051,6 @@
       "Lat": "39.2779163",
       "Long": "-76.8325436",
       "Net": "3.52"
-    },
-    {
-      "City": "Ellicott City (West)",
-      "Zip": "21042",
-      "Station": "Sunoco",
-      "Address": "9395 Baltimore National Pike, 21042",
-      "Base": "3.69",
-      "Discount": "Sunoco",
-      "Lat": "39.2772371",
-      "Long": "-76.8350415",
-      "Net": "3.66"
     },
     {
       "City": "Ellicott City (East)",
@@ -2018,17 +2062,6 @@
       "Lat": "39.2874075",
       "Long": "-76.8091156",
       "Net": "3.52"
-    },
-    {
-      "City": "Ellicott City (East)",
-      "Zip": "21043",
-      "Station": "Carroll Motor Fuels",
-      "Address": "4132 Old Columbia Pike, 21043",
-      "Base": "3.61",
-      "Discount": "-",
-      "Lat": "39.2565046",
-      "Long": "-76.8197592",
-      "Net": "3.61"
     },
     {
       "City": "Ellicott City (East)",
@@ -2056,12 +2089,23 @@
       "City": "Ellicott City (East)",
       "Zip": "21043",
       "Station": "Shell",
+      "Address": "5651 Waterloo Rd, 21043",
+      "Base": "3.65",
+      "Discount": "Shell",
+      "Lat": "39.2170938",
+      "Long": "-76.806013",
+      "Net": "3.6"
+    },
+    {
+      "City": "Ellicott City (East)",
+      "Zip": "21043",
+      "Station": "Shell",
       "Address": "64 Frederick Rd, 21043",
-      "Base": "3.51",
+      "Base": "3.57",
       "Discount": "Shell",
       "Lat": "39.2654947",
       "Long": "-76.7906258",
-      "Net": "3.46"
+      "Net": "3.52"
     },
     {
       "City": "Ellicott City (East)",
@@ -2189,11 +2233,11 @@
       "Zip": "21045",
       "Station": "Shell",
       "Address": "7248 Cradlerock Way, 21045",
-      "Base": "3.59",
+      "Base": "3.55",
       "Discount": "Shell",
       "Lat": "39.1862523",
       "Long": "-76.8457193",
-      "Net": "3.54"
+      "Net": "3.5"
     },
     {
       "City": "Columbia (East)",
@@ -2216,6 +2260,17 @@
       "Lat": "39.1973061",
       "Long": "-76.8530941",
       "Net": "3.52"
+    },
+    {
+      "City": "Columbia (South)",
+      "Zip": "21046",
+      "Station": "Royal Farms",
+      "Address": "7084 Minstrel Way, 21046",
+      "Base": "3.49",
+      "Discount": "Royal Farms",
+      "Lat": "39.1759477",
+      "Long": "-76.8444624",
+      "Net": "3.39"
     },
     {
       "City": "Columbia (South)",
@@ -2249,6 +2304,17 @@
       "Lat": "39.3080872",
       "Long": "-76.8892762",
       "Net": "3.74"
+    },
+    {
+      "City": "Frederick (Downtown)",
+      "Zip": "21701",
+      "Station": "Carroll Motor Fuels",
+      "Address": "1111 E Patrick St, 21701",
+      "Base": "3.37",
+      "Discount": "-",
+      "Lat": "39.4084474",
+      "Long": "-77.389934",
+      "Net": "3.37"
     },
     {
       "City": "Frederick (Downtown)",
@@ -2288,11 +2354,11 @@
       "Zip": "21701",
       "Station": "Rutter's",
       "Address": "1730 Monocacy Blvd, 21701",
-      "Base": "3.49",
+      "Base": "3.39",
       "Discount": "-",
       "Lat": "39.4386369",
       "Long": "-77.3776528",
-      "Net": "3.49"
+      "Net": "3.39"
     },
     {
       "City": "Frederick (Downtown)",
@@ -2319,13 +2385,35 @@
     {
       "City": "Frederick (Downtown)",
       "Zip": "21701",
+      "Station": "Shell",
+      "Address": "342 S Jefferson St, 21701",
+      "Base": "3.47",
+      "Discount": "Shell",
+      "Lat": "39.4087437",
+      "Long": "-77.426607",
+      "Net": "3.42"
+    },
+    {
+      "City": "Frederick (Downtown)",
+      "Zip": "21701",
+      "Station": "Exxon",
+      "Address": "400 S Jefferson St, 21701",
+      "Base": "3.47",
+      "Discount": "Exxon",
+      "Lat": "39.4083014",
+      "Long": "-77.4275253",
+      "Net": "3.44"
+    },
+    {
+      "City": "Frederick (Downtown)",
+      "Zip": "21701",
       "Station": "Exxon",
       "Address": "6067 Spring Ridge Pkwy, 21701",
-      "Base": "3.55",
+      "Base": "3.49",
       "Discount": "Exxon",
       "Lat": "39.403557",
       "Long": "-77.3478271",
-      "Net": "3.52"
+      "Net": "3.46"
     },
     {
       "City": "Frederick (Downtown)",
@@ -2376,11 +2464,11 @@
       "Zip": "21702",
       "Station": "Exxon",
       "Address": "1380 W Patrick St, 21702",
-      "Base": "3.73",
+      "Base": "3.57",
       "Discount": "Exxon",
       "Lat": "39.4186679",
       "Long": "-77.4582166",
-      "Net": "3.7"
+      "Net": "3.54"
     },
     {
       "City": "Frederick (Northwest)",
@@ -2407,17 +2495,6 @@
     {
       "City": "Frederick (Northwest)",
       "Zip": "21702",
-      "Station": "Exxon",
-      "Address": "1561 Opossumtown Pike, 21702",
-      "Base": "3.71",
-      "Discount": "Exxon",
-      "Lat": "39.4409168",
-      "Long": "-77.4107626",
-      "Net": "3.68"
-    },
-    {
-      "City": "Frederick (Northwest)",
-      "Zip": "21702",
       "Station": "Sheetz",
       "Address": "1600 Rosemont Ave, 21702",
       "Base": "3.39",
@@ -2425,6 +2502,39 @@
       "Lat": "39.426862",
       "Long": "-77.430936",
       "Net": "3.36"
+    },
+    {
+      "City": "Frederick (Northwest)",
+      "Zip": "21702",
+      "Station": "Rosemont Service Center",
+      "Address": "1704 Rosemont Ave, 21702",
+      "Base": "3.39",
+      "Discount": "-",
+      "Lat": "39.4278438",
+      "Long": "-77.4321436",
+      "Net": "3.39"
+    },
+    {
+      "City": "Frederick (Northwest)",
+      "Zip": "21702",
+      "Station": "Weis Gas-N-Go",
+      "Address": "2 Old Camp Rd, 21702",
+      "Base": "3.39",
+      "Discount": "-",
+      "Lat": "39.422232",
+      "Long": "-77.466165",
+      "Net": "3.39"
+    },
+    {
+      "City": "Frederick (Northwest)",
+      "Zip": "21702",
+      "Station": "Royal Farms",
+      "Address": "2050 Yellow Springs Rd, 21702",
+      "Base": "3.39",
+      "Discount": "Royal Farms",
+      "Lat": "39.4407348",
+      "Long": "-77.4374792",
+      "Net": "3.29"
     },
     {
       "City": "Frederick (Northwest)",
@@ -2442,11 +2552,11 @@
       "Zip": "21702",
       "Station": "7-Eleven",
       "Address": "7729 Sundays Ln, 21702",
-      "Base": "3.65",
+      "Base": "3.59",
       "Discount": "7-Eleven",
       "Lat": "39.4858245",
       "Long": "-77.3983281",
-      "Net": "3.62"
+      "Net": "3.56"
     },
     {
       "City": "Frederick (Southwest)",
@@ -2519,11 +2629,11 @@
       "Zip": "21703",
       "Station": "Market@The Creek",
       "Address": "6459 Corporate Dr, 21703",
-      "Base": "3.37",
+      "Base": "3.34",
       "Discount": "-",
       "Lat": "39.3818565",
       "Long": "-77.4426416",
-      "Net": "3.37"
+      "Net": "3.34"
     },
     {
       "City": "Frederick (Ballenger Creek)",
@@ -2616,6 +2726,17 @@
     {
       "City": "Frederick (Ballenger Creek)",
       "Zip": "21704",
+      "Station": "Exxon",
+      "Address": "8816 Fingerboard Rd, 21704",
+      "Base": "3.89",
+      "Discount": "Exxon",
+      "Lat": "39.3311118",
+      "Long": "-77.3869896",
+      "Net": "3.86"
+    },
+    {
+      "City": "Frederick (Ballenger Creek)",
+      "Zip": "21704",
       "Station": "7-Eleven",
       "Address": "8900 Fingerboard Rd, 21704",
       "Base": "3.48",
@@ -2678,6 +2799,17 @@
       "Lat": "39.3897563",
       "Long": "-77.3098508",
       "Net": "3.82"
+    },
+    {
+      "City": "Ijamsville",
+      "Zip": "21754",
+      "Station": "Carroll Motor Fuels",
+      "Address": "1904 Urbana Pike, 21754",
+      "Base": "3.49",
+      "Discount": "-",
+      "Lat": "39.2944817",
+      "Long": "-77.3157875",
+      "Net": "3.49"
     },
     {
       "City": "Ijamsville",
@@ -2772,11 +2904,11 @@
       "Zip": "21769",
       "Station": "Shell",
       "Address": "4304 Old National Pike, 21769",
-      "Base": "3.43",
+      "Base": "3.41",
       "Discount": "Shell",
       "Lat": "39.4350236",
       "Long": "-77.5183346",
-      "Net": "3.38"
+      "Net": "3.36"
     },
     {
       "City": "Monrovia",
@@ -2854,17 +2986,6 @@
       "Lat": "39.3630121",
       "Long": "-77.1601868",
       "Net": "3.83"
-    },
-    {
-      "City": "Mount Airy",
-      "Zip": "21771",
-      "Station": "Shell",
-      "Address": "649 Lakeview Dr, 21771",
-      "Base": "3.99",
-      "Discount": "Shell",
-      "Lat": "39.3536202",
-      "Long": "-77.1701334",
-      "Net": "3.94"
     },
     {
       "City": "New Market",
