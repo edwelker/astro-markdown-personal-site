@@ -72,21 +72,22 @@ On 700c x 45mm tires, the current 24 x 32t low gear works out to 21.1 gear inche
 
 The goal is simple: get the low gear low enough that I can cruise in the 34t middle ring and save the 24t for real climbs, switch to friction thumbies, and keep the silver look.
 
-| Setup | Gear Inches | Improvement | Notes |
-| :--- | :---: | :---: | :--- |
-| 24 x 32t (Current) | 21.1" | Baseline | Stuck in 24t ring most of the time |
-| 24 x 36t (9-speed) | 18.7" | 11% easier | Clears RD-M591 natively; needs spliced chain (~120L) |
-| 24 x 42t (9-speed) | 16.1" | 24% easier | Needs [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) + spliced chain (~123-124L); sags in small-small |
+| Setup | Gear Inches | Improvement | Est. Cost | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| 24 x 32t (Current) | 21.1" | Baseline | $0 | Stuck in 24t ring most of the time |
+| 24 x 36t (9-speed) | 18.7" | 11% easier | ~$160 | Silver Shimano CS-HG400-9 (~$30), clears RD-M591 natively; needs spliced chain (~120L) |
+| 24 x 42t (9-speed) | 16.1" | 24% easier | ~$200 | Silver nickel SunRace CSM980 (~$45) + [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) (~$24); needs spliced chain (~123-124L); sags in small-small |
 
-The plan is to re-use what I already have, keep costs down, and only buy parts when I actually have to. That's the whole point of a parts-bin bike, and it's better for the world anyway:
+The plan is to re-use what I already have, keep costs down, and only buy parts when I actually have to. That's the whole point of a parts-bin bike, and it's better for the world anyway. Broken down from free to most expensive:
 
-* Ditch the sticky 8-speed shifters and re-use pods I already own: the current 8-speed shifters aren't working great anyway. I think the grease is frozen in the right one, so I have to "prime" it before it catches. I already have a pair of gray rubber Shimano bar-end pods lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). All I need to buy are [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies), which also have a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
-* Keep the Deore RD-M591-SGS already on the bike: no reason to buy a new derailleur when this one clears a 36t cog on its own (or 42t with a ~$24 Wolf Tooth RoadLink) and actually has more chain wrap capacity than a modern RD-M5120 (45t vs. 41t).
-* Move to 9-speed to avoid the 8-speed dead end: nobody really makes a decent 8-speed 11-36t cassette, and 9-speed's wider cog spacing is easy to trim by feel in friction mode.
-* Skip microSHIFT: it's cheap, but both the cassettes and shifters are black (wrong for a maroon frame with silver Nitto bars, rack, and fenders), and I just think the shifters are... kinda ugly. Re-using my Shimano pods with a silver or nickel 9-speed cassette (Shimano CS-HG400-9 11-36t or SunRace CSM980 11-42t) keeps cost down, re-uses what I own, and looks right.
-* Spliced 9-speed chain: because of the 490mm chainstays, I'll need to splice two 9-speed chains together (an 8-speed chain is too wide externally for a 9-speed cassette).
+* $0, keep the Deore RD-M591-SGS already on the bike: no reason to buy a modern derailleur like an RD-M5120 when this one clears a 36t cog on its own (or 42t with a ~$24 RoadLink), has more chain wrap capacity (45t vs. 41t), and avoids Dyna-Sys's longer cable pull in friction mode.
+* $0, re-use Shimano bar-end shifters I already own: the current 8-speed triggers aren't working great anyway (the grease feels frozen in the right one, so I have to "prime" it before it catches). I already have a pair of gray rubber-coated Shimano bar-end shifters lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only).
+* ~$24 (optional, 11-42t only), Wolf Tooth RoadLink: only needed if I go past 36t, since the RD-M591 upper pulley collides with a 40t or 42t cog without a hanger extender.
+* ~$25-45, silver 9-speed cassette: moving to 9-speed gets me out of the 8-speed dead end (nobody makes a decent 8-speed 11-36t) while keeping wider cog spacing than 10-speed, which is easier to trim by feel in friction mode and only differs by one middle step from 10-speed 11-36t. I'm skipping microSHIFT: it's cheap, but the black cassettes clash with a maroon frame and silver Nitto parts, and the shifters are... kinda ugly. A silver Shimano CS-HG400-9 11-36t (~$25-35) or nickel-plated SunRace CSM980 11-42t (~$35-45) keeps the look right.
+* ~$40-50, two spliced 9-speed chains: an 8-speed chain shares the same 3/32" internal width as 9-speed, but its ~7.1mm outer plates are half a millimeter too wide for 9-speed spacing and will rub adjacent cogs. Because of the 490mm chainstays, a standard 114-116 link chain won't span big-big either, so I'll splice two identical quick-link chains (SRAM PC-951 or KMC X9, skipping press-pin Shimano chains) sized big-big plus two links. On a 46/34/24t triple with a 42t rear, that exceeds the RD-M591's 45t wrap capacity, so the chain will sag in small-small, which I shouldn't be cross-chaining into anyway.
+* $90, [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk): saves ~$50-70 over Paul Thumbies (~$150) and includes a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
 
-All in, the gearing upgrade comes out to roughly $160 for the 11-36t setup ($90 thumb mounts, ~$30 cassette, ~$40 for two chains) or ~$200 if I go 11-42t with a RoadLink. On a $450 bike, spending under $200 to ditch a sticky shifter and drop the low gear by 11-24% so I can actually climb Maryland hills is easily worth it.
+All in, the gearing upgrade comes out to roughly $160 for the 11-36t setup (~$30 cassette, ~$40 for two chains, $90 thumb mounts) or ~$200 if I go 11-42t with the SunRace cassette and a RoadLink. On a $450 errand bike, spending under $200 to ditch a sticky shifter and drop the low gear by 11-24% so I can actually climb Maryland hills is easily worth it.
 
 ## The Rack Problem
 
