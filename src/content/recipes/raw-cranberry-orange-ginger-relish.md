@@ -1,7 +1,8 @@
 ---
 title: "Raw Cranberry-Orange-Ginger Relish"
-description: "A bracing, unpasteurized five-minute condiment utilizing unpeeled whole citrus, fresh grated ginger, and raw cranberries for natural pectin gelation."
+description: "A five-minute no-cook cranberry relish made with a whole unpeeled navel orange, fresh ginger, and maple syrup."
 date: 2026-11-06T00:00:00-05:00
+draft: true
 prepTime: "PT5M"
 cookTime: "PT0M"
 totalTime: "PT5M"
@@ -16,23 +17,23 @@ nutrition:
   fatContent: "0.1 g"
   sodiumContent: "65 mg"
 recipeIngredient:
-  - "1 bag (12 oz / 340g) fresh raw cranberries, picked over and rinsed"
-  - "1 medium-large navel orange (~220g), scrubbed, seeded, cut into 8 chunks (leave peel and white pith intact)"
-  - "15g (~1 tbsp) fresh peeled ginger root, finely grated"
-  - "2 tbsp (30g–45g) pure maple syrup or honey"
+  - "=== To the food processor ==="
+  - "1 medium-large navel orange (about 220g), scrubbed, seeded, and cut into 8 chunks (peel and white pith left on)"
+  - "15g (about 1 tbsp) fresh ginger, peeled and finely grated"
+  - "2 tbsp (30-45g) pure maple syrup or honey"
   - "1 tbsp (15 mL) apple cider vinegar or fresh lime juice"
   - "1/4 tsp (1.5g) fine sea salt"
-  - "Optional: 1/4 tsp ground cinnamon or freshly ground black pepper"
+  - "1 bag (12 oz / 340g) fresh cranberries, rinsed and picked over"
 recipeInstructions:
-  - "Pulse the Orange & Ginger: Drop the unpeeled orange chunks, grated ginger, maple syrup, apple cider vinegar, and salt into the bowl of a food processor. Pulse 5 to 6 times in 1-second bursts until the orange rind is finely chopped to about 1/8-inch bits."
-  - "Add the Raw Cranberries: Dump in the fresh raw cranberries. Pulse 8 to 12 times in short bursts, scraping down the sides once, until the cranberries are uniformly chopped into a coarse, pebbled salsa texture. Do not puree smooth."
-  - "Macerate & Gel: Transfer the relish to a clean glass Mason jar. Seal and refrigerate for at least 2 hours (ideally overnight) before serving."
-draft: true
+  - "Add the unpeeled orange chunks, grated ginger, maple syrup, apple cider vinegar, and salt to a food processor. Pulse 5-6 times in 1-second bursts until the orange peel is chopped to about 1/8-inch bits."
+  - "Add the raw cranberries and pulse 8-12 times in short bursts, scraping down the sides once, until the berries are evenly chopped into a coarse, pebbled relish. Stop before it turns into a puree."
+  - "Transfer to a clean glass Mason jar, seal, and refrigerate for at least 2 hours (overnight is better) before serving."
 ---
 
-### Why Whole Citrus Peel & Pith Matters
+A five-minute no-cook cranberry relish using a whole unpeeled orange, fresh ginger, and just enough maple syrup to balance the tartness.
 
-Leaving the entire peel and white albedo pith on the orange is essential:
-* **Natural Terpenes:** Pulsing the cold orange peel ruptures citrus oil glands, releasing aromatic limonene that emulsifies directly with the tart cranberry juices.
-* **Soluble Pectin Network:** The white albedo pith supplies abundant soluble citrus pectin. Paired with a pinch of salt and a modest dash of maple syrup, the pectin draws moisture from the ruptured berries and sets into a glossy, ruby-red gel over 12 hours without any boiling or commercial gelatin.
-* **Versatile Uses:** Beyond pairing with roasted poultry or pork, spoon 2 tablespoons into the bottom of a tall glass, add ice, and top with high-fizz seltzer for an instant tart shrub spritz.
+## Notes
+
+- **Keep the peel and white pith:** The peel brings bright citrus oil, and the white pith is packed with natural pectin. With a pinch of salt and a little maple syrup, it draws juice from the chopped berries and sets into a glossy gel overnight without boiling.
+- **Optional spice:** Add 1/4 tsp ground cinnamon or freshly ground black pepper to the food processor if you want a warmer finish.
+- **Seltzer spritz:** Spoon 2 tbsp into the bottom of a tall glass, add ice, and top with seltzer for a quick tart drink.

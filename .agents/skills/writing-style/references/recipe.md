@@ -4,22 +4,17 @@ Load this reference when drafting a new recipe or rewriting an existing recipe i
 
 ## Core Principles
 
-- Treat a recipe as a functional tool used on mobile with messy hands, not magazine prose.
-- Follow all hard constraints in `SKILL.md`: no em dashes, no en dashes, no emoji, natural contractions, no random mid-sentence bolding, no ALL-CAPS headers, and no inline backticks around ordinary measurements or numbers (`225g`, `3 minutes`).
+- Treat a recipe as a functional tool optimized for fast kitchen execution (often on mobile with messy hands), not magazine prose.
+- Follow the defaults in `SKILL.md`: avoid em dashes, en dashes, and emoji; use natural contractions; skip random mid-sentence bolding, ALL-CAPS headers, and inline backticks around ordinary measurements or numbers (`225g`, `3 minutes`).
 - Cut food-magazine phrasing ("enduring American kitchen canon", "with remarkable economy", "preparations"), stacked adjectives ("warm-spiced sauce", not "warm-spiced, jammy boiled sauce"), and unneeded negative contrasts ("without turning into mush") unless they prevent a real kitchen mistake.
 - Explain the "why" in plain first person ("Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more").
 
-## Frontmatter and Schema
+## Execution-First Prep Station Grouping (`=== Section Name ===`)
 
-- Always double-quote YAML string values (`title: "..."`, `description: "..."`, `prepTime: "PT10M"`).
-- Default new or rewritten drafts to `draft: true` until Eddie reviews and promotes them.
-- Use ISO 8601 durations for `prepTime`, `cookTime`, and `totalTime`.
-- Include `coverPhoto` when a real dish photo exists (Flickr `https://live.staticflickr.com/...` URLs are automatically compiled to self-hosted WebP by Astro). If omitted, `RecipeItem.astro` falls back to `social-card.png` in JSON-LD so Google Rich Results still validates.
-
-## Multi-Part Recipes (`=== Section Name ===`)
-
-- Use clean Title Case `=== Section Name ===` markers in both `recipeIngredient` and `recipeInstructions` (no ALL-CAPS, no equipment parentheticals in headers).
-- `src/templates/RecipeItem.astro` parses `=== ... ===` into:
+- Eddie prefers grouping ingredients by **where they go during prep and cooking** (e.g., `=== To the cutting board ===`, `=== To the Instant Pot ===`, `=== To the mixing bowl ===`, `=== To the saucepan ===`, `=== To finish ===`). This saves time while executing the recipe.
+- Keep station headers calm and readable in Sentence or Title Case (never shouty ALL-CAPS like `=== TO 2-3 QT SAUCEPAN ===`).
+- For multi-recipe pages, include the recipe name cleanly in the header (e.g., `=== Boiled Sauce: To the saucepan ===` or `=== Raw Chutney: To the food processor ===`).
+- `src/templates/RecipeItem.astro` parses `=== ... ===` in both `recipeIngredient` and `recipeInstructions` into:
   - Clean `<h3>` subheadings with separate `<ul>` and `<ol>` lists (so each sub-recipe restarts at step `1.`).
   - Valid `HowToSection` blocks in `Recipe` JSON-LD while stripping section markers out of `recipeIngredient` JSON-LD.
 

@@ -1,7 +1,8 @@
 ---
 title: "Instant Pot Salsa Verde Shredded Chicken & White/Pinto Chili"
-description: "A hearty, smoky 6-quart Instant Pot batch chili using 2.5 cups quick-soaked dried pinto and white beans, 3 poblanos, oil-bloomed spices, chicken thighs, roasted tomatillo salsa verde, fresh cilantro, MSG, and a cornmeal/Masa Harina finish."
+description: "A 6-quart Instant Pot batch chili with quick-soaked pinto and white beans, poblanos, bloomed spices, chicken thighs, roasted tomatillo salsa verde, and a cornmeal finish."
 date: 2026-11-13T00:00:00-05:00
+draft: true
 prepTime: "PT15M"
 cookTime: "PT45M"
 totalTime: "PT1H20M"
@@ -15,33 +16,52 @@ nutrition:
   proteinContent: "51 g"
   fatContent: "10.5 g"
 recipeIngredient:
-  - "BEANS (Step 1): 1.5 cups (300g) dry pinto beans, rinsed"
-  - "BEANS (Step 1): 1 cup (200g) dry Great Northern or Cannellini white beans, rinsed (plus 8 cups water + 1.5 tsp kosher salt for soaking)"
-  - "CHOPPING BOARD: 1 large yellow onion (~300g), diced"
-  - "CHOPPING BOARD: 3 medium poblano peppers (~350–450g), seeded and diced"
-  - "CHOPPING BOARD: 2–3 ribs celery (~100g), diced"
-  - "CHOPPING BOARD: 6–8 cloves garlic, minced"
-  - "CHOPPING BOARD: 1/2 cup fresh cilantro leaves and tender stems, finely chopped (save for end)"
-  - "SPICE BOWL: 2 tbsp ground cumin (or 1 tbsp ground + 1 tbsp dry-toasted, freshly ground cumin seeds)"
-  - "SPICE BOWL: 1 tbsp dried Mexican oregano, crushed between palms"
-  - "SPICE BOWL: 1 tsp smoked paprika"
-  - "SPICE BOWL: 1 tsp finely ground coriander"
-  - "SPICE BOWL: 1/2 tsp freshly cracked black pepper"
-  - "SPICE BOWL: 1/2 tsp MSG"
-  - "SPICE BOWL: 1–2 tbsp minced chipotle peppers in adobo (optional, for smoky heat)"
-  - "POT LIQUIDS & MEAT: 1 tbsp (14g) olive oil or unsalted butter"
-  - "POT LIQUIDS & MEAT: 1.25 cups (300 mL) plain water or unsalted broth (skips bouillon to cut ~350-450mg sodium/bowl)"
-  - "POT LIQUIDS & MEAT: 2 lbs (908g) boneless, skinless chicken thighs, trimmed of excess fat flaps"
-  - "POT LIQUIDS & MEAT: 2 cans (4 oz each / 225g) diced roasted green chiles, undrained"
-  - "POT LIQUIDS & MEAT: 2 jars (16 oz each / 900g) Herdez Salsa Verde (Roasted Tomatillo)"
-  - "FINISH & SERVE: 1/4 cup (30g) Masa Harina or fresh-milled cornmeal whisked into 1/2 cup cold water"
-  - "FINISH & SERVE: 1–2 tsp brown sugar or honey (to balance tomatillo acid)"
-  - "FINISH & SERVE: 1/2 avocado (70g) + fresh lime + cilantro per bowl (150g cold 0% plain Greek yogurt is an optional non-iron-day swap)"
+  - "=== To the Instant Pot (quick-soak) ==="
+  - "1.5 cups (300g) dry pinto beans, rinsed"
+  - "1 cup (200g) dry Great Northern or cannellini beans, rinsed"
+  - "8 cups cold water"
+  - "1.5 tsp kosher salt"
+  - "=== To the cutting board ==="
+  - "1 large yellow onion (about 300g), diced"
+  - "3 medium poblano peppers (350-450g), seeded and diced"
+  - "2-3 ribs celery (about 100g), diced"
+  - "6-8 cloves garlic, minced"
+  - "1/2 cup fresh cilantro leaves and tender stems, finely chopped (save for the end)"
+  - "=== To the spice bowl ==="
+  - "2 tbsp ground cumin"
+  - "1 tbsp dried Mexican oregano, crushed between your palms"
+  - "1 tsp smoked paprika"
+  - "1 tsp finely ground coriander"
+  - "1/2 tsp freshly cracked black pepper"
+  - "1/2 tsp MSG"
+  - "1-2 tbsp minced chipotle peppers in adobo (optional)"
+  - "=== To the Instant Pot (cook) ==="
+  - "1 tbsp (14g) olive oil or unsalted butter"
+  - "1.25 cups (300 mL) water or unsalted broth"
+  - "2 cans (4 oz each, 225g total) diced roasted green chiles, undrained"
+  - "2 lbs (908g) boneless, skinless chicken thighs, trimmed of excess fat"
+  - "2 jars (16 oz each, 900g total) Herdez Roasted Tomatillo Salsa Verde"
+  - "=== To finish and serve ==="
+  - "1/4 cup (30g) Masa Harina or fresh-milled cornmeal, whisked into 1/2 cup cold water"
+  - "1-2 tsp brown sugar or honey"
+  - "1/2 avocado (70g), fresh lime, and cilantro per bowl"
 recipeInstructions:
-  - "Quick-Soak the Beans (Start Here): Rinse 1.5 cups pinto beans and 1 cup white beans and put them in the Instant Pot with 8 cups cold water and 1.5 tsp kosher salt. Lock lid, set valve to Sealing, and Pressure Cook (High) for 5 minutes. Let sit for 10–15 minutes Natural Release, then vent remaining steam, drain, rinse, and wipe out the pot."
-  - "Prep Your Cutting Board & Spice Bowl (While Beans Soak): Dice 1 large yellow onion, 3 poblanos, 2–3 celery ribs, and mince 6–8 garlic cloves; chop 1/2 cup cilantro leaves and stems and set aside for Step 5. Measure 2 tbsp cumin, 1 tbsp Mexican oregano, 1 tsp smoked paprika, 1 tsp coriander, 1/2 tsp black pepper, 1/2 tsp MSG, and 1–2 tbsp chipotle in adobo (if using) into one small bowl."
-  - "Sauté Veggies, Bloom Spice Bowl & Deglaze: Set Instant Pot to Sauté (Normal) and heat 1 tbsp olive oil or butter. Sauté onion, poblanos, and celery for 3–4 minutes until softened. Add the minced garlic and dump in the entire spice bowl; stir 1 minute until fragrant. Pour in 1.25 cups water + 1 tbsp dissolved chicken bouillon and scrape the bottom completely clean. Turn off Sauté."
-  - "Layer the Pot & Pressure Cook (Do Not Stir): Add the drained beans and 2 cans of diced green chiles (with liquid) into the bouillon base. Lay the 2 lbs chicken thighs on top, then pour both 16 oz jars of Herdez Salsa Verde evenly over the chicken. Do not stir—keeping the thick tomatillo salsa off the bottom prevents a BURN notice. Lock lid, valve to Sealing, Pressure Cook (High) for 20 minutes, then allow 15 minutes Natural Release before venting."
-  - "Shred, Thicken, Balance & Pack: Use two forks right in the pot to shred the chicken thighs. Turn on Sauté, stir in the Masa Harina or fresh-milled cornmeal slurry (1/4 cup + 1/2 cup cold water), and simmer 4–5 minutes (full 5 minutes for fresh-milled cornmeal so raw starch cooks out) until thick and glossy. Stir in the 1/2 cup chopped cilantro and 1–2 tsp brown sugar or honey to balance the tomatillo acid; taste and adjust salt. Ladle 1/6th (~575g) into a bowl and finish with 1/2 avocado (70g) + fresh lime + cilantro (or 150g cold 0% Greek yogurt as an optional non-iron-day swap), and pack the rest into 5 pint (16-oz) deli containers."
-draft: true
+  - "Put the rinsed pinto beans, white beans, 8 cups cold water, and 1.5 tsp kosher salt in the Instant Pot. Lock the lid, set the valve to Sealing, and pressure cook on High for 5 minutes. Let it sit for 10-15 minutes of natural release, vent the rest, drain and rinse the beans, and wipe out the pot."
+  - "While the beans soak, prep your cutting board (onion, poblanos, celery, garlic, and cilantro set aside for the finish) and measure all the spice bowl ingredients into one small bowl."
+  - "Set the Instant Pot to Sauté (Normal) and heat the oil or butter. Cook the onion, poblanos, and celery for 3-4 minutes until softened."
+  - "Add the garlic and dump in the entire spice bowl. Stir for 1 minute until fragrant, then pour in the 1.25 cups water or unsalted broth and scrape the bottom completely clean. Turn off Sauté."
+  - "Layer the pot without stirring: add the drained beans and both cans of green chiles with their liquid, lay the chicken thighs on top, and pour both jars of salsa verde evenly over the chicken. Keeping the thick tomatillo salsa off the bottom prevents a burn notice."
+  - "Lock the lid, set the valve to Sealing, and pressure cook on High for 20 minutes. Allow 15 minutes of natural release before venting the rest."
+  - "Shred the chicken right in the pot with two forks. Turn Sauté back on, stir in the Masa Harina or cornmeal slurry, and simmer 4-5 minutes (a full 5 minutes for fresh-milled cornmeal so the raw starch cooks out) until thick and glossy."
+  - "Stir in the chopped cilantro and 1-2 tsp brown sugar or honey to balance the tomatillo acid. Taste and adjust salt."
+  - "Ladle 1/6th (about 575g) into a bowl and top with avocado, fresh lime, and cilantro. Pack the rest into 5 pint (16-oz) deli containers."
 ---
+
+A 6-quart Instant Pot batch chili built around quick-soaked pinto and white beans, poblanos, bloomed spices, chicken thighs, and jarred roasted tomatillo salsa verde.
+
+## Notes
+
+- **Cumin upgrade:** Swap half the ground cumin for 1 tbsp dry-toasted, freshly ground cumin seeds if you have them.
+- **Sodium:** Using water or unsalted broth instead of bouillon cuts about 350-450mg of sodium per bowl.
+- **Smoky heat:** Add 1-2 tbsp minced chipotle peppers in adobo to the spice bowl if you want more heat and smoke.
+- **Topping swap:** 150g cold 0% plain Greek yogurt works in place of avocado on non-iron days.
