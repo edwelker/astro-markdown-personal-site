@@ -13,12 +13,14 @@ My 2014 large olive [Surly Ogre](https://surlybikes.com/bikes/ogre) was a bargai
 
 [TODO: what role does it fill? Touring? Errands? Where do you ride it?]
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55174638136/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55174638136_fecca088f3_b.jpg" alt="Olive Surly Ogre loaded with a tan Ortlieb pannier, Old Man Mountain front rack with Busch and Muller IQ-X headlight, and blue handlebar bag against a tree" />
   </a>
   <figcaption>Loaded up with a tan Ortlieb pannier and the Old Man Mountain front rack on [TODO: where and what trip?]</figcaption>
 </figure>
+-->
 
 ---
 

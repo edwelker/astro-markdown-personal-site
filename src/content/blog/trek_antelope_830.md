@@ -13,12 +13,14 @@ My blue Trek Antelope 830 is the cheapest bike I own and the one I'd be most ups
 
 Almost nothing on it is stock anymore, and a lot of the build is my own handiwork. [TODO: one sentence on how it rides. Upright? Cushy? Surprisingly nice on a rough road?]
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55568494260/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55568494260_4bf4327430_b.jpg" alt="Close-up of a silver MKS Lambda platform pedal with a Rivendell Monarch pedal wing bolted to the outer edge" />
   </a>
   <figcaption>Rivendell Monarch pedal wings bolted onto the MKS Lambdas, which I tried here first and immediately loved</figcaption>
 </figure>
+-->
 
 ---
 

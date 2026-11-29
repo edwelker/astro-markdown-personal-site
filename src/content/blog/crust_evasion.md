@@ -13,12 +13,14 @@ The [Crust Evasion](https://crustbikes.com/products/evasion) is the most finishe
 
 I ride it all over, honestly more like a road bike than a trail rig, and it's my default bad-weather bike. This fall, with wet leaves covering the roads, the huge tires gave me tons of grip while still rolling fast enough not to feel like a slog. It's at its best on the NCR Trail (also called the Torrey C. Brown Trail) north of Baltimore, where it just eats up the miles. It feels more confident, and far more dialed, than my [Niner RLT 9](/blog/2026/11/29/niner_rlt9) or [Surly Ogre](/blog/2026/11/29/surly_ogre), neither of which is really finished yet.
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55645211555/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55645211555_c89c35a927_b.jpg" alt="Crust Evasion leaning on a signpost in fall leaves with Schwalbe G-One Allround tires, blue Blackspire chainring and pedals, and a front basket with a teal Blue Lug net" />
   </a>
   <figcaption>On a fall afternoon with leaves down: the bike I reach for when the roads are damp</figcaption>
 </figure>
+-->
 
 ---
 

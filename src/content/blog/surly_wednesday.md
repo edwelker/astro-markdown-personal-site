@@ -13,12 +13,14 @@ I needed a mountain bike for New York, and going with a fat bike gets me onto th
 
 [TODO: one sentence on how it rides. Floaty? Slow on pavement? What does 4.0" rubber feel like on a hardpack trail?]
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/FILL_IN_DETAIL_PHOTO/" target="_blank">
     <img src="https://live.staticflickr.com/65535/FILL_IN_DETAIL_PHOTO.jpg" alt="[TODO: detail shot, like the Jones bars or the Onyx rear hub]" />
   </a>
   <figcaption>[TODO: caption]</figcaption>
 </figure>
+-->
 
 ---
 

@@ -15,12 +15,14 @@ The green-and-white paint with light-blue stripes and a lugged steel fork marks 
 
 The frame feels fantastic to ride. [TODO: one or two sentences on how it feels, like the steel flex, handling, and the roads you ride in East Hampton.]
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55525070483/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55525070483_28867549ec_b.jpg" alt="Mr. Green leaning on a wooden bench in the dunes with Alex rims, a Road Runner handlebar bag, and a white bottle" />
   </a>
   <figcaption>In the dunes: Alex rims, the Shimano Ultegra crankset (with a Stages 105 arm on the other side), and a Road Runner handlebar bag that never leaves</figcaption>
 </figure>
+-->
 
 ---
 
