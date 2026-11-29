@@ -1,5 +1,5 @@
 ---
-title: "Homemade Ginger-Cardamom Cranberry Sauce & Raw Chili Chutney"
+title: "My Fannie Farmer Cranberry Sauce & Raw Chutney Variants"
 description: "My homemade variations on two Fannie Farmer classics: a 10-minute boiled ginger-cardamom cranberry sauce and a raw chili-citrus cranberry chutney."
 date: 2026-11-25T20:04:00-05:00
 draft: true
@@ -36,7 +36,7 @@ recipeInstructions:
   - "Transfer to a bowl or jar, cover, and refrigerate for at least 2-3 hours (ideally overnight) so the sugar dissolves and the raw cranberry bite mellows."
 ---
 
-These are my homemade variations on two Fannie Farmer classics. I like making both for the same table: one warm-spiced boiled sauce, and one bright raw chutney with crisp berry pops.
+I like making both of these for the same table: one warm-spiced boiled sauce, and one bright raw chutney with crisp berry pops.
 
 ## Notes and Optional Variations
 

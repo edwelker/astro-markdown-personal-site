@@ -153,6 +153,12 @@ const ldJson = {
           ))
       }
 
+      {
+        data.description && (
+          <p class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">{data.description}</p>
+        )
+      }
+
       <h2>Ingredients</h2>
       {
         ingredientGroups.map((g) => (
