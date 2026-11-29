@@ -7,7 +7,7 @@ tags: ["design", "luke wroblewski", "reading", "ux"]
 ---
 > "Forms suck. If you don't believe me, try to find people who like filling them in.";
 
-Are you kidding, I paid for a book that begins like that? My first reaction was that I could have written that! Well I didn't write it, and I also feel that I got my money's worth out of [*Web Form Design, Filling in the Blanks*](https://www.rosenfeldmedia.com/books/webforms/), by [Luke Wroblewski](https://www.lukew.com/).![Cover of Web Form Design](https://farm3.static.flickr.com/2215/2456180445_223bf5342c_m.jpg "Cover of Web Form Design")
+Are you kidding, I paid for a book that begins like that? My first reaction was that I could have written that! Well I didn't write it, and I also feel that I got my money's worth out of [*Web Form Design, Filling in the Blanks*](https://www.amazon.com/dp/1933820241), by [Luke Wroblewski](https://www.lukew.com/).![Cover of Web Form Design](https://farm3.static.flickr.com/2215/2456180445_223bf5342c_m.jpg "Cover of Web Form Design")
 
 Forms are hard. I don't think I need to mention how hard they can be for users... nor do I need to mention what's at stake if a user finds your form too difficult. Every web developer who doesn't have his/her head in the clouds should know that. Forms, however, are also very difficult to create... *correctly!* A well designed form requires a lot of careful, detailed thought. You have so much to consider... usability issues, accessibility issues, and you usually don't have anything to go on except for your personal experience. This book will help you methodically approach form design, and give you the experience of an expert to guide your decisions.
 

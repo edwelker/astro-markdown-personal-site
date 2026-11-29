@@ -9,7 +9,7 @@ Last weekend, I FINALLY had a chance to clean my room, and I'm pleased with the 
 
 [![Top of bookshelf #1](https://farm4.static.flickr.com/3055/2678365341_976fc6f181.jpg "Top of bookshelf #1")](https://www.flickr.com/photos/ed_welker/2678365341/ "Top of bookshelf #1 by eddie.welker, on Flickr")
 
-My favorite books are mostly at the top (actually, there's no rhyme or reason to any of it). Just looking, I realize that there are a bunch of Ruby books that I almost never look at. The orange book behind the wire on the top shelf is a really good [Dover book on Graph Theory](https://www.amazon.com/Introductory-Graph-Theory-Gary-Chartrand/dp/0486247759/).
+My favorite books are mostly at the top (actually, there's no rhyme or reason to any of it). Just looking, I realize that there are a bunch of Ruby books that I almost never look at. The orange book behind the wire on the top shelf is a really good [Dover book on Graph Theory](https://www.amazon.com/dp/0486247759).
 
 [![My Desk](https://farm4.static.flickr.com/3047/2679182862_8e2a225be4.jpg "My Desk")](https://www.flickr.com/photos/ed_welker/2679182862/ "My Desk by eddie.welker, on Flickr")
 

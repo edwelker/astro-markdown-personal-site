@@ -8,6 +8,9 @@ import indexNow from 'astro-indexnow';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path'; // This fixes the 'path is not defined' error
+import { SITE } from './src/consts.ts';
+import { satteri } from '@astrojs/markdown-satteri';
+import { createAmazonAffiliatePlugin } from './src/lib/amazon-affiliate.mjs';
 
 const isBuild = process.argv.includes('build');
 const isProdDeploy =
@@ -160,6 +163,9 @@ export default defineConfig({
     },
   },
   markdown: {
+    processor: satteri({
+      hastPlugins: [createAmazonAffiliatePlugin({ tag: SITE.AMAZON_ASSOCIATES_TAG })],
+    }),
     shikiConfig: {
       theme: 'css-variables',
     },

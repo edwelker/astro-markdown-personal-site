@@ -154,4 +154,4 @@ When applied to our source document, we get exactly what we wanted, each number 
 
 So we accomplished what we were looking to accomplish by writing a recursive template, however our template only deals with commas. What if our list was separated by spaces instead of commas? We'd have to either write a new template that deals with spaces, or, better yet, modify our template to be more generic and handle many cases. I invite you to take a look at the [actual implementation of the str:tokenize function](https://www.exslt.org/str/functions/tokenize/str.tokenize.template.xsl). It isn't that much more complicated, but does contain a few interesting wrinkles.
 
-If you're interested in the basics of recursion in general, I highly recommend [*The Little Schemer*](https://www.amazon.com/gp/product/0262560992?ie=UTF8&tag=eddwelsblo-20&linkCode=as2&camp=1789&creative=390957&creativeASIN=0262560992) which is the most outstanding book I've read on the subject.
+If you're interested in the basics of recursion in general, I highly recommend [*The Little Schemer*](https://www.amazon.com/dp/0262560992) which is the most outstanding book I've read on the subject.

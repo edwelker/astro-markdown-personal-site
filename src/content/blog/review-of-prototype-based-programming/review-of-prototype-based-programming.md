@@ -7,7 +7,7 @@ tags: ["javascript", "programming", "reading", "reviews"]
 ---
 ![Prototype-Based Programming](./prototypebasedprogramming.png "Prototype-Based Programming")
 
-I ran across a mention of "Prototype-Based Programming" back when I was first learning JavaScript. I thought it would be an interesting read, but forgot to bookmark it, and forgot to look into it further. Once I finally remembered it, it proved hard to find (and an expensive gamble from Amazon), until I found it through NIH's interlibrary loan system.
+I ran across a mention of ["Prototype-Based Programming"](https://www.amazon.com/dp/9814021253) back when I was first learning JavaScript. I thought it would be an interesting read, but forgot to bookmark it, and forgot to look into it further. Once I finally remembered it, it proved hard to find (and an expensive gamble from Amazon), until I found it through NIH's interlibrary loan system.
 
 I was quite excited to get my hands on a copy of this book, I was interested in learning more about the general theory that went into languages with prototypal inheritance. I thought this would allow me a special insight into JavaScript. However, as I found reading it... despite it's 1999 publication date, JavaScript wasn't even mentioned in the book! Regardless, I found parts of it to be quite interesting and insightful.
 

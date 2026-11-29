@@ -8,6 +8,7 @@ describe('Constants', () => {
     expect(SITE.EMAIL).toBeDefined();
     expect(SITE.NUM_POSTS_ON_HOMEPAGE).toBeGreaterThan(0);
     expect(SITE.NUM_HIGHLIGHTS_ON_HOMEPAGE).toBeGreaterThan(0);
+    expect(SITE.AMAZON_ASSOCIATES_TAG).toBeDefined();
   });
 
   it('Metadata constants have TITLE and DESCRIPTION', () => {

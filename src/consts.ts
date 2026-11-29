@@ -6,6 +6,7 @@ export const SITE = {
   EMAIL: 'no-email-published@example.com',
   NUM_POSTS_ON_HOMEPAGE: 4,
   NUM_HIGHLIGHTS_ON_HOMEPAGE: 3,
+  AMAZON_ASSOCIATES_TAG: 'eddwelsblo-20',
 };
 
 // todo, all of this crap needs to be streamlined, and made less yuck
