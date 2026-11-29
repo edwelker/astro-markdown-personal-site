@@ -12,28 +12,28 @@ recipeCuisine: "American"
 keywords: ["cranberry sauce", "cranberry chutney", "cranberry relish", "fannie farmer", "ginger", "cardamom", "fresno chili", "make-ahead"]
 recipeIngredient:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
-  - "3–4 green cardamom pods, seeds shelled and finely ground"
+  - "3-4 green cardamom pods, seeds shelled and finely ground"
   - "240 mL (1 cup) water"
   - "225g (1 cup + 2 tbsp) granulated sugar"
   - "340g (12-oz bag) fresh cranberries, rinsed and picked over"
   - "15g (about 1 tbsp) fresh ginger, peeled and microplaned"
   - "=== Raw Chili-Citrus Cranberry Chutney ==="
   - "1 medium-large navel orange (about 230g), scrubbed, ends trimmed, cut into 8 wedges, seeds removed, peel intact"
-  - "2/3 medium Fresno chili (about 20g) or 1/2–1 jalapeño, stemmed and halved"
+  - "2/3 medium Fresno chili (about 20g) or 1/2-1 jalapeño, stemmed and halved"
   - "1 thumb fresh ginger (about 15g / 1 tbsp), peeled and microplaned"
   - "150g (3/4 cup) granulated sugar"
   - "340g (12-oz bag) fresh cranberries, rinsed and picked over, divided (255g + 85g)"
 recipeInstructions:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
-  - "Shell the seeds from 3–4 green cardamom pods and grind them finely in a spice grinder (use about 5 pods if they have been in the pantry a while)."
-  - "Bring 240 mL (1 cup) water and 225g granulated sugar to a full boil in a 2–3 qt saucepan over medium-high heat, stirring once to dissolve the sugar."
+  - "Shell the seeds from 3-4 green cardamom pods and grind them finely in a spice grinder (use about 5 pods if they have been in the pantry a while)."
+  - "Bring 240 mL (1 cup) water and 225g granulated sugar to a full boil in a 2-3 qt saucepan over medium-high heat, stirring once to dissolve the sugar."
   - "Add 340g cranberries, the microplaned ginger, and the ground cardamom. Reduce heat to medium, cover (leaving a slight crack if it foams), and boil gently for 10 minutes until the berries burst and collapse."
   - "Remove from the heat, skim any pale foam if you like, and let cool completely so the natural pectin thickens the sauce."
   - "=== Raw Chili-Citrus Cranberry Chutney ==="
-  - "Add the navel orange wedges, Fresno chili (leave seeds in for sharper heat, or scrape them out for milder fruitiness), microplaned thumb of ginger, and 150g sugar to a food processor. Pulse in 6–8 short 1-second bursts until finely minced (about 1/8-inch bits) with no large chunks of bitter peel."
-  - "Add 255g (about 3/4 of the bag) of the cranberries. Pulse 6–8 times in short bursts, scraping down the bowl once halfway, until finely chopped and juicy enough to begin dissolving the sugar."
-  - "Add the remaining 85g (about 1 cup) whole cranberries on top and give just 2–3 quick, light pulses so they crack into coarse halves and quarters rather than pureeing. Do not run the processor continuously."
-  - "Transfer to a bowl or jar, cover, and refrigerate for at least 2–3 hours—ideally overnight—so the sugar dissolves and the raw cranberry bite mellows."
+  - "Add the navel orange wedges, Fresno chili (leave seeds in for sharper heat, or scrape them out for milder fruitiness), microplaned thumb of ginger, and 150g sugar to a food processor. Pulse in 6-8 short 1-second bursts until finely minced (about 1/8-inch bits) with no large chunks of bitter peel."
+  - "Add 255g (about 3/4 of the bag) of the cranberries. Pulse 6-8 times in short bursts, scraping down the bowl once halfway, until finely chopped and juicy enough to begin dissolving the sugar."
+  - "Add the remaining 85g (about 1 cup) whole cranberries on top and give just 2-3 quick, light pulses so they crack into coarse halves and quarters rather than pureeing. Do not run the processor continuously."
+  - "Transfer to a bowl or jar, cover, and refrigerate for at least 2-3 hours (ideally overnight) so the sugar dissolves and the raw cranberry bite mellows."
 ---
 
 I like making both of these for the same table: one warm-spiced sauce, and one bright with crisp berry pops.
@@ -53,6 +53,6 @@ Both recipes trace back to Fannie Merritt Farmer's *The Boston Cooking-School Co
 
 > "Pick over and wash three cups cranberries. Put in a stewpan, add one and one-fourth cups sugar and one cup boiling water. Cover, and boil ten minutes. Care must be taken that they do not boil over. Skim and cool."
 >
-> — Fannie Merritt Farmer, *The Boston Cooking-School Cook Book* (1896)
+> Fannie Merritt Farmer, *The Boston Cooking-School Cook Book* (1896)
 
 The uncooked cranberry-orange relish comes from later editions of *The Fannie Farmer Cookbook* (including my 13th edition, revised by Marion Cunningham, Alfred A. Knopf, 1990), originally ground through a hand-cranked meat chopper with whole unpeeled orange and sugar. Splitting the cranberries into a three-stage food-processor pulse keeps that clean, old-fashioned texture.
