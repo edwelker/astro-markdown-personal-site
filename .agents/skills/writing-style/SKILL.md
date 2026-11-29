@@ -55,9 +55,10 @@ When writing about Eddie's work (staff title, operating at principal scope):
 
 Link every relevant source: monitors, Sentry issues, Jira tickets, PRs, Confluence pages, Slack threads, and source files with line numbers. Use inline links on natural anchor text in prose; bare URLs are fine in Markdown reference lists. Applies even to short comments.
 
-## Recipe Standards (`eddiewelker.com`)
+## Recipe & Bike Post References (`eddiewelker.com`)
 
-For full recipe structure, culinary UX rules, `=== Section Name ===` multi-part conventions, and the rewrite checklist, load [references/recipe.md](./references/recipe.md).
+- **Recipes:** Load [references/recipe.md](./references/recipe.md) for recipe structure, execution-first prep-station grouping (`=== Section Name ===`), and culinary UX conventions.
+- **Bike posts:** Load [references/bike-post.md](./references/bike-post.md) for bike write-up structure, narrative tension, parts-bin framing, and spec-table linking.
 
 - **Frontmatter:** Always double-quote YAML string values (`title: "..."`, `description: "..."`). Default to `draft: true` until Eddie reviews and publishes.
 - **Ingredients:** Chronological order of use (`[Quantity] [Unit] [Ingredient], [prep cue]`). Keep swaps in Notes below.
