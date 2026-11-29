@@ -59,24 +59,16 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Lights | [SON Edelux II](https://nabendynamo.de/en/products/headlights/edelux-2/) dynamo headlight (black), Busch & Müller battery-powered rack-mounted taillight |
 | | Bottle Cage | [Widefoot LiterCage](https://widefoot.com/product/litercage/) (downtube) |
 | | Wheel Stabilizer | [Velo Orange Wheel Stabilizer](https://velo-orange.com/products/vo-wheel-stabilizer) (spring steerer corrector, fork to downtube) |
-| | Saddlebag | [Carradice Barley](https://carradice.co.uk/products/originals-barley-saddlebag) waxed canvas saddlebag |
+| | Saddlebag | [Carradice Nelson](https://carradice.co.uk/products/originals-nelson-saddlebag) waxed canvas saddlebag |
 | | Bell | [Spurcycle Frankenbell](https://www.spurcycle.com/products/better-bicycle-bell) (their October-only discounted, slightly imperfect bell) |
 
 ---
 
-### Setup Notes
+## The Gearing Problem
 
-* Gearing: on 700c x 45mm tires, 24 x 32t works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too tall. I spend almost all my time stuck in the 24t inner ring and barely touch the 34t middle ring.
-* 490mm chainstays: a normal 114-116 link chain isn't long enough to span the 46t big ring and a wide rear cog. Even with the 11-32t cassette I had to splice in extra links, so going up to a 36t or 42t means splicing two chains together.
-* 24-spoke front wheel: the SONdelux front wheel only has 24 spokes. On paper that's light for a heavy steel bike, but the Rachel isn't a bike I'm thrashing around, so it should hold up fine.
-
----
-
-## Future Upgrades
+On 700c x 45mm tires, the current 24 x 32t low gear works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too tall. I spend almost all my time stuck in the 24t inner ring and barely touch the 34t middle ring.
 
 The goal is simple: get the low gear low enough that I can cruise in the 34t middle ring and save the 24t for real climbs, switch to friction thumbies, and keep the silver look.
-
-### Gearing Options (700c x 45mm Tires)
 
 | Setup | Gear Inches | Improvement | Notes |
 | :--- | :---: | :---: | :--- |
@@ -84,14 +76,23 @@ The goal is simple: get the low gear low enough that I can cruise in the 34t mid
 | 24 x 36t (9-speed) | 18.7" | 11% easier | Clears RD-M591 natively; needs spliced chain (~120L) |
 | 24 x 42t (9-speed) | 16.1" | 24% easier | Needs [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) + spliced chain (~123-124L); sags in small-small |
 
+The plan to get there:
+
 * No microSHIFT: both microSHIFT cassettes and shifters are black, which clashes with a maroon frame, silver Nitto bars, silver rack, and silver fenders, and I just think the shifters are... kinda ugly. So I'm gonna try to stick with silver or nickel 9-speed cassettes: Shimano CS-HG400-9 (11-36t) or SunRace CSM980 (11-42t).
 * Friction thumbies on Rivendell Silver mounts: I'm reusing a pair of gray rubber Shimano bar-end pods I already have lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). Mounting them on [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies) gets me a 16-position rotating cable stop, so I can get clean housing angles along the Boscomoose sweep.
 * Why 9-speed: wider cog spacing than 10-speed makes friction shifting easy to trim by feel, and nobody really makes a decent 8-speed 11-36t cassette anyway.
 * Keeping the Deore RD-M591-SGS: it clears a 36t cog on its own (with the B-screw turned in) and handles 42t with a ~$24 Wolf Tooth RoadLink. Even a modern RD-M5120 actually has less chain wrap capacity (41t vs. 45t).
-* Splicing two 9-speed chains: an 8-speed chain is too wide externally for a 9-speed cassette, and 490mm stays are longer than a single chain. I'll splice two identical 9-speed quick-link chains (SRAM PC-951 or KMC X9), size Big-Big + 2 links, and just stay out of small-small.
+* Splicing two 9-speed chains: an 8-speed chain is too wide externally for a 9-speed cassette, and the Rachel's 490mm chainstays are longer than a normal 114-116 link chain anyway (I already had to splice extra links for the 11-32t). Going to a 36t or 42t means splicing two identical 9-speed quick-link chains (SRAM PC-951 or KMC X9), sized Big-Big + 2 links, and just staying out of small-small.
+
+## The Rack Problem
+
+Because the mixte frame has no horizontal top tube, I can't put this bike on my Thule rear rack. A temporary top-tube adapter bar is the usual workaround, but my friend Leila, who manages Northampton Bicycle in Northampton, MA has told me horror stories about these falling off, so I need to figure that out.
+
+## Small Stuff
+
 * Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals, same as I put on the blue Trek in NY.
 * Mudflaps: this needs mudflaps.
-* Thule rear rack problem: because the mixte frame has no horizontal top tube, I can't put this bike on my Thule rear rack. A temporary top-tube adapter bar is the usual workaround, but my friend Leila, who manages Northampton Bicycle in Northampton, MA has told me horror stories about these falling off, so I need to figure that out.
+* 24-spoke front wheel: the SONdelux front wheel only has 24 spokes. On paper that's light for a heavy steel bike, but the Rachel isn't a bike I'm thrashing around, so it should hold up fine.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55644794736/" target="_blank">
