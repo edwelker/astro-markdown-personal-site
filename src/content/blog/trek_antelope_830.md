@@ -34,7 +34,7 @@ Almost nothing on it is stock anymore, and a lot of the build is my own handiwor
 | *Drivetrain* | Shifters | Original thumb shifters, flipped upside down and swapped left to right *(see below)* |
 | | Crankset | Vintage Shimano Biopace triple (oval chainrings) |
 | | Cassette | Modern 8-speed [TODO: range] |
-| | Pedals | [MKS Lambda](https://www.mkspedal.com/?q=en/product/node/79) platforms with [Rivendell Monarch pedal wings](https://www.rivbike.com/products/monarch-pedal-wings-side-extensions) |
+| | Pedals | [MKS Lambda](https://www.mkspedal.com/?q=en/product/node/79) platforms with [Rivendell Monarch pedal wings](https://www.rivbike.com/products/mks-monarch-extension) |
 | *Brakes* | Calipers | Original cantilever brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) |
 | | Levers | Original long-blade brake levers |
 | *Wheels* | | |
@@ -68,7 +68,7 @@ The 8-speed rear end is fine too. Dropping in a wider-range cassette would give 
 
 ## Small Stuff
 
-* Pedal wings: the [Rivendell Monarch pedal wings](https://www.rivbike.com/products/monarch-pedal-wings-side-extensions) started on this bike, and I liked the wider platform enough to plan the same upgrade for my [Bassi Rachel](/blog/2026/11/28/bassi_rachel).
+* Pedal wings: the [Rivendell Monarch pedal wings](https://www.rivbike.com/products/mks-monarch-extension) started on this bike, and I liked the wider platform enough to plan the same upgrade for my [Bassi Rachel](/blog/2026/11/28/bassi_rachel).
 * [TODO: anything else on the list]
 
 <figure>
