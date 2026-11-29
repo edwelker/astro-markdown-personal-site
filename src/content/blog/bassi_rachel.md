@@ -5,11 +5,10 @@ date: 2026-11-28T10:00:00-05:00
 slug: "2026/11/28/bassi_rachel"
 coverImage: "https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg"
 coverImageAlt: "Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag"
-draft: true
 tags: ["cycling"]
 ---
 
-My maroon 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I scored it for $450 with the Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including $10 for both sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened rubber for fresh Kool-Stop Mountain pads made them insanely good.
+My 2021 maroon (formally colored "Beaujolais") 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I scored it for $450 with the Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including $10 for both sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened rubber for fresh Kool-Stop Mountain pads made them insanely good.
 
 With its stretched-out rear end (490mm chainstays) and fat 700c x 45mm tires, it rides like my grandfather's old Cadillac. The long-setback seatpost and Brooks saddle keep it upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually settles it down. The only real catch is that the gearing is way too tall for Maryland hills.
 
@@ -64,7 +63,7 @@ With its stretched-out rear end (490mm chainstays) and fat 700c x 45mm tires, it
 
 On fat 45mm tires, my current lowest gear (24 teeth up front, 32 in the back) works out to 21.1 gear inches. On a heavy steel bike in Maryland, that's too tall. I spend almost all my time stuck in the smallest front ring and barely touch the middle ring.
 
-The goal is simple: get the low gear low enough that I can cruise in the middle ring and save the small ring for real climbs, ditch the sticky trigger shifters for friction thumb shifters, and keep the silver look.
+My plan is to spend about $160 on a 9-speed 11-36t setup and give that a go first, only stepping up to the $200 11-42t option if I still need lower gears. Either way, I'll ditch the sticky trigger shifters for friction thumb shifters, keep the silver look, and re-use as much from my parts bin as I can.
 
 | Setup | Gear Inches | Climbing Effort | Est. Cost | Notes |
 | :--- | :---: | :---: | :---: | :--- |
@@ -72,7 +71,7 @@ The goal is simple: get the low gear low enough that I can cruise in the middle 
 | 24 x 36t (9-speed) | 18.7" | 11% easier | about $160 | Fits my current derailleur with no adapter; needs a spliced chain |
 | 24 x 42t (9-speed) | 16.1" | 24% easier | about $200 | Needs a hanger extender and spliced chain; chain goes slack if cross-chained small-to-small |
 
-The plan is to re-use what I already have, keep costs down, and only buy parts when I have to. That's the whole point of a parts-bin bike, and it's better for the world anyway. Here's the parts plan from free to priciest:
+Here's the parts list, from free to priciest:
 
 * $0: Keep the [Shimano Deore rear derailleur](https://productinfo.shimano.com/en/product/RD-M591-SGS) already on the bike.
 * $0: Re-use a spare pair of [Shimano 9-speed bar-end shifters](https://productinfo.shimano.com/en/product/SL-BS77) from my parts bin.
@@ -81,15 +80,11 @@ The plan is to re-use what I already have, keep costs down, and only buy parts w
 * $40-50: Two identical 9-speed quick-link chains, like the [KMC X9](https://kmcchain.us/products/x9).
 * $90: [Rivendell Silver thumb shifter mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) to put the bar-end shifters on the handlebars.
 
-Keeping the older long-cage [Deore derailleur](https://productinfo.shimano.com/en/product/RD-M591-SGS) saves buying a replacement and actually works better here than a newer one. It clears a 36-tooth rear cog on its own, or a 42-tooth cog with a [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) extender that drops the derailleur down for extra clearance (though I'm unlikely to go with the RoadLink and plan to try without it first). A [modern wide-range Deore derailleur](https://productinfo.shimano.com/en/product/RD-M5120-SGS) clears big cogs natively, but it was designed for bikes with one or two front rings instead of a triple, so it can't soak up as much extra chain slack. Modern mountain derailleurs also pull more cable per shift, which means you can run out of lever throw when using friction shifters.
+Keeping the older long-cage [Deore derailleur](https://productinfo.shimano.com/en/product/RD-M591-SGS) is the whole reason the $160 plan stays simple. It clears a 36-tooth rear cog on its own, and because it was built for a triple crankset instead of a modern one- or two-ring setup like the [newer wide-range Deore](https://productinfo.shimano.com/en/product/RD-M5120-SGS), it soaks up more chain slack and needs less lever throw on friction shifters. If I ever want the 42-tooth cog, I can try it as-is or add a [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) later (I'd rather skip the RoadLink if I can, and a 42-tooth cog also means the chain will sag if I cross-chain small-to-small).
 
-Switching shifters fixes an existing annoyance too: the grease inside my right 8-speed trigger feels frozen, so I have to "prime" it before it catches. I already have two sets of Shimano bar-end shifters sitting around, and the older [gray rubber 9-speed pair](https://productinfo.shimano.com/en/product/SL-BS77) has a switch to flip into pure friction mode (my [10-speed Dura-Ace pair](https://productinfo.shimano.com/en/product/SL-BS79) is click-indexed only, which locks you into one drivetrain). Mounting them on the Boscomoose bars with [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) saves $50-70 over [Paul Thumbies](https://www.paulcomp.com/shop/components/drivetrain/shifting/shimanothumbies/) ($150) and adds a rotating cable stop so the housing follows the sweep of the bars cleanly.
+Moving up to 9-speed gets me out of the 8-speed cassette dead end while keeping wider gaps between gears than 10-speed, which makes shifting by feel much more forgiving. I'm skipping [microSHIFT](https://www.microshift.com/models/cs-h093a-11-42t/): it's cheap, but the black cassettes clash with a maroon frame and silver Nitto parts, and the shifters are... kinda ugly. Going 9-speed also means retiring the wider 8-speed chain, and because the Rachel's rear end is so long, one chain can't reach around the biggest front ring and biggest rear cog at once. I'll splice two quick-link chains together, skipping Shimano's press-pin chains and staying away from SRAM too, since [Zero Friction Cycling's chain testing](https://zerofrictioncycling.com.au/chain-efficiency-wear-life-data-consolidated/) puts SRAM toward the slower end on drivetrain efficiency.
 
-Moving up to 9-speed gets me out of the 8-speed dead end (nobody makes a decent wide 8-speed cassette) while keeping wider gaps between gears than 10-speed, which makes shifting by feel much more forgiving. I'm skipping [microSHIFT](https://www.microshift.com/models/cs-h093a-11-42t/): it's cheap, but the black cassettes clash with a maroon frame and silver Nitto parts, and the shifters are... kinda ugly.
-
-A 9-speed cassette also means retiring my 8-speed chain, since its outer plates are just wide enough to rub the next gear over on tighter 9-speed spacing. Because the Rachel's rear end is so long, a single off-the-shelf chain can't reach around the biggest front ring and biggest rear cog at once, so I'll splice two quick-link chains together, skipping Shimano's press-pin chains and staying away from SRAM too, since [Zero Friction Cycling's chain testing](https://zerofrictioncycling.com.au/chain-efficiency-wear-life-data-consolidated/) generally puts SRAM chains toward the slower end on drivetrain efficiency. If I go all the way to a 42-tooth rear cog, the triple crankset creates more total slack than the derailleur can pull taut, so the chain will sag if I cross-chain small-to-small, which I shouldn't ride in anyway.
-
-All in, that's roughly $160 for the 11-36t setup ($30 cassette, $40 for two chains, $90 mounts) or $200 for the 11-42t setup with a hanger extender. On a $450 errand bike, spending under $200 to ditch a sticky shifter and make climbs 11-24% easier in Maryland is easily worth it.
+Swapping the shifters fixes an existing annoyance too: the grease inside my right 8-speed trigger feels frozen until I "prime" it. My spare [gray rubber 9-speed Shimano bar-end shifters](https://productinfo.shimano.com/en/product/SL-BS77) flip into pure friction mode (my [10-speed Dura-Ace pair](https://productinfo.shimano.com/en/product/SL-BS79) is click-indexed only). Mounting them on the Boscomoose bars with [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) saves $50-70 over [Paul Thumbies](https://www.paulcomp.com/shop/components/drivetrain/shifting/shimanothumbies/) ($150) and adds a rotating cable stop so the housing follows the sweep of the bars cleanly.
 
 ## The Rack Problem
 
@@ -97,7 +92,7 @@ Because the mixte frame has no horizontal top tube, I can't hang this bike on my
 
 ## Small Stuff
 
-* Longer brake levers: the Boscomoose bars are long enough that I slide my hands ahead of the shifters for comfort, so slightly longer levers would be easier to reach.
+* Longer brake levers: the Boscomoose bars are long enough that I slide my hands ahead of the shifters for comfort, so slightly longer levers would be easier to reach. I may have a pair of [Paul Love Levers](https://www.paulcomp.com/shop/components/brake-levers/long-pull/love-lever/) sitting around that I might throw on.
 * Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals to widen my stance, same as on my blue Trek in NY.
 * Mudflaps: this needs mudflaps.
 * Dynamo taillight: the current rear light is battery powered, so I want to swap it for a dynamo taillight since I already have the dynamo hub and front light.

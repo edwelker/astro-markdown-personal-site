@@ -1,3 +1,9 @@
+const AMAZON_URL_RE = /https?:\/\/(?:[a-z0-9-]+\.)*amazon\.com\b/i;
+
+export function hasAmazonLink(text) {
+  return typeof text === 'string' && AMAZON_URL_RE.test(text);
+}
+
 export function isAmazonHost(hostname) {
   return hostname === 'amazon.com' || hostname.endsWith('.amazon.com');
 }

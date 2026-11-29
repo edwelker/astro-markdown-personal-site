@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  hasAmazonLink,
   isAmazonHost,
   tagAmazonUrl,
   addRelTokens,
@@ -21,6 +22,22 @@ function getMarkdownFiles(dir) {
   }
   return results;
 }
+
+describe('hasAmazonLink', () => {
+  it('matches amazon.com and subdomains in markdown/text', () => {
+    expect(hasAmazonLink('Check [this book](https://www.amazon.com/dp/0596101996)')).toBe(true);
+    expect(hasAmazonLink('https://amazon.com/dp/0596101996')).toBe(true);
+    expect(hasAmazonLink('https://smile.amazon.com/dp/0596101996')).toBe(true);
+  });
+
+  it('rejects non-Amazon URLs and empty or non-string values', () => {
+    expect(hasAmazonLink('https://notamazon.com/dp/0596101996')).toBe(false);
+    expect(hasAmazonLink('https://example.com/amazon.com')).toBe(false);
+    expect(hasAmazonLink('')).toBe(false);
+    expect(hasAmazonLink(null)).toBe(false);
+    expect(hasAmazonLink(undefined)).toBe(false);
+  });
+});
 
 describe('isAmazonHost', () => {
   it('matches amazon.com and subdomains', () => {

@@ -10,6 +10,8 @@ import TableOfContents from '@components/TableOfContents.astro';
 import BlogSchema from '@components/BlogSchema.astro';
 import { getPostHref } from '@lib/blog';
 import BlogFeaturedImage from '@components/BlogFeaturedImage.astro';
+import { SITE } from '@consts';
+import { hasAmazonLink } from '@lib/amazon-affiliate.mjs';
 
 type Post = CollectionEntry<'blog'>;
 type Props = { post: Post; prevPost?: Post; nextPost?: Post };
@@ -37,6 +39,7 @@ export async function getStaticPaths() {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const isDraft = post.data.draft === true;
+const showAmazonDisclosure = Boolean(SITE.AMAZON_ASSOCIATES_TAG && hasAmazonLink(post.body));
 
 const seoDescription =
   post.data.description ||
@@ -85,6 +88,14 @@ const nextHref = nextPost ? getPostHref(nextPost) : undefined;
       }
       {headings.length >= 4 && <TableOfContents headings={headings} />}
       <Content />
+
+      {
+        showAmazonDisclosure && (
+          <p class="not-prose mt-10 border-t border-neutral-200 pt-4 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+            As an Amazon Associate I earn from qualifying purchases.
+          </p>
+        )
+      }
 
       {
         post.data.tags && post.data.tags.length > 0 && (
