@@ -224,7 +224,7 @@ async function runAuthFlow() {
   }
 }
 
-async function updatePhotoVisibility(photoId, makePublic, creds) {
+async function updatePhotoVisibility(photoId, makePublic, creds, newTitle = null) {
   const permsData = await callFlickrJson('flickr.photos.getPerms', { photo_id: photoId }, creds, 'GET');
   const p = permsData.perms;
 
@@ -242,6 +242,21 @@ async function updatePhotoVisibility(photoId, makePublic, creds) {
     'POST'
   );
 
+  if (newTitle) {
+    const infoData = await callFlickrJson('flickr.photos.getInfo', { photo_id: photoId }, creds, 'GET');
+    const existingDesc = infoData.photo?.description?._content ?? '';
+    await callFlickrJson(
+      'flickr.photos.setMeta',
+      {
+        photo_id: photoId,
+        title: newTitle,
+        description: existingDesc,
+      },
+      creds,
+      'POST'
+    );
+  }
+
   let imageUrl = null;
   if (makePublic) {
     const sizesData = await callFlickrJson('flickr.photos.getSizes', { photo_id: photoId }, creds, 'GET');
@@ -253,13 +268,14 @@ async function updatePhotoVisibility(photoId, makePublic, creds) {
     imageUrl = preferred?.source || null;
   }
 
-  return { photoId, makePublic, imageUrl };
+  return { photoId, makePublic, imageUrl, title: newTitle };
 }
 
 function printUsage() {
   console.log(`Usage:
   npm run flickr:public -- --auth
   npm run flickr:public -- <flickr-url-or-id> [more urls or ids...]
+  npm run flickr:public -- --title "My Photo Title" <flickr-url-or-id>
   npm run flickr:public -- --private <flickr-url-or-id> [...]
 
 Requires in .env:
@@ -282,7 +298,15 @@ export async function run() {
   }
 
   const makePublic = !args.includes('--private');
-  const inputs = args.filter((a) => !a.startsWith('--'));
+  let newTitle = null;
+  const inputs = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--title' && i + 1 < args.length) {
+      newTitle = args[++i];
+    } else if (!args[i].startsWith('--')) {
+      inputs.push(args[i]);
+    }
+  }
 
   if (inputs.length === 0) {
     printUsage();
@@ -317,9 +341,10 @@ export async function run() {
     }
 
     try {
-      const result = await updatePhotoVisibility(id, makePublic, creds);
+      const result = await updatePhotoVisibility(id, makePublic, creds, newTitle);
       const state = makePublic ? 'PUBLIC' : 'PRIVATE';
-      console.log(`${state}  ${result.photoId}${result.imageUrl ? `  ${result.imageUrl}` : ''}`);
+      const titleSuffix = result.title ? `  "${result.title}"` : '';
+      console.log(`${state}  ${result.photoId}${result.imageUrl ? `  ${result.imageUrl}` : ''}${titleSuffix}`);
     } catch (err) {
       console.error(`FAIL  ${id}: ${err.message}`);
       process.exitCode = 1;

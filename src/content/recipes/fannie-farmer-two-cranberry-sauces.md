@@ -10,6 +10,7 @@ recipeYield: "About 2 1/2 cups boiled sauce and 3 cups raw chutney"
 recipeCategory: "Side Dish"
 recipeCuisine: "American"
 keywords: ["cranberry sauce", "cranberry chutney", "cranberry relish", "fannie farmer", "ginger", "cardamom", "fresno chili", "make-ahead"]
+coverPhoto: "https://live.staticflickr.com/65535/55679243264_2846df1e7d_b.jpg"
 recipeIngredient:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
   - "3-4 green cardamom pods, seeds shelled and finely ground"
@@ -38,6 +39,8 @@ recipeInstructions:
 
 I like making both of these for the same table: one warm-spiced boiled sauce, and one bright raw chutney with crisp berry pops.
 
+![Raw chili-citrus cranberry chutney in the food processor bowl showing the coarse pebbled texture](https://live.staticflickr.com/65535/55678073167_6f6ee3777c_b.jpg)
+
 ## Notes and Optional Variations
 
 - **Sweetness:** Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw chutney to 200g (1 cup).
@@ -56,3 +59,5 @@ Both recipes trace back to Fannie Merritt Farmer's *The Boston Cooking-School Co
 > Fannie Merritt Farmer, *The Boston Cooking-School Cook Book* (1896)
 
 The uncooked cranberry-orange relish comes from later editions of *The Fannie Farmer Cookbook* (including my 13th edition, revised by Marion Cunningham, Alfred A. Knopf, 1990), originally ground through a hand-cranked meat chopper with whole unpeeled orange and sugar. Splitting the cranberries into a three-stage food-processor pulse keeps that clean, old-fashioned texture.
+
+![My well-worn, taped-up copy of The Fannie Farmer Cookbook](https://live.staticflickr.com/65535/53068116735_be719e715b_b.jpg)
