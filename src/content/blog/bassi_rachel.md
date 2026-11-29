@@ -8,7 +8,7 @@ draft: true
 tags: ["cycling"]
 ---
 
-My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Maryland fleet. I picked it up for $450 already set up with a SONdelux dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 45mm tires, it rides like a sofa, though out of the box the gearing is way too tall for Maryland hills.
+My maroon 59cm [Bassi Rachel](https://www.clcycle.ca/en/) is the upright, long-wheelbase cruiser in my Maryland fleet. I picked it up for $450 already set up with a SONdelux dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 45mm tires, it rides like my grandfather's old Cadillac, though out of the box the gearing is way too tall for Maryland hills.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/54643091613/" target="_blank">
@@ -21,7 +21,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
   <a href="https://www.flickr.com/photos/ed_welker/54643079414/" target="_blank">
     <img src="https://live.staticflickr.com/65535/54643079414_0d98929fc7_b.jpg" alt="Close-up of the Bassi Rachel headbadge, Nitto front rack, dynamo headlight, SON hub, and New Albion crankset" />
   </a>
-  <figcaption>Front-end details: Nitto rack, SON dynamo hub, and New Albion crankset</figcaption>
+  <figcaption>Front-end details: Nitto rack, SONdelux dynamo hub, and New Albion crankset</figcaption>
 </figure>
 
 ---
@@ -30,36 +30,36 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
-| *Frameset* | | Bassi Rachel, Maroon, size 59cm (490mm chainstays) |
-| | Headset | Velo Orange 1" Threaded (silver) |
-| | Stem / Handlebar | Nitto Boscomoose (22.2mm MTB clamp, integrated bullmoose) |
-| | Grips | PNW Loam (black) |
-| | Seatpost | Velo Orange Grand Cru Long Setback (silver) |
-| | Saddle | Brooks B17 Special (brown leather, copper rivets) |
+| *Frameset* | | [Bassi Rachel](https://www.clcycle.ca/en/), Maroon, size 59cm (490mm chainstays) |
+| | Headset | [Velo Orange](https://velo-orange.com/) 1" Threaded (silver) |
+| | Stem / Handlebar | [Nitto Boscomoose](https://www.rivbike.com/) (22.2mm MTB clamp, integrated bullmoose) |
+| | Grips | [PNW Loam](https://www.pnwcomponents.com/) (black) |
+| | Seatpost | [Velo Orange](https://velo-orange.com/) Grand Cru Long Setback (silver) |
+| | Saddle | [Brooks B17 Special](https://www.brooksengland.com/) (brown leather, copper rivets) |
 | *Drivetrain* | Shifters | Shimano 3x8 trigger shifters *(converting to friction thumbies, see below)* |
 | | Front Derailleur | Shimano Triple |
-| | Rear Derailleur | Shimano Deore `RD-M591-SGS` (34t official / 36t real-world max cog; 45t wrap capacity; 1.7 pull ratio) |
+| | Rear Derailleur | Shimano Deore `RD-M591-SGS` (34t official / 36t real-world max cog; 45t wrap capacity) |
 | | Crankset | [New Albion XDT](https://newalbioncycles.com/xdt-crankset) (110/74mm 5-bolt BCD, 46/36/24t with upgraded 24t inner ring) |
-| | Bottom Bracket | Velo Orange (sealed square-taper) |
+| | Bottom Bracket | [Velo Orange](https://velo-orange.com/) (sealed square-taper) |
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
-| | Pedals | MKS Lambda / Gamma platforms |
-| *Brakes* | Calipers | Promax linear-pull V-brakes with Kool-Stop Mountain pads *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
+| | Pedals | [MKS Lambda](https://www.mkspedal.com/) platforms |
+| *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop](https://koolstop.com/) Mountain pads *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
 | | Levers | Shimano Alivio `BL-T4000` V-brake levers (silver) |
 | *Wheels* | | |
-| | Rims | Velocity Quill (front), Alexrims DC19 (rear) |
-| | Front hub | SONdelux dynamo hub (24h, black) |
+| | Rims | [Velocity Quill](https://www.velocityusa.com/product/rims/quill) (front), [Alexrims](https://alexrims.com/) DC19 (rear) |
+| | Front hub | [SONdelux](https://nabendynamo.de/en/) dynamo hub (24h, black) |
 | | Rear hub | Shimano HG freehub (8/9/10-speed compatible) |
 | | Spokes | 24-spoke front wheel *(see notes below)* |
-| | Tires | Panaracer GravelKing SK, 700c x 45mm tanwall (~28.2" effective wheel diameter) |
+| | Tires | [Panaracer GravelKing SK](https://www.panaracerusa.com/), 700c x 45mm tanwall (~28.2" effective wheel diameter) |
 | *Accessories* | | |
-| | Front Rack / Basket | Nitto front rack + Wald 139 half-basket (black) with Velo Orange black basket net |
-| | Rear Rack | Tubus Cargo (black) |
-| | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
-| | Lights | SON Edelux II dynamo headlight (black), battery-powered rack-mounted taillight |
-| | Bottle Cage | Widefoot LiterCage (downtube) |
-| | Wheel Stabilizer | Velo Orange spring steerer stabilizer (fork to downtube) |
-| | Saddlebag | Carradice waxed canvas saddlebag |
+| | Front Rack / Basket | Nitto front rack + [Wald 139](https://waldsports.com/) half-basket (black) with [Velo Orange](https://velo-orange.com/) black basket net |
+| | Rear Rack | [Tubus](https://www.tubus.com/en/) Cargo (black) |
+| | Fenders | [SKS](https://www.sks-germany.com/en/) Bluemels / Longboard (silver with black pinstripe) |
+| | Lights | [SON Edelux II](https://nabendynamo.de/en/products/headlights/edelux-2/) dynamo headlight (black), battery-powered rack-mounted taillight |
+| | Bottle Cage | [Widefoot](https://widefoot.com/) LiterCage (downtube) |
+| | Wheel Stabilizer | [Velo Orange](https://velo-orange.com/) spring steerer stabilizer (fork to downtube) |
+| | Saddlebag | [Carradice](https://carradice.co.uk/) waxed canvas saddlebag |
 
 ---
 
@@ -71,39 +71,30 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 
 ---
 
-## Planned Improvements and Why I Picked What I Picked
+## Planned Improvements
 
-The goal is simple: drop the low gear enough that I can actually use the middle chainring on flats and save the 24t inner ring for real climbs, convert the Boscomoose cockpit to clean friction thumbies, and keep the silver classic look intact on a reasonable budget.
+The goal is simple: drop the low gear enough that I can actually cruise in the 36t middle ring and save the 24t inner ring for real climbs, switch to friction thumbies, and keep the silver classic look intact.
 
-### Gearing Math (700c x 45mm / ~28.2" Wheel Diameter)
+### Gearing Options (700c x 45mm Tires)
 
-| Setup | Gear Inches | vs. Current (21.1") | Chain and Capacity Notes |
+| Setup | Gear Inches | Improvement | Notes |
 | :--- | :---: | :---: | :--- |
-| **24 x 32t (Current)** | **21.1"** | Baseline | Stuck in 24t ring most of the time |
-| 26 x 32t | 22.8" | 8% harder | No chain issues, wrong direction |
-| 28 x 36t | 21.9" | 4% harder | No chain issues, still harder than current |
-| 28 x 40t | 19.7" | 7% easier | Needs spliced chain + exceeds derailleur wrap |
-| **24 x 36t (Clean 9-Sp)** | **18.7"** | **11% easier** | Clears `RD-M591` natively (no RoadLink); needs spliced chain (~120L) |
-| **24 x 42t (Wide 9-Sp)** | **16.1"** | **24% easier** | Needs RoadLink + spliced chain (~123-124L); sags in small-small (24 x 11/13t) |
+| 24 x 32t (Current) | 21.1" | Baseline | Stuck in 24t ring most of the time |
+| 24 x 36t (9-speed) | 18.7" | 11% easier | Clears `RD-M591` natively; needs spliced chain (~120L) |
+| 24 x 42t (9-speed) | 16.1" | 24% easier | Needs [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) + spliced chain (~123-124L); sags in small-small |
 
-Keeping the 24t inner ring is the only way to get a real climbing improvement. Moving up to a 26t or 28t inner ring actually makes climbing harder unless paired with a massive rear cog.
+### Key Part Decisions
 
-### Why I Picked Certain Parts (and Skipped Others)
-
-* **No microSHIFT (aesthetic veto):** microSHIFT ADVENT cassettes (11-42t) come up constantly as the cheapest wide-range option, but they're finished in black and clash badly with a maroon steel frame, silver Nitto bars and rack, silver fenders, and polished New Albion cranks. I'm sticking to silver or nickel-plated cassettes: Shimano `CS-HG400-9` (11-36t) for the zero-adapter path, or a silver nickel SunRace `CSM980` (11-42t or 11-40t) if I add a RoadLink.
-* **Reusing gray rubber Shimano bar-end pods in friction mode (skipping `SL-BS79`):** I have a pair of Shimano Dura-Ace `SL-BS79` 10-speed bar-ends on my desk, but Shimano removed the friction toggle on the `BS79`, so they're indexed-only. I also have a pair of gray rubber-coated Shimano bar-ends with the D-ring Index/Friction toggle (`SL-BS77` style). In friction mode, they sweep cleanly across 8-, 9-, or 10-speed cassettes on a Shimano HG freehub.
-* **9-speed over 10-speed for friction shifting:** On an 11-36t block, 9-speed (11-13-15-18-21-24-28-32-36) and 10-speed (11-13-15-17-19-21-24-28-32-36) only differ in one middle step. With friction shifters, 9-speed's wider physical cog spacing is much easier to trim by feel without ghost-shifting or chatter. Name-brand 8-speed 11-36t cassettes don't exist from major makers (they jump from 11-34t straight to 11-40t/12-42t).
-* **Rivendell Silver thumb mounts ($90/pair) over Paul Thumbies (~$140-160/pair):** Paul Thumbies have a hinged clamp, which is convenient, but Rivendell's Silver mounts (22.2mm with shims) save $50-70 and add a 16-position rotating cable-housing stop that dials in clean housing lines along the Boscomoose sweep. Pulling grips and brake levers off once to install non-hinged mounts is an easy trade.
-* **The 36t vs. 42t fork (and keeping the `RD-M591-SGS`):**
-  * **No-RoadLink path (11-36t, 18.7"):** The Deore `RD-M591-SGS` clears a 36t cog natively with the B-screw turned in, giving crisp shifting with no hanger extenders and an easy future path to 42t if 18.7" still feels tall.
-  * **Wall-climber path (11-42t + Wolf Tooth RoadLink, 16.1"):** Drops climbing effort by 24% into loaded-touring territory. The `RD-M591` physically collides with anything over 36t without a RoadLink (~$24).
-  * **Why not swap to a modern `RD-M5120-SGS`:** It clears 42t without a RoadLink, but it actually has less chain wrap capacity (41t vs. 45t) than the `RD-M591` already on the bike, uses Dyna-Sys pull (requiring longer friction-lever throw), and still can't absorb the 53t wrap of a 46/36/24 triple + 11-42t.
-* **Two identical 9-speed chains with quick links (no reusing the 8-speed chain):** Even though 8- and 9-speed chains share 3/32" internal width, an 8-speed chain is ~7.1mm wide externally vs. ~6.6mm for 9-speed, so on a tighter 9-speed cassette it will constantly rub adjacent cogs. To span the 490mm stays safely, I'll buy two identical 9-speed chains that include quick links (SRAM `PC-951` or KMC `X9`, skipping basic Shimano press-pin chains), size Big-Big (46t x largest cog) + 2 full links so an accidental cross-chain never rips the derailleur off, and simply avoid small-small (24 x 11/13t), where the chain will sag past the 45t wrap limit.
-* **Middle chainring (36t vs. 34t):** Keeping the stock 36t preserves the New Albion crank's factory shift ramps (dropping to 34t is only a 5.5% reduction). If I ever decide to drop to 34t later for flatter cruising, I'll use an Origin8 Alloy Ramped & Pinned 110 BCD 34t (8/9/10-speed rated with lift gates) rather than a 10-speed-only SRAM compact-double inner ring that lacks ramps and pins for lifting off a 24t granny ring.
+* **No microSHIFT:** Both microSHIFT cassettes and shifters are black, which clashes with a maroon frame, silver Nitto bars, silver rack, and silver fenders, and I just think the shifters are ugly. I'm sticking to silver or nickel 9-speed cassettes: Shimano `CS-HG400-9` (11-36t) or SunRace `CSM980` (11-42t).
+* **Friction thumbies on Rivendell Silver mounts:** I'm reusing a pair of gray rubber Shimano bar-end pods I already own (`SL-BS77` style with the friction toggle; my Dura-Ace `SL-BS79` pair is indexed-only). Putting them on [Rivendell](https://www.rivbike.com/) Silver thumb mounts ($90 vs. ~$150 for Paul Thumbies) gives me a 16-position rotating cable stop, so I can dial in clean housing angles along the Boscomoose sweep.
+* **Why 9-speed:** Wider cog spacing than 10-speed makes friction shifting easy to trim by feel, and major brands don't really make an 8-speed 11-36t cassette.
+* **Keeping the Deore `RD-M591-SGS`:** It clears a 36t cog natively (with the B-screw turned in) and handles 42t with a ~$24 Wolf Tooth RoadLink. Swapping to a modern `RD-M5120` actually loses chain wrap capacity (41t vs. 45t).
+* **Splicing two 9-speed chains:** An 8-speed chain is too wide externally for a 9-speed cassette, and 490mm chainstays are longer than a single chain. I'll splice two identical 9-speed quick-link chains (SRAM `PC-951` or KMC `X9`), size Big-Big + 2 links, and stay out of small-small.
+* **Keeping the 36t middle ring:** Dropping to a 34t is only a 5.5% change, and keeping the stock 36t preserves the New Albion shift ramps.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55644794736/" target="_blank">
-    <img src="https://live.staticflickr.com/65535/55644794736_06d5238d33_b.jpg" alt="Bassi Rachel locked up at the bike rack on Election Day 2026 with a front basket and canvas saddlebag" />
+    <img src="https://live.staticflickr.com/65535/55644794736_06d5238d33_b.jpg" alt="Bassi Rachel locked up at the bike rack at my old middle school on Election Day 2026 with a front basket and canvas saddlebag" />
   </a>
-  <figcaption>At the polls with the front basket added, Election Day 2026</figcaption>
+  <figcaption>Locked up at my old middle school on Election Day 2026 with the Wald 139 half-basket</figcaption>
 </figure>

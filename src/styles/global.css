@@ -32,13 +32,17 @@
 
   /* 1. SCOPING:
      Target 'main a' to affect the page body but ignore Header/Footer.
-     If your layout doesn't use <main>, use 'article a' or 'section a'.
+     Only underline on hover for cleaner prose and spec tables.
   */
   main a {
-    text-decoration: underline;
+    text-decoration: none;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: currentColor; /* Matches the text color */
+  }
+
+  main a:hover {
+    text-decoration: underline;
   }
 
   /* 3. PREVENT NAV/BUTTONS FROM UNDERLINING
@@ -46,7 +50,9 @@
      You can exclude them by class if needed.
   */
   main a[class*='btn'],
-  main a[class*='button'] {
+  main a[class*='button'],
+  main a[class*='btn']:hover,
+  main a[class*='button']:hover {
     text-decoration: none;
   }
 }
@@ -97,12 +103,12 @@
 
 @layer utilities {
   article a {
-    @apply font-sans text-current underline underline-offset-[3px];
+    @apply font-sans text-current no-underline underline-offset-[3px];
     @apply decoration-black/30 dark:decoration-white/30;
     @apply transition-colors duration-300 ease-in-out;
   }
   article a:hover {
-    @apply text-black dark:text-white;
+    @apply text-black underline dark:text-white;
     @apply decoration-black/50 dark:decoration-white/50;
   }
 }
