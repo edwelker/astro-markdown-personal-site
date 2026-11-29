@@ -30,7 +30,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
-| *Frameset* | | Bassi Rachel, Maroon, size 59cm (490mm chainstays) |
+| *Frameset* | | [Bassi Rachel](https://www.clcycle.ca/products/cadre-fourche-bassi-rachel-2021-frame-fork), Maroon, size 59cm (490mm chainstays) |
 | | Headset | [Velo Orange 1" Threaded Headset](https://velo-orange.com/products/vo-alloy-headset-in-iso-or-jis-size) (silver) |
 | | Stem / Handlebar | [Nitto Boscomoose B909](https://www.rivbike.com/products/nitto-bosco-bullmoose-bar-cromo-dullbrite-54cm-16248) (22.2mm MTB clamp, integrated bullmoose) |
 | | Grips | [PNW Loam Grips](https://www.pnwcomponents.com/products/loam-grips) (black) |
@@ -43,24 +43,24 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Bottom Bracket | [Velo Orange English Threaded Bottom Bracket](https://velo-orange.com/products/grand-cru-bottom-brackets-hollow-axle-alloy-cups) |
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
-| | Pedals | MKS Lambda platforms |
+| | Pedals | [MKS Lambda](https://www.mkspedal.com/?q=en/product/node/79) platforms |
 | *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
 | | Levers | Shimano Alivio BL-T4000 V-brake levers (silver) |
 | *Wheels* | | |
-| | Rims | Velocity Quill (front), [Alexrims DC19](https://alexrims.com/products/dc19/) (rear) |
-| | Front hub | SONdelux dynamo hub (24h, black) |
+| | Rims | [Velocity Quill](https://velocityusa.com/products/quill-rim-700c) (front), [Alexrims DC19](https://alexrims.com/products/dc19/) (rear) |
+| | Front hub | [SONdelux](https://nabendynamo.de/en/products/hub-dynamos/for-standard-forks/) dynamo hub (24h, black) |
 | | Rear hub | Shimano HG freehub (8/9/10-speed compatible) |
 | | Spokes | 24-spoke front wheel *(see notes below)* |
 | | Tires | [Panaracer GravelKing SK](https://www.panaracerusa.com/products/gravelking-sk-2024-folding-gravel-tire), 700c x 45mm tanwall (~28.2" effective wheel diameter) |
 | *Accessories* | | |
 | | Front Rack / Basket | Nitto front rack + [Wald 139 half-basket](https://waldsports.com/store/front-baskets/1392-front-basket/) (black) with [Velo Orange Bungee Cord Cargo Net](https://velo-orange.com/products/bungee-cord-cargo-net) |
-| | Rear Rack | Tubus Cargo (black) |
-| | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
+| | Rear Rack | [Tubus Cargo](https://www.tubus.com/en/CARGO-EVO-26/12100) (black) |
+| | Fenders | [SKS Bluemels](https://sks-us.com/products/bluemels-fender-set-700c-650b-wheels) (silver with black pinstripe) |
 | | Lights | [SON Edelux II](https://nabendynamo.de/en/products/headlights/edelux-2/) dynamo headlight (black), Busch & Müller battery-powered rack-mounted taillight |
 | | Bottle Cage | [Widefoot LiterCage](https://widefoot.com/product/litercage/) (downtube) |
 | | Wheel Stabilizer | [Velo Orange Wheel Stabilizer](https://velo-orange.com/products/vo-wheel-stabilizer) (spring steerer corrector, fork to downtube) |
 | | Saddlebag | [Carradice Barley](https://carradice.co.uk/products/originals-barley-saddlebag) waxed canvas saddlebag |
-| | Bell | [Spurcycle](https://www.spurcycle.com/) Frankenbell (their October-only discounted, slightly imperfect bell) |
+| | Bell | [Spurcycle Frankenbell](https://www.spurcycle.com/products/better-bicycle-bell) (their October-only discounted, slightly imperfect bell) |
 
 ---
 
