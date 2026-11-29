@@ -86,6 +86,8 @@ The plan is to re-use what I already have, keep costs down, and only buy parts w
 * Skip microSHIFT: it's cheap, but both the cassettes and shifters are black (wrong for a maroon frame with silver Nitto bars, rack, and fenders), and I just think the shifters are... kinda ugly. Re-using my Shimano pods with a silver or nickel 9-speed cassette (Shimano CS-HG400-9 11-36t or SunRace CSM980 11-42t) keeps cost down, re-uses what I own, and looks right.
 * Spliced 9-speed chain: because of the 490mm chainstays, I'll need to splice two 9-speed chains together (an 8-speed chain is too wide externally for a 9-speed cassette).
 
+All in, the gearing upgrade comes out to roughly $160 for the 11-36t setup ($90 thumb mounts, ~$30 cassette, ~$40 for two chains) or ~$200 if I go 11-42t with a RoadLink. On a $450 bike, spending under $200 to ditch a sticky shifter and drop the low gear by 11-24% so I can actually climb Maryland hills is easily worth it.
+
 ## The Rack Problem
 
 Because the mixte frame has no horizontal top tube, I can't put this bike on my Thule rear rack. A temporary top-tube adapter bar is the usual workaround, but my friend Leila, who manages Northampton Bicycle in Northampton, MA has told me horror stories about these falling off, so I need to figure that out.
