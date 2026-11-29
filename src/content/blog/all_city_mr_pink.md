@@ -17,12 +17,14 @@ The frame feels fantastic to ride. [TODO: one or two sentences on how it feels, 
 
 It also has the power meter I trust most. The Stages 105 on this bike lines up with my indoor Wahoo KICKR and my [Space Horse](/blog/2025/12/05/all_city_space_horse) on flat roads, which is how I figured out the meter on Mr. Green was the odd one out.
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55161679289/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55161679289_e1afaebe87_b.jpg" alt="Pink and white All-City Mr. Pink leaning against a wooden post by bare winter woods, showing the painted Whisky carbon fork, brown leather saddle, red Deity pedals, and pale pink SON headlight" />
   </a>
   <figcaption>[TODO: caption, like late winter on a Maryland trail]</figcaption>
 </figure>
+-->
 
 ---
 
