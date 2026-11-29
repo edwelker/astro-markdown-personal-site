@@ -3,8 +3,8 @@ title: "Bikes: Blue Trek Antelope 830"
 description: "My $50 Nextdoor Trek Antelope 830: a blue-and-pink vintage mountain bike rebuilt with a hand-laced dynamo wheel, fat tanwall tires that barely fit, and Rivendell pedal wings I love."
 date: 2026-11-29T10:10:00-05:00
 slug: "2026/11/29/trek_antelope_830"
-coverImage: "https://live.staticflickr.com/65535/55422878223_068ab67634_b.jpg"
-coverImageAlt: "Blue Trek Antelope 830 leaning on beach rocks with tanwall Maxxis DTH tires, a front rack and basket with a Blue Lug cargo net, and Ergon cork grips"
+# coverImage: "https://live.staticflickr.com/65535/55422878223_068ab67634_b.jpg"
+# coverImageAlt: "Blue Trek Antelope 830 leaning on beach rocks with tanwall Maxxis DTH tires, a front rack and basket with a Blue Lug cargo net, and Ergon cork grips"
 tags: ["cycling"]
 draft: true
 ---

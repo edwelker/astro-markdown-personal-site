@@ -3,8 +3,8 @@ title: "Bikes: All-City Mr. Green"
 description: "My green 58cm All-City Mr. Pink, nicknamed Mr. Green: the East Hampton road bike with a great-riding steel frame and a power meter that gave me trouble."
 date: 2026-11-29T10:30:00-05:00
 slug: "2026/11/29/all_city_mr_green"
-coverImage: "https://live.staticflickr.com/65535/55484848535_9fe4314626_b.jpg"
-coverImageAlt: "Green and white All-City Mr. Pink road bike with blue bar tape, a pink handlebar bag, and a tan stem bag leaning on a wooden bench at golden hour"
+# coverImage: "https://live.staticflickr.com/65535/55484848535_9fe4314626_b.jpg"
+# coverImageAlt: "Green and white All-City Mr. Pink road bike with blue bar tape, a pink handlebar bag, and a tan stem bag leaning on a wooden bench at golden hour"
 tags: ["cycling"]
 draft: true
 ---

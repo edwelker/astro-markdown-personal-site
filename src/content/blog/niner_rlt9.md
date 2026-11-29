@@ -3,8 +3,6 @@ title: "Bikes: Niner RLT 9 Steel"
 description: "My 2018 grey 59cm Niner RLT 9 Steel: Reynolds 853 steel, a mix of SRAM Rival and Force parts, and a build I haven't finished yet."
 date: 2026-11-29T10:15:00-05:00
 slug: "2026/11/29/niner_rlt9"
-coverImage: "TODO"
-coverImageAlt: "TODO"
 tags: ["cycling"]
 draft: true
 ---

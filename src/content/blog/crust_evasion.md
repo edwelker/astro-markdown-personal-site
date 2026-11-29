@@ -3,8 +3,8 @@ title: "Bikes: Crust Evasion"
 description: "My large Crust Evasion: a 650b steel all-road bike on 72mm tires with super wide bars and a chainring I swap by the ride, ridden like a road bike and grabbed in bad weather."
 date: 2026-11-29T10:05:00-05:00
 slug: "2026/11/29/crust_evasion"
-coverImage: "https://live.staticflickr.com/65535/55269951568_c5f3b04513_b.jpg"
-coverImageAlt: "Black Crust Evasion with pink and teal decals, yellow bar tape, blue Blackspire chainring and pedals, front basket with canvas bag, and fat Schwalbe G-One tires parked by an iron fence"
+# coverImage: "https://live.staticflickr.com/65535/55269951568_c5f3b04513_b.jpg"
+# coverImageAlt: "Black Crust Evasion with pink and teal decals, yellow bar tape, blue Blackspire chainring and pedals, front basket with canvas bag, and fat Schwalbe G-One tires parked by an iron fence"
 tags: ["cycling"]
 draft: true
 ---

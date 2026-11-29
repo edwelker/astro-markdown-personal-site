@@ -3,8 +3,8 @@ title: "Bikes: Surly Wednesday"
 description: "My large Surly Wednesday fat bike: an East Hampton trail, beach, and snow bike with a split-tube tubeless setup I never touch, a silent Onyx hub, and a brake saga."
 date: 2026-11-29T10:00:00-05:00
 slug: "2026/11/29/surly_wednesday"
-coverImage: "https://live.staticflickr.com/65535/54666766648_308e5b0188_b.jpg"
-coverImageAlt: "Black Surly Wednesday fat bike with yellow-lettered Maxxis 4.0 inch tires, red Jones grips, and an aluminum front rack parked on a wooded trail"
+# coverImage: "https://live.staticflickr.com/65535/54666766648_308e5b0188_b.jpg"
+# coverImageAlt: "Black Surly Wednesday fat bike with yellow-lettered Maxxis 4.0 inch tires, red Jones grips, and an aluminum front rack parked on a wooded trail"
 tags: ["cycling"]
 draft: true
 ---

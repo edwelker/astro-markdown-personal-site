@@ -3,8 +3,6 @@ title: "Bikes: Gunnar Rock Hound"
 description: "My American-made Waterford steel Gunnar Rock Hound hardtail, mid-conversion to a 1x11 wide-range drivetrain and bigger front rotor."
 date: 2026-11-29T10:35:00-05:00
 slug: "2026/11/29/gunnar_rock_hound"
-coverImage: "TODO"
-coverImageAlt: "TODO"
 tags: ["cycling"]
 draft: true
 ---

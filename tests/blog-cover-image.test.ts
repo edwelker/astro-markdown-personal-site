@@ -87,6 +87,11 @@ describe('Blog Hero / Cover Image Rules', () => {
 
     if (data.coverImage) {
       expect(
+        String(data.coverImage).trim(),
+        `${file} uses placeholder "TODO" for coverImage; comment it out until a real image is ready.`,
+      ).not.toMatch(/^TODO$/i);
+
+      expect(
         typeof data.coverImageAlt === 'string' ? data.coverImageAlt.trim() : '',
         `${file} defines coverImage without a descriptive coverImageAlt.`,
       ).toMatch(/.{6,}/);

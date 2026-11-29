@@ -3,8 +3,8 @@ title: "Bikes: Surly Ogre"
 description: "My 2014 large olive Surly Ogre: a $330 steel touring frame with a green Brooks saddle, front and rear racks, a dynamo hub, and plenty of unfinished business."
 date: 2026-11-29T10:20:00-05:00
 slug: "2026/11/29/surly_ogre"
-coverImage: "https://live.staticflickr.com/65535/55303683568_56ff9085c0_b.jpg"
-coverImageAlt: "Olive green Surly Ogre with Schwalbe Thunder Burt tires, a rear rack, Topeak DeFender rear fender, drop bars, and a blue handlebar bag on a wooden boardwalk"
+# coverImage: "https://live.staticflickr.com/65535/55303683568_56ff9085c0_b.jpg"
+# coverImageAlt: "Olive green Surly Ogre with Schwalbe Thunder Burt tires, a rear rack, Topeak DeFender rear fender, drop bars, and a blue handlebar bag on a wooden boardwalk"
 tags: ["cycling"]
 draft: true
 ---

@@ -3,8 +3,8 @@ title: "Bikes: All-City Mr. Pink"
 description: "My pink 58cm All-City Mr. Pink: the Maryland road bike from the original pink-paint years with a Whisky carbon fork, a standard threaded bottom bracket, and sub-compact oval chainrings."
 date: 2026-11-29T10:25:00-05:00
 slug: "2026/11/29/all_city_mr_pink"
-coverImage: "https://live.staticflickr.com/65535/55161679309_0157d4e021_b.jpg"
-coverImageAlt: "Pink and white All-City Mr. Pink road bike with painted Whisky carbon fork, tanwall GravelKing tires, brown Berthoud leather saddle, silver 105 crankset, and two bottles on a Maryland lawn"
+# coverImage: "https://live.staticflickr.com/65535/55161679309_0157d4e021_b.jpg"
+# coverImageAlt: "Pink and white All-City Mr. Pink road bike with painted Whisky carbon fork, tanwall GravelKing tires, brown Berthoud leather saddle, silver 105 crankset, and two bottles on a Maryland lawn"
 tags: ["cycling"]
 draft: true
 ---
