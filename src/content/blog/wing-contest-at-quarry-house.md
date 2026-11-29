@@ -4,6 +4,7 @@ description: "Eating habanero wings with friends at Quarry House Tavern. A look 
 date: '2013-05-15T23:50:58-05:00'
 slug: "2013/05/15/wing-contest-at-quarry-house"
 coverImage: https://live.staticflickr.com/2746/4461565840_02fda45cb2_b_d.jpg
+coverImageAlt: "Plate of spicy chicken wings at Quarry House Tavern"
 tags: ["cooking"]
 ---
 My first order of Quarry House wings was "medium." The waitress had told me that they ran one level hot, and the medium were actually hotter than an standard "hot." My nose was stuffed and my eyes were fully watered up at the end of twelve.

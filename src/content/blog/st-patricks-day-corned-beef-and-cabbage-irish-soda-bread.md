@@ -4,6 +4,7 @@ description: "A detailed recipe for traditional corned beef and cabbage. It incl
 date: '2014-03-16T21:25:35-05:00'
 slug: 2014/03/16/st-patricks-day-corned-beef-and-cabbage-irish-soda-bread
 coverImage: https://live.staticflickr.com/65535/52425587443_640596352e_b_d.jpg
+coverImageAlt: "Bowl of St. Patrick's Day corned beef and cabbage"
 tags: ["St. Patrick''s Day", "cooking"]
 ---
 ## Corned Beef and Cabbage

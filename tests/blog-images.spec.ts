@@ -12,5 +12,5 @@ test('blog post with remote featured image renders correctly', async ({ page }) 
   await expect(image).toBeVisible();
 
   // Assert it has the correct alt text
-  await expect(image).toHaveAttribute('alt', /Cover image for Wing contest/);
+  await expect(image).toHaveAttribute('alt', 'Plate of spicy chicken wings at Quarry House Tavern');
 });
