@@ -91,6 +91,7 @@ The goal is simple: drop the low gear enough that I can actually cruise in the 3
 * **Keeping the Deore `RD-M591-SGS`:** It clears a 36t cog natively (with the B-screw turned in) and handles 42t with a ~$24 Wolf Tooth RoadLink. Swapping to a modern `RD-M5120` actually loses chain wrap capacity (41t vs. 45t).
 * **Splicing two 9-speed chains:** An 8-speed chain is too wide externally for a 9-speed cassette, and 490mm chainstays are longer than a single chain. I'll splice two identical 9-speed quick-link chains (SRAM `PC-951` or KMC `X9`), size Big-Big + 2 links, and stay out of small-small.
 * **Keeping the 36t middle ring:** Dropping to a 34t is only a 5.5% change, and keeping the stock 36t preserves the New Albion shift ramps.
+* **Pedal extenders:** Adding [Rivendell](https://www.rivbike.com/) pedal extenders to the MKS Lambda pedals, same as I put on the blue Trek.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55644794736/" target="_blank">
