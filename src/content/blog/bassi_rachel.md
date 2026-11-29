@@ -45,7 +45,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
 | | Pedals | MKS Lambda / Gamma platforms |
 | *Brakes* | Calipers | Promax linear-pull V-brakes with Kool-Stop Mountain pads *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
-| | Levers | Shimano long-pull V-brake levers (silver body, black handle; separate from shifters) |
+| | Levers | Shimano Alivio `BL-T4000` V-brake levers (silver) |
 | *Wheels* | | |
 | | Rims | Velocity Quill (front), Alexrims DC19 (rear) |
 | | Front hub | SONdelux dynamo hub (24h, black) |
@@ -57,7 +57,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Rear Rack | Tubus Cargo (black) |
 | | Fenders | SKS Bluemels / Longboard (silver with black pinstripe) |
 | | Lights | SON Edelux II dynamo headlight (black), battery-powered rack-mounted taillight |
-| | Bottle Cage | Silver stainless bottle cage (downtube) |
+| | Bottle Cage | King Cage Nalgene cage (downtube) |
 | | Wheel Stabilizer | Velo Orange spring steerer stabilizer (fork to downtube) |
 | | Saddlebag | Carradice waxed canvas saddlebag |
 
