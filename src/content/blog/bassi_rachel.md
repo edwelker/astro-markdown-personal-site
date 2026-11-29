@@ -4,6 +4,7 @@ description: "A look at my maroon 59cm Bassi Rachel setup, current specs, and th
 date: 2026-11-28T10:00:00-05:00
 slug: "2026/11/28/bassi_rachel"
 coverImage: "https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg"
+coverImageAlt: "Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag"
 draft: true
 tags: ["cycling"]
 ---
@@ -11,13 +12,6 @@ tags: ["cycling"]
 My maroon 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I scored it for $450 with the Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including $10 for both sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened rubber for fresh Kool-Stop Mountain pads made them insanely good.
 
 With its stretched-out rear end (490mm chainstays) and fat 700c x 45mm tires, it rides like my grandfather's old Cadillac. The long-setback seatpost and Brooks saddle keep it upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually settles it down. The only real catch is that the gearing is way too tall for Maryland hills.
-
-<figure>
-  <a href="https://www.flickr.com/photos/ed_welker/54643091613/" target="_blank">
-    <img src="https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg" alt="Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag" />
-  </a>
-  <figcaption>Drive-side profile, June 2025</figcaption>
-</figure>
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/54643079414/" target="_blank">

@@ -13,7 +13,7 @@ Load this reference when drafting or refining a bike post in `src/content/blog/`
 ## Structure & Formatting
 
 1. **Intro (1-2 short paragraphs):** What the bike is for, how it came together, how it rides, and the main catch/tension.
-2. **Opening Flickr `<figure>` photos:** Clean drive-side profile + a detail shot (set the best drive-side shot as `coverImage` in frontmatter).
+2. **Hero & opening inline photo:** Set the cleanest drive-side profile as `coverImage` (with `coverImageAlt`) in frontmatter. Because `BlogPostItem.astro` renders `coverImage` at the top automatically, don't repeat that same photo as an inline `<figure>` in the body; put a distinct detail shot after the intro instead.
 3. **Specs table (`## Specs`):** Grouped by *Frameset*, *Drivetrain*, *Brakes*, *Wheels*, and *Accessories*.
    - Link directly to **specific component product pages**, not generic brand homepages.
    - Skip bolding and inline backticks around model numbers (`RD-M591-SGS`, `BL-T4000`) so they don't render heavy/bold in prose.
