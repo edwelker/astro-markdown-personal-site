@@ -53,7 +53,7 @@ With 490mm chainstays and 700c x 45mm tires, it rides like my grandfather's old 
 | | Front hub | [SONdelux](https://nabendynamo.de/en/products/hub-dynamos/for-standard-forks/) dynamo hub (24h, black) |
 | | Rear hub | Shimano HG freehub (8/9/10-speed compatible) |
 | | Spokes | 24-spoke front wheel *(see notes below)* |
-| | Tires | [Panaracer GravelKing SK](https://www.panaracerusa.com/products/gravelking-sk-2024-folding-gravel-tire), 700c x 45mm tanwall (~28.2" effective wheel diameter) |
+| | Tires | [Panaracer GravelKing SK](https://www.panaracerusa.com/products/gravelking-sk-2024-folding-gravel-tire), 700c x 45mm tanwall (about 28.2" effective wheel diameter) |
 | *Accessories* | | |
 | | Front Rack / Basket | Nitto front rack + [Wald 139 half-basket](https://waldsports.com/store/front-baskets/1392-front-basket/) (black) with [Velo Orange Bungee Cord Cargo Net](https://velo-orange.com/products/bungee-cord-cargo-net) |
 | | Rear Rack | [Tubus Cargo](https://www.tubus.com/en/CARGO-EVO-26/12100) (black) |
@@ -75,19 +75,19 @@ The goal is simple: get the low gear low enough that I can cruise in the 34t mid
 | Setup | Gear Inches | Improvement | Est. Cost | Notes |
 | :--- | :---: | :---: | :---: | :--- |
 | 24 x 32t (Current) | 21.1" | Baseline | $0 | Stuck in 24t ring most of the time |
-| 24 x 36t (9-speed) | 18.7" | 11% easier | ~$160 | Silver Shimano CS-HG400-9 (~$30), clears RD-M591 natively; needs spliced chain (~120L) |
-| 24 x 42t (9-speed) | 16.1" | 24% easier | ~$200 | Silver nickel SunRace CSM980 (~$45) + [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) (~$24); needs spliced chain (~123-124L); sags in small-small |
+| 24 x 36t (9-speed) | 18.7" | 11% easier | about $160 | Silver Shimano CS-HG400-9 ($30), clears RD-M591 natively; needs spliced chain (120L) |
+| 24 x 42t (9-speed) | 16.1" | 24% easier | about $200 | Silver nickel SunRace CSM980 ($45) + [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink) ($24); needs spliced chain (123-124L); sags in small-small |
 
-The plan is to re-use what I already have, keep costs down, and only buy parts when I actually have to. That's the whole point of a parts-bin bike, and it's better for the world anyway. Broken down from free to most expensive:
+The plan is to re-use what I already have, keep costs down, and only buy parts when I have to. That's the whole point of a parts-bin bike, and it's better for the world anyway. Here's the parts list from free to priciest:
 
-* $0, keep the Deore RD-M591-SGS already on the bike: no reason to buy a modern derailleur like an RD-M5120 when this one clears a 36t cog on its own (or 42t with a ~$24 RoadLink), has more chain wrap capacity (45t vs. 41t), and avoids Dyna-Sys's longer cable pull in friction mode.
-* $0, re-use Shimano bar-end shifters I already own: the current 8-speed triggers aren't working great anyway (the grease feels frozen in the right one, so I have to "prime" it before it catches). I already have a pair of gray rubber-coated Shimano bar-end shifters lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only).
-* ~$24 (optional, 11-42t only), Wolf Tooth RoadLink: only needed if I go past 36t, since the RD-M591 upper pulley collides with a 40t or 42t cog without a hanger extender.
-* ~$25-45, silver 9-speed cassette: moving to 9-speed gets me out of the 8-speed dead end (nobody makes a decent 8-speed 11-36t) while keeping wider cog spacing than 10-speed, which is easier to trim by feel in friction mode and only differs by one middle step from 10-speed 11-36t. I'm skipping microSHIFT: it's cheap, but the black cassettes clash with a maroon frame and silver Nitto parts, and the shifters are... kinda ugly. A silver Shimano CS-HG400-9 11-36t (~$25-35) or nickel-plated SunRace CSM980 11-42t (~$35-45) keeps the look right.
-* ~$40-50, two spliced 9-speed chains: an 8-speed chain shares the same 3/32" internal width as 9-speed, but its ~7.1mm outer plates are half a millimeter too wide for 9-speed spacing and will rub adjacent cogs. Because of the 490mm chainstays, a standard 114-116 link chain won't span big-big either, so I'll splice two identical quick-link chains (SRAM PC-951 or KMC X9, skipping press-pin Shimano chains) sized big-big plus two links. On a 46/34/24t triple with a 42t rear, that exceeds the RD-M591's 45t wrap capacity, so the chain will sag in small-small, which I shouldn't be cross-chaining into anyway.
-* $90, [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk): saves ~$50-70 over Paul Thumbies (~$150) and includes a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
+* $0, Deore RD-M591-SGS (already on the bike): clears 36t on its own, or 42t with a RoadLink. A modern derailleur like the RD-M5120 actually wraps less chain (41t vs. 45t) and uses Dyna-Sys's longer cable pull, which isn't great for friction shifters.
+* $0, gray rubber Shimano bar-end shifters (parts bin): replaces the sticky 8-speed triggers, where the right shifter's grease feels frozen until I "prime" it. These are the SL-BS77 style with a friction toggle (my Dura-Ace SL-BS79s are indexed-only).
+* $24 (optional, 11-42t only), [Wolf Tooth RoadLink](https://www.wolftoothcomponents.com/products/roadlink): drops the RD-M591 enough to clear a 42t cog without the upper pulley colliding.
+* $25-45, silver 9-speed cassette: 8-speed 11-36t is a dead end, and 9-speed gives wider cog spacing than 10-speed for easy friction trimming (only one middle step different from 10-speed 11-36t). I'm skipping microSHIFT: the black cassettes clash with the maroon frame and silver Nitto parts, and the shifters are... kinda ugly. A silver Shimano CS-HG400-9 11-36t ($25-35) or nickel SunRace CSM980 11-42t ($35-45) looks right.
+* $40-50, two 9-speed quick-link chains: an 8-speed chain's outer plates (7.1mm) are half a millimeter too wide for 9-speed spacing and rub adjacent cogs. With 490mm chainstays, one standard chain is too short for big-big, so I'll splice two identical SRAM PC-951 or KMC X9 chains (skipping press-pin Shimano chains) sized big-big plus two links. With a 42t rear, the triple exceeds the derailleur's 45t wrap limit, so it'll sag in small-small, which I shouldn't ride in anyway.
+* $90, [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk): saves $50-70 over Paul Thumbies ($150) and adds a 16-position rotating cable stop for clean routing along the Boscomoose sweep.
 
-All in, the gearing upgrade comes out to roughly $160 for the 11-36t setup (~$30 cassette, ~$40 for two chains, $90 thumb mounts) or ~$200 if I go 11-42t with the SunRace cassette and a RoadLink. On a $450 errand bike, spending under $200 to ditch a sticky shifter and drop the low gear by 11-24% so I can actually climb Maryland hills is easily worth it.
+All in, that's roughly $160 for the 11-36t setup ($30 cassette, $40 for two chains, $90 thumb mounts) or $200 for the 11-42t setup with a RoadLink. On a $450 errand bike, spending under $200 to ditch a sticky shifter and drop the low gear by 11-24% so I can actually climb Maryland hills is easily worth it.
 
 ## The Rack Problem
 
