@@ -8,7 +8,9 @@ draft: true
 tags: ["cycling"]
 ---
 
-My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Maryland fleet. I scored it for $450 already set up with a SONdelux dynamo front hub, a Nitto rack, and Nitto Boscomoose bars. With 490mm chainstays and room for 700c x 45mm tires, it rides like my grandfather's old Cadillac, though the gearing is still way too tall for Maryland hills.
+My maroon 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I scored it for $450 with the Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including $10 for both sets of Promax V-brakes from Velocity Bicycle Cooperative in Alexandria. Swapping the old hardened rubber for fresh Kool-Stop Mountain pads made them insanely good.
+
+With 490mm chainstays and 700c x 45mm tires, it rides like my grandfather's old Cadillac. The long-setback seatpost and Brooks saddle keep it upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually settles it down. The only real catch is that the gearing is way too tall for Maryland hills.
 
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/54643091613/" target="_blank">
@@ -44,7 +46,7 @@ My maroon 59cm Bassi Rachel is the upright, long-wheelbase cruiser in my Marylan
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
 | | Pedals | [MKS Lambda](https://www.mkspedal.com/?q=en/product/node/79) platforms |
-| *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) *(parts-bin find from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
+| *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) *($10 for both sets from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
 | | Levers | Shimano Alivio BL-T4000 V-brake levers (silver) |
 | *Wheels* | | |
 | | Rims | [Velocity Quill](https://velocityusa.com/products/quill-rim-700c) (front), [Alexrims DC19](https://alexrims.com/products/dc19/) (rear) |
@@ -78,7 +80,7 @@ The goal is simple: get the low gear low enough that I can cruise in the 34t mid
 
 The plan is to re-use what I already have, keep costs down, and only buy parts when I actually have to. That's the whole point of a parts-bin bike, and it's better for the world anyway:
 
-* Re-use the shifters I already own: I have a pair of gray rubber Shimano bar-end pods lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). All I need to buy are [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies), which also have a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
+* Ditch the sticky 8-speed shifters and re-use pods I already own: the current 8-speed shifters aren't working great anyway. I think the grease is frozen in the right one, so I have to "prime" it before it catches. I already have a pair of gray rubber Shimano bar-end pods lying around (SL-BS77 style with the friction toggle; my Dura-Ace SL-BS79s are indexed-only). All I need to buy are [Rivendell Silver thumb mounts](https://www.rivbike.com/products/z558mz-cnv-oialk) ($90 vs. ~$150 for Paul Thumbies), which also have a 16-position rotating cable stop so I can get clean housing angles along the Boscomoose sweep.
 * Keep the Deore RD-M591-SGS already on the bike: no reason to buy a new derailleur when this one clears a 36t cog on its own (or 42t with a ~$24 Wolf Tooth RoadLink) and actually has more chain wrap capacity than a modern RD-M5120 (45t vs. 41t).
 * Move to 9-speed to avoid the 8-speed dead end: nobody really makes a decent 8-speed 11-36t cassette, and 9-speed's wider cog spacing is easy to trim by feel in friction mode.
 * Skip microSHIFT: it's cheap, but both the cassettes and shifters are black (wrong for a maroon frame with silver Nitto bars, rack, and fenders), and I just think the shifters are... kinda ugly. Re-using my Shimano pods with a silver or nickel 9-speed cassette (Shimano CS-HG400-9 11-36t or SunRace CSM980 11-42t) keeps cost down, re-uses what I own, and looks right.
@@ -90,6 +92,7 @@ Because the mixte frame has no horizontal top tube, I can't put this bike on my 
 
 ## Small Stuff
 
+* Longer brake levers: with how long the Boscomoose bars are, I find myself sliding my hands ahead of the shifters for comfort, so slightly longer brake levers would be nice.
 * Pedal extenders: adding Rivendell pedal extenders to the MKS Lambda pedals, same as I put on the blue Trek in NY.
 * Mudflaps: this needs mudflaps.
 * 24-spoke front wheel: the SONdelux front wheel only has 24 spokes. On paper that's light for a heavy steel bike, but the Rachel isn't a bike I'm thrashing around, so it should hold up fine.
