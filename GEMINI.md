@@ -5,6 +5,7 @@
 - **Subtle header cues, deeper story on `/about/`:** LinkedIn and GitHub live subtly in the global header across all pages, with fuller work history on `/about/`.
 - **Utility tools (`/gas/`):** Built genuinely for Eddie and local users; light discoverability improvements are fine when genuinely helpful, just low priority—avoid gimmicky SEO.
 - **Content standards:** Recipes and posts stay `draft: true` until personally refined. Concrete, genuine write-ups (recipes, bike/gear posts, real migrations/projects) are the preferred direction.
+- **Keep `writing-style` synced with `edwelker/claude`:** Whenever `.agents/skills/writing-style/` (`SKILL.md`, `references/recipe.md`, or `references/bike-post.md`) changes, also sync those changes to `git@github.com:edwelker/claude.git` (`skills/writing-style/SKILL.md` and `skills/writing-style/doc-types/`) and push `main`.
 
 ## Engineering & Architecture Preferences
 - **Keep the simple git-backed cache architecture** (`src/data/cache/` updated by `.github/workflows/rebuild.yml` as redundancy/fallback; live Cloudflare builds also run `npm run fetch` for fresh data).
