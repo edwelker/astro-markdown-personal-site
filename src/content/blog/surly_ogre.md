@@ -47,7 +47,7 @@ My 2014 large olive [Surly Ogre](https://surlybikes.com/bikes/ogre) was a bargai
 | *Accessories* | | |
 | | Front Rack | [Old Man Mountain](https://oldmanmountain.com/) (currently off the bike) |
 | | Rear Rack | Surly (came with the frame) |
-| | Lights | Black [Busch & Müller Lumotec IQ-X](https://www.bumm.de/en/products/dynamo-scheinwerfer/parent/164/produkt/164rtsndi-01.html) dynamo headlight (rack-mounted) and rear taillight |
+| | Lights | Black [Busch & Müller Lumotec IQ-X](https://www.bumm.de/en/) dynamo headlight (rack-mounted) and rear taillight |
 | | Fender | Black [Topeak DeFender](https://www.topeak.com/global/en/products/193-fenders) seatpost-mount rear fender |
 | | Panniers | Tan Ortlieb roll-top pannier [TODO: model] |
 | | Bags | Blue handlebar bag and burgundy/yellow stem bag [TODO: makes] |

@@ -21,7 +21,7 @@ My Gunnar Rock Hound is an American-made steel hardtail, built in Waterford, Wis
 | | Fork | Front suspension fork [TODO: make and travel] |
 | | Handlebar / Stem / Grips | [TODO] |
 | | Saddle / Seatpost | [TODO] |
-| *Drivetrain* | Crankset | [Race Face Aeffect R](https://www.raceface.com/collections/aeffect-r) Cinch arms, 170mm, 68/73mm bottom bracket |
+| *Drivetrain* | Crankset | [Race Face Aeffect R](https://www.raceface.com/) Cinch arms, 170mm, 68/73mm bottom bracket |
 | | Chainring | Race Face Cinch direct-mount steel, 28t |
 | | Rear Derailleur | [Shimano Deore RD-M5100-SGS](https://productinfo.shimano.com/en/product/RD-M5100-SGS) long cage, 1x11 |
 | | Cassette | [Shimano Deore CS-M5100-11](https://productinfo.shimano.com/en/product/CS-M5100-11), 11-speed, 11-51t |
@@ -38,7 +38,7 @@ My Gunnar Rock Hound is an American-made steel hardtail, built in Waterford, Wis
 
 ## The Conversion
 
-I'm moving the Rock Hound to a simple 1x11 setup: a 28-tooth steel ring on [Race Face Aeffect R](https://www.raceface.com/collections/aeffect-r) cranks paired with an 11-51t [Shimano Deore](https://productinfo.shimano.com/en/product/CS-M5100-11) cassette and a long-cage [Deore derailleur](https://productinfo.shimano.com/en/product/RD-M5100-SGS) to soak up the chain slack. On 29" wheels, 28 x 51t works out to roughly 16 gear inches, giving me a super-low climbing gear without dealing with a front derailleur. [TODO: what drivetrain is coming off, and why go down to 28t?]
+I'm moving the Rock Hound to a simple 1x11 setup: a 28-tooth steel ring on [Race Face Aeffect R](https://www.raceface.com/) cranks paired with an 11-51t [Shimano Deore](https://productinfo.shimano.com/en/product/CS-M5100-11) cassette and a long-cage [Deore derailleur](https://productinfo.shimano.com/en/product/RD-M5100-SGS) to soak up the chain slack. On 29" wheels, 28 x 51t works out to roughly 16 gear inches, giving me a super-low climbing gear without dealing with a front derailleur. [TODO: what drivetrain is coming off, and why go down to 28t?]
 
 I'm bumping up the brake rotor size at the same time for more stopping power up front. [TODO: what was on the bike before, and why step up the front rotor?]
 

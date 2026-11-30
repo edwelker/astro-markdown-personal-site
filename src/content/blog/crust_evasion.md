@@ -29,7 +29,7 @@ I ride it all over, honestly more like a road bike than a trail rig, and it's my
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
 | *Frameset* | | [Crust Evasion](https://crustbikes.com/products/evasion), black with pink and teal decals, size large (about 58cm, [geometry on BikeInsights](https://bikeinsights.com/bike-geometries/68e9fce8f5bbf0001b7c8ab7-2021-crust-bikes-evasion-base-large-58cm)), older generation [TODO: year] |
-| | Handlebar | [Spank](https://spankind.com/) drop bars, super wide (about 50cm [TODO: confirm width and model]) with yellow Newbaum's tape over Fizik gel pads |
+| | Handlebar | [Spank](https://spank-ind.com/) drop bars, super wide (about 50cm [TODO: confirm width and model]) with yellow Newbaum's tape over Fizik gel pads |
 | | Seatpost | [Nitto S83](https://www.rivbike.com/products/nitto-s83-seat-post-26-8-or-27-2) (silver) |
 | | Saddle | [Brooks C19 Carved](https://www.brooksengland.com/en_eu/c19-carved.html) |
 | *Drivetrain* | Shifters / Derailleur | [SRAM](https://www.sram.com/) 1x shifters and rear derailleur [TODO: models] |
@@ -40,7 +40,7 @@ I ride it all over, honestly more like a road bike than a trail rig, and it's my
 | *Brakes* | Calipers | Blue [Paul Klamper](https://www.paulcomp.com/shop/components/brakes/mechanical-disc-brakes/klamper/) mechanical disc brakes |
 | *Wheels* | | |
 | | Rims | [Velocity Blunt 35](https://velocityusa.com/products/blunt-35-700c) (650b), laced to a Shimano Deore rear hub |
-| | Tires | [Schwalbe G-One Allround](https://www.schwalbetires.com/G-One-Allround-11654644), 650b x 72mm (about 2.8") |
+| | Tires | [Schwalbe G-One Allround](https://www.schwalbetires.com/), 650b x 72mm (about 2.8") |
 | *Accessories* | | |
 | | Front Rack / Basket | Crust front rack with a [Wald 137 half-basket](https://waldsports.com/1372-front-basket/) and teal [Blue Lug cargo net](https://global.bluelug.com/blue-lug-cargo-net-black-gray.html) |
 | | Bags | Waxed-canvas basket bag and teal/tan/yellow stem bag [TODO: makes] |

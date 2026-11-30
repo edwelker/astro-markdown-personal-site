@@ -73,9 +73,11 @@ The 8-speed rear end is fine too. Dropping in a wider-range cassette would give 
 * Pedal wings: the [Rivendell Monarch pedal wings](https://www.rivbike.com/products/mks-monarch-extension) started on this bike, and I liked the wider platform enough to plan the same upgrade for my [Bassi Rachel](/blog/2026/11/28/bassi_rachel).
 * [TODO: anything else on the list]
 
+<!--
 <figure>
   <a href="https://www.flickr.com/photos/ed_welker/55574068264/" target="_blank">
     <img src="https://live.staticflickr.com/65535/55574068264_8609d3e4a4_b.jpg" alt="Blue Trek Antelope 830 leaning against a rusty red McCormick Farmall tractor with its front basket and tanwall tires" />
   </a>
   <figcaption>Parked against an old McCormick Farmall tractor [TODO: where was this?]</figcaption>
 </figure>
+-->
