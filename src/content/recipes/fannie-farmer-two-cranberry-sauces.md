@@ -38,6 +38,10 @@ recipeInstructions:
 
 I like making both of these for the same table: one warm-spiced boiled sauce, and one bright raw relish with crisp berry pops.
 
+<aside class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
+  <span class="font-semibold">Also from Fannie Farmer:</span> If you have leftover cranberries, try <a href="/recipes/fannie-farmer-cranberry-orange-bread/" class="font-medium underline decoration-amber-700/50 underline-offset-2 hover:text-amber-800 dark:decoration-amber-400/50 dark:hover:text-white">Fannie Farmer's Cranberry Orange Bread &rarr;</a>
+</aside>
+
 ![Raw chili-citrus cranberry relish in the food processor bowl showing the coarse pebbled texture](https://live.staticflickr.com/65535/55678073167_6f6ee3777c_b.jpg)
 
 ## Notes and Optional Variations
