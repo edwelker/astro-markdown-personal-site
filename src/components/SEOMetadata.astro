@@ -2,26 +2,27 @@
 // src/components/SEOMetadata.astro
 import { SEO } from 'astro-seo';
 import { SITE } from '@consts';
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@lib/og';
 
 type Props = {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
 };
 
-const { title, description, image, noindex = false } = Astro.props;
+const { title, description, image, imageAlt, noindex = false } = Astro.props;
 
-// Isolate the logic for the fallback image here
-const defaultImage = 'https://eddiewelker.com/social-card.png';
-const resolvedImage = image || defaultImage;
+const siteBase = Astro.site ?? 'https://eddiewelker.com';
+const defaultImage = new URL('/social-card.png', siteBase).href;
+const resolvedImage = image ? new URL(image, siteBase).href : defaultImage;
+const isGeneratedOgImage = Boolean(image?.startsWith('/open-graph/'));
 ---
 
-{
-  /* We move the standard meta tags here too, so Layout.astro
+{/* We move the standard meta tags here too, so Layout.astro
     doesn't even need to worry about charsets or viewports.
-*/
-}
+*/}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
@@ -38,6 +39,15 @@ const resolvedImage = image || defaultImage;
       type: 'website',
       image: resolvedImage,
     },
+    ...(isGeneratedOgImage && {
+      image: {
+        url: resolvedImage,
+        type: 'image/png',
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: imageAlt || title,
+      },
+    }),
     optional: {
       siteName: SITE.TITLE,
       description: description,
@@ -47,6 +57,7 @@ const resolvedImage = image || defaultImage;
     card: 'summary_large_image',
     creator: '@eddiewelker',
     image: resolvedImage,
+    ...(imageAlt ? { imageAlt } : {}),
     title: title,
     description: description,
   }}

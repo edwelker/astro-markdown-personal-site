@@ -51,6 +51,7 @@ export default defineConfig({
   },
   adapter: cloudflare({
     imageService: 'compile',
+    prerenderEnvironment: 'node',
   }),
   image: {
     domains: ['live.staticflickr.com'],
@@ -152,15 +153,29 @@ export default defineConfig({
     pagefind(),
   ],
   vite: {
-    plugins: [tailwindcss()],
-    resolve: {
-      alias: isBuild
-        ? {
-            'node:path/posix': 'path-browserify',
-            path: 'path-browserify',
-          }
-        : {},
-    },
+    plugins: [
+      tailwindcss(),
+      ...(isBuild
+        ? [
+            {
+              name: 'ssr-path-browserify',
+              // Keep path-browserify scoped to the Cloudflare SSR worker bundle; Node prerendering needs real node:path
+              configEnvironment(environmentName) {
+                if (environmentName === 'ssr') {
+                  return {
+                    resolve: {
+                      alias: {
+                        'node:path/posix': 'path-browserify',
+                        path: 'path-browserify',
+                      },
+                    },
+                  };
+                }
+              },
+            },
+          ]
+        : []),
+    ],
   },
   markdown: {
     processor: satteri({

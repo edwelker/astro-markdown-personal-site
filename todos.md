@@ -64,7 +64,6 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Add a plain-text [`src/pages/llms.txt.ts`](https://llmstxt.org/) endpoint so AI tools can read your site cleanly (excluding drafts and `/dash/`). Zero dependencies.
 - [ ] Add [rehype-autolink-headings](https://github.com/rehypejs/rehype-autolink-headings) and [rehype-external-links](https://github.com/rehypejs/rehype-external-links) in [astro.config.mjs](astro.config.mjs) for clickable heading anchors and safe external links.
 - [ ] Add [astro-expressive-code](https://expressive-code.com/) before publishing your next engineering post so code blocks get titles, line highlights, and a copy button.
-- [ ] Add [astro-og-canvas](https://github.com/delucis/astro-og-canvas) to generate per-post and per-recipe social preview cards automatically (needs `canvaskit-wasm` and `cacheDir: './node_modules/.astro/astro-og-canvas'`).
 - [ ] Add [astro-mermaid](https://github.com/joesaby/astro-mermaid) once you write a post that needs architecture diagrams.
 
 ## Long-term publishing pipeline idea

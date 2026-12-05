@@ -54,7 +54,9 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(html).toContain('href="/rss.xml"');
 
       const ldBlocks = [
-        ...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
+        ...html.matchAll(
+          /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+        ),
       ];
       expect(ldBlocks.length).toBeGreaterThanOrEqual(2);
       for (const match of ldBlocks) {
@@ -86,6 +88,30 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
     });
   });
 
+  describe('OpenGraph Social Cards', () => {
+    it('should generate PNG OG cards and reference them in blog and recipe HTML', () => {
+      const blogSlug = '2026/01/06/wordpress-to-hugo-to-astro';
+      const blogPng = path.join(distPath, 'open-graph', 'blog', `${blogSlug}.png`);
+      const blogHtmlPath = path.join(distPath, 'blog', blogSlug, 'index.html');
+      expect(fs.existsSync(blogPng)).toBe(true);
+      expect(fs.statSync(blogPng).size).toBeGreaterThan(5000);
+      const blogHtml = fs.readFileSync(blogHtmlPath, 'utf-8');
+      const expectedBlogOgUrl = `https://eddiewelker.com/open-graph/blog/${blogSlug}.png`;
+      expect(blogHtml).toContain(`<meta property="og:image" content="${expectedBlogOgUrl}"`);
+      expect(blogHtml).toContain(`<meta name="twitter:image" content="${expectedBlogOgUrl}"`);
+
+      const recipeSlug = 'instant_pot_chili';
+      const recipePng = path.join(distPath, 'open-graph', 'recipes', `${recipeSlug}.png`);
+      const recipeHtmlPath = path.join(distPath, 'recipes', recipeSlug, 'index.html');
+      expect(fs.existsSync(recipePng)).toBe(true);
+      expect(fs.statSync(recipePng).size).toBeGreaterThan(5000);
+      const recipeHtml = fs.readFileSync(recipeHtmlPath, 'utf-8');
+      const expectedRecipeOgUrl = `https://eddiewelker.com/open-graph/recipes/${recipeSlug}.png`;
+      expect(recipeHtml).toContain(`<meta property="og:image" content="${expectedRecipeOgUrl}"`);
+      expect(recipeHtml).toContain(`<meta name="twitter:image" content="${expectedRecipeOgUrl}"`);
+    });
+  });
+
   describe('JSON Data Integrity', () => {
     it('should have valid music.json', () => {
       const filePath = path.join(distPath, 'data', 'music.json');
@@ -96,7 +122,6 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(data).toHaveProperty('week');
       expect(Object.keys(data).length).toBeGreaterThan(0);
     });
-
 
     it('should have valid plex.json', () => {
       const filePath = path.join(distPath, 'data', 'plex.json');

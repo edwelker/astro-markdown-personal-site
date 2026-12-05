@@ -6,13 +6,15 @@ import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import PostNavigation from '@components/PostNavigation.astro';
 import { formatIsoDuration } from '@lib/recipe';
+import { getOgImagePath } from '@lib/og';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
 
 export async function getStaticPaths() {
-  const allRecipes = (await getCollection('recipes'))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const allRecipes = (await getCollection('recipes')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
 
   const publishedRecipes = allRecipes.filter((recipe) => !recipe.data.draft);
 
@@ -41,6 +43,7 @@ const { recipe, prevPost, nextPost } = Astro.props;
 const { Content } = await render(recipe);
 const data = recipe.data;
 const isDraft = data.draft === true;
+const ogImage = !isDraft ? getOgImagePath('recipes', recipe.id) : data.coverPhoto;
 
 const prevHref = prevPost ? `/recipes/${prevPost.id}/` : undefined;
 const nextHref = nextPost ? `/recipes/${nextPost.id}/` : undefined;
@@ -98,7 +101,7 @@ const ldJson = {
   description: data.description,
   image: data.coverPhoto
     ? new URL(data.coverPhoto, Astro.site).href
-    : 'https://eddiewelker.com/social-card.png',
+    : new URL(ogImage || '/social-card.png', Astro.site).href,
   prepTime: data.prepTime,
   cookTime: data.cookTime,
   totalTime: data.totalTime,
@@ -120,7 +123,8 @@ const ldJson = {
 <Layout
   title={data.title}
   description={data.description}
-  image={data.coverPhoto}
+  image={ogImage}
+  imageAlt={data.title}
   noindex={isDraft}
 >
   <Container>
@@ -130,59 +134,54 @@ const ldJson = {
       data-recipe-slug={recipe.id}
       {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
     >
-      {
-        isDraft && (
-          <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
-            <span class="flex items-center gap-2 font-medium">
-              <span>⚠️</span>
-              <span>Draft Recipe - Work in progress, unlisted preview</span>
-            </span>
-            <a href="/drafts/" class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100">
-              View all drafts &rarr;
-            </a>
-          </aside>
-        )
-      }
+      {isDraft && (
+        <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <span class="flex items-center gap-2 font-medium">
+            <span>⚠️</span>
+            <span>Draft Recipe - Work in progress, unlisted preview</span>
+          </span>
+          <a
+            href="/drafts/"
+            class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100"
+          >
+            View all drafts &rarr;
+          </a>
+        </aside>
+      )}
       <h1 class="mb-3 text-3xl font-bold">{data.title}</h1>
       <div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
         <span>
-          {
-            new Date(data.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })
-          }
+          {new Date(data.date).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })}
         </span>
-        {
-          data.updatedDate && (
-            <>
-              <span>&bull;</span>
-              <span>
-                Updated{' '}
-                {new Date(data.updatedDate).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </span>
-            </>
-          )
-        }
+        {data.updatedDate && (
+          <>
+            <span>&bull;</span>
+            <span>
+              Updated{' '}
+              {new Date(data.updatedDate).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </span>
+          </>
+        )}
       </div>
 
-      {
-        metadataPills.length > 0 && (
-          <div class="not-prose mb-4 flex flex-wrap gap-2 text-xs sm:text-sm">
-            {metadataPills.map((pill) => (
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/70 px-3 py-1 text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200">
-                <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>
-                <span class="font-medium tabular-nums">{pill.value}</span>
-              </span>
-            ))}
-          </div>
-        )
-      }
+      {metadataPills.length > 0 && (
+        <div class="not-prose mb-4 flex flex-wrap gap-2 text-xs sm:text-sm">
+          {metadataPills.map((pill) => (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/70 px-3 py-1 text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200">
+              <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>
+              <span class="font-medium tabular-nums">{pill.value}</span>
+            </span>
+          ))}
+        </div>
+      )}
 
       <div class="not-prose mb-6 flex flex-wrap items-center gap-2">
         <a
@@ -214,34 +213,30 @@ const ldJson = {
         </button>
       </div>
 
-      {
-        data.coverPhoto &&
-          (data.coverPhoto.startsWith('https://live.staticflickr.com/') ? (
-            <Image
-              src={data.coverPhoto}
-              inferSize
-              alt={data.title}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              class="mb-4 h-auto w-full rounded-lg"
-            />
-          ) : (
-            <img
-              src={data.coverPhoto}
-              alt={data.title}
-              loading="eager"
-              decoding="async"
-              class="mb-4 w-full rounded-lg"
-            />
-          ))
-      }
+      {data.coverPhoto &&
+        (data.coverPhoto.startsWith('https://live.staticflickr.com/') ? (
+          <Image
+            src={data.coverPhoto}
+            inferSize
+            alt={data.title}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="mb-4 h-auto w-full rounded-lg"
+          />
+        ) : (
+          <img
+            src={data.coverPhoto}
+            alt={data.title}
+            loading="eager"
+            decoding="async"
+            class="mb-4 w-full rounded-lg"
+          />
+        ))}
 
-      {
-        data.description && (
-          <p class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">{data.description}</p>
-        )
-      }
+      {data.description && (
+        <p class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">{data.description}</p>
+      )}
 
       <section id="ingredients" class="scroll-mt-24">
         <div class="not-prose mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -251,96 +246,90 @@ const ldJson = {
             role="group"
             aria-label="Scale ingredient quantities"
           >
-            {
-              [0.5, 1, 2].map((factor) => (
-                <button
-                  type="button"
-                  data-scale-btn={String(factor)}
-                  aria-pressed={factor === 1 ? 'true' : 'false'}
-                  class="min-h-[36px] min-w-[44px] cursor-pointer rounded-md px-2.5 text-sm font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
-                >
-                  {factor}x
-                </button>
-              ))
-            }
+            {[0.5, 1, 2].map((factor) => (
+              <button
+                type="button"
+                data-scale-btn={String(factor)}
+                aria-pressed={factor === 1 ? 'true' : 'false'}
+                class="min-h-[36px] min-w-[44px] cursor-pointer rounded-md px-2.5 text-sm font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+              >
+                {factor}x
+              </button>
+            ))}
           </div>
         </div>
 
         <div class="not-prose">
-          {
-            indexedIngredientGroups.map((g) => (
-              <div class="mb-4">
-                {g.header && (
-                  <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-                    {g.header}
-                  </h3>
-                )}
-                <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
-                  {g.items.map((item) => (
-                    <li class="my-0 py-0">
-                      <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none sm:text-base dark:text-neutral-200">
-                        <input
-                          type="checkbox"
-                          data-ingredient-checkbox={String(item.index)}
-                          class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
-                        />
-                        <span
-                          data-ingredient-text
-                          data-original={item.text}
-                          class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
-                        >
-                          {item.text}
-                        </span>
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+          {indexedIngredientGroups.map((g) => (
+            <div class="mb-4">
+              {g.header && (
+                <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  {g.header}
+                </h3>
+              )}
+              <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+                {g.items.map((item) => (
+                  <li class="my-0 py-0">
+                    <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none sm:text-base dark:text-neutral-200">
+                      <input
+                        type="checkbox"
+                        data-ingredient-checkbox={String(item.index)}
+                        class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                      />
+                      <span
+                        data-ingredient-text
+                        data-original={item.text}
+                        class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                      >
+                        {item.text}
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
       <section id="instructions" class="scroll-mt-24">
         <h2 class="mt-10 mb-4 text-2xl font-bold">Instructions</h2>
         <div class="not-prose">
-          {
-            indexedInstructionGroups.map((g) => (
-              <div class="mb-5">
-                {g.header && (
-                  <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-                    {g.header}
-                  </h3>
-                )}
-                <ol class="my-2 list-none space-y-3 pl-0">
-                  {g.items.map((instruction, localIdx) => (
-                    <li class="my-0">
-                      <button
-                        type="button"
-                        data-step-btn
-                        data-step-idx={String(instruction.index)}
-                        aria-pressed="false"
-                        class="group flex min-h-[44px] w-full cursor-pointer items-start gap-3.5 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-black/[0.03] aria-pressed:bg-black/[0.02] dark:hover:bg-white/[0.04] dark:aria-pressed:bg-white/[0.03]"
+          {indexedInstructionGroups.map((g) => (
+            <div class="mb-5">
+              {g.header && (
+                <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  {g.header}
+                </h3>
+              )}
+              <ol class="my-2 list-none space-y-3 pl-0">
+                {g.items.map((instruction, localIdx) => (
+                  <li class="my-0">
+                    <button
+                      type="button"
+                      data-step-btn
+                      data-step-idx={String(instruction.index)}
+                      aria-pressed="false"
+                      class="group flex min-h-[44px] w-full cursor-pointer items-start gap-3.5 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-black/[0.03] aria-pressed:bg-black/[0.02] dark:hover:bg-white/[0.04] dark:aria-pressed:bg-white/[0.03]"
+                    >
+                      <span
+                        data-step-badge
+                        class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-black/15 text-sm font-semibold text-neutral-700 tabular-nums transition-colors group-aria-pressed:border-transparent group-aria-pressed:bg-neutral-200 group-aria-pressed:text-neutral-500 dark:border-white/20 dark:text-neutral-300 dark:group-aria-pressed:bg-neutral-800 dark:group-aria-pressed:text-neutral-500"
                       >
-                        <span
-                          data-step-badge
-                          class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-black/15 text-sm font-semibold text-neutral-700 tabular-nums transition-colors group-aria-pressed:border-transparent group-aria-pressed:bg-neutral-200 group-aria-pressed:text-neutral-500 dark:border-white/20 dark:text-neutral-300 dark:group-aria-pressed:bg-neutral-800 dark:group-aria-pressed:text-neutral-500"
-                        >
-                          {localIdx + 1}
-                        </span>
-                        <span
-                          data-step-text
-                          class="text-[17px] leading-relaxed text-neutral-800 transition-opacity group-aria-pressed:line-through group-aria-pressed:opacity-45 sm:text-base dark:text-neutral-200"
-                        >
-                          {instruction.text}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))
-          }
+                        {localIdx + 1}
+                      </span>
+                      <span
+                        data-step-text
+                        class="text-[17px] leading-relaxed text-neutral-800 transition-opacity group-aria-pressed:line-through group-aria-pressed:opacity-45 sm:text-base dark:text-neutral-200"
+                      >
+                        {instruction.text}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -380,7 +369,10 @@ const ldJson = {
     <div data-drawer-backdrop class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
     <div class="fixed inset-x-0 bottom-0 z-10 max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-black/10 bg-neutral-100 p-5 shadow-2xl dark:border-white/15 dark:bg-neutral-900">
       <div class="mb-4 flex items-center justify-between gap-2">
-        <h2 id="drawer-ingredients-title" class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+        <h2
+          id="drawer-ingredients-title"
+          class="text-lg font-bold text-neutral-900 dark:text-neutral-100"
+        >
           Ingredients
         </h2>
         <div class="flex items-center gap-2">
@@ -389,18 +381,16 @@ const ldJson = {
             role="group"
             aria-label="Scale drawer ingredient quantities"
           >
-            {
-              [0.5, 1, 2].map((factor) => (
-                <button
-                  type="button"
-                  data-scale-btn={String(factor)}
-                  aria-pressed={factor === 1 ? 'true' : 'false'}
-                  class="min-h-[36px] min-w-[40px] cursor-pointer rounded-md px-2 text-xs font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
-                >
-                  {factor}x
-                </button>
-              ))
-            }
+            {[0.5, 1, 2].map((factor) => (
+              <button
+                type="button"
+                data-scale-btn={String(factor)}
+                aria-pressed={factor === 1 ? 'true' : 'false'}
+                class="min-h-[36px] min-w-[40px] cursor-pointer rounded-md px-2 text-xs font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+              >
+                {factor}x
+              </button>
+            ))}
           </div>
           <button
             type="button"
@@ -413,37 +403,35 @@ const ldJson = {
         </div>
       </div>
 
-      {
-        indexedIngredientGroups.map((g) => (
-          <div class="mb-4">
-            {g.header && (
-              <h3 class="mt-4 mb-1.5 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                {g.header}
-              </h3>
-            )}
-            <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
-              {g.items.map((item) => (
-                <li class="my-0 py-0">
-                  <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none dark:text-neutral-200">
-                    <input
-                      type="checkbox"
-                      data-ingredient-checkbox={String(item.index)}
-                      class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
-                    />
-                    <span
-                      data-ingredient-text
-                      data-original={item.text}
-                      class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
-                    >
-                      {item.text}
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      {indexedIngredientGroups.map((g) => (
+        <div class="mb-4">
+          {g.header && (
+            <h3 class="mt-4 mb-1.5 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+              {g.header}
+            </h3>
+          )}
+          <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+            {g.items.map((item) => (
+              <li class="my-0 py-0">
+                <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none dark:text-neutral-200">
+                  <input
+                    type="checkbox"
+                    data-ingredient-checkbox={String(item.index)}
+                    class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                  />
+                  <span
+                    data-ingredient-text
+                    data-original={item.text}
+                    class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                  >
+                    {item.text}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </div>
 
@@ -517,7 +505,7 @@ const ldJson = {
             ingredients: [...checkedIngredients],
             steps: [...completedSteps],
             scale: currentScale,
-          }),
+          })
         );
       } catch {
         // Ignore storage quota/privacy failures
@@ -533,17 +521,15 @@ const ldJson = {
     };
 
     const checkboxes = Array.from(
-      document.querySelectorAll<HTMLInputElement>('[data-ingredient-checkbox]'),
+      document.querySelectorAll<HTMLInputElement>('[data-ingredient-checkbox]')
     );
     const ingredientTexts = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-ingredient-text]'),
+      document.querySelectorAll<HTMLElement>('[data-ingredient-text]')
     );
     const scaleButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('[data-scale-btn]'),
+      document.querySelectorAll<HTMLButtonElement>('[data-scale-btn]')
     );
-    const stepButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('[data-step-btn]'),
-    );
+    const stepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-step-btn]'));
     const mobileFabScale = document.getElementById('mobile-fab-scale');
 
     function applyCheckboxes() {
@@ -563,7 +549,10 @@ const ldJson = {
     function applyScale(factor: number) {
       currentScale = factor;
       for (const btn of scaleButtons) {
-        btn.setAttribute('aria-pressed', Number(btn.dataset.scaleBtn) === factor ? 'true' : 'false');
+        btn.setAttribute(
+          'aria-pressed',
+          Number(btn.dataset.scaleBtn) === factor ? 'true' : 'false'
+        );
       }
       for (const el of ingredientTexts) {
         const original = el.dataset.original || '';
@@ -594,7 +583,7 @@ const ldJson = {
           syncResetVisibility();
           saveState();
         },
-        { signal },
+        { signal }
       );
     }
 
@@ -612,7 +601,7 @@ const ldJson = {
           syncResetVisibility();
           saveState();
         },
-        { signal },
+        { signal }
       );
     }
 
@@ -625,7 +614,7 @@ const ldJson = {
           applyScale(factor);
           saveState();
         },
-        { signal },
+        { signal }
       );
     }
 
@@ -639,7 +628,7 @@ const ldJson = {
         syncResetVisibility();
         saveState();
       },
-      { signal },
+      { signal }
     );
 
     // Screen Wake Lock toggle
@@ -670,7 +659,7 @@ const ldJson = {
             }
             if (!wakeDesired) updateWakeBtn(false);
           },
-          { signal },
+          { signal }
         );
       } catch {
         wakeDesired = false;
@@ -694,7 +683,7 @@ const ldJson = {
             await requestWakeLock();
           }
         },
-        { signal },
+        { signal }
       );
 
       document.addEventListener(
@@ -704,7 +693,7 @@ const ldJson = {
             void requestWakeLock();
           }
         },
-        { signal },
+        { signal }
       );
     }
 
@@ -752,7 +741,7 @@ const ldJson = {
           closeDrawer();
         }
       },
-      { signal },
+      { signal }
     );
 
     window.addEventListener('scroll', updateFabVisibility, { passive: true, signal });

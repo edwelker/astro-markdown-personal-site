@@ -14,12 +14,13 @@ type Props = {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
 };
 
 import { HOME } from '@consts';
 
-const { title, description, image, noindex } = Astro.props;
+const { title, description, image, imageAlt, noindex } = Astro.props;
 const fullTitle =
   title === HOME.TITLE
     ? 'Eddie Welker — Software, Bikes, Music & Recipes'
@@ -31,7 +32,13 @@ const fullTitle =
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={fullTitle} description={description} image={image} noindex={noindex} />
+    <Head
+      title={fullTitle}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      noindex={noindex}
+    />
     <Analytics />
 
     <!-- Clarity tracking code for https://eddiewelker.com/ -->

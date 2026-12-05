@@ -9,6 +9,7 @@ import PostNavigation from '@components/PostNavigation.astro';
 import TableOfContents from '@components/TableOfContents.astro';
 import BlogSchema from '@components/BlogSchema.astro';
 import { getPostHref } from '@lib/blog';
+import { extractSeoDescription, getOgImagePath } from '@lib/og';
 import BlogFeaturedImage from '@components/BlogFeaturedImage.astro';
 import { SITE } from '@consts';
 import { hasAmazonLink } from '@lib/amazon-affiliate.mjs';
@@ -17,8 +18,9 @@ type Post = CollectionEntry<'blog'>;
 type Props = { post: Post; prevPost?: Post; nextPost?: Post };
 
 export async function getStaticPaths() {
-  const allPosts = (await getCollection('blog'))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const allPosts = (await getCollection('blog')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
 
   const publishedPosts = allPosts.filter((post) => !post.data.draft);
 
@@ -41,83 +43,79 @@ const { Content, headings } = await render(post);
 const isDraft = post.data.draft === true;
 const showAmazonDisclosure = Boolean(SITE.AMAZON_ASSOCIATES_TAG && hasAmazonLink(post.body));
 
-const seoDescription =
-  post.data.description ||
-  (post.body
-    ? post.body
-        .replace(/[#*`\[\]]/g, '')
-        .trim()
-        .slice(0, 155) + '...'
-    : '');
+const seoDescription = extractSeoDescription(post.data.description, post.body);
+const ogImage = !isDraft ? getOgImagePath('blog', post.id) : undefined;
 
 const prevHref = prevPost ? getPostHref(prevPost) : undefined;
 const nextHref = nextPost ? getPostHref(nextPost) : undefined;
 ---
 
-<Layout title={post.data.title} description={seoDescription} noindex={isDraft}>
+<Layout
+  title={post.data.title}
+  description={seoDescription}
+  image={ogImage}
+  imageAlt={post.data.title}
+  noindex={isDraft}
+>
   <BlogSchema post={post} slot="head" />
   <Container>
-    <main class="prose dark:prose-invert mx-auto py-8" {...(isDraft ? { 'data-pagefind-ignore': true } : {})}>
-      {
-        isDraft && (
-          <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
-            <span class="flex items-center gap-2 font-medium">
-              <span>⚠️</span>
-              <span>Draft Post — Work in progress, unlisted preview</span>
-            </span>
-            <a href="/drafts/" class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100">
-              View all drafts &rarr;
-            </a>
-          </aside>
-        )
-      }
+    <main
+      class="prose dark:prose-invert mx-auto py-8"
+      {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
+    >
+      {isDraft && (
+        <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <span class="flex items-center gap-2 font-medium">
+            <span>⚠️</span>
+            <span>Draft Post — Work in progress, unlisted preview</span>
+          </span>
+          <a
+            href="/drafts/"
+            class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100"
+          >
+            View all drafts &rarr;
+          </a>
+        </aside>
+      )}
       <h1 class="text-3xl font-bold">{post.data.title}</h1>
       <div class="mb-8 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
         <FormattedDate date={post.data.date} />
-        {
-          post.data.updatedDate && (
-            <>
-              <span>&bull;</span>
-              <span>
-                Updated <FormattedDate date={post.data.updatedDate} />
-              </span>
-            </>
-          )
-        }
+        {post.data.updatedDate && (
+          <>
+            <span>&bull;</span>
+            <span>
+              Updated <FormattedDate date={post.data.updatedDate} />
+            </span>
+          </>
+        )}
         <span>&bull;</span>
         <span>{readingTime(post.body ?? '')}</span>
       </div>
-      {
-        post.data.coverImage && (
-          <BlogFeaturedImage
-            coverImage={post.data.coverImage}
-            alt={post.data.coverImageAlt}
-            title={post.data.title}
-          />
-        )
-      }
+      {post.data.coverImage && (
+        <BlogFeaturedImage
+          coverImage={post.data.coverImage}
+          alt={post.data.coverImageAlt}
+          title={post.data.title}
+        />
+      )}
       {headings.length >= 4 && <TableOfContents headings={headings} />}
       <Content />
 
-      {
-        showAmazonDisclosure && (
-          <p class="not-prose mt-10 border-t border-neutral-200 pt-4 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-            As an Amazon Associate I earn from qualifying purchases.
-          </p>
-        )
-      }
+      {showAmazonDisclosure && (
+        <p class="not-prose mt-10 border-t border-neutral-200 pt-4 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+          As an Amazon Associate I earn from qualifying purchases.
+        </p>
+      )}
 
-      {
-        post.data.tags && post.data.tags.length > 0 && (
-          <div class="mt-12 flex flex-wrap gap-2">
-            {post.data.tags.map((tag) => (
-              <span class="rounded-md bg-neutral-100 px-2 py-1 text-sm text-neutral-700 no-underline transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700">
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )
-      }
+      {post.data.tags && post.data.tags.length > 0 && (
+        <div class="mt-12 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <span class="rounded-md bg-neutral-100 px-2 py-1 text-sm text-neutral-700 no-underline transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div class="mt-24">
         <PostNavigation
