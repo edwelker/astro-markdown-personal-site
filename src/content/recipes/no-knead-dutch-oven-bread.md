@@ -1,6 +1,6 @@
 ---
-title: "No-Knead Dutch Oven Bread"
-description: "An easy, high-hydration, no-knead bread featuring a blend of bread flour and dark rye. Optimized for a 7 quart dutch oven."
+title: "Overnight No-Knead Dutch Oven Bread"
+description: "Overnight no-knead bread with bread flour and dark rye. Mix in 5 minutes, rise 12 to 18 hours, and bake in a 7-quart Dutch oven for a dark, crisp crust."
 date: 2026-02-07T14:15:00-05:00
 updatedDate: 2026-12-05T13:50:00-05:00
 prepTime: "PT15M"

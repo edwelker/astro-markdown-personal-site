@@ -30,19 +30,6 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   2. Run `npm run flickr:public -- <photo-url> --title "Onion-Dill Rice" --tags "food,recipe,rice"`.
   3. Paste the returned `live.staticflickr.com` URL into `coverPhoto` in [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md).
 
-### Add starting amounts to Szechuan Noodles
-- [ ] Add rough starting amounts for chili oil, five spice, and noodles in [szechuan-noodles.md](src/content/recipes/szechuan-noodles.md) ([live page](https://eddiewelker.com/recipes/szechuan-noodles/)). Right now a reader can't easily cook it from scratch without guessing.
-
-### Rewrite titles and descriptions on three recipes that rank well but get few clicks
-Google already shows these near the top of page 1, but people scroll past them. Sharper titles and descriptions make them easier to pick.
-
-- [ ] [frozen_pelmeni.md](src/content/recipes/frozen_pelmeni.md) ([live page](https://eddiewelker.com/recipes/frozen_pelmeni/)): Shown 183 times on Google at spot #5, with only 3 clicks. Try a clearer title like "How to Cook Frozen Pelmeni (Boil or Pan-Fry)" and a description that mentions the 10-minute cook time.
-- [ ] [no-knead-dutch-oven-bread.md](src/content/recipes/no-knead-dutch-oven-bread.md) ([live page](https://eddiewelker.com/recipes/no-knead-dutch-oven-bread/)): Shown 80 times at spot #4, with 1 click. Make the title and description mention the overnight rise and Dutch oven crust.
-- [ ] [instant_pot_chili.md](src/content/recipes/instant_pot_chili.md) ([live page](https://eddiewelker.com/recipes/instant_pot_chili/)): Shown 42 times at spot #4, with 0 clicks (yet people who do land on it stay for 17 minutes). Make the description sound more inviting.
-
-### Nudge Irish Boxty onto page 1
-- [ ] Edit [irish-boxty.md](src/content/recipes/irish-boxty.md) ([live page](https://eddiewelker.com/recipes/irish-boxty/)). Google shows it at spot #10 for "boxty wedges" (70 appearances, 0 clicks). Work the phrase "boxty wedges" naturally into the intro or a subheading.
-
 ### Check why `/music/` lost search traffic
 - [ ] Look at [/music/](https://eddiewelker.com/music/) (source in [src/pages/music.astro](src/pages/music.astro)). Google appearances dropped from 40 to 15 over the last 28 days (-62.5%). Open the [Search Console Performance report](https://search.google.com/search-console?resource_id=sc-domain:eddiewelker.com), filter by `/music/`, and check whether the page broke, lost Last.fm data, or just cooled off seasonally.
 

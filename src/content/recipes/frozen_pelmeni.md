@@ -1,6 +1,6 @@
 ---
 title: "How to Cook Frozen Pelmeni (Boil or Pan-Fry)"
-description: "How to cook frozen pelmeni: boil them in salted water or stock until tender, or pan-fry in butter for a crispy finish, plus classic toppings and sides."
+description: "How to cook frozen pelmeni in about 10 minutes: boil in salted water or stock until tender, or pan-fry in butter for a crispy finish, plus classic toppings."
 date: 2023-12-11T10:09:00
 updatedDate: 2026-12-05T10:25:00-05:00
 prepTime: "PT5M"

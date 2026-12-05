@@ -1,6 +1,6 @@
 ---
 title: "Instant Pot Turkey Chili with Quick-Soak Dried Beans"
-description: "A hearty ground turkey chili made in the Instant Pot. Uses dried pinto beans with a quick-soak method and masa harina for a thick, rich texture in 90 minutes."
+description: "Easy Instant Pot turkey chili made from dried pinto beans with no overnight soak. Thickened with masa harina and sweet corn, and on the table in 90 minutes."
 date: 2025-11-01T21:39:00
 updatedDate: 2026-12-05T13:50:00-05:00
 prepTime: "PT15M"

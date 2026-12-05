@@ -9,7 +9,7 @@ totalTime: "PT50M"
 recipeYield: "4 servings"
 recipeCategory: "Side Dish"
 recipeCuisine: "Irish"
-keywords: ["boxty", "potato cake", "irish", "traditional"]
+keywords: ["boxty", "boxty wedges", "potato cake", "irish", "traditional"]
 coverPhoto: "https://live.staticflickr.com/65535/55153683757_2f106969f2_h.jpg"
 nutrition:
   calories: "245 kcal"
@@ -38,11 +38,13 @@ recipeInstructions:
 draft: false
 ---
 
-### This is easy
-Because it only uses basic ingredients, I find it easy, accessible, and I appreciate it more because of it's simplicity.
+Crisp, golden boxty wedges cooked in a 10-inch cast iron skillet from just potatoes, flour, salt, and butter.
 
-### How to get a really cripsy texture
+### This is easy
+Because it only uses basic ingredients, I find it easy, accessible, and I appreciate it more because of its simplicity.
+
+### How to get a really crispy texture
 The success of boxty hinges on removing as much moisture as possible. If the potato mixture is too wet, the cake will steam instead of forming a crust. I try to wring the potato to extract the most liquid.
 
-### What to serve with it
+### What to serve with boxty wedges
 Traditionally served with crème fraîche and applesauce, but it also pairs well with smoked salmon, sour cream, or a fried egg on top. Herbs, and parsley in particular, is just barely optional. I usually do sour cream and parsley.
