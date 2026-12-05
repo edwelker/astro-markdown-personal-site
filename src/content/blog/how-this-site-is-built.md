@@ -13,53 +13,93 @@ The result runs for $0 a month on Astro 7 and Cloudflare Workers. Most pages are
 
 | Where it runs | What it handles |
 |---|---|
-| **Build time** | Static pages, API data fetch (with git cache fallback), Flickr WebP image download, Pagefind search index |
-| **Request time (Worker)** | Live [`/sports/`](/sports/) scores with 15-minute edge caching, and `/api/matrix` drive-time lookups |
-| **Scheduled (GitHub Actions)** | Gas price scraping (4x/day) and refreshing the git-backed API cache |
-| **Event-driven (Workers)** | Strava ride webhooks and Plex rating polling that trigger a fresh deploy |
+| Build time | Static pages, API data fetch (with git cache fallback), Flickr WebP image optimization, Open Graph PNG cards, Pagefind search index |
+| Request time (Worker) | Live [`/sports/`](/sports/) scores with 15-minute edge caching, and `/api/matrix` drive-time lookups |
+| Scheduled (GitHub Actions) | Gas price scraping (4x/day), refreshing the git-backed API cache (every 6 hours), link checking, and a monthly analytics digest |
+| Event-driven (Workers) | Strava ride webhooks and Plex rating polling that trigger a fresh deploy |
 
 ## Static HTML by default, Workers where it's live
 
-The main site runs on Astro 7 and Cloudflare Workers. Almost every page (blog posts, recipes, [`/uses/`](/uses/), [`/media/`](/media/), [`/music/`](/music/), [`/gas/`](/gas/)) is built into static HTML ahead of time and served straight from Cloudflare's edge.
+The main site runs on Astro 7 with the Cloudflare adapter (`dist/client/` for static assets plus a Worker bundle for dynamic endpoints). Almost every route is pre-rendered into static HTML ahead of time and served straight from Cloudflare's edge: blog posts, recipes, [`/highlights/`](/highlights/), [`/uses/`](/uses/), [`/media/`](/media/), [`/music/`](/music/), [`/gas/`](/gas/), and the static JSON and RSS feeds listed on [`/api/`](/api/). A `public/_redirects` file preserves old WordPress and Hugo URLs with 301s, while a Cloudflare edge rule redirects `www.` to the root domain.
 
-Only two routes run code on the server when someone visits:
+Only two routes run code on the server when someone visits.
 
-- **[`/sports/`](/sports/)** pulls live MLB and NBA scores, standings, and trade rumors from ESPN, MLB Trade Rumors, and Hoops Rumors. Cloudflare caches the rendered page at the edge for 15 minutes so it stays fast and doesn't hammer those feeds.
-- **`/api/matrix`** powers the "Calculate Driving Times" button on [`/gas/`](/gas/). It takes the user's location and nearby station coordinates, then calls OpenRouteService using a server-side API key. It checks the request origin and caps the point count (2 to 50) so nobody can use it as an open proxy.
+### Live sports at `/sports/`
+
+[`/sports/`](/sports/) pulls live MLB and NBA scores, standings, and trade rumors from ESPN, MLB Trade Rumors, and Hoops Rumors. Cloudflare and the browser cache the rendered page for 15 minutes via `Cache-Control` headers, which keeps it fast and prevents scrapers from hammering either the Worker or those upstream feeds.
+
+### Drive-time matrix at `/api/matrix`
+
+`/api/matrix` powers the "Calculate Driving Times" button on the [`/gas/`](/gas/) region pages. It accepts the visitor's location and station coordinates, then calls OpenRouteService using a server-side `ORS_API_KEY` secret. The endpoint checks the `Origin` and `Referer` headers and limits requests to between 2 and 50 coordinates so nobody can turn it into an open proxy.
 
 ## Pulling API data at build time (with a git fallback)
 
-Calling five different APIs in the browser is slow, exposes API keys, and breaks whenever an upstream service hiccups. Running a headless CMS or database felt like overkill for a personal site. Instead, a Node script fetches everything in parallel during the build: cycling stats from Intervals.icu, recent tracks from Last.fm, photos from Flickr, movie ratings from Plex (matched with TMDB details), and local gas prices.
+Calling five different APIs in the browser is slow, exposes keys, and breaks whenever an upstream service hiccups. Running a headless CMS or database felt like overkill for a personal site. Instead, `npm run fetch` runs five fetchers concurrently during the build: cycling stats from Intervals.icu, recent tracks and charts from Last.fm, recent public photos from Flickr, movie and TV ratings from Plex Cloud and TMDB, and regional gas-price CSVs.
 
-Cloudflare holds the API keys as build variables, so every deploy pulls fresh data. A scheduled GitHub Action also refreshes the JSON cache in the git repo and commits any changes. If an API is down during a deploy, the build logs a warning and falls back to that committed cache instead of failing.
+All five fetchers share a small `runETL` helper (`scripts/lib-etl.mjs`). Cloudflare holds the API keys as build variables, so every deploy pulls fresh data. A scheduled GitHub Action also runs every 6 hours to refresh the JSON files in `src/data/cache/` and commit any meaningful changes (ignoring volatile `lastUpdated` timestamps). If an upstream API goes down during a deploy, `runETL` logs a warning and falls back to that committed cache instead of breaking the build. Copying those JSON files into `public/data/` also exposes them as static endpoints under [`/api/`](/api/).
+
+Movie and TV ratings needed one extra trick. Querying a local Plex Media Server directly is brittle because servers sleep, move, or drop deleted files. Instead, the fetcher queries Plex Cloud's GraphQL `ratingsV2` endpoint and merges results into an append-only archive (`historical-ratings.json`) checked into git. Titles rated years ago on Trakt or removed from local drives stay intact forever.
 
 ## Local gas prices from a Python sidecar
 
 The [`/gas/`](/gas/) pages track fuel prices around the places I actually drive: Columbia and Frederick in Maryland, Eastern Long Island, and Western Massachusetts.
 
-That data comes from a separate repo, [find_cheap_local_gas](https://github.com/edwelker/find_cheap_local_gas), where Python scripts run on GitHub Actions four times a day to pull and clean the prices into CSVs. When this site builds, it grabs those CSVs, sorts them, and bakes them into static pages. Clicking "Calculate Driving Times" in the browser overlays live drive times on top.
+That data comes from a separate repo, [find_cheap_local_gas](https://github.com/edwelker/find_cheap_local_gas), where Python scripts run on GitHub Actions four times a day to pull and clean station prices into four CSVs. When this site builds, it grabs those CSVs, normalizes station names and discounts, sorts by net price, and bakes them into static pages. Clicking "Calculate Driving Times" in the browser overlays live drive times from `/api/matrix` on top.
 
-## Rebuilding after a bike ride or movie
+## Rebuilding on rides, ratings, and monthly check-ins
 
-A daily cron job is fine for most pages, but when I finish a bike ride or rate a movie, I want it on the site right away. Two tiny Cloudflare Workers handle that:
+A six-hour cron job is fine for most pages, but when I finish a bike ride or rate a movie, I want it on the site right away. Two tiny Cloudflare Workers handle that.
 
-1. **Strava webhook bridge:** When Strava sends a webhook for a finished ride, this Worker posts a short note to my private Discord channel and triggers a site rebuild. About a minute later, the new Intervals.icu stats are live.
-2. **Plex ratings poller:** This Worker checks Plex on a schedule for newly rated movies or shows, pings Discord, and triggers the same rebuild.
+### Strava webhook bridge
 
-Using Discord as a log for these Workers has been surprisingly handy. I get an instant ping when a ride or rating kicks off a deploy, without setting up a real monitoring stack.
+When Strava sends a webhook for a finished ride, this Worker posts a short note to my private Discord channel and hits Cloudflare's deploy hook. About a minute later, the updated Intervals.icu mileage and weekly chart are live.
 
-## Photos and search without repo bloat
+### Plex ratings poller
 
-I upload photos to Flickr because I want one archive, not gigabytes of JPEGs checked into git. Rather than hotlinking Flickr URLs (which breaks if a photo moves or goes private), Astro downloads the images from my frontmatter at build time and turns them into self-hosted WebP files with dimensions baked in. Pages stay fast and git stays small.
+This Worker checks Plex on a schedule for newly rated movies or shows, posts to the same Discord channel, and triggers the same site rebuild.
 
-Site search runs in the browser using Pagefind, which indexes the static HTML during the build. There's no search server and no external account like Algolia to manage.
+Using Discord as an activity log for these Workers has been surprisingly handy. I get an instant ping when a ride or rating kicks off a deploy, without setting up a real monitoring stack.
+
+### Search, digests, and feed syncs
+
+A few other small automations run around the edges. Production deploys on the `astro` branch trigger `astro-indexnow` to ping search engines about updated pages. On the first of every month, a GitHub Action (`scripts/ideas.mjs`) pulls 30-day numbers from Google Search Console and Google Analytics, compares them against unpublished drafts and search trends, and posts a plain-English digest to Discord. Another GitHub Action in my profile repo reads `/rss.xml` and `/highlights.xml` hourly to keep my GitHub profile README current.
+
+## Photos, social cards, and recipe UX
+
+The site leans on build-time tooling to keep pages fast and git history small.
+
+### Flickr photos and WebP optimization
+
+I upload photos to Flickr because I want one archive, not gigabytes of JPEGs checked into git. A small OAuth CLI (`npm run flickr:public`) lets me title, tag, and toggle visibility on candidate photos straight from the terminal. Rather than hotlinking Flickr URLs on blog posts and recipes (which breaks if a photo moves or goes private), Astro downloads `live.staticflickr.com` images at build time and writes self-hosted WebP files with dimensions baked in.
+
+### Generated Open Graph cards and search
+
+Every published blog post and recipe gets a 1200x630 PNG social preview card generated at build time via `astro-og-canvas` and a bundled Inter variable font, so shared links always have a crisp card without designing images by hand. Site search runs completely in the browser with Pagefind, which indexes the built HTML at build time and opens with `/` or `Cmd+K`. No search server, no Algolia account.
+
+### Cooking-friendly recipes and drafts
+
+Because [`/recipes/`](/recipes/) gets used in the kitchen on a phone, the recipe template includes tap-to-check ingredients, tappable steps, `0.5x` / `1x` / `2x` ingredient scaling, a Screen Wake Lock toggle ("Keep screen awake"), and a floating Ingredients drawer when scrolled down into the steps. State saves to `sessionStorage` per recipe.
+
+Draft posts and recipes (`draft: true`) still build as unlisted preview pages marked `noindex` and excluded from navigation, RSS, sitemaps, and Pagefind, gathered on [`/drafts/`](/drafts/) for testing before publishing. Posts that link to Amazon get tagged automatically by a custom Markdown plugin (`src/lib/amazon-affiliate.mjs`) with `rel="sponsored noopener"` and an inline disclosure at the bottom. Analytics uses GA4 only on production hostnames and honors `?notrack=1` and `?notrack=0` via `localStorage` so I don't pollute my own stats.
 
 ## Checks before anything ships
 
-Every build runs unit and schema tests in Vitest covering data transforms, `/api/matrix` security checks, sports parsing, and content rules. After Astro builds the HTML, another test pass verifies the generated pages, RSS feed, sitemap, and `robots.txt`.
+`npm run build` runs the whole pipeline in order: fetch data, copy JSON into `public/data/`, run tests, run `astro build`, check the built output, and launch browser smoke tests.
 
-On local builds and in GitHub Actions, Playwright also spins up headless Chromium to check key routes for console errors or broken assets, test the Pagefind search modal, toggle dark mode, and verify analytics opt-out. Those browser checks skip automatically inside Cloudflare's build container so deploys stay fast.
+### Unit, schema, and type checks
+
+Vitest runs unit and Zod schema tests covering content frontmatter, data transforms, `/api/matrix` origin and coordinate validation, sports parsing, OG card generation, Amazon affiliate tagging, and slug/routing rules. `astro check` verifies TypeScript and Astro templates, and GitHub Actions CI runs `npm run knip` to flag dead exports or unused files.
+
+### Build artifact and browser smoke tests
+
+Right after `astro build` finishes, a second Vitest pass (`tests/build_artifacts_tests`) inspects `dist/client/` to verify `rss.xml`, `highlights.xml`, `highlights.json`, `sitemap-index.xml` (whose `lastmod` dates come from git commit history), `robots.txt`, `_headers`, `site.webmanifest`, JSON-LD blocks, generated `/open-graph/` PNGs, and every fetched JSON file.
+
+Locally and in GitHub Actions, Playwright then spins up headless Chromium against the built static files (`scripts/smoke-test.mjs`). It checks 10 representative routes for HTTP 200 responses, zero JS errors, and zero broken assets, tests the Pagefind search modal, toggles light and dark mode, verifies copy-code buttons on code blocks, and tests `?notrack=1` analytics opt-out. Those browser checks skip automatically inside Cloudflare's build container so deploys stay quick.
+
+### Link checks and content audits
+
+On every push or pull request, GitHub Actions runs `lychee` across the generated HTML (skipping `/drafts/`). Locally, `npm run audit:content` checks every published post and recipe for frontmatter completeness, `updatedDate` formatting, qualified kosher salt measurements (Diamond Crystal, Morton, or gram weights), banned dash characters, and my writing-style linter.
 
 ## What it costs
 
-Cloudflare Workers, the two helper Workers, GitHub Actions, Pagefind, and the upstream APIs all sit on free tiers. Beyond the domain name, the whole setup costs $0 a month.
+Cloudflare Workers, the two helper Workers, GitHub Actions, Pagefind, and all the upstream APIs sit on free tiers. Beyond the domain registration, the whole setup costs $0 a month.
