@@ -15,14 +15,17 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import matter from 'gray-matter';
 import {
+  excludeGasPages,
   findCtrGaps,
   findPeriodRegressions,
   findStrikingDistance,
   getRefreshComparisonWindows,
   isIncludedGa4Path,
+  prioritizeContentPages,
   selectEligibleRefreshedContent,
   summarizeRefreshDelta,
 } from './seo-feedback-logic.mjs';
+import { formatDigest, postToDiscord } from './ideas-format.mjs';
 
 const DEFAULT_TOPICS = [
   'astro cloudflare workers',
@@ -45,17 +48,12 @@ Usage:
   npm run ideas -- "topic 1" "topic 2"            Check custom seed topics
   npm run ideas -- --discord                      Also post summary to DISCORD_WEBHOOK_URL
 
-What each section means:
-  1. GSC (Momentum, Striking Distance, Regressions, CTR Gaps, Post-Refresh Check):
-     Rising queries, Page 2-5 opportunities, 28d drops, low-CTR top rankings, and refreshed post impact.
-  2. GA4 (Top Engaged Pages, Recipes Device Split, Top Referrers, 30d):
-     Pages holding readers longest, mobile vs desktop split on /recipes/, and top sources (trafficheap.cc excluded).
-  3. Draft Priority (from src/content/):
-     Your unpublished draft: true posts & recipes ranked by Google Autocomplete demand.
-  4. Topic Signals (Autocomplete · Angles · Hacker News · GitHub Issues):
-     Exact phrases people search, "vs / how to" angles, HN stories, and fresh GitHub pain points.
-  5. Google Trends (5-Year Compare Link):
-     One-click 5-year US trend chart to spot rising, seasonal, or fading topics.
+What each section covers:
+  1. Quick wins: pages ranking high on Google that get few clicks yet.
+  2. Almost on page 1: recipe and blog searches sitting just below the top results.
+  3. Gaining attention & losing traffic: topics picking up or pages dropping lately.
+  4. Reader stats (last 30 days): pages people spend the most time on, mobile vs desktop on recipes, and top sources.
+  5. Drafts & topic ideas: unpublished drafts with Google search interest, plus Google suggestions, Hacker News, GitHub, and 5-year trends.
 `);
   process.exit(0);
 }
@@ -315,12 +313,14 @@ async function fetchGscMomentum(token) {
       ctr: (r.ctr || 0) * 100,
       position: r.position,
     }));
-    const striking = findStrikingDistance(strikingRows, {
-      minImpressions: 10,
-      minPos: 8,
-      maxPos: 50,
-      maxCtrPct: 100,
-    }).slice(0, 8);
+    const striking = excludeGasPages(
+      findStrikingDistance(strikingRows, {
+        minImpressions: 10,
+        minPos: 8,
+        maxPos: 50,
+        maxCtrPct: 100,
+      })
+    ).slice(0, 6);
 
     const currentPageMap = new Map(
       recentPages28.map((r) => [
@@ -354,11 +354,13 @@ async function fetchGscMomentum(token) {
     }));
 
     const regressions = findPeriodRegressions(pagePairs).slice(0, 6);
-    const ctrGaps = findCtrGaps([...currentPageMap.values()], {
-      minImpressions: 20,
-      maxPos: 6,
-      maxCtrPct: 5,
-    }).slice(0, 6);
+    const ctrGaps = prioritizeContentPages(
+      findCtrGaps([...currentPageMap.values()], {
+        minImpressions: 20,
+        maxPos: 6,
+        maxCtrPct: 5,
+      })
+    ).slice(0, 6);
 
     return { rising, striking, regressions, ctrGaps, refreshes };
   } catch (err) {
@@ -546,11 +548,7 @@ async function fetchGitHubIssues(query) {
   }
 }
 
-function formatSignedDelta(delta) {
-  return delta >= 0 ? `+${delta}` : `${delta}`;
-}
-
-console.log('🔎 Gathering GSC, GA4, draft, and search-demand signals...\n');
+console.log('Gathering Google Search, Analytics, draft, and topic signals...\n');
 
 const drafts = scanDrafts();
 const scoredDraftsPromise = Promise.all(
@@ -589,159 +587,24 @@ const [gsc, ga4, scoredDrafts, topicResults] = await Promise.all([
   ),
 ]);
 
-const lines = [];
-const out = (line = '') => {
-  lines.push(line);
-  console.log(line);
-};
-
-out('=== 1. GOOGLE SEARCH CONSOLE (Momentum, Striking Distance & Health) ===');
-out('  How to read: Rising = gaining impressions vs prior 28d. Striking = Page 2-5 queries Google shows you for.\n');
-if (gsc.skipped) {
-  out(`  Skipped: ${gsc.skipped}`);
-} else if (gsc.error) {
-  out(`  Error: ${gsc.error}`);
-} else {
-  if (gsc.rising.length > 0) {
-    out('  Rising (Last 28d vs prior 28d):');
-    for (const r of gsc.rising) {
-      out(`    ↑ "${r.query}": +${r.delta} impr (${r.impressions} total, pos ${r.position.toFixed(1)})`);
-    }
-  }
-  if (gsc.striking.length > 0) {
-    out('  Striking Distance (Last 90d, pos 8-50):');
-    for (const r of gsc.striking) {
-      const bucket = r.position <= 12 ? '[Page 1 edge]' : r.position <= 20 ? '[Page 2]' : '[Page 3+]';
-      out(`    • ${bucket} "${r.query}": ${r.impressions} impr, ${r.clicks} clicks, pos ${r.position.toFixed(1)} -> ${r.page}`);
-    }
-  }
-  if (gsc.regressions.length > 0) {
-    out('  Period Regressions (Last 28d vs prior 28d, >=20% drop):');
-    for (const r of gsc.regressions) {
-      const parts = [`${r.impressions_prior} -> ${r.impressions_current} impr (${r.impressions_pct_change}%)`];
-      if (r.clicks_pct_change !== undefined) {
-        parts.push(`${r.clicks_prior} -> ${r.clicks_current} clicks (${r.clicks_pct_change}%)`);
-      }
-      out(`    ↓ ${r.page}: ${parts.join(', ')}`);
-    }
-  }
-  if (gsc.ctrGaps.length > 0) {
-    out('  CTR Gaps (Last 28d, pos <= 6, CTR < 5%, >=20 impr):');
-    for (const r of gsc.ctrGaps) {
-      out(`    • ${r.page}: pos ${r.position.toFixed(1)}, ${r.ctr.toFixed(1)}% CTR (${r.clicks}/${r.impressions})`);
-    }
-  }
-  if (gsc.refreshes.length > 0) {
-    out('  Post-Refresh Check (updatedDate 28-60d ago, 28d pre vs 28d post):');
-    for (const item of gsc.refreshes) {
-      const s = item.summary;
-      const posStr =
-        s.position_pre !== null && s.position_post !== null
-          ? `, pos ${s.position_pre} -> ${s.position_post}`
-          : '';
-      out(
-        `    • ${item.urlPath} (${item.daysSinceUpdate}d ago): impr ${s.impressions_pre} -> ${s.impressions_post} (${formatSignedDelta(s.impressions_delta)}), clicks ${s.clicks_pre} -> ${s.clicks_post} (${formatSignedDelta(s.clicks_delta)}), CTR ${s.ctr_pre}% -> ${s.ctr_post}%${posStr}`
-      );
-    }
-  }
-}
-
-out('\n=== 2. GOOGLE ANALYTICS 4 (Engagement, Recipes Devices & Referrers, Last 30d) ===');
-out('  How to read: Trafficheap.cc spam and /drafts or /~partytown/ paths excluded.\n');
-if (ga4.skipped) {
-  out(`  Skipped: ${ga4.skipped}`);
-} else if (ga4.error) {
-  out(`  Error: ${ga4.error}`);
-} else {
-  if (ga4.rows.length === 0) {
-    out('  No engaged page data yet.');
-  } else {
-    out('  Top Engaged Pages:');
-    for (const r of ga4.rows.slice(0, 6)) {
-      out(`    • ${r.page}: ${r.engSec}s total (${r.avgSec.toFixed(1)}s/session, ${r.views} views)`);
-    }
-  }
-  if (ga4.recipeDevices.length > 0) {
-    const totalDeviceSessions = ga4.recipeDevices.reduce((sum, d) => sum + d.sessions, 0);
-    const split = ga4.recipeDevices
-      .map((d) => {
-        const pct = totalDeviceSessions > 0 ? Math.round((d.sessions / totalDeviceSessions) * 100) : 0;
-        return `${d.device} ${pct}% (${d.sessions} sessions)`;
-      })
-      .join(', ');
-    out(`  Mobile vs Desktop on /recipes/: ${split}`);
-  }
-  if (ga4.referrers.length > 0) {
-    const refs = ga4.referrers
-      .slice(0, 6)
-      .map((r) => `${r.source} (${r.sessions})`)
-      .join(', ');
-    out(`  Top Referrers: ${refs}`);
-  }
-}
-
-out('\n=== 3. DRAFT PRIORITY (Your Unpublished Posts & Recipes) ===');
-out('  How to read: Drafts ranked by how many real Google Autocomplete queries match their topic.\n');
-const rankedDrafts = scoredDrafts.sort((a, b) => b.score - a.score);
-if (rankedDrafts.length === 0) {
-  out('  No draft: true files found.');
-} else {
-  for (const d of rankedDrafts.slice(0, 6)) {
-    const sample = d.suggestions.slice(0, 2).join(' | ') || 'niche / personal';
-    out(`  • [${d.type}] ${d.title} (${d.score} matches: ${sample})`);
-  }
-}
-
-out('\n=== 4. TOPIC SIGNALS (Autocomplete · Angles · Hacker News · GitHub) ===');
-out('  How to read: Autocomplete/Angles = real phrases & comparisons people search. HN/GitHub = active dev pain points.');
-for (const t of topicResults) {
-  out(`\n## ${t.query}`);
-  out(`  Google Autocomplete: ${t.base.join(' | ') || '(none)'}`);
-  if (t.angles.length > 0) {
-    out(`  Comparison / How-To: ${t.angles.join(' | ')}`);
-  }
-  if (t.hn.length > 0) {
-    out('  Hacker News:');
-    for (const h of t.hn) {
-      out(`    - [${h.points} pts, ${h.comments} cmt] ${h.title}`);
-    }
-  }
-  if (t.gh.length > 0) {
-    out('  GitHub Issues (top reactions):');
-    for (const i of t.gh) {
-      out(`    - [${i.reactions}👍, ${i.comments} cmt] (${i.repo}) ${i.title}`);
-    }
-  }
-}
-
 const trendsTopics = topics.slice(0, 5);
 const trendsUrl = `https://trends.google.com/trends/explore?date=today%205-y&geo=US&q=${trendsTopics
   .map((q) => encodeURIComponent(q))
   .join(',')}`;
 
-out('\n=== 5. GOOGLE TRENDS (5-Year Trajectory & Seasonality) ===');
-out('  How to read: Open to see whether interest is rising, steady, seasonal, or fading over 5 years.');
-out(`  Compare (${trendsTopics.length} topics): ${trendsUrl}`);
-
-out('\n=== TIP: CUSTOMIZE YOUR RUN ===');
-out('  npm run ideas -- --from-drafts');
-out('  npm run ideas -- "astro 7 cloudflare" "surly ogre bikepacking"');
-out('  DISCORD_WEBHOOK_URL=... npm run ideas -- --discord');
-out('  npm run ideas -- --help\n');
+const digestData = { gsc, ga4, scoredDrafts, topicResults, trendsUrl };
+const cliDigest = formatDigest(digestData, { mode: 'cli' });
+console.log(cliDigest);
 
 if (hasFlag('--discord')) {
   const hook = process.env.DISCORD_WEBHOOK_URL;
   if (!hook) {
-    console.error('⚠️  --discord passed, but DISCORD_WEBHOOK_URL is not set.');
-  } else {
-    const digest = lines.join('\n').slice(0, 1900);
-    await fetch(hook, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: `\`\`\`\n${digest}\n\`\`\`` }),
-    });
-    console.log('📨 Posted digest to Discord.');
+    console.error('Error: --discord passed, but DISCORD_WEBHOOK_URL is not set.');
+    process.exit(1);
   }
+  const discordDigest = formatDigest(digestData, { mode: 'discord' });
+  const { sent } = await postToDiscord(hook, discordDigest);
+  console.log(`\nPosted digest to Discord (${sent} ${sent === 1 ? 'message' : 'messages'}).`);
 }
 
 process.exit(0);

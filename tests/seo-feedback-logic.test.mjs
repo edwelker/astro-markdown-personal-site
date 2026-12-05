@@ -7,6 +7,9 @@ import {
   getRefreshComparisonWindows,
   summarizeRefreshDelta,
   isIncludedGa4Path,
+  isGasPage,
+  excludeGasPages,
+  prioritizeContentPages,
 } from '../scripts/seo-feedback-logic.mjs';
 
 describe('SEO Feedback Loop Logic', () => {
@@ -116,5 +119,27 @@ describe('SEO Feedback Loop Logic', () => {
     expect(isIncludedGa4Path('/drafts/')).toBe(false);
     expect(isIncludedGa4Path('/~partytown/partytown.js')).toBe(false);
     expect(isIncludedGa4Path('')).toBe(false);
+  });
+
+  it('filters or deprioritizes /gas/ utility pages so recipes and blog posts stay visible', () => {
+    const rows = [
+      { page: '/gas/', query: 'western mass gas' },
+      { page: '/gas/local/', query: 'chicopee gas' },
+      { page: '/recipes/irish-boxty/', query: 'boxty wedges' },
+      { page: '/blog/all_city_mr_pink/', query: 'mr pink tire clearance' },
+    ];
+
+    expect(isGasPage('/gas/')).toBe(true);
+    expect(isGasPage('/recipes/irish-boxty/')).toBe(false);
+    expect(excludeGasPages(rows).map((r) => r.page)).toEqual([
+      '/recipes/irish-boxty/',
+      '/blog/all_city_mr_pink/',
+    ]);
+    expect(prioritizeContentPages(rows).map((r) => r.page)).toEqual([
+      '/recipes/irish-boxty/',
+      '/blog/all_city_mr_pink/',
+      '/gas/',
+      '/gas/local/',
+    ]);
   });
 });

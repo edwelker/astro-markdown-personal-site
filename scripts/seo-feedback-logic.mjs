@@ -182,3 +182,35 @@ export function isIncludedGa4Path(pagePath) {
   if (!pagePath) return false;
   return !pagePath.startsWith('/drafts') && !pagePath.startsWith('/~partytown/');
 }
+
+/**
+ * Return true for /gas utility paths so content reports are not drowned out by gas searches.
+ * @param {string} pagePath
+ * @returns {boolean}
+ */
+export function isGasPage(pagePath) {
+  return String(pagePath || '').startsWith('/gas');
+}
+
+/**
+ * Exclude /gas utility paths from query/page rows.
+ * @template {{ page?: string }} T
+ * @param {T[]} rows
+ * @returns {T[]}
+ */
+export function excludeGasPages(rows) {
+  return rows.filter((r) => !isGasPage(r.page));
+}
+
+/**
+ * Place recipe/blog/content pages ahead of /gas utility pages while preserving relative order.
+ * @template {{ page?: string }} T
+ * @param {T[]} rows
+ * @returns {T[]}
+ */
+export function prioritizeContentPages(rows) {
+  return [
+    ...rows.filter((r) => !isGasPage(r.page)),
+    ...rows.filter((r) => isGasPage(r.page)),
+  ];
+}
