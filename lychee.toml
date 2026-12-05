@@ -3,6 +3,9 @@
 # Check local files relative to this directory
 root_dir = "./dist/client"
 
+# Skip unlisted draft previews (which may contain private Flickr photos or TODO placeholders)
+exclude_path = ["drafts"]
+
 # Ignore SSL errors (e.g. bassibikes.com)
 insecure = true
 
