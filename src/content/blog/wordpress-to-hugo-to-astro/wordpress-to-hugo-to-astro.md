@@ -1,6 +1,7 @@
 ---
 title: "From WordPress to Hugo to Astro"
 date: 2026-01-06T22:40:47
+updatedDate: 2026-12-04T12:15:00-05:00
 draft: false
 description: "My process of moving this site from WordPress to Hugo and then to Astro. A look at why I made the switch and how the tools compare."
 slug: "2026/01/06/wordpress-to-hugo-to-astro"

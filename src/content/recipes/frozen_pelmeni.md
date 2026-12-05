@@ -1,7 +1,8 @@
 ---
 title: "Best Frozen Pelmeni"
-description: "Elevate store-bought frozen pelmeni with simple tricks. Learn how to boil them with aromatics or pan-fry for a crispy finish, served with traditional toppings."
+description: "How to cook store-bought frozen pelmeni: boil them in seasoned water or pan-fry for a crispy finish, plus traditional toppings and sides."
 date: 2023-12-11T10:09:00
+updatedDate: 2026-12-05T10:25:00-05:00
 totalTime: "PT20M"
 recipeYield: "1 serving"
 recipeCategory: "Main Dish"
@@ -35,3 +36,6 @@ recipeInstructions:
   - "Serve with sour cream, butter, or mayo and garnish with chopped green onions or dill. Pair with black bread and pickles for the traditional experience."
 draft: false
 ---
+
+### Cooking and serving notes
+Boiling straight from frozen takes about 2-5 minutes after they float, and tossing an onion half, black pepper, and a bay leaf into the pot gives the broth real flavor. If you want some crunch, drain them and pan-fry in butter for a few minutes per side. Serve with sour cream, butter, fresh dill or green onions, and pickles and black bread on the side.

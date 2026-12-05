@@ -31,7 +31,7 @@ const schema = {
       .replace(/[#*`\[\]]/g, '')
       .trim(),
   datePublished: post.data.date.toISOString(),
-  ...(post.data.updatedDate && { dateModified: post.data.updatedDate.toISOString() }),
+  dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
   author: {
     '@type': 'Person',
     name: 'Eddie Welker',

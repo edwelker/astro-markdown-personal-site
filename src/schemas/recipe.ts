@@ -5,6 +5,7 @@ export const RecipeSchema = z.object({
   slug: z.string().optional(),
   description: z.string(),
   date: z.date(),
+  updatedDate: z.coerce.date().optional(),
   coverPhoto: z.string().url().or(z.string().startsWith('/')).optional(),
   prepTime: z.string().optional(),
   cookTime: z.string().optional(),

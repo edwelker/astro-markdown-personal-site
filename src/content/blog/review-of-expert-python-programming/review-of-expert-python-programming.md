@@ -1,7 +1,8 @@
 ---
 title: "Review of \"Expert Python Programming\""
-description: "A review of Tarek Ziade's book on Python. It covers high level patterns and best practices for developers looking to write better Python code."
+description: "My honest review of Tarek Ziadé's Expert Python Programming: less about the Python language itself, and more a practical guide to packaging, tooling, and workflow."
 date: '2009-01-25T13:02:24-05:00'
+updatedDate: '2026-12-05T10:25:00-05:00'
 slug: "2009/01/25/review-of-expert-python-programming"
 tags: ["programming", "python", "reading", "reviews"]
 ---

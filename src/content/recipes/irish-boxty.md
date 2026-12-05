@@ -1,7 +1,8 @@
 ---
 title: "Traditional Irish Boxty"
-description: "A crisp, traditional Irish Boxty potato pancake made with just grated potatoes, flour, salt, and butter—simple ingredients and a golden skillet crust."
+description: "A crisp, traditional Irish boxty potato pancake cooked in a cast iron skillet and sliced into wedges. Four basic ingredients and a golden crust."
 date: 2026-03-17T12:24:00-04:00
+updatedDate: 2026-12-05T10:25:00-05:00
 prepTime: "PT20M"
 cookTime: "PT30M"
 totalTime: "PT50M"

@@ -27,8 +27,8 @@ export function getStaticPaths() {
 const { region } = Astro.params;
 const { name, data: rawData } = Astro.props;
 
-const title = `Gas Prices - ${name}`;
-const description = `Compare the latest net gas prices, station discounts, and real-time driving times for ${name}, updated automatically multiple times daily.`;
+const title = `Cheapest Gas Prices in ${name}`;
+const description = `Current gas prices in ${name}, sorted by net price after station discounts with live driving times. Updated multiple times a day.`;
 
 const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
 ---

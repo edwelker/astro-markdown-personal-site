@@ -73,6 +73,7 @@ const ldJson = {
     name: 'Eddie Welker',
   },
   datePublished: data.date.toISOString().split('T')[0],
+  dateModified: (data.updatedDate ?? data.date).toISOString().split('T')[0],
   description: data.description,
   image: data.coverPhoto
     ? new URL(data.coverPhoto, Astro.site).href
@@ -117,7 +118,7 @@ const ldJson = {
         )
       }
       <h1 class="text-3xl font-bold">{data.title}</h1>
-      <div class="mb-8 flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+      <div class="mb-8 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
         <span
           >{
             new Date(data.date).toLocaleDateString('en-US', {
@@ -127,6 +128,21 @@ const ldJson = {
             })
           }</span
         >
+        {
+          data.updatedDate && (
+            <>
+              <span>&bull;</span>
+              <span>
+                Updated{' '}
+                {new Date(data.updatedDate).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </span>
+            </>
+          )
+        }
         <span>&bull;</span>
         <span>{readingTime(recipe.body ?? '')}</span>
       </div>

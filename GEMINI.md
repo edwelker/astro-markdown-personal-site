@@ -6,6 +6,7 @@
 - **Utility tools (`/gas/`):** Built genuinely for Eddie and local users; light discoverability improvements are fine when genuinely helpful, just low priority—avoid gimmicky SEO.
 - **Content standards:** Recipes and posts stay `draft: true` until personally refined. Concrete, genuine write-ups (recipes, bike/gear posts, real migrations/projects) are the preferred direction.
 - **Draft frontmatter images:** For `draft: true` posts, comment out `coverImage` and `coverImageAlt` if the photo is still private on Flickr or a `TODO` placeholder (Astro optimizes `live.staticflickr.com` `coverImage` URLs at build time even for drafts, and private photos return `410`).
+- **Always be deterministic:** Prefer deterministic checks, tests, and automation over manual reminders or best-effort conventions. Whenever Eddie suggests something, proactively point out if it can be made more deterministic.
 - **Keep `writing-style` synced with `edwelker/claude`:** Whenever `.agents/skills/writing-style/` (`SKILL.md`, `references/recipe.md`, or `references/bike-post.md`) changes, also sync those changes to `git@github.com:edwelker/claude.git` (`skills/writing-style/SKILL.md` and `skills/writing-style/doc-types/`) and push `main`.
 
 ## Engineering & Architecture Preferences
