@@ -11,6 +11,7 @@
 ## Engineering & Architecture Preferences
 - **Keep the simple git-backed cache architecture** (`src/data/cache/` updated by `.github/workflows/rebuild.yml` as redundancy/fallback; live Cloudflare builds also run `npm run fetch` for fresh data).
 - **Keep `npm test` gating `astro build`** in `npm run build` (runs in tandem with Cloudflare Workers Builds; `npm run test:smoke` runs locally and in GitHub Actions CI, and auto-skips when `WORKERS_CI=1` or `CF_PAGES=1`).
+- **Relaxed verification for this personal site:** Global work rules enforce strict verification and mutation-testing requirements. For this personal website repo, relax those widely: keep `npm test`, `npm run check`, and `npm run audit:content` green, and skip mutation testing or heavy work-grade verification ceremonies unless asked.
 - **Analytics & Search Console:** Both `google-analytics` (GA4 property `392365637`) and `google-search-console` (`sc-domain:eddiewelker.com`) MCP servers are configured in `~/.gemini/config/mcp_config.json`. When pulling GA4 data, exclude `trafficheap.cc` ghost referral spam. `Analytics.astro` only loads GA4 on prod hostnames and supports `?notrack=1` / `?notrack=0` (`localStorage.ga_opt_out`) for excluding Eddie's own devices.
 
 ## Flickr Photo Publishing Workflow (`npm run flickr:public`)

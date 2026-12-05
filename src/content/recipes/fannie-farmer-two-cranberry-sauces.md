@@ -2,7 +2,7 @@
 title: "My Fannie Farmer Cranberry Sauce & Raw Relish Variants"
 description: "My homemade variations on two Fannie Farmer classics: a 10-minute boiled ginger-cardamom cranberry sauce and a raw chili-citrus cranberry relish."
 date: 2026-11-25T20:04:00-05:00
-updatedDate: 2026-12-05T13:50:00-05:00
+updatedDate: 2026-12-05T14:00:00-05:00
 prepTime: "PT10M"
 cookTime: "PT10M"
 totalTime: "PT20M"
@@ -47,11 +47,20 @@ I like making both of these for the same table: one warm-spiced boiled sauce, an
 
 ## Notes and Optional Variations
 
-- Holding berries back (both recipes): Tossing a reserved handful into the boiled sauce for the last 2 minutes does the same job as the final pulse in the raw relish. You get intact berries for texture and a brighter hit of acid against the jammy base.
-- Sweetness: Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw relish to 200g (1 cup).
-- Cardamom & ginger swaps (boiled sauce): If you don't have a spice grinder, use a scant 1/4 tsp (0.5g) pre-ground cardamom, or lightly crack 3 whole pods and fish them out after cooling. Thin ginger coins can also be simmered and removed instead of microplaned.
-- Extra depth (boiled sauce): Simmer a wide strip of orange peel in the sugar water for 3 minutes before adding the berries, swap half the water (120 mL) for apple cider or fresh orange juice, or finish off-heat with a pinch (1/8 tsp) of fine salt.
-- Extra brightness (raw relish): Add 1/4 tsp fine salt and 1 tbsp fresh lime juice or apple cider vinegar during the first pulse to speed up maceration and cut through rich gravy.
+### Holding berries back (both recipes)
+Tossing a reserved handful into the boiled sauce for the last 2 minutes does the same job as the final pulse in the raw relish. You get intact berries for texture and a brighter hit of acid against the jammy base.
+
+### Sweetness
+Both my recipes use less sugar than is traditional, in order to emphasize the cranberry more. For Fannie Farmer's classic sweetness, bump the boiled sauce to 250g (1 1/4 cups) sugar and the raw relish to 200g (1 cup).
+
+### Cardamom and ginger swaps (boiled sauce)
+If you don't have a spice grinder, use a scant 1/4 tsp (0.5g) pre-ground cardamom, or lightly crack 3 whole pods and fish them out after cooling. Thin ginger coins can also be simmered and removed instead of microplaned.
+
+### Extra depth (boiled sauce)
+Simmer a wide strip of orange peel in the sugar water for 3 minutes before adding the berries, swap half the water (120 mL) for apple cider or fresh orange juice, or finish off-heat with a pinch (1/8 tsp) of fine salt.
+
+### Extra brightness (raw relish)
+Add 1/4 tsp fine salt and 1 tbsp fresh lime juice or apple cider vinegar during the first pulse to speed up maceration and cut through rich gravy.
 
 ---
 
