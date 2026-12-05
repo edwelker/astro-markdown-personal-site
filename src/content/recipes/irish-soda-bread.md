@@ -2,6 +2,7 @@
 title: "Cast Iron Irish Soda Bread"
 description: "An optimized, high-caraway traditional soda bread baked in a covered Lodge chicken fryer. Adapted for cold-house baking and fresh-milled grains."
 date: 2026-03-24T00:20:00-04:00
+updatedDate: 2026-12-05T13:50:00-05:00
 prepTime: "PT15M"
 cookTime: "PT40M"
 totalTime: "PT55M"
@@ -23,7 +24,7 @@ recipeIngredient:
   - "2 cups all-purpose flour"
   - "2 cups whole wheat flour"
   - "1.5 teaspoons baking soda"
-  - "1.5 teaspoons kosher salt"
+  - "1.5 teaspoons kosher salt (Diamond Crystal; halve if using Morton or fine salt)"
   - "1.75 cups buttermilk (plus up to 0.25 cups extra if needed)"
   - "6 tablespoons caraway seeds"
 recipeInstructions:

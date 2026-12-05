@@ -2,6 +2,9 @@
 title: "Pressure Cooker Black Bean Soup (adapted from Bittman/Sass)"
 description: "A hearty black bean soup adapted from Mark Bittman. Made in the pressure cooker using dried beans for a rich, creamy texture without the need for soaking."
 date: 2024-12-26T17:32:00
+updatedDate: 2026-12-05T13:50:00-05:00
+prepTime: "PT15M"
+cookTime: "PT1H"
 totalTime: "PT1H15M"
 recipeYield: "6 to 8 servings"
 recipeCategory: "Soup"
@@ -35,7 +38,7 @@ draft: false
 
 ## Additional Notes
 
-Adapted from:https://cooking.nytimes.com/recipes/1015847-pressure-cooker-black-bean-soup 
+Adapted from [NYT Cooking](https://cooking.nytimes.com/recipes/1015847-pressure-cooker-black-bean-soup).
 
 * The original calls for 30m of cooking, but it's never taken less than 45 for me.
 * Chorizo is optional, but I've yet to figure out the perfect replacement. Some good Chinese Light Soy Sauce and Chinese red pepper mix is a good start, however. (and a little MSG if you feel like it)

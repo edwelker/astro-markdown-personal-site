@@ -2,6 +2,9 @@
 title: "Haluski Kapusta (Polish Cabbage and Noodles)"
 description: "Comfort food at its best: homemade noodles tossed with buttery sautéed cabbage and onions. A Polish classic refined with notes on texture and essential acidity."
 date: 2020-02-18T16:17:00
+updatedDate: 2026-12-05T13:50:00-05:00
+prepTime: "PT20M"
+cookTime: "PT25M"
 totalTime: "PT45M"
 recipeYield: "4-6 servings"
 recipeCategory: "Main Dish"

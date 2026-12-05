@@ -1,0 +1,70 @@
+# .github/workflows/ideas-digest.yml
+#
+# Monthly SEO, GA4, and content-ideas digest posted to Discord.
+#
+# Required GitHub repository secrets:
+#   - DISCORD_WEBHOOK_URL: Discord incoming webhook URL to receive the digest.
+#
+# Optional GitHub repository secrets (GSC & GA4 sections gracefully skip if unset):
+#   - GOOGLE_APPLICATION_CREDENTIALS_JSON: Full JSON contents of the Google Cloud
+#     service account key with read-only Search Console & GA4 permissions.
+
+name: Monthly Ideas Digest
+
+on:
+  schedule:
+    # Run at 14:00 UTC on the 1st of every month
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: 'Optional comma-separated or quoted seed topics (leave blank for defaults)'
+        required: false
+        type: string
+
+jobs:
+  ideas-digest:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Google service account (optional)
+        if: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON != '' }}
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+        run: |
+          SA_FILE="${RUNNER_TEMP}/site-analytics-sa.json"
+          printf '%s' "$SA_JSON" > "$SA_FILE"
+          chmod 600 "$SA_FILE"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=${SA_FILE}" >> "$GITHUB_ENV"
+
+      - name: Run ideas digest and post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          INPUT_TOPICS: ${{ inputs.topics }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const raw = (process.env.INPUT_TOPICS || "").trim();
+            let topics = [];
+            if (raw.includes(",")) {
+              topics = raw.split(",").map((s) => s.trim()).filter(Boolean);
+            } else if (raw) {
+              topics = [...raw.matchAll(/"([^"]+)"|\x27([^\x27]+)\x27|(\S+)/g)]
+                .map((m) => m[1] || m[2] || m[3])
+                .filter(Boolean);
+            }
+            execFileSync("npm", ["run", "ideas", "--", "--discord", ...topics], {
+              stdio: "inherit",
+            });
+          '

@@ -2,6 +2,9 @@
 title: "Tofu or Chicken and Broccoli"
 description: "Make a lighter version of takeout favorites with this bouillon-based sauce. Uses the Instant Pot to steam broccoli perfectly, paired with tofu or chicken."
 date: 2024-04-07T21:33:00
+updatedDate: 2026-12-05T13:50:00-05:00
+prepTime: "PT15M"
+cookTime: "PT15M"
 totalTime: "PT30M"
 recipeYield: "3-4 servings"
 recipeCategory: "Main Dish"

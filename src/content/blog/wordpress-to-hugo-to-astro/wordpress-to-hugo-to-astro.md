@@ -1,7 +1,7 @@
 ---
 title: "From WordPress to Hugo to Astro"
 date: 2026-01-06T22:40:47
-updatedDate: 2026-12-04T12:15:00-05:00
+updatedDate: '2026-12-05T13:50:00-05:00'
 draft: false
 description: "My process of moving this site from WordPress to Hugo and then to Astro. A look at why I made the switch and how the tools compare."
 slug: "2026/01/06/wordpress-to-hugo-to-astro"
@@ -57,7 +57,7 @@ However, at least I stopped paying the $130/yr! I moved everything to Cloudflare
 
 So I went searching again and found [Astro](https://github.com/edwelker/astro-markdown-personal-site/).
 
-It wasn't just the architecture. After wading through the muck of a messy content migration, ripgrepping and scripting until my eyes bled, the speed of Vite and the safety net of TypeScript felt like a warm blanket.
+The architecture appealed to me, and after wading through the muck of a messy content migration, ripgrepping and scripting until my eyes bled, the speed of Vite and the safety net of TypeScript felt like a warm blanket.
 
 I also really appreciated the template system. It felt like the MVC frameworks I grew up on. It reminded me enough of Django to make me happy.
 

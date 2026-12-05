@@ -2,6 +2,7 @@
 title: 'St. Patricks Day Corned beef and cabbage & Irish soda bread'
 description: "A detailed recipe for traditional corned beef and cabbage. It includes steps for making Irish soda bread in a cast iron pan."
 date: '2014-03-16T21:25:35-05:00'
+updatedDate: '2026-12-05T13:50:00-05:00'
 slug: 2014/03/16/st-patricks-day-corned-beef-and-cabbage-irish-soda-bread
 coverImage: https://live.staticflickr.com/65535/52425587443_640596352e_b_d.jpg
 coverImageAlt: "Bowl of St. Patrick's Day corned beef and cabbage"
@@ -39,6 +40,8 @@ Alt (kosher salt, 2 tbsp, added at the corned beef stage)
 ![soda bread](https://live.staticflickr.com/65535/32852496747_04f1e7ef92_b_d.jpg)
 
 ## Irish soda bread
+
+If you want an updated version with refined measurements, see my [Cast Iron Irish Soda Bread](/recipes/irish-soda-bread/) recipe.
 
 - 2 cups all purpose flour
 - 2 cups whole wheat flour

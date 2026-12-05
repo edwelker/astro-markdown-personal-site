@@ -3,9 +3,9 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
-import { readingTime } from '@lib/utils';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import PostNavigation from '@components/PostNavigation.astro';
+import { formatIsoDuration } from '@lib/recipe';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
@@ -60,9 +60,30 @@ function groupSections(lines: string[]) {
   return groups;
 }
 
+function indexGroups(groups: { header: string | null; items: string[] }[]) {
+  let index = 0;
+  return groups.map((g) => ({
+    header: g.header,
+    items: g.items.map((text) => ({ text, index: index++ })),
+  }));
+}
+
 const ingredientGroups = groupSections(data.recipeIngredient);
+const indexedIngredientGroups = indexGroups(ingredientGroups);
 const instructionGroups = groupSections(data.recipeInstructions);
+const indexedInstructionGroups = indexGroups(instructionGroups);
 const hasInstructionSections = instructionGroups.some((g) => g.header !== null);
+
+const prepLabel = formatIsoDuration(data.prepTime);
+const cookLabel = formatIsoDuration(data.cookTime);
+const totalLabel = formatIsoDuration(data.totalTime);
+
+const metadataPills = [
+  data.recipeYield ? { label: 'Yield', value: data.recipeYield } : null,
+  prepLabel ? { label: 'Prep', value: prepLabel } : null,
+  cookLabel ? { label: 'Cook', value: cookLabel } : null,
+  totalLabel ? { label: 'Total', value: totalLabel } : null,
+].filter((pill): pill is { label: string; value: string } => pill !== null);
 
 const ldJson = {
   '@context': 'https://schema.org/',
@@ -103,13 +124,18 @@ const ldJson = {
   noindex={isDraft}
 >
   <Container>
-    <main class="prose dark:prose-invert mx-auto py-8" {...(isDraft ? { 'data-pagefind-ignore': true } : {})}>
+    <main
+      class="prose dark:prose-invert mx-auto py-8"
+      data-recipe-page
+      data-recipe-slug={recipe.id}
+      {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
+    >
       {
         isDraft && (
           <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
             <span class="flex items-center gap-2 font-medium">
               <span>⚠️</span>
-              <span>Draft Recipe — Work in progress, unlisted preview</span>
+              <span>Draft Recipe - Work in progress, unlisted preview</span>
             </span>
             <a href="/drafts/" class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100">
               View all drafts &rarr;
@@ -117,17 +143,17 @@ const ldJson = {
           </aside>
         )
       }
-      <h1 class="text-3xl font-bold">{data.title}</h1>
-      <div class="mb-8 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
-        <span
-          >{
+      <h1 class="mb-3 text-3xl font-bold">{data.title}</h1>
+      <div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+        <span>
+          {
             new Date(data.date).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
             })
-          }</span
-        >
+          }
+        </span>
         {
           data.updatedDate && (
             <>
@@ -143,9 +169,51 @@ const ldJson = {
             </>
           )
         }
-        <span>&bull;</span>
-        <span>{readingTime(recipe.body ?? '')}</span>
       </div>
+
+      {
+        metadataPills.length > 0 && (
+          <div class="not-prose mb-4 flex flex-wrap gap-2 text-xs sm:text-sm">
+            {metadataPills.map((pill) => (
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/70 px-3 py-1 text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200">
+                <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>
+                <span class="font-medium tabular-nums">{pill.value}</span>
+              </span>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="not-prose mb-6 flex flex-wrap items-center gap-2">
+        <a
+          href="#ingredients"
+          class="recipe-jump-button inline-flex min-h-[40px] items-center rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-900 no-underline transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-100 dark:hover:bg-white/10"
+        >
+          Ingredients &darr;
+        </a>
+        <a
+          href="#instructions"
+          class="recipe-jump-button inline-flex min-h-[40px] items-center rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-900 no-underline transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-100 dark:hover:bg-white/10"
+        >
+          Steps &darr;
+        </a>
+        <button
+          type="button"
+          id="wake-lock-btn"
+          aria-pressed="false"
+          class="hidden min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200 dark:hover:bg-white/10"
+        >
+          Keep screen awake
+        </button>
+        <button
+          type="button"
+          id="recipe-reset-btn"
+          class="hidden min-h-[40px] cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-neutral-600 underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+        >
+          Reset
+        </button>
+      </div>
+
       {
         data.coverPhoto &&
           (data.coverPhoto.startsWith('https://live.staticflickr.com/') ? (
@@ -175,33 +243,106 @@ const ldJson = {
         )
       }
 
-      <h2>Ingredients</h2>
-      {
-        ingredientGroups.map((g) => (
-          <>
-            {g.header && <h3>{g.header}</h3>}
-            <ul>
-              {g.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </>
-        ))
-      }
+      <section id="ingredients" class="scroll-mt-24">
+        <div class="not-prose mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-bold text-black dark:text-white">Ingredients</h2>
+          <div
+            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60"
+            role="group"
+            aria-label="Scale ingredient quantities"
+          >
+            {
+              [0.5, 1, 2].map((factor) => (
+                <button
+                  type="button"
+                  data-scale-btn={String(factor)}
+                  aria-pressed={factor === 1 ? 'true' : 'false'}
+                  class="min-h-[36px] min-w-[44px] cursor-pointer rounded-md px-2.5 text-sm font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+                >
+                  {factor}x
+                </button>
+              ))
+            }
+          </div>
+        </div>
 
-      <h2>Instructions</h2>
-      {
-        instructionGroups.map((g) => (
-          <>
-            {g.header && <h3>{g.header}</h3>}
-            <ol>
-              {g.items.map((instruction) => (
-                <li>{instruction}</li>
-              ))}
-            </ol>
-          </>
-        ))
-      }
+        <div class="not-prose">
+          {
+            indexedIngredientGroups.map((g) => (
+              <div class="mb-4">
+                {g.header && (
+                  <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                    {g.header}
+                  </h3>
+                )}
+                <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+                  {g.items.map((item) => (
+                    <li class="my-0 py-0">
+                      <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none sm:text-base dark:text-neutral-200">
+                        <input
+                          type="checkbox"
+                          data-ingredient-checkbox={String(item.index)}
+                          class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                        />
+                        <span
+                          data-ingredient-text
+                          data-original={item.text}
+                          class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                        >
+                          {item.text}
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="instructions" class="scroll-mt-24">
+        <h2 class="mt-10 mb-4 text-2xl font-bold">Instructions</h2>
+        <div class="not-prose">
+          {
+            indexedInstructionGroups.map((g) => (
+              <div class="mb-5">
+                {g.header && (
+                  <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                    {g.header}
+                  </h3>
+                )}
+                <ol class="my-2 list-none space-y-3 pl-0">
+                  {g.items.map((instruction, localIdx) => (
+                    <li class="my-0">
+                      <button
+                        type="button"
+                        data-step-btn
+                        data-step-idx={String(instruction.index)}
+                        aria-pressed="false"
+                        class="group flex min-h-[44px] w-full cursor-pointer items-start gap-3.5 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-black/[0.03] aria-pressed:bg-black/[0.02] dark:hover:bg-white/[0.04] dark:aria-pressed:bg-white/[0.03]"
+                      >
+                        <span
+                          data-step-badge
+                          class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-black/15 text-sm font-semibold text-neutral-700 tabular-nums transition-colors group-aria-pressed:border-transparent group-aria-pressed:bg-neutral-200 group-aria-pressed:text-neutral-500 dark:border-white/20 dark:text-neutral-300 dark:group-aria-pressed:bg-neutral-800 dark:group-aria-pressed:text-neutral-500"
+                        >
+                          {localIdx + 1}
+                        </span>
+                        <span
+                          data-step-text
+                          class="text-[17px] leading-relaxed text-neutral-800 transition-opacity group-aria-pressed:line-through group-aria-pressed:opacity-45 sm:text-base dark:text-neutral-200"
+                        >
+                          {instruction.text}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+      </section>
 
       <Content />
       <div class="mt-24">
@@ -218,5 +359,415 @@ const ldJson = {
     </main>
   </Container>
 
+  <button
+    type="button"
+    id="mobile-ingredients-fab"
+    aria-haspopup="dialog"
+    aria-controls="mobile-ingredients-drawer"
+    class="fixed right-4 bottom-5 z-40 hidden cursor-pointer items-center gap-2 rounded-full border border-black/15 bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform active:scale-95 sm:hidden dark:border-white/20 dark:bg-neutral-100 dark:text-neutral-900"
+  >
+    <span>Ingredients</span>
+    <span id="mobile-fab-scale" class="hidden text-xs opacity-75 tabular-nums"></span>
+  </button>
+
+  <div
+    id="mobile-ingredients-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-ingredients-title"
+    class="fixed inset-0 z-50 hidden sm:hidden"
+  >
+    <div data-drawer-backdrop class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div class="fixed inset-x-0 bottom-0 z-10 max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-black/10 bg-neutral-100 p-5 shadow-2xl dark:border-white/15 dark:bg-neutral-900">
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <h2 id="drawer-ingredients-title" class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+          Ingredients
+        </h2>
+        <div class="flex items-center gap-2">
+          <div
+            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60"
+            role="group"
+            aria-label="Scale drawer ingredient quantities"
+          >
+            {
+              [0.5, 1, 2].map((factor) => (
+                <button
+                  type="button"
+                  data-scale-btn={String(factor)}
+                  aria-pressed={factor === 1 ? 'true' : 'false'}
+                  class="min-h-[36px] min-w-[40px] cursor-pointer rounded-md px-2 text-xs font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+                >
+                  {factor}x
+                </button>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            id="drawer-close-btn"
+            aria-label="Close ingredients drawer"
+            class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-black/15 bg-white/70 px-3 text-lg font-medium text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      {
+        indexedIngredientGroups.map((g) => (
+          <div class="mb-4">
+            {g.header && (
+              <h3 class="mt-4 mb-1.5 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                {g.header}
+              </h3>
+            )}
+            <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+              {g.items.map((item) => (
+                <li class="my-0 py-0">
+                  <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none dark:text-neutral-200">
+                    <input
+                      type="checkbox"
+                      data-ingredient-checkbox={String(item.index)}
+                      class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                    />
+                    <span
+                      data-ingredient-text
+                      data-original={item.text}
+                      class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                    >
+                      {item.text}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
   <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
 </Layout>
+
+<script>
+  import { scaleIngredientLine } from '@lib/recipe';
+
+  let activeController: AbortController | null = null;
+  let activeWakeLock: WakeLockSentinel | null = null;
+
+  function releaseWakeLock() {
+    if (activeWakeLock) {
+      activeWakeLock.release().catch(() => {});
+      activeWakeLock = null;
+    }
+  }
+
+  function teardownRecipeUi() {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+    releaseWakeLock();
+  }
+
+  function initRecipeUi() {
+    teardownRecipeUi();
+
+    const main = document.querySelector<HTMLElement>('[data-recipe-page]');
+    if (!main) return;
+
+    const slug = main.dataset.recipeSlug || window.location.pathname;
+    const storageKey = `recipe-state:${slug}`;
+    const controller = new AbortController();
+    const { signal } = controller;
+    activeController = controller;
+
+    type RecipeState = {
+      ingredients: number[];
+      steps: number[];
+      scale: number;
+    };
+
+    function loadState(): RecipeState {
+      try {
+        const raw = sessionStorage.getItem(storageKey);
+        if (!raw) return { ingredients: [], steps: [], scale: 1 };
+        const parsed = JSON.parse(raw);
+        return {
+          ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
+          steps: Array.isArray(parsed.steps) ? parsed.steps : [],
+          scale: [0.5, 1, 2].includes(parsed.scale) ? parsed.scale : 1,
+        };
+      } catch {
+        return { ingredients: [], steps: [], scale: 1 };
+      }
+    }
+
+    const state = loadState();
+    const checkedIngredients = new Set<number>(state.ingredients);
+    const completedSteps = new Set<number>(state.steps);
+    let currentScale = state.scale;
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            ingredients: [...checkedIngredients],
+            steps: [...completedSteps],
+            scale: currentScale,
+          }),
+        );
+      } catch {
+        // Ignore storage quota/privacy failures
+      }
+    }
+
+    const resetBtn = document.getElementById('recipe-reset-btn');
+    const syncResetVisibility = () => {
+      if (!resetBtn) return;
+      const hasChecks = checkedIngredients.size > 0 || completedSteps.size > 0;
+      resetBtn.classList.toggle('hidden', !hasChecks);
+      resetBtn.classList.toggle('inline-flex', hasChecks);
+    };
+
+    const checkboxes = Array.from(
+      document.querySelectorAll<HTMLInputElement>('[data-ingredient-checkbox]'),
+    );
+    const ingredientTexts = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-ingredient-text]'),
+    );
+    const scaleButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-scale-btn]'),
+    );
+    const stepButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-step-btn]'),
+    );
+    const mobileFabScale = document.getElementById('mobile-fab-scale');
+
+    function applyCheckboxes() {
+      for (const cb of checkboxes) {
+        const idx = Number(cb.dataset.ingredientCheckbox);
+        cb.checked = checkedIngredients.has(idx);
+      }
+    }
+
+    function applySteps() {
+      for (const btn of stepButtons) {
+        const idx = Number(btn.dataset.stepIdx);
+        btn.setAttribute('aria-pressed', completedSteps.has(idx) ? 'true' : 'false');
+      }
+    }
+
+    function applyScale(factor: number) {
+      currentScale = factor;
+      for (const btn of scaleButtons) {
+        btn.setAttribute('aria-pressed', Number(btn.dataset.scaleBtn) === factor ? 'true' : 'false');
+      }
+      for (const el of ingredientTexts) {
+        const original = el.dataset.original || '';
+        el.textContent = factor === 1 ? original : scaleIngredientLine(original, factor);
+      }
+      if (mobileFabScale) {
+        if (factor === 1) {
+          mobileFabScale.textContent = '';
+          mobileFabScale.classList.add('hidden');
+        } else {
+          mobileFabScale.textContent = `${factor}x`;
+          mobileFabScale.classList.remove('hidden');
+        }
+      }
+    }
+
+    for (const cb of checkboxes) {
+      cb.addEventListener(
+        'change',
+        () => {
+          const idx = Number(cb.dataset.ingredientCheckbox);
+          if (cb.checked) {
+            checkedIngredients.add(idx);
+          } else {
+            checkedIngredients.delete(idx);
+          }
+          applyCheckboxes();
+          syncResetVisibility();
+          saveState();
+        },
+        { signal },
+      );
+    }
+
+    for (const btn of stepButtons) {
+      btn.addEventListener(
+        'click',
+        () => {
+          const idx = Number(btn.dataset.stepIdx);
+          if (completedSteps.has(idx)) {
+            completedSteps.delete(idx);
+          } else {
+            completedSteps.add(idx);
+          }
+          applySteps();
+          syncResetVisibility();
+          saveState();
+        },
+        { signal },
+      );
+    }
+
+    for (const btn of scaleButtons) {
+      btn.addEventListener(
+        'click',
+        () => {
+          const factor = Number(btn.dataset.scaleBtn);
+          if (!Number.isFinite(factor)) return;
+          applyScale(factor);
+          saveState();
+        },
+        { signal },
+      );
+    }
+
+    resetBtn?.addEventListener(
+      'click',
+      () => {
+        checkedIngredients.clear();
+        completedSteps.clear();
+        applyCheckboxes();
+        applySteps();
+        syncResetVisibility();
+        saveState();
+      },
+      { signal },
+    );
+
+    // Screen Wake Lock toggle
+    const wakeBtn = document.getElementById('wake-lock-btn');
+    let wakeDesired = false;
+
+    const updateWakeBtn = (active: boolean) => {
+      if (!wakeBtn) return;
+      wakeBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      wakeBtn.textContent = active ? 'Screen awake' : 'Keep screen awake';
+      wakeBtn.classList.toggle('border-emerald-600/40', active);
+      wakeBtn.classList.toggle('bg-emerald-50', active);
+      wakeBtn.classList.toggle('text-emerald-900', active);
+      wakeBtn.classList.toggle('dark:border-emerald-400/40', active);
+      wakeBtn.classList.toggle('dark:bg-emerald-950/50', active);
+      wakeBtn.classList.toggle('dark:text-emerald-200', active);
+    };
+
+    const requestWakeLock = async () => {
+      try {
+        activeWakeLock = await navigator.wakeLock.request('screen');
+        updateWakeBtn(true);
+        activeWakeLock.addEventListener(
+          'release',
+          () => {
+            if (activeWakeLock && activeWakeLock.released) {
+              activeWakeLock = null;
+            }
+            if (!wakeDesired) updateWakeBtn(false);
+          },
+          { signal },
+        );
+      } catch {
+        wakeDesired = false;
+        updateWakeBtn(false);
+      }
+    };
+
+    if (wakeBtn && 'wakeLock' in navigator) {
+      wakeBtn.classList.remove('hidden');
+      wakeBtn.classList.add('inline-flex');
+
+      wakeBtn.addEventListener(
+        'click',
+        async () => {
+          if (wakeDesired) {
+            wakeDesired = false;
+            releaseWakeLock();
+            updateWakeBtn(false);
+          } else {
+            wakeDesired = true;
+            await requestWakeLock();
+          }
+        },
+        { signal },
+      );
+
+      document.addEventListener(
+        'visibilitychange',
+        () => {
+          if (wakeDesired && document.visibilityState === 'visible' && !activeWakeLock) {
+            void requestWakeLock();
+          }
+        },
+        { signal },
+      );
+    }
+
+    // Sticky mobile Ingredients drawer
+    const fab = document.getElementById('mobile-ingredients-fab');
+    const drawer = document.getElementById('mobile-ingredients-drawer');
+    const drawerClose = document.getElementById('drawer-close-btn');
+    const drawerBackdrop = drawer?.querySelector<HTMLElement>('[data-drawer-backdrop]');
+    const ingredientsSection = document.getElementById('ingredients');
+    const instructionsSection = document.getElementById('instructions');
+
+    const updateFabVisibility = () => {
+      if (!fab || !ingredientsSection || !instructionsSection || !drawer) return;
+      const drawerOpen = !drawer.classList.contains('hidden');
+      const ingRect = ingredientsSection.getBoundingClientRect();
+      const instRect = instructionsSection.getBoundingClientRect();
+      const shouldShow = !drawerOpen && ingRect.bottom < 72 && instRect.bottom > 120;
+      fab.classList.toggle('hidden', !shouldShow);
+      fab.classList.toggle('inline-flex', shouldShow);
+    };
+
+    const openDrawer = () => {
+      if (!drawer) return;
+      drawer.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      updateFabVisibility();
+      drawerClose?.focus();
+    };
+
+    const closeDrawer = () => {
+      if (!drawer || drawer.classList.contains('hidden')) return;
+      drawer.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      updateFabVisibility();
+    };
+
+    fab?.addEventListener('click', openDrawer, { signal });
+    drawerClose?.addEventListener('click', closeDrawer, { signal });
+    drawerBackdrop?.addEventListener('click', closeDrawer, { signal });
+
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') {
+          closeDrawer();
+        }
+      },
+      { signal },
+    );
+
+    window.addEventListener('scroll', updateFabVisibility, { passive: true, signal });
+    window.addEventListener('resize', updateFabVisibility, { passive: true, signal });
+
+    applyScale(currentScale);
+    applyCheckboxes();
+    applySteps();
+    syncResetVisibility();
+    updateFabVisibility();
+  }
+
+  document.addEventListener('astro:page-load', initRecipeUi);
+  document.addEventListener('astro:before-swap', () => {
+    document.body.classList.remove('overflow-hidden');
+    teardownRecipeUi();
+  });
+</script>

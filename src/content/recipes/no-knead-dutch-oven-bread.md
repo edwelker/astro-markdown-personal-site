@@ -2,6 +2,7 @@
 title: "No-Knead Dutch Oven Bread"
 description: "An easy, high-hydration, no-knead bread featuring a blend of bread flour and dark rye. Optimized for a 7 quart dutch oven."
 date: 2026-02-07T14:15:00-05:00
+updatedDate: 2026-12-05T13:50:00-05:00
 prepTime: "PT15M"
 cookTime: "PT55M"
 totalTime: "PT19H"
@@ -28,11 +29,11 @@ recipeIngredient:
   - "6g diastatic malt powder - optional (or 3g for half size), don't use if using rye/spelt/winter wheat"
 recipeInstructions:
   - "Mix: In a large bowl add the water (this prevents flour from hiding in the corners of a square container), separately whisk together the salt, yeast, malt powder and flour. Combine until a shaggy dough forms and no dry flour remains. Do not knead."
-  - "Rise: Cover the bowl tightly with plastic wrap or a lid. Let sit at room temperature for 12–18 hours until the surface is bubbly and the dough has more than doubled. Starting volume is about 1.25liters, so mark for 2.5l doubled."
-  - "Cold House Requirement: If your kitchen is cold, which mine is in the winter, place the bowl on a seed heating pad. Set to ~75°F and use a towel buffer. Note: Avoid settings above medium; 55-60% power can inadvertently cook the bottom of the dough (tested Jan 2026)."
-  - "Preheat: Place your Dutch oven in the oven. Preheat to 475°F for 30–45 minutes."
+  - "Rise: Cover the bowl tightly with plastic wrap or a lid. Let sit at room temperature for 12-18 hours until the surface is bubbly and the dough has more than doubled. Starting volume is about 1.25liters, so mark for 2.5l doubled."
+  - "Cold House Requirement: If your kitchen is cold, which mine is in the winter, place the bowl on a seed heating pad. Set to about 75°F and use a towel buffer. Note: Avoid settings above medium; 55-60% power can inadvertently cook the bottom of the dough (tested Jan 2026)."
+  - "Preheat: Place your Dutch oven in the oven. Preheat to 475°F for 30-45 minutes."
   - "Shape: Gently scrape the dough onto a well-floured surface. Fold the edges toward the center 4 times. Flip it seam-side down and shape into a ball or oval. Transfer to a sheet of parchment paper."
-  - "Bake: Carefully lower the parchment and dough into the hot Dutch oven. Cover with the lid. Bake for 30 minutes. Remove the lid and continue baking for 10–15 minutes until the crust is dark mahogany brown."
+  - "Bake: Carefully lower the parchment and dough into the hot Dutch oven. Cover with the lid. Bake for 30 minutes. Remove the lid and continue baking for 10-15 minutes until the crust is dark mahogany brown."
   - "Cool: Transfer to a wire rack and cool for at least 1 hour (2 hours preferred) before slicing to allow the internal structure to set."
 draft: false
 ---
@@ -47,7 +48,7 @@ If you substitute All-Purpose flour for the Bread Flour, reduce the water slight
 This is optimized for a 7-quart Dutch oven. For smaller sizes, just halve the recipe.
 
 ### Flavor Enhancements
-* Cold Cure: After the room temperature rise, refrigerate the dough for 24–72 hours. This retardation slows yeast while bacteria continue producing lactic and acetic acids, resulting in a tangier flavor and blistered crust.
-* Pinch Yeast: Reduce the yeast to 0.5g–1g. This extends the rise to 20–24 hours, giving organic acids more time to develop.
+* Cold Cure: After the room temperature rise, refrigerate the dough for 24-72 hours. This retardation slows yeast while bacteria continue producing lactic and acetic acids, resulting in a tangier flavor and blistered crust.
+* Pinch Yeast: Reduce the yeast to 0.5g-1g. This extends the rise to 20-24 hours, giving organic acids more time to develop.
 * Milled flour: 80g of rye berries, 40g each of hard red winter wheat, and spelt have a delicious flavor. Rye contains <a href="https://bakerpedia.com/ingredients/pentosan/">Pentosans</a> which hold onto water, and prevent staleness, but may make a gummy dough. If doing this, omit the diastatic malt powder. Also, b/c of the composition of the grains (the micronutrients and enzymes in the fresh milled flour containing the endosperm, and spelt's stretch), you'll need to be very precise measuring when it's physically doubled. Ignore the time-based rise metric.
 * 19 is almost spot-on for salinity.

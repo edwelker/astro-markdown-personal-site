@@ -2,6 +2,9 @@
 title: "Pressure Cooker Pulled Pork"
 description: "Make tender, shredded pork shoulder in the pressure cooker. Features a homemade dry rub and a rich sauce reduced from the cooking liquid. Perfect for meal prep."
 date: 2020-09-07T16:32:00
+updatedDate: 2026-12-05T13:50:00-05:00
+prepTime: "PT20M"
+cookTime: "PT1H55M"
 totalTime: "PT2H15M"
 recipeYield: "12 servings"
 recipeCategory: "Main Dish"
@@ -26,7 +29,7 @@ recipeIngredient:
   - "1 tbsp chili powder"
   - "1 tbsp onion powder"
   - "1 tbsp paprika"
-  - "1-2 tbsp kosher salt"
+  - "1-2 tbsp kosher salt (Diamond Crystal; halve if using Morton or fine salt)"
   - "2 bay leaves"
   - "Black pepper to taste"
 recipeInstructions:

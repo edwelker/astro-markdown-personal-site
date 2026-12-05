@@ -2,6 +2,11 @@ import { describe, it, expect } from 'vitest';
 import {
   findStrikingDistance,
   findPeriodRegressions,
+  findCtrGaps,
+  selectEligibleRefreshedContent,
+  getRefreshComparisonWindows,
+  summarizeRefreshDelta,
+  isIncludedGa4Path,
 } from '../scripts/seo-feedback-logic.mjs';
 
 describe('SEO Feedback Loop Logic', () => {
@@ -31,5 +36,85 @@ describe('SEO Feedback Loop Logic', () => {
         impressions_pct_change: -51.4,
       },
     ]);
+  });
+
+  it('flags period-over-period click drops even when impressions stay steady', () => {
+    const rows = [
+      { page: '/recipes/pelmeni/', clicks_current: 4, clicks_prior: 10, impressions_current: 100, impressions_prior: 100 },
+      { page: '/recipes/boxty/', clicks_current: 9, clicks_prior: 10, impressions_current: 100, impressions_prior: 100 },
+      { page: '/low-clicks/', clicks_current: 0, clicks_prior: 2, impressions_current: 15, impressions_prior: 15 },
+    ];
+    const res = findPeriodRegressions(rows);
+    expect(res).toEqual([
+      {
+        page: '/recipes/pelmeni/',
+        impressions_prior: 100,
+        impressions_current: 100,
+        impressions_pct_change: 0,
+        clicks_prior: 10,
+        clicks_current: 4,
+        clicks_pct_change: -60,
+      },
+    ]);
+  });
+
+  it('finds CTR gaps where position <= 6, CTR < 5%, and impressions >= 20', () => {
+    const rows = [
+      { page: '/recipes/chili/', clicks: 1, impressions: 50, ctr: 2.0, position: 4.2 },
+      { page: '/recipes/soda-bread/', clicks: 10, impressions: 100, ctr: 10.0, position: 3.1 },
+      { page: '/recipes/low-imp/', clicks: 0, impressions: 12, ctr: 0, position: 2.5 },
+      { page: '/recipes/page2/', clicks: 0, impressions: 80, ctr: 0, position: 9.0 },
+      { page: '/recipes/pelmeni/', clicks: 3, impressions: 120, ctr: 2.5, position: 5.5 },
+    ];
+    const res = findCtrGaps(rows);
+    expect(res.map((r) => r.page)).toEqual(['/recipes/pelmeni/', '/recipes/chili/']);
+  });
+
+  it('selects published content updated between 28 and 60 days ago', () => {
+    const now = new Date('2026-12-05T12:00:00Z');
+    const entries = [
+      { type: 'recipe', title: 'Too recent', urlPath: '/recipes/a/', updatedDate: '2026-12-01', draft: false },
+      { type: 'recipe', title: 'Eligible 35d', urlPath: '/recipes/b/', updatedDate: '2026-10-31', draft: false },
+      { type: 'blog', title: 'Eligible 55d', urlPath: '/blog/c/', updatedDate: '2026-10-11', draft: false },
+      { type: 'blog', title: 'Too old 70d', urlPath: '/blog/d/', updatedDate: '2026-09-26', draft: false },
+      { type: 'recipe', title: 'Draft', urlPath: '/recipes/e/', updatedDate: '2026-10-25', draft: true },
+    ];
+
+    const res = selectEligibleRefreshedContent(entries, { now });
+    expect(res.map((e) => e.urlPath)).toEqual(['/recipes/b/', '/blog/c/']);
+  });
+
+  it('computes 28d pre/post comparison windows and summarizes metric deltas', () => {
+    const windows = getRefreshComparisonWindows('2026-10-31T12:00:00-05:00');
+    expect(windows).toEqual({
+      preStart: '2026-10-03',
+      preEnd: '2026-10-30',
+      postStart: '2026-11-01',
+      postEnd: '2026-11-28',
+    });
+
+    const summary = summarizeRefreshDelta(
+      { impressions: 100, clicks: 2, ctr: 0.02, position: 12.34 },
+      { impressions: 160, clicks: 8, ctr: 0.05, position: 7.12 },
+    );
+    expect(summary).toEqual({
+      impressions_pre: 100,
+      impressions_post: 160,
+      impressions_delta: 60,
+      clicks_pre: 2,
+      clicks_post: 8,
+      clicks_delta: 6,
+      ctr_pre: 2,
+      ctr_post: 5,
+      position_pre: 12.3,
+      position_post: 7.1,
+    });
+  });
+
+  it('excludes /drafts and /~partytown/ from GA4 paths', () => {
+    expect(isIncludedGa4Path('/recipes/irish-boxty/')).toBe(true);
+    expect(isIncludedGa4Path('/drafts/')).toBe(false);
+    expect(isIncludedGa4Path('/~partytown/partytown.js')).toBe(false);
+    expect(isIncludedGa4Path('')).toBe(false);
   });
 });

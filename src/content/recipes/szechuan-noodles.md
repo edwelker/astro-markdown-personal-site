@@ -2,6 +2,7 @@
 title: "My Szechuan Noodles"
 description: "My go-to base recipe for spicy Szechuan noodles. Features a rich blend of chili oil, garlic, tahini, and spices bloomed with boiling water for deep flavor."
 date: 2025-09-01T05:04:28-05:00
+updatedDate: 2026-12-05T13:50:00-05:00
 prepTime: "PT10M"
 cookTime: "PT10M"
 totalTime: "PT20M"
@@ -32,7 +33,7 @@ recipeIngredient:
 recipeInstructions:
   - "Prep the bowl: Compose all the ingredients above into a large serving bowl."
   - "Cook: Boil the noods."
-  - "Bloom: Ladle about ⅓ or ½ of a cup of the boiling noodle water over the mix in the bowl. This is the key step—it 'blooms' the spices and takes the raw edge off the garlic."
+  - "Bloom: Ladle about ⅓ or ½ of a cup of the boiling noodle water over the mix in the bowl. This is the key step: it 'blooms' the spices and takes the raw edge off the garlic."
   - "Finish: Add the noodles to the bowl and mix thoroughly."
 draft: false
 ---

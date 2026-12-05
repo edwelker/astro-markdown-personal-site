@@ -13,6 +13,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import matter from 'gray-matter';
+import {
+  findCtrGaps,
+  findPeriodRegressions,
+  findStrikingDistance,
+  getRefreshComparisonWindows,
+  isIncludedGa4Path,
+  selectEligibleRefreshedContent,
+  summarizeRefreshDelta,
+} from './seo-feedback-logic.mjs';
 
 const DEFAULT_TOPICS = [
   'astro cloudflare workers',
@@ -20,6 +30,8 @@ const DEFAULT_TOPICS = [
   'fresh milled flour bread',
   'induction wok cooktop',
 ];
+
+const SITE_ORIGIN = 'https://eddiewelker.com';
 
 const rawArgs = process.argv.slice(2).filter((a) => a !== '--');
 const hasFlag = (f) => rawArgs.includes(f);
@@ -34,10 +46,10 @@ Usage:
   npm run ideas -- --discord                      Also post summary to DISCORD_WEBHOOK_URL
 
 What each section means:
-  1. GSC (28d Momentum & Striking Distance):
-     Queries gaining impressions right now + Page 2-5 queries Google ALREADY shows you for.
-  2. GA4 (Top Engaged Pages, 30d):
-     Pages that actually hold human readers' attention (trafficheap.cc spam excluded).
+  1. GSC (Momentum, Striking Distance, Regressions, CTR Gaps, Post-Refresh Check):
+     Rising queries, Page 2-5 opportunities, 28d drops, low-CTR top rankings, and refreshed post impact.
+  2. GA4 (Top Engaged Pages, Recipes Device Split, Top Referrers, 30d):
+     Pages holding readers longest, mobile vs desktop split on /recipes/, and top sources (trafficheap.cc excluded).
   3. Draft Priority (from src/content/):
      Your unpublished draft: true posts & recipes ranked by Google Autocomplete demand.
   4. Topic Signals (Autocomplete · Angles · Hacker News · GitHub Issues):
@@ -120,6 +132,113 @@ function fmtDate(d) {
   return d.toISOString().slice(0, 10);
 }
 
+function normalizePagePath(rawUrl) {
+  try {
+    return new URL(rawUrl).pathname;
+  } catch {
+    return String(rawUrl || '').replace(SITE_ORIGIN, '');
+  }
+}
+
+function collectContentFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectContentFiles(full));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
+function scanPublishedUpdatedContent() {
+  const roots = [
+    { dir: 'src/content/blog', type: 'blog', prefix: '/blog' },
+    { dir: 'src/content/recipes', type: 'recipe', prefix: '/recipes' },
+  ];
+  const entries = [];
+
+  for (const root of roots) {
+    for (const file of collectContentFiles(root.dir)) {
+      const raw = fs.readFileSync(file, 'utf8');
+      const { data } = matter(raw);
+      if (data.draft === true || !data.updatedDate) continue;
+
+      const rel = path.relative(root.dir, file).split(path.sep).join('/');
+      const slug =
+        typeof data.slug === 'string' && data.slug.trim()
+          ? data.slug.trim()
+          : rel.replace(/\.(md|mdx)$/i, '');
+
+      entries.push({
+        type: root.type,
+        title: String(data.title || slug),
+        urlPath: `${root.prefix}/${slug}/`,
+        updatedDate: data.updatedDate,
+        draft: false,
+      });
+    }
+  }
+
+  return entries;
+}
+
+async function queryGsc(gscUrl, headers, payload) {
+  const data = await fetchJson(gscUrl, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return data.rows || [];
+}
+
+async function fetchRefreshChecks(gscUrl, headers) {
+  const eligible = selectEligibleRefreshedContent(scanPublishedUpdatedContent(), {
+    minDays: 28,
+    maxDays: 60,
+  }).slice(0, 6);
+
+  return Promise.all(
+    eligible.map(async (item) => {
+      const windows = getRefreshComparisonWindows(item.updatedDate);
+      const pageFilter = [
+        {
+          filters: [
+            {
+              dimension: 'page',
+              operator: 'equals',
+              expression: `${SITE_ORIGIN}${item.urlPath}`,
+            },
+          ],
+        },
+      ];
+      const [preRows, postRows] = await Promise.all([
+        queryGsc(gscUrl, headers, {
+          startDate: windows.preStart,
+          endDate: windows.preEnd,
+          dimensionFilterGroups: pageFilter,
+          rowLimit: 1,
+        }),
+        queryGsc(gscUrl, headers, {
+          startDate: windows.postStart,
+          endDate: windows.postEnd,
+          dimensionFilterGroups: pageFilter,
+          rowLimit: 1,
+        }),
+      ]);
+
+      return {
+        ...item,
+        windows,
+        summary: summarizeRefreshDelta(preRows[0] || null, postRows[0] || null),
+      };
+    })
+  );
+}
+
 async function fetchGscMomentum(token) {
   try {
     const now = new Date();
@@ -132,45 +251,51 @@ async function fetchGscMomentum(token) {
       'Content-Type': 'application/json',
     };
 
-    const [recent28, prior28, last90] = await Promise.all([
-      fetchJson(gscUrl, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          startDate: fmtDate(d28),
-          endDate: fmtDate(now),
-          dimensions: ['query'],
-          rowLimit: 50,
-        }),
+    const [
+      recentQueries,
+      priorQueries,
+      last90QueryPages,
+      recentPages28,
+      priorPages28,
+      refreshes,
+    ] = await Promise.all([
+      queryGsc(gscUrl, headers, {
+        startDate: fmtDate(d28),
+        endDate: fmtDate(now),
+        dimensions: ['query'],
+        rowLimit: 50,
       }),
-      fetchJson(gscUrl, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          startDate: fmtDate(d56),
-          endDate: fmtDate(d28),
-          dimensions: ['query'],
-          rowLimit: 50,
-        }),
+      queryGsc(gscUrl, headers, {
+        startDate: fmtDate(d56),
+        endDate: fmtDate(d28),
+        dimensions: ['query'],
+        rowLimit: 50,
       }),
-      fetchJson(gscUrl, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          startDate: fmtDate(d90),
-          endDate: fmtDate(now),
-          dimensions: ['query', 'page'],
-          rowLimit: 50,
-        }),
+      queryGsc(gscUrl, headers, {
+        startDate: fmtDate(d90),
+        endDate: fmtDate(now),
+        dimensions: ['query', 'page'],
+        rowLimit: 250,
       }),
+      queryGsc(gscUrl, headers, {
+        startDate: fmtDate(d28),
+        endDate: fmtDate(now),
+        dimensions: ['page'],
+        rowLimit: 250,
+      }),
+      queryGsc(gscUrl, headers, {
+        startDate: fmtDate(d56),
+        endDate: fmtDate(d28),
+        dimensions: ['page'],
+        rowLimit: 250,
+      }),
+      fetchRefreshChecks(gscUrl, headers),
     ]);
 
-    const priorMap = new Map(
-      (prior28.rows || []).map((r) => [r.keys[0], r.impressions])
-    );
-    const rising = (recent28.rows || [])
+    const priorQueryMap = new Map(priorQueries.map((r) => [r.keys[0], r.impressions]));
+    const rising = recentQueries
       .map((r) => {
-        const prev = priorMap.get(r.keys[0]) || 0;
+        const prev = priorQueryMap.get(r.keys[0]) || 0;
         return {
           query: r.keys[0],
           impressions: r.impressions,
@@ -182,34 +307,90 @@ async function fetchGscMomentum(token) {
       .sort((a, b) => b.delta - a.delta)
       .slice(0, 6);
 
-    const striking = (last90.rows || [])
-      .map((r) => ({
-        query: r.keys[0],
-        page: r.keys[1].replace('https://eddiewelker.com', ''),
-        clicks: r.clicks,
-        impressions: r.impressions,
-        position: r.position,
-      }))
-      .filter((r) => r.position >= 8 && r.position <= 50)
-      .sort((a, b) => b.impressions - a.impressions)
-      .slice(0, 8);
+    const strikingRows = last90QueryPages.map((r) => ({
+      query: r.keys[0],
+      page: normalizePagePath(r.keys[1]),
+      clicks: r.clicks,
+      impressions: r.impressions,
+      ctr: (r.ctr || 0) * 100,
+      position: r.position,
+    }));
+    const striking = findStrikingDistance(strikingRows, {
+      minImpressions: 10,
+      minPos: 8,
+      maxPos: 50,
+      maxCtrPct: 100,
+    }).slice(0, 8);
 
-    return { rising, striking };
+    const currentPageMap = new Map(
+      recentPages28.map((r) => [
+        normalizePagePath(r.keys[0]),
+        {
+          page: normalizePagePath(r.keys[0]),
+          clicks: r.clicks || 0,
+          impressions: r.impressions || 0,
+          ctr: (r.ctr || 0) * 100,
+          position: r.position || 0,
+        },
+      ])
+    );
+    const priorPageMap = new Map(
+      priorPages28.map((r) => [
+        normalizePagePath(r.keys[0]),
+        {
+          clicks: r.clicks || 0,
+          impressions: r.impressions || 0,
+        },
+      ])
+    );
+
+    const allPages = new Set([...currentPageMap.keys(), ...priorPageMap.keys()]);
+    const pagePairs = [...allPages].map((page) => ({
+      page,
+      clicks_current: currentPageMap.get(page)?.clicks ?? 0,
+      clicks_prior: priorPageMap.get(page)?.clicks ?? 0,
+      impressions_current: currentPageMap.get(page)?.impressions ?? 0,
+      impressions_prior: priorPageMap.get(page)?.impressions ?? 0,
+    }));
+
+    const regressions = findPeriodRegressions(pagePairs).slice(0, 6);
+    const ctrGaps = findCtrGaps([...currentPageMap.values()], {
+      minImpressions: 20,
+      maxPos: 6,
+      maxCtrPct: 5,
+    }).slice(0, 6);
+
+    return { rising, striking, regressions, ctrGaps, refreshes };
   } catch (err) {
     return { error: err.message };
   }
 }
 
-async function fetchGa4TopEngaged(token) {
+const EXCLUDE_TRAFFICHEAP_FILTER = {
+  notExpression: {
+    filter: {
+      fieldName: 'sessionSource',
+      stringFilter: { matchType: 'CONTAINS', value: 'trafficheap.cc' },
+    },
+  },
+};
+
+async function runGa4Report(token, body) {
+  const url = `https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY}:runReport`;
+  return fetchJson(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function fetchGa4Insights(token) {
   try {
-    const url = `https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY}:runReport`;
-    const report = await fetchJson(url, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    const [topPagesReport, recipeDevicesReport, referrersReport] = await Promise.all([
+      runGa4Report(token, {
         dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
         dimensions: [{ name: 'pagePath' }],
         metrics: [
@@ -217,20 +398,40 @@ async function fetchGa4TopEngaged(token) {
           { name: 'userEngagementDuration' },
           { name: 'sessions' },
         ],
+        dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
+        orderBys: [{ metric: { metricName: 'userEngagementDuration' }, desc: true }],
+        limit: 15,
+      }),
+      runGa4Report(token, {
+        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+        dimensions: [{ name: 'deviceCategory' }],
+        metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }],
         dimensionFilter: {
-          notExpression: {
-            filter: {
-              fieldName: 'sessionSource',
-              stringFilter: { matchType: 'CONTAINS', value: 'trafficheap.cc' },
-            },
+          andGroup: {
+            expressions: [
+              EXCLUDE_TRAFFICHEAP_FILTER,
+              {
+                filter: {
+                  fieldName: 'pagePath',
+                  stringFilter: { matchType: 'BEGINS_WITH', value: '/recipes/' },
+                },
+              },
+            ],
           },
         },
-        orderBys: [{ metric: { metricName: 'userEngagementDuration' }, desc: true }],
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      }),
+      runGa4Report(token, {
+        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+        dimensions: [{ name: 'sessionSource' }],
+        metrics: [{ name: 'sessions' }, { name: 'userEngagementDuration' }],
+        dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
         limit: 8,
       }),
-    });
+    ]);
 
-    const rows = (report.rows || [])
+    const rows = (topPagesReport.rows || [])
       .map((r) => {
         const page = r.dimensionValues[0].value;
         const views = Number(r.metricValues[0].value || 0);
@@ -238,9 +439,23 @@ async function fetchGa4TopEngaged(token) {
         const sessions = Number(r.metricValues[2].value || 0);
         return { page, views, engSec, avgSec: sessions > 0 ? engSec / sessions : 0 };
       })
-      .filter((r) => r.engSec > 0 && !r.page.startsWith('/drafts'));
+      .filter((r) => r.engSec > 0 && isIncludedGa4Path(r.page));
 
-    return { rows };
+    const recipeDevices = (recipeDevicesReport.rows || []).map((r) => ({
+      device: r.dimensionValues[0].value,
+      sessions: Number(r.metricValues[0].value || 0),
+      views: Number(r.metricValues[1].value || 0),
+    }));
+
+    const referrers = (referrersReport.rows || [])
+      .map((r) => ({
+        source: r.dimensionValues[0].value,
+        sessions: Number(r.metricValues[0].value || 0),
+        engSec: Number(r.metricValues[1].value || 0),
+      }))
+      .filter((r) => r.sessions > 0);
+
+    return { rows, recipeDevices, referrers };
   } catch (err) {
     return { error: err.message };
   }
@@ -267,7 +482,6 @@ function scanDrafts() {
         const titleMatch = fm[1].match(/^title:\s*["']?(.+?)["']?\s*$/m);
         if (!titleMatch) continue;
         const title = titleMatch[1];
-        // Build a concise 3-4 word search seed from the title
         const seed = title
           .replace(/\([^)]*\)/g, '')
           .replace(/[^a-zA-Z0-9\s-]/g, ' ')
@@ -310,7 +524,6 @@ async function fetchHackerNews(query) {
 }
 
 async function fetchGitHubIssues(query) {
-  // Only query GitHub for tech/dev-looking topics so we don't burn unauth rate limit on recipes
   if (!/(astro|cloudflare|worker|python|django|vim|git|node|css|playwright|linux|mac)/i.test(query)) {
     return [];
   }
@@ -333,6 +546,10 @@ async function fetchGitHubIssues(query) {
   }
 }
 
+function formatSignedDelta(delta) {
+  return delta >= 0 ? `+${delta}` : `${delta}`;
+}
+
 console.log('🔎 Gathering GSC, GA4, draft, and search-demand signals...\n');
 
 const drafts = scanDrafts();
@@ -353,7 +570,7 @@ const auth = await getGoogleAccessToken();
 
 const [gsc, ga4, scoredDrafts, topicResults] = await Promise.all([
   auth.token ? fetchGscMomentum(auth.token) : Promise.resolve(auth),
-  auth.token ? fetchGa4TopEngaged(auth.token) : Promise.resolve(auth),
+  auth.token ? fetchGa4Insights(auth.token) : Promise.resolve(auth),
   scoredDraftsPromise,
   Promise.all(
     topics.map(async (query) => {
@@ -378,8 +595,8 @@ const out = (line = '') => {
   console.log(line);
 };
 
-out('=== 1. GOOGLE SEARCH CONSOLE (Momentum & Striking Distance) ===');
-out('  How to read: Rising = gaining impressions vs prior 28d. Striking = Page 2-5 queries Google already shows you for.\n');
+out('=== 1. GOOGLE SEARCH CONSOLE (Momentum, Striking Distance & Health) ===');
+out('  How to read: Rising = gaining impressions vs prior 28d. Striking = Page 2-5 queries Google shows you for.\n');
 if (gsc.skipped) {
   out(`  Skipped: ${gsc.skipped}`);
 } else if (gsc.error) {
@@ -388,29 +605,78 @@ if (gsc.skipped) {
   if (gsc.rising.length > 0) {
     out('  Rising (Last 28d vs prior 28d):');
     for (const r of gsc.rising) {
-      out(`    ↑ "${r.query}" — +${r.delta} impr (${r.impressions} total, pos ${r.position.toFixed(1)})`);
+      out(`    ↑ "${r.query}": +${r.delta} impr (${r.impressions} total, pos ${r.position.toFixed(1)})`);
     }
   }
   if (gsc.striking.length > 0) {
     out('  Striking Distance (Last 90d, pos 8-50):');
     for (const r of gsc.striking) {
       const bucket = r.position <= 12 ? '[Page 1 edge]' : r.position <= 20 ? '[Page 2]' : '[Page 3+]';
-      out(`    • ${bucket} "${r.query}" — ${r.impressions} impr, ${r.clicks} clicks, pos ${r.position.toFixed(1)} → ${r.page}`);
+      out(`    • ${bucket} "${r.query}": ${r.impressions} impr, ${r.clicks} clicks, pos ${r.position.toFixed(1)} -> ${r.page}`);
+    }
+  }
+  if (gsc.regressions.length > 0) {
+    out('  Period Regressions (Last 28d vs prior 28d, >=20% drop):');
+    for (const r of gsc.regressions) {
+      const parts = [`${r.impressions_prior} -> ${r.impressions_current} impr (${r.impressions_pct_change}%)`];
+      if (r.clicks_pct_change !== undefined) {
+        parts.push(`${r.clicks_prior} -> ${r.clicks_current} clicks (${r.clicks_pct_change}%)`);
+      }
+      out(`    ↓ ${r.page}: ${parts.join(', ')}`);
+    }
+  }
+  if (gsc.ctrGaps.length > 0) {
+    out('  CTR Gaps (Last 28d, pos <= 6, CTR < 5%, >=20 impr):');
+    for (const r of gsc.ctrGaps) {
+      out(`    • ${r.page}: pos ${r.position.toFixed(1)}, ${r.ctr.toFixed(1)}% CTR (${r.clicks}/${r.impressions})`);
+    }
+  }
+  if (gsc.refreshes.length > 0) {
+    out('  Post-Refresh Check (updatedDate 28-60d ago, 28d pre vs 28d post):');
+    for (const item of gsc.refreshes) {
+      const s = item.summary;
+      const posStr =
+        s.position_pre !== null && s.position_post !== null
+          ? `, pos ${s.position_pre} -> ${s.position_post}`
+          : '';
+      out(
+        `    • ${item.urlPath} (${item.daysSinceUpdate}d ago): impr ${s.impressions_pre} -> ${s.impressions_post} (${formatSignedDelta(s.impressions_delta)}), clicks ${s.clicks_pre} -> ${s.clicks_post} (${formatSignedDelta(s.clicks_delta)}), CTR ${s.ctr_pre}% -> ${s.ctr_post}%${posStr}`
+      );
     }
   }
 }
 
-out('\n=== 2. GOOGLE ANALYTICS 4 (Top Engaged Pages, Last 30d) ===');
-out('  How to read: Pages that hold real readers longest (trafficheap.cc spam excluded).\n');
+out('\n=== 2. GOOGLE ANALYTICS 4 (Engagement, Recipes Devices & Referrers, Last 30d) ===');
+out('  How to read: Trafficheap.cc spam and /drafts or /~partytown/ paths excluded.\n');
 if (ga4.skipped) {
   out(`  Skipped: ${ga4.skipped}`);
 } else if (ga4.error) {
   out(`  Error: ${ga4.error}`);
-} else if (ga4.rows.length === 0) {
-  out('  No engaged page data yet.');
 } else {
-  for (const r of ga4.rows.slice(0, 6)) {
-    out(`  • ${r.page} — ${r.engSec}s total (${r.avgSec.toFixed(1)}s/session, ${r.views} views)`);
+  if (ga4.rows.length === 0) {
+    out('  No engaged page data yet.');
+  } else {
+    out('  Top Engaged Pages:');
+    for (const r of ga4.rows.slice(0, 6)) {
+      out(`    • ${r.page}: ${r.engSec}s total (${r.avgSec.toFixed(1)}s/session, ${r.views} views)`);
+    }
+  }
+  if (ga4.recipeDevices.length > 0) {
+    const totalDeviceSessions = ga4.recipeDevices.reduce((sum, d) => sum + d.sessions, 0);
+    const split = ga4.recipeDevices
+      .map((d) => {
+        const pct = totalDeviceSessions > 0 ? Math.round((d.sessions / totalDeviceSessions) * 100) : 0;
+        return `${d.device} ${pct}% (${d.sessions} sessions)`;
+      })
+      .join(', ');
+    out(`  Mobile vs Desktop on /recipes/: ${split}`);
+  }
+  if (ga4.referrers.length > 0) {
+    const refs = ga4.referrers
+      .slice(0, 6)
+      .map((r) => `${r.source} (${r.sessions})`)
+      .join(', ');
+    out(`  Top Referrers: ${refs}`);
   }
 }
 

@@ -1,6 +1,8 @@
 /**
- * Pure, deterministic helpers for on-demand GSC feedback-loop checks.
+ * Pure, deterministic helpers for on-demand GSC and GA4 feedback-loop checks.
  */
+
+const DAY_MS = 86_400_000;
 
 /**
  * Identify striking-distance (page, query) opportunities from GSC rows.
@@ -23,26 +25,160 @@ export function findStrikingDistance(
 }
 
 /**
- * Identify pages with significant period-over-period impression drops.
+ * Identify pages with significant period-over-period impression or click drops.
  * @param {Array<{ page: string, clicks_current: number, clicks_prior: number, impressions_current: number, impressions_prior: number }>} rows
- * @param {{ minPriorImpressions?: number, dropPctThreshold?: number }} [opts]
+ * @param {{ minPriorImpressions?: number, minPriorClicks?: number, dropPctThreshold?: number }} [opts]
  */
 export function findPeriodRegressions(
   rows,
-  { minPriorImpressions = 20, dropPctThreshold = -20 } = {},
+  { minPriorImpressions = 20, minPriorClicks = 5, dropPctThreshold = -20 } = {},
 ) {
   const regressions = [];
   for (const r of rows) {
-    if (r.impressions_prior < minPriorImpressions) continue;
-    const impPct = ((r.impressions_current - r.impressions_prior) / r.impressions_prior) * 100;
-    if (impPct <= dropPctThreshold) {
-      regressions.push({
-        page: r.page,
-        impressions_prior: r.impressions_prior,
-        impressions_current: r.impressions_current,
-        impressions_pct_change: Number(impPct.toFixed(1)),
+    const hasImpSample = r.impressions_prior >= minPriorImpressions;
+    const impPct = hasImpSample
+      ? ((r.impressions_current - r.impressions_prior) / r.impressions_prior) * 100
+      : null;
+    const impDropped = impPct !== null && impPct <= dropPctThreshold;
+
+    const hasClickSample = r.clicks_prior >= minPriorClicks;
+    const clickPct = hasClickSample
+      ? ((r.clicks_current - r.clicks_prior) / r.clicks_prior) * 100
+      : null;
+    const clickDropped = clickPct !== null && clickPct <= dropPctThreshold;
+
+    if (!impDropped && !clickDropped) continue;
+
+    const entry = {
+      page: r.page,
+      impressions_prior: r.impressions_prior,
+      impressions_current: r.impressions_current,
+      impressions_pct_change:
+        r.impressions_prior > 0
+          ? Number(
+              (((r.impressions_current - r.impressions_prior) / r.impressions_prior) * 100).toFixed(1),
+            )
+          : 0,
+    };
+
+    if (clickDropped) {
+      entry.clicks_prior = r.clicks_prior;
+      entry.clicks_current = r.clicks_current;
+      entry.clicks_pct_change = Number(clickPct.toFixed(1));
+    }
+
+    regressions.push(entry);
+  }
+
+  return regressions.sort((a, b) => {
+    const aWorst = Math.min(a.impressions_pct_change, a.clicks_pct_change ?? 0);
+    const bWorst = Math.min(b.impressions_pct_change, b.clicks_pct_change ?? 0);
+    return aWorst - bWorst;
+  });
+}
+
+/**
+ * Identify pages ranking near the top (position <= maxPos) with low CTR (< maxCtrPct%).
+ * @param {Array<{ page: string, clicks: number, impressions: number, ctr: number, position: number }>} rows
+ * @param {{ minImpressions?: number, maxPos?: number, maxCtrPct?: number }} [opts]
+ */
+export function findCtrGaps(
+  rows,
+  { minImpressions = 20, maxPos = 6, maxCtrPct = 5 } = {},
+) {
+  return rows
+    .filter(
+      (r) =>
+        r.impressions >= minImpressions &&
+        r.position <= maxPos &&
+        r.ctr < maxCtrPct,
+    )
+    .sort((a, b) => b.impressions - a.impressions || a.position - b.position);
+}
+
+/**
+ * Select published blog posts and recipes updated within [minDays, maxDays] ago.
+ * @param {Array<{ type: string, title: string, urlPath: string, updatedDate?: string | Date | null, draft?: boolean }>} entries
+ * @param {{ now?: Date, minDays?: number, maxDays?: number }} [opts]
+ */
+export function selectEligibleRefreshedContent(
+  entries,
+  { now = new Date(), minDays = 28, maxDays = 60 } = {},
+) {
+  const nowMs = now.getTime();
+  const eligible = [];
+
+  for (const entry of entries) {
+    if (entry.draft === true || !entry.updatedDate) continue;
+    const updated = new Date(entry.updatedDate);
+    if (Number.isNaN(updated.valueOf())) continue;
+
+    const ageDays = (nowMs - updated.getTime()) / DAY_MS;
+    if (ageDays >= minDays && ageDays <= maxDays) {
+      eligible.push({
+        ...entry,
+        updatedDate: updated,
+        daysSinceUpdate: Math.floor(ageDays),
       });
     }
   }
-  return regressions.sort((a, b) => a.impressions_pct_change - b.impressions_pct_change);
+
+  return eligible.sort((a, b) => b.updatedDate.getTime() - a.updatedDate.getTime());
+}
+
+/**
+ * Compute non-overlapping 28-day pre-update and post-update GSC date windows.
+ * @param {string | Date} updatedDate
+ * @returns {{ preStart: string, preEnd: string, postStart: string, postEnd: string }}
+ */
+export function getRefreshComparisonWindows(updatedDate) {
+  const base = new Date(updatedDate);
+  const utcDay = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate());
+  const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+  return {
+    preStart: fmt(utcDay - 28 * DAY_MS),
+    preEnd: fmt(utcDay - 1 * DAY_MS),
+    postStart: fmt(utcDay + 1 * DAY_MS),
+    postEnd: fmt(utcDay + 28 * DAY_MS),
+  };
+}
+
+/**
+ * Summarize pre-update vs post-update GSC metrics for a refreshed page.
+ * @param {{ clicks?: number, impressions?: number, ctr?: number, position?: number } | null} preRow
+ * @param {{ clicks?: number, impressions?: number, ctr?: number, position?: number } | null} postRow
+ */
+export function summarizeRefreshDelta(preRow, postRow) {
+  const impPre = preRow?.impressions ?? 0;
+  const impPost = postRow?.impressions ?? 0;
+  const clicksPre = preRow?.clicks ?? 0;
+  const clicksPost = postRow?.clicks ?? 0;
+  const ctrPre = Number((((preRow?.ctr ?? 0) * 100)).toFixed(2));
+  const ctrPost = Number((((postRow?.ctr ?? 0) * 100)).toFixed(2));
+  const posPre = preRow?.position ? Number(preRow.position.toFixed(1)) : null;
+  const posPost = postRow?.position ? Number(postRow.position.toFixed(1)) : null;
+
+  return {
+    impressions_pre: impPre,
+    impressions_post: impPost,
+    impressions_delta: impPost - impPre,
+    clicks_pre: clicksPre,
+    clicks_post: clicksPost,
+    clicks_delta: clicksPost - clicksPre,
+    ctr_pre: ctrPre,
+    ctr_post: ctrPost,
+    position_pre: posPre,
+    position_post: posPost,
+  };
+}
+
+/**
+ * Return true if a GA4 pagePath should appear in engagement summaries.
+ * @param {string} pagePath
+ * @returns {boolean}
+ */
+export function isIncludedGa4Path(pagePath) {
+  if (!pagePath) return false;
+  return !pagePath.startsWith('/drafts') && !pagePath.startsWith('/~partytown/');
 }
