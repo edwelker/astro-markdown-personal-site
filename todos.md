@@ -1,53 +1,91 @@
-# Backlog (`eddiewelker.com`)
+# Site Backlog (`eddiewelker.com`)
 
-Ongoing backlog for site features, content updates, and maintenance. Use this file consistently across sessions to track open todos and mark items done.
+This is the running to-do list for [eddiewelker.com](https://eddiewelker.com). Pick any item below in a new session, follow the steps, and check it off when it ships.
 
-## Content & Recipes (From Audits & Monthly Digest)
+## Useful links and commands
 
-- [ ] **Publish `src/content/blog/how-this-site-is-built.md`:** Clean up the bold-label bullet lists under "Build-Time Data Fetching" and "Tests and Guardrails" with `lint.py`, publish when ready, and link to it from the bottom of `src/content/blog/wordpress-to-hugo-to-astro/wordpress-to-hugo-to-astro.md`.
-- [ ] **Add `coverPhoto` to `src/content/recipes/onion-dill-rice.md`:** Only published recipe currently flagged by `npm run audit:content` for a missing photo.
-- [ ] **Add starting amounts to `src/content/recipes/szechuan-noodles.md`:** Give rough amounts for chili oil, five spice, and noodles so someone else can cook it from scratch.
-- [ ] **Improve titles and descriptions for high-rank, low-click recipes:**
-  - `src/content/recipes/frozen_pelmeni.md` (consider a clearer search title like "How to Cook Frozen Pelmeni (Boil or Pan-Fry)")
-  - `src/content/recipes/no-knead-dutch-oven-bread.md`
-  - `src/content/recipes/instant_pot_chili.md`
-- [ ] **Nudge `src/content/recipes/irish-boxty.md` onto page 1:** Mention "boxty wedges" naturally in the intro or a heading.
-- [ ] **Check `/music/` search drop:** Dropped 62.5% in Google appearances over the last 28 days; check if anything is stale or broken.
-- [ ] **Medium-term writing:** 2-3 "show, don't tell" technical posts (e.g., scaling/migrating a legacy stack at 5M req/day, building an IDP across 47 data sources, engineering hiring / Git & CI training). Concrete, specific posts (bike gear/builds, local spots, real engineering migrations, and refined recipes) naturally reach page 1.
+- Live site: [eddiewelker.com](https://eddiewelker.com)
+- Monthly digest workflow: [Monthly Ideas Digest on GitHub Actions](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml)
+- Google Search Console: [Performance report](https://search.google.com/search-console?resource_id=sc-domain:eddiewelker.com)
+- Google Analytics: [GA4 property 392365637](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome)
+- Microsoft Clarity: [Clarity dashboard](https://clarity.microsoft.com/)
+- Run the content audit locally: `npm run audit:content`
+- Run the ideas digest locally: `npm run ideas`
+- Publish a Flickr photo for a post or recipe: `npm run flickr:public -- <flickr-photo-url>`
 
-## Site Features & Design
+## Quick content wins
 
-- [ ] **Test new mobile recipe UX on a real phone:** Check Wake Lock toggle, checkable ingredients/steps, sticky Ingredients drawer, and `0.5x/1x/2x` scaler in `src/templates/RecipeItem.astro`.
-- [ ] **Homepage layout:** Consider reordering the homepage so on-site content (Blog, Recipes, Highlights) appears above the fold ahead of outbound activity feeds (Flickr, Cycling, Music, Media).
-- [ ] **Rotating Highlights card:** Consider using one rotating `Highlights` card for recent work/writing, or allow anything to be pinnable as a highlight (separate table if comments are wanted).
-- [ ] **Homepage sparkline:** Homepage is basically a `/now` page; consider a small kitty-like sparkline for activity per day over time.
-- [ ] **About me / about site** updates.
-- [ ] **Create a photo gallery.**
-- [ ] **Concert Archives** export and visualization.
-- [ ] **Wandrer** integration.
-- [ ] **Cross-posting:** Post to Instagram and other places?
-- [ ] **Refactor CSS** to remove Tailwind.
+These come straight from the December 2026 content audit and monthly digest. Each one takes 5 to 20 minutes.
 
-## Infrastructure, Plugins & Build
+### Publish the "How this site is built" post
+- [ ] Clean up and publish [how-this-site-is-built.md](src/content/blog/how-this-site-is-built.md).
+  1. Run `python3 ~/.gemini/config/skills/writing-style/lint.py src/content/blog/how-this-site-is-built.md`.
+  2. Rewrite the bold-label bullet lists under "Build-Time Data Fetching" and "Tests and Guardrails" into plain prose or `###` headings.
+  3. Set `draft: false`, update `date`, and commit.
+  4. Add a link at the bottom of [wordpress-to-hugo-to-astro.md](src/content/blog/wordpress-to-hugo-to-astro/wordpress-to-hugo-to-astro.md) pointing to the new post.
 
-- [ ] **Faster prod deploys:** Consider having `npm run build` hydrate from `src/data/cache/` instead of re-running `npm run fetch` on Cloudflare (`rebuild.yml` already fetches every 6h; saves ~15-18s per deploy).
-- [ ] **Plugin candidates:**
-  - `src/pages/llms.txt.ts` (zero-dep native endpoint for AI assistants, excluding drafts/dash)
-  - `rehype-autolink-headings` + `rehype-external-links` (clickable heading anchors + safe external markdown links)
-  - `astro-expressive-code` (upgraded code blocks with titles, highlights, and copy button for engineering posts)
-  - `astro-og-canvas` (per-post/recipe dynamic OG cards; needs `canvaskit-wasm` + `cacheDir: './node_modules/.astro/astro-og-canvas'`)
-  - `astro-mermaid` (defer until writing a post with architecture diagrams)
+### Add a cover photo to Onion-Dill Rice
+- [ ] Give [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md) a `coverPhoto`. It's the only published recipe that `npm run audit:content` flags for missing a photo, so it shows a placeholder icon on [/recipes/](https://eddiewelker.com/recipes/).
+  1. Next time you make it, snap a photo and upload it to Flickr.
+  2. Run `npm run flickr:public -- <photo-url> --title "Onion-Dill Rice" --tags "food,recipe,rice"`.
+  3. Paste the returned `live.staticflickr.com` URL into `coverPhoto` in [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md).
 
-## Analytics & Periodic Checks
+### Add starting amounts to Szechuan Noodles
+- [ ] Add rough starting amounts for chili oil, five spice, and noodles in [szechuan-noodles.md](src/content/recipes/szechuan-noodles.md) ([live page](https://eddiewelker.com/recipes/szechuan-noodles/)). Right now a reader can't easily cook it from scratch without guessing.
 
-- [ ] **Post-refresh check (~30 days):** Review the next Monthly Ideas Digest to see if the updated recipes lifted clicks or rank.
-- [ ] **GA4 cleanup:** Validate GA4 engagement time after removing Partytown and add a `trafficheap.cc` filter in the GA4 UI.
-- [ ] **Periodic analytics check:** Clarity (Heatmaps -> `/` -> Scroll & Click tabs) and GA4 (Reports -> Acquisition -> Traffic acquisition, and Engagement -> Pages and screens).
+### Rewrite titles and descriptions on three recipes that rank well but get few clicks
+Google already shows these near the top of page 1, but people scroll past them. Sharper titles and descriptions make them easier to pick.
 
-## Reference Pipeline Idea
+- [ ] [frozen_pelmeni.md](src/content/recipes/frozen_pelmeni.md) ([live page](https://eddiewelker.com/recipes/frozen_pelmeni/)): Shown 183 times on Google at spot #5, with only 3 clicks. Try a clearer title like "How to Cook Frozen Pelmeni (Boil or Pan-Fry)" and a description that mentions the 10-minute cook time.
+- [ ] [no-knead-dutch-oven-bread.md](src/content/recipes/no-knead-dutch-oven-bread.md) ([live page](https://eddiewelker.com/recipes/no-knead-dutch-oven-bread/)): Shown 80 times at spot #4, with 1 click. Make the title and description mention the overnight rise and Dutch oven crust.
+- [ ] [instant_pot_chili.md](src/content/recipes/instant_pot_chili.md) ([live page](https://eddiewelker.com/recipes/instant_pot_chili/)): Shown 42 times at spot #4, with 0 clicks (yet people who do land on it stay for 17 minutes). Make the description sound more inviting.
 
-- **Code:** Write in MDX -> `schema-dts` validates data -> `astro-og-canvas` makes images.
-- **Build:** `astro build` runs -> `astro-link-check` validates internal paths.
-- **Audit:** GitHub Action runs Lighthouse CI & Axe-core -> fails if quality drops.
-- **Deploy:** Push to host -> script triggers IndexNow & WebSub.
-- **Monitor:** Check Clarity for user behavior & Ahrefs for backlink health.
+### Nudge Irish Boxty onto page 1
+- [ ] Edit [irish-boxty.md](src/content/recipes/irish-boxty.md) ([live page](https://eddiewelker.com/recipes/irish-boxty/)). Google shows it at spot #10 for "boxty wedges" (70 appearances, 0 clicks). Work the phrase "boxty wedges" naturally into the intro or a subheading.
+
+### Check why `/music/` lost search traffic
+- [ ] Look at [/music/](https://eddiewelker.com/music/) (source in [src/pages/music.astro](src/pages/music.astro)). Google appearances dropped from 40 to 15 over the last 28 days (-62.5%). Open the [Search Console Performance report](https://search.google.com/search-console?resource_id=sc-domain:eddiewelker.com), filter by `/music/`, and check whether the page broke, lost Last.fm data, or just cooled off seasonally.
+
+## Things to check on a phone and in analytics
+
+- [ ] Test the new mobile recipe layout on your iPhone. Open a recipe like [Instant Pot Chili](https://eddiewelker.com/recipes/instant_pot_chili/) and try the "Keep screen awake" switch, tapping ingredients to check them off, tapping steps to dim them, the floating "Ingredients" drawer while scrolled down, and the `0.5x` / `1x` / `2x` scaler. Template lives in [RecipeItem.astro](src/templates/RecipeItem.astro).
+- [ ] Check recipe results in about 30 days (early January 2027). The [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will automatically compare before and after search numbers for every recipe whose `updatedDate` changed on December 5.
+- [ ] Clean up Google Analytics. Open [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome), verify engagement time looks normal now that Partytown is gone, and add a referral exclusion for `trafficheap.cc` under Admin -> Data Streams -> Configure tag settings -> List unwanted referrals.
+- [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
+
+## Bigger writing ideas
+
+Concrete, specific posts (bike builds, local spots, real engineering migrations, and vetted recipes) tend to reach page 1 on their own.
+
+- [ ] Write 2 or 3 "show, don't tell" engineering posts. Good candidates: scaling or migrating a legacy stack at 5M requests/day, building an internal developer platform across 47 data sources, or engineering hiring and Git/CI training. See [suggestions.md](suggestions.md) for the full list of draft topics and indie directories.
+
+## Site design and feature ideas
+
+- [ ] Reorder the homepage ([src/pages/index.astro](src/pages/index.astro)) so your own writing (Blog, Recipes, Highlights) sits above the fold ahead of outbound feeds (Flickr, Cycling, Music, Media).
+- [ ] Make one rotating Highlights card for recent work or writing, or let any item be pinned as a highlight (if you want custom notes on pins, store them in a separate data file or table).
+- [ ] Add a small daily activity sparkline to the homepage, since it already works like a `/now` page.
+- [ ] Refresh the [/about/](https://eddiewelker.com/about/) page (both about you and about how the site works).
+- [ ] Build a dedicated photo gallery page.
+- [ ] Export and visualize your Concert Archives history.
+- [ ] Add a Wandrer integration to the cycling section.
+- [ ] Look into cross-posting new posts or photos to Instagram and other platforms.
+- [ ] Refactor CSS to drop Tailwind if you decide to simplify styling later.
+
+## Build speed and Astro plugins
+
+- [ ] Speed up Cloudflare deploys by 15 to 18 seconds. Right now `npm run build` runs `npm run fetch` on every deploy even though [rebuild.yml](.github/workflows/rebuild.yml) already refreshes `src/data/cache/` every 6 hours. Decide if you want prod builds to read from the cache instead.
+- [ ] Add a plain-text [`src/pages/llms.txt.ts`](https://llmstxt.org/) endpoint so AI tools can read your site cleanly (excluding drafts and `/dash/`). Zero dependencies.
+- [ ] Add [rehype-autolink-headings](https://github.com/rehypejs/rehype-autolink-headings) and [rehype-external-links](https://github.com/rehypejs/rehype-external-links) in [astro.config.mjs](astro.config.mjs) for clickable heading anchors and safe external links.
+- [ ] Add [astro-expressive-code](https://expressive-code.com/) before publishing your next engineering post so code blocks get titles, line highlights, and a copy button.
+- [ ] Add [astro-og-canvas](https://github.com/delucis/astro-og-canvas) to generate per-post and per-recipe social preview cards automatically (needs `canvaskit-wasm` and `cacheDir: './node_modules/.astro/astro-og-canvas'`).
+- [ ] Add [astro-mermaid](https://github.com/joesaby/astro-mermaid) once you write a post that needs architecture diagrams.
+
+## Long-term publishing pipeline idea
+
+A rough sketch of the automated pipeline to grow toward over time:
+
+1. Write in MDX, validate structured data with `schema-dts`, and generate preview cards with `astro-og-canvas`.
+2. Build with `astro build` and verify internal links with `astro-link-check` (or `lychee`).
+3. Audit in GitHub Actions with Lighthouse CI and Axe-core so accessibility or speed regressions fail the build.
+4. Deploy to Cloudflare Workers and ping IndexNow and WebSub.
+5. Monitor behavior in [Clarity](https://clarity.microsoft.com/) and backlink health in Ahrefs.
