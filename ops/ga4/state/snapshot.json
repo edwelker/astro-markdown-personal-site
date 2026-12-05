@@ -1,0 +1,125 @@
+{
+  "audiences": [
+    {
+      "ads_personalization_enabled": true,
+      "create_time": "2023-06-29T15:43:48.085Z",
+      "description": "All users",
+      "display_name": "All Users",
+      "membership_duration_days": 540,
+      "name": "properties/392365637/audiences/5683849206"
+    },
+    {
+      "ads_personalization_enabled": true,
+      "create_time": "2023-06-29T15:43:48.085Z",
+      "description": "Users who have purchased in the last 540 days",
+      "display_name": "Purchasers",
+      "membership_duration_days": 540,
+      "name": "properties/392365637/audiences/5683849207"
+    }
+  ],
+  "custom_dimensions": [
+    {
+      "description": "Event Category",
+      "display_name": "Event Category",
+      "name": "properties/392365637/customDimensions/5683828231",
+      "parameter_name": "event_category",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Event Label",
+      "display_name": "Event Label",
+      "name": "properties/392365637/customDimensions/5683828232",
+      "parameter_name": "event_label",
+      "scope": "EVENT"
+    }
+  ],
+  "custom_metrics": [],
+  "data_retention_settings": {
+    "event_data_retention": "TWO_MONTHS",
+    "name": "properties/392365637/dataRetentionSettings",
+    "reset_user_data_on_new_activity": true,
+    "user_data_retention": "FOURTEEN_MONTHS"
+  },
+  "data_streams": [
+    {
+      "create_time": "2023-06-29T15:43:48.085Z",
+      "display_name": "http://eddiewelker.com - GA4",
+      "name": "properties/392365637/dataStreams/5683849209",
+      "type_": "WEB_DATA_STREAM",
+      "update_time": "2025-03-15T17:57:26.552Z",
+      "web_stream_data": {
+        "default_uri": "http://eddiewelker.com",
+        "measurement_id": "G-19CWWGK0FL"
+      }
+    }
+  ],
+  "event_create_rules": {
+    "properties/392365637/dataStreams/5683849209": [
+      {
+        "destination_event": "cheet_sheet_page",
+        "event_conditions": [
+          {
+            "comparison_type": "EQUALS",
+            "field": "event_name",
+            "value": "page_view"
+          },
+          {
+            "comparison_type": "STARTS_WITH_CASE_INSENSITIVE",
+            "field": "page_path",
+            "value": "/blog/2007/09/06/css-shorthand-cheat-sheet/css-shorthand-cheat-sheet/"
+          }
+        ],
+        "name": "properties/392365637/dataStreams/5683849209/eventCreateRules/5683828234",
+        "parameter_mutations": [
+          {
+            "parameter": "value",
+            "parameter_value": "0.0"
+          },
+          {
+            "parameter": "currency",
+            "parameter_value": "USD"
+          }
+        ],
+        "source_copy_parameters": true
+      }
+    ]
+  },
+  "google_ads_links": [],
+  "key_events": [
+    {
+      "counting_method": "ONCE_PER_SESSION",
+      "create_time": "2023-06-29T15:43:48.656473Z",
+      "custom": true,
+      "deletable": true,
+      "event_name": "cheet_sheet_page",
+      "name": "properties/392365637/keyEvents/5683828233"
+    },
+    {
+      "counting_method": "ONCE_PER_EVENT",
+      "create_time": "2023-06-29T15:43:48.085604Z",
+      "event_name": "purchase",
+      "name": "properties/392365637/keyEvents/5683849208"
+    }
+  ],
+  "property": {
+    "account": "accounts/2193958",
+    "create_time": "2023-06-29T15:43:48.085Z",
+    "currency_code": "USD",
+    "display_name": "http://edwardwelker.com - GA4",
+    "industry_category": "INTERNET_AND_TELECOM",
+    "name": "properties/392365637",
+    "parent": "accounts/2193958",
+    "property_type": "PROPERTY_TYPE_ORDINARY",
+    "service_level": "GOOGLE_ANALYTICS_STANDARD",
+    "time_zone": "America/New_York",
+    "update_time": "2023-06-29T15:43:48.085Z"
+  },
+  "property_id": "392365637",
+  "stream_details": {
+    "properties/392365637/dataStreams/5683849209": {
+      "measurement_protocol_secrets": {
+        "_error": "measurement_protocol_secrets: The caller does not have permission"
+      }
+    }
+  }
+}

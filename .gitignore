@@ -40,3 +40,9 @@ coverage
 .astro-indexnow-cache.json
 .wrangler/
 suggestions.md
+
+# Python / ops/ga4
+.venv/
+__pycache__/
+*.pyc
+ops/ga4/credentials/
