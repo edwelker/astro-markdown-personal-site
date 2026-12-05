@@ -35,4 +35,4 @@
   - **Edge Redirect Rule (`eddiewelker.com` zone → Rules → Redirect Rules):** Single Redirect `"Redirect from WWW to root"` (`https://www.*` → `https://${1}`, `301 Permanent Redirect`, **Preserve query string = ON**).
   - **Custom Domains:** `eddiewelker.com` and `www.eddiewelker.com` declared in `wrangler.jsonc` (Cloudflare manages DNS/TLS automatically).
   - **Non-Git State to Recreate on Any Future Host:** `ORS_API_KEY` runtime secret, 7 build-time ETL env vars, deploy hook URL in `strava-webhook-bridge` & `plex-ratings-poller`, `www.` → root 301 redirect, and `_redirects` / `_headers` rules (`public/_redirects`, `public/_headers`).
-- **Local Planning Scratchpad:** `suggestions.md` (gitignored) holds Eddie's untracked publishing, indie-directory, and growth ideas.
+- **Backlog & Planning:** `todos.md` (tracked in git) is the canonical site backlog. Consistently read and update `todos.md` when new follow-ups or deferred items come up. `suggestions.md` (gitignored) holds Eddie's untracked publishing, indie-directory, and growth ideas.
