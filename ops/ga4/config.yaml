@@ -1,2 +1,22 @@
 # Desired GA4 state for eddiewelker.com (used by ga4_ctl.py diff/apply)
 property_id: "392365637"
+
+property:
+  display_name: "eddiewelker.com"
+  time_zone: "America/New_York"
+  currency_code: "USD"
+  industry_category: "INTERNET_AND_TELECOM"
+
+data_retention_settings:
+  event_data_retention: "FOURTEEN_MONTHS"
+  reset_user_data_on_new_activity: true
+
+data_streams:
+  G-19CWWGK0FL:
+    display_name: "eddiewelker.com"
+    default_uri: "https://eddiewelker.com"
+
+# Empty lists archive/delete unused migration leftovers
+custom_dimensions: []
+key_events: []
+event_create_rules: []
