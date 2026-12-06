@@ -53,10 +53,3 @@ I used to use [WordPress](https://wordpress.org/) to make things easier, but I f
 You can find the source code for this site on [GitHub](https://github.com/edwelker/astro-markdown-personal-site/tree/astro). Note that the astro branch is the active one; the master branch contains the previous Hugo-based version.
 
 I wrote about the transition from WordPress to Hugo to Astro [here](/blog/2026/01/06/wordpress-to-hugo-to-astro/). I also build small personal utilities here when the mood strikes, like my [local gas price tracker](/gas/).
-
-<style>
-  h2 {
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
-</style>

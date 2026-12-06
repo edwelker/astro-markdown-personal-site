@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getPostHref } from '@lib/blog';
 import { extractSeoDescription, getOgImagePath } from '@lib/og';
+import { getAuthorSchema } from '@lib/schema';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -30,11 +31,7 @@ const schema = {
   description: extractSeoDescription(post.data.description, post.body, 160),
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
-  author: {
-    '@type': 'Person',
-    name: 'Eddie Welker',
-    url: Astro.site,
-  },
+  author: getAuthorSchema(Astro.site),
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': url,

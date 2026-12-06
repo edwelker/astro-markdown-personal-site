@@ -5,6 +5,7 @@ import Footer from '@components/Footer.astro';
 import Pagefind from '@components/PageFind.astro';
 import Analytics from '@components/Analytics.astro';
 import { Schema } from 'astro-seo-schema';
+import { PERSON_ID, PERSON_SAME_AS } from '@lib/schema';
 
 import '@fontsource/inter';
 import '@fontsource/inter/400.css';
@@ -63,7 +64,7 @@ const fullTitle =
       item={{
         '@context': 'https://schema.org',
         '@type': 'Person',
-        '@id': 'https://eddiewelker.com/#person',
+        '@id': PERSON_ID,
         name: 'Eddie Welker',
         givenName: 'Edward',
         familyName: 'Welker',
@@ -80,16 +81,7 @@ const fullTitle =
           addressCountry: 'US',
           postalCode: '20723',
         },
-        sameAs: [
-          'https://github.com/edwelker',
-          'https://www.linkedin.com/in/edwardwelker/',
-          'https://bsky.app/profile/edwelker.bsky.social',
-          'https://instagram.com/edwelker',
-          'https://www.strava.com/athletes/43444098',
-          'https://www.last.fm/user/edwelker',
-          'https://www.flickr.com/photos/ed_welker/',
-          'https://open.spotify.com/user/edwelker',
-        ],
+        sameAs: [...PERSON_SAME_AS],
         knowsAbout: [
           {
             '@type': 'Thing',
@@ -123,8 +115,6 @@ const fullTitle =
         ],
       }}
     />
-  </head>
-  <body>
     <noscript>
       <style>
         .animate {
@@ -133,6 +123,8 @@ const fullTitle =
         }
       </style>
     </noscript>
+  </head>
+  <body>
     <Header />
     <main>
       <slot />

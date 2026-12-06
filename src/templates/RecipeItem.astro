@@ -7,6 +7,7 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 import PostNavigation from '@components/PostNavigation.astro';
 import { formatIsoDuration } from '@lib/recipe';
 import { getOgImagePath } from '@lib/og';
+import { getAuthorSchema } from '@lib/schema';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
@@ -92,10 +93,7 @@ const ldJson = {
   '@context': 'https://schema.org/',
   '@type': 'Recipe',
   name: data.title,
-  author: {
-    '@type': 'Person',
-    name: 'Eddie Welker',
-  },
+  author: getAuthorSchema(Astro.site),
   datePublished: data.date.toISOString().split('T')[0],
   dateModified: (data.updatedDate ?? data.date).toISOString().split('T')[0],
   description: data.description,
@@ -127,15 +125,16 @@ const ldJson = {
   imageAlt={data.title}
   noindex={isDraft}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ldJson)} />
   <Container>
-    <main
+    <article
       class="prose dark:prose-invert mx-auto py-8"
       data-recipe-page
       data-recipe-slug={recipe.id}
       {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
     >
       {isDraft && (
-        <aside class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <aside aria-label="Draft notice" class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
           <span class="flex items-center gap-2 font-medium">
             <span>⚠️</span>
             <span>Draft Recipe - Work in progress, unlisted preview</span>
@@ -345,7 +344,7 @@ const ldJson = {
           {isDraft ? 'Back to drafts' : 'Back to recipes'}
         </BackToPrevious>
       </div>
-    </main>
+    </article>
   </Container>
 
   <button
@@ -434,8 +433,6 @@ const ldJson = {
       ))}
     </div>
   </div>
-
-  <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
 </Layout>
 
 <script>

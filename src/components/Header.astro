@@ -15,7 +15,7 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
       <Link href="/" underline={false}>
         <div class="font-semibold">{SITE.TITLE}</div>
       </Link>
-      <nav class="flex items-center justify-end gap-1 text-sm">
+      <nav aria-label="Primary" class="flex items-center justify-end gap-1 text-sm">
         <Link href="/about/">About</Link>
         <span>{`/`}</span>
 
@@ -38,6 +38,7 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
         <span>{`/`}</span>
 
         <button
+          type="button"
           id="magnifying-glass"
           aria-label="Search"
           class="flex items-center rounded-sm border border-black/15 bg-neutral-100 px-2 py-1 text-xs transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:bg-neutral-900 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
@@ -47,6 +48,7 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
         </button>
 
         <button
+          type="button"
           id="menu-btn"
           aria-label="Menu"
           class="ml-1 flex items-center rounded-sm border border-black/15 bg-neutral-100 px-2 py-1 text-xs transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:bg-neutral-900 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"

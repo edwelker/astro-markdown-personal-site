@@ -2,7 +2,7 @@
 title: "Fannie Farmer's Cranberry Orange Bread"
 description: "Bake this classic Fannie Farmer Cranberry Orange Bread with a delicious twist: double the cranberries! A moist, citrusy quick bread perfect for the holidays."
 date: 2025-12-27
-updatedDate: '2026-12-05T13:58:00-05:00'
+updatedDate: '2026-12-06T10:56:00-05:00'
 coverPhoto: "https://live.staticflickr.com/65535/55005022633_2f7b02a6a5_c.jpg"
 prepTime: "PT15M"
 cookTime: "PT1H"
@@ -41,7 +41,7 @@ recipeInstructions:
 draft: false
 ---
 
-<aside class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
+<aside aria-label="Related recipe" class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
   <span class="font-semibold">Extra cranberries?</span> Also from the same cookbook: <a href="/recipes/fannie-farmer-two-cranberry-sauces/" class="font-medium underline decoration-amber-700/50 underline-offset-2 hover:text-amber-800 dark:decoration-amber-400/50 dark:hover:text-white">My Fannie Farmer Cranberry Sauce &amp; Raw Relish Variants &rarr;</a>
 </aside>
 

@@ -2,7 +2,7 @@
 title: "My Fannie Farmer Cranberry Sauce & Raw Relish Variants"
 description: "My homemade variations on two Fannie Farmer classics: a 10-minute boiled ginger-cardamom cranberry sauce and a raw chili-citrus cranberry relish."
 date: 2026-11-25T20:04:00-05:00
-updatedDate: 2026-12-05T14:00:00-05:00
+updatedDate: 2026-12-06T10:56:00-05:00
 prepTime: "PT10M"
 cookTime: "PT10M"
 totalTime: "PT20M"
@@ -39,7 +39,7 @@ recipeInstructions:
 
 I like making both of these for the same table: one warm-spiced boiled sauce, and one bright raw relish with crisp berry pops.
 
-<aside class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
+<aside aria-label="Related recipe" class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
   <span class="font-semibold">Also from Fannie Farmer:</span> If you have leftover cranberries, try <a href="/recipes/fannie-farmer-cranberry-orange-bread/" class="font-medium underline decoration-amber-700/50 underline-offset-2 hover:text-amber-800 dark:decoration-amber-400/50 dark:hover:text-white">Fannie Farmer's Cranberry Orange Bread &rarr;</a>
 </aside>
 
