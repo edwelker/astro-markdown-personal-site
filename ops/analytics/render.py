@@ -1,0 +1,467 @@
+"""Render ops/analytics/cache/latest.json into a self-contained static HTML dashboard."""
+
+from __future__ import annotations
+
+import argparse
+from html import escape
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from typing import Any
+import webbrowser
+
+ANALYTICS_DIR = Path(__file__).resolve().parent
+DEFAULT_INPUT_PATH = ANALYTICS_DIR / "cache" / "latest.json"
+DEFAULT_OUTPUT_PATH = ANALYTICS_DIR / "dashboard.html"
+
+EVENT_LABELS = {
+    "profile_click": "Profile & Contact Links",
+    "recipe_tool_used": "Recipe Tools",
+    "gas_tool_used": "Gas Tracker Tools",
+    "page_not_found": "404 Missing Pages",
+}
+
+
+def format_duration(seconds: float) -> str:
+    """Format seconds into a human-readable duration like 1m 24s."""
+    total = max(0, int(round(seconds)))
+    mins, secs = divmod(total, 60)
+    hours, mins = divmod(mins, 60)
+    if hours > 0:
+        return f"{hours}h {mins}m"
+    if mins > 0:
+        return f"{mins}m {secs}s"
+    return f"{secs}s"
+
+
+def format_delta(current: int | float, prior: int | float, days: int) -> tuple[str, str]:
+    """Return (badge_text, css_class) comparing current period to prior period."""
+    if prior <= 0:
+        if current <= 0:
+            return (f"flat vs prior {days}d", "delta-flat")
+        return (f"new vs prior {days}d", "delta-up")
+    pct = ((current - prior) / prior) * 100
+    rounded = round(pct)
+    if rounded > 0:
+        return (f"+{rounded}% vs prior {days}d", "delta-up")
+    if rounded < 0:
+        return (f"{rounded}% vs prior {days}d", "delta-down")
+    return (f"0% vs prior {days}d", "delta-flat")
+
+
+def render_traffic_svg(daily: list[dict[str, Any]]) -> str:
+    """Build a lightweight inline SVG line + bar chart for daily views and people."""
+    if not daily:
+        return '<p class="empty">No daily traffic data yet for this range.</p>'
+
+    width = 860
+    height = 220
+    pad_left = 44
+    pad_right = 18
+    pad_top = 18
+    pad_bottom = 32
+    plot_w = width - pad_left - pad_right
+    plot_h = height - pad_top - pad_bottom
+
+    max_views = max((d.get("views", 0) for d in daily), default=1) or 1
+    n = len(daily)
+    step_x = plot_w / max(n - 1, 1)
+
+    grid_lines = []
+    for frac in (0.0, 0.5, 1.0):
+        y = pad_top + plot_h * (1 - frac)
+        val = int(round(max_views * frac))
+        grid_lines.append(
+            f'<line x1="{pad_left}" y1="{y:.1f}" x2="{width - pad_right}" y2="{y:.1f}" '
+            f'stroke="#e5e7eb" stroke-dasharray="3,3" />'
+            f'<text x="{pad_left - 8}" y="{y + 4:.1f}" text-anchor="end" '
+            f'font-size="11" fill="#6b7280">{val}</text>'
+        )
+
+    bar_w = max(4.0, min(18.0, (plot_w / max(n, 1)) * 0.55))
+    bars = []
+    user_points = []
+    dots = []
+
+    for idx, day in enumerate(daily):
+        cx = pad_left + (plot_w / 2 if n == 1 else idx * step_x)
+        views = day.get("views", 0)
+        users = day.get("users", 0)
+        bar_h = (views / max_views) * plot_h
+        bar_y = pad_top + plot_h - bar_h
+        user_y = pad_top + plot_h - (users / max_views) * plot_h
+        tip = escape(f"{day['date']}: {views} views, {users} people, {day.get('sessions', 0)} visits")
+        bars.append(
+            f'<rect x="{cx - bar_w / 2:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" '
+            f'height="{max(bar_h, 1.0):.1f}" rx="2" fill="#93c5fd">'
+            f"<title>{tip}</title></rect>"
+        )
+        user_points.append(f"{cx:.1f},{user_y:.1f}")
+        dots.append(
+            f'<circle cx="{cx:.1f}" cy="{user_y:.1f}" r="3.2" fill="#1d4ed8">'
+            f"<title>{tip}</title></circle>"
+        )
+
+    polyline = (
+        f'<polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="{" ".join(user_points)}" />'
+        if len(user_points) > 1
+        else ""
+    )
+
+    label_indices = sorted({0, n // 2, n - 1})
+    x_labels = []
+    for idx in label_indices:
+        cx = pad_left + (plot_w / 2 if n == 1 else idx * step_x)
+        anchor = "start" if idx == 0 else ("end" if idx == n - 1 else "middle")
+        x_labels.append(
+            f'<text x="{cx:.1f}" y="{height - 8}" text-anchor="{anchor}" '
+            f'font-size="11" fill="#6b7280">{escape(daily[idx]["date"])}</text>'
+        )
+
+    return (
+        f'<svg viewBox="0 0 {width} {height}" class="chart-svg" role="img" '
+        f'aria-label="Daily page views and people">'
+        f'{"".join(grid_lines)}{"".join(bars)}{polyline}{"".join(dots)}{"".join(x_labels)}'
+        f"</svg>"
+    )
+
+
+def _render_kpi_card(label: str, value_str: str, delta_text: str, delta_cls: str) -> str:
+    return (
+        '<div class="kpi">'
+        f'<div class="kpi-label">{escape(label)}</div>'
+        f'<div class="kpi-value">{escape(value_str)}</div>'
+        f'<div class="kpi-delta {escape(delta_cls)}">{escape(delta_text)}</div>'
+        "</div>"
+    )
+
+
+def render_dashboard_html(data: dict[str, Any]) -> str:
+    """Render normalized analytics payload into a self-contained HTML string."""
+    meta = data.get("meta", {})
+    days = int(meta.get("days", 30))
+    site = meta.get("site", "eddiewelker.com")
+    generated_at = str(meta.get("generated_at", ""))[:19].replace("T", " ")
+
+    summary = data.get("summary", {})
+    cur = summary.get("current", {})
+    prior = summary.get("prior", {})
+
+    cur_sessions = cur.get("sessions", 0)
+    prior_sessions = prior.get("sessions", 0)
+    cur_avg_eng = (cur.get("engagement_seconds", 0.0) / cur_sessions) if cur_sessions > 0 else 0.0
+    prior_avg_eng = (
+        (prior.get("engagement_seconds", 0.0) / prior_sessions) if prior_sessions > 0 else 0.0
+    )
+
+    kpis_html = "".join(
+        [
+            _render_kpi_card("People", f"{cur.get('users', 0):,}", *format_delta(cur.get("users", 0), prior.get("users", 0), days)),
+            _render_kpi_card("Page Views", f"{cur.get('views', 0):,}", *format_delta(cur.get("views", 0), prior.get("views", 0), days)),
+            _render_kpi_card("Visits", f"{cur_sessions:,}", *format_delta(cur_sessions, prior_sessions, days)),
+            _render_kpi_card("Avg Time per Visit", format_duration(cur_avg_eng), *format_delta(cur_avg_eng, prior_avg_eng, days)),
+        ]
+    )
+
+    # Top pages rows
+    pages_rows = []
+    for p in data.get("top_pages", [])[:15]:
+        delta_txt, delta_cls = format_delta(p.get("views", 0), p.get("prior_views", 0), days)
+        pages_rows.append(
+            "<tr>"
+            f'<td><div class="row-title">{escape(p.get("title", ""))}</div>'
+            f'<div class="row-sub">{escape(p.get("path", "/"))}</div></td>'
+            f'<td class="num">{p.get("views", 0):,}</td>'
+            f'<td class="num"><span class="pill {delta_cls}">{escape(delta_txt.split(" vs ")[0])}</span></td>'
+            f'<td class="num">{p.get("users", 0):,}</td>'
+            f'<td class="num">{escape(format_duration(p.get("avg_engagement_seconds", 0.0)))}</td>'
+            "</tr>"
+        )
+    pages_table = (
+        "<table><thead><tr><th>Page</th><th class='num'>Views</th><th class='num'>Change</th>"
+        "<th class='num'>People</th><th class='num'>Avg Time</th></tr></thead>"
+        f"<tbody>{''.join(pages_rows)}</tbody></table>"
+        if pages_rows
+        else '<p class="empty">No page views recorded in this window.</p>'
+    )
+
+    # Referrers rows
+    ref_rows = []
+    for r in data.get("referrers", [])[:12]:
+        delta_txt, delta_cls = format_delta(r.get("sessions", 0), r.get("prior_sessions", 0), days)
+        ref_rows.append(
+            "<tr>"
+            f'<td><div class="row-title">{escape(r.get("label", ""))}</div>'
+            f'<div class="row-sub">{escape(r.get("category", ""))}</div></td>'
+            f'<td class="num">{r.get("sessions", 0):,}</td>'
+            f'<td class="num"><span class="pill {delta_cls}">{escape(delta_txt.split(" vs ")[0])}</span></td>'
+            f'<td class="num">{r.get("users", 0):,}</td>'
+            "</tr>"
+        )
+    refs_table = (
+        "<table><thead><tr><th>Source</th><th class='num'>Visits</th><th class='num'>Change</th>"
+        "<th class='num'>People</th></tr></thead>"
+        f"<tbody>{''.join(ref_rows)}</tbody></table>"
+        if ref_rows
+        else '<p class="empty">No referrer data recorded in this window.</p>'
+    )
+
+    # Geography
+    geo = data.get("geography", {})
+    country_rows = "".join(
+        f'<tr><td>{escape(c["country"])}</td><td class="num">{c["users"]:,}</td><td class="num">{c["views"]:,}</td></tr>'
+        for c in geo.get("countries", [])[:10]
+    )
+    city_rows = "".join(
+        f'<tr><td>{escape(c["city"])} <span class="muted">({escape(c["country"])})</span></td>'
+        f'<td class="num">{c["users"]:,}</td><td class="num">{c["views"]:,}</td></tr>'
+        for c in geo.get("cities", [])[:10]
+    )
+
+    # Custom events
+    events = data.get("custom_events", {})
+    totals = events.get("totals", {})
+    event_cards = "".join(
+        '<div class="mini-stat">'
+        f'<div class="mini-label">{escape(EVENT_LABELS.get(k, k))}</div>'
+        f'<div class="mini-val">{int(v):,}</div>'
+        "</div>"
+        for k, v in totals.items()
+    )
+    event_detail_rows = "".join(
+        f'<tr><td>{escape(EVENT_LABELS.get(d["event"], d["event"]))}</td>'
+        f'<td>{escape(d["detail"])}</td>'
+        f'<td class="num">{d["count"]:,}</td></tr>'
+        for d in events.get("details", [])[:12]
+    )
+    events_body = (
+        f'<div class="mini-grid">{event_cards}</div>'
+        + (
+            "<table><thead><tr><th>Event</th><th>Detail</th><th class='num'>Count</th></tr></thead>"
+            f"<tbody>{event_detail_rows}</tbody></table>"
+            if event_detail_rows
+            else '<p class="empty">No custom click details recorded yet (these new events start filling in after recent deploys).</p>'
+        )
+    )
+
+    # Google Search Console queries
+    gsc_queries = data.get("search_queries", [])
+    gsc_error = data.get("gsc_error")
+    if gsc_error:
+        gsc_body = f'<p class="empty">Search Console unavailable: {escape(str(gsc_error))}</p>'
+    elif not gsc_queries:
+        gsc_body = '<p class="empty">No Search Console query data returned for this window.</p>'
+    else:
+        q_rows = "".join(
+            f'<tr><td>{escape(q["query"])}</td>'
+            f'<td class="num">{q["clicks"]:,}</td>'
+            f'<td class="num">{q["impressions"]:,}</td>'
+            f'<td class="num">{q["position"]:.1f}</td></tr>'
+            for q in gsc_queries[:15]
+        )
+        gsc_body = (
+            "<table><thead><tr><th>Google Search Query</th><th class='num'>Clicks</th>"
+            "<th class='num'>Impressions</th><th class='num'>Avg Rank</th></tr></thead>"
+            f"<tbody>{q_rows}</tbody></table>"
+        )
+
+    chart_svg = render_traffic_svg(data.get("daily", []))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{escape(site)} — Site Stats ({days} days)</title>
+  <style>
+    :root {{
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --up: #15803d;
+      --up-bg: #dcfce7;
+      --down: #b91c1c;
+      --down-bg: #fee2e2;
+      --flat: #475569;
+      --flat-bg: #f1f5f9;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      padding: 28px 20px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }}
+    .wrap {{ max-width: 1120px; margin: 0 auto; }}
+    header {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }}
+    h1 {{ margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }}
+    .meta {{ color: var(--muted); font-size: 0.9rem; }}
+    .kpis {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }}
+    .kpi, .card {{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }}
+    .kpi-label {{ font-size: 0.85rem; color: var(--muted); font-weight: 500; }}
+    .kpi-value {{ font-size: 1.7rem; font-weight: 700; margin: 4px 0; }}
+    .kpi-delta {{ font-size: 0.8rem; font-weight: 600; }}
+    .delta-up {{ color: var(--up); }}
+    .delta-down {{ color: var(--down); }}
+    .delta-flat {{ color: var(--flat); }}
+    .card {{ margin-bottom: 18px; }}
+    .card h2 {{ margin: 0 0 12px; font-size: 1.05rem; }}
+    .legend {{ font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }}
+    .swatch {{ display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }}
+    .chart-svg {{ width: 100%; height: auto; display: block; }}
+    .grid-2 {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+    }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
+    th {{
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px 8px 0;
+    }}
+    td {{ padding: 8px 8px 8px 0; border-bottom: 1px solid #f1f5f9; vertical-align: top; }}
+    tr:last-child td {{ border-bottom: none; }}
+    .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+    .row-title {{ font-weight: 500; }}
+    .row-sub, .muted {{ font-size: 0.8rem; color: var(--muted); }}
+    .pill {{
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }}
+    .pill.delta-up {{ background: var(--up-bg); }}
+    .pill.delta-down {{ background: var(--down-bg); }}
+    .pill.delta-flat {{ background: var(--flat-bg); }}
+    .mini-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }}
+    .mini-stat {{ background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }}
+    .mini-label {{ font-size: 0.78rem; color: var(--muted); }}
+    .mini-val {{ font-size: 1.25rem; font-weight: 700; margin-top: 2px; }}
+    .empty {{ color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>{escape(site)} Stats — Last {days} Days</h1>
+      <div class="meta">Updated {escape(generated_at)} UTC &middot; Spam &amp; local previews filtered out</div>
+    </header>
+
+    <section class="kpis">{kpis_html}</section>
+
+    <section class="card">
+      <h2>Traffic Over Time</h2>
+      <div class="legend">
+        <span class="swatch" style="background:#93c5fd"></span>Page Views &nbsp;&nbsp;
+        <span class="swatch" style="background:#1d4ed8"></span>People (hover any day for numbers)
+      </div>
+      {chart_svg}
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>What People Read</h2>
+        {pages_table}
+      </section>
+
+      <section class="card">
+        <h2>Where People Come From</h2>
+        {refs_table}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Where People Are (Countries)</h2>
+        {f"<table><thead><tr><th>Country</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{country_rows}</tbody></table>" if country_rows else '<p class="empty">No country data yet.</p>'}
+      </section>
+
+      <section class="card">
+        <h2>Where People Are (Cities)</h2>
+        {f"<table><thead><tr><th>City</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{city_rows}</tbody></table>" if city_rows else '<p class="empty">No city data yet.</p>'}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>What People Click on Your Site</h2>
+        {events_body}
+      </section>
+
+      <section class="card">
+        <h2>What People Searched on Google</h2>
+        {gsc_body}
+      </section>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
+def open_in_firefox(html_path: Path) -> None:
+    """Open the generated HTML file in Firefox on macOS, falling back to default browser."""
+    uri = html_path.resolve().as_uri()
+    if shutil.which("open"):
+        result = subprocess.run(["open", "-a", "Firefox", str(html_path)], check=False)
+        if result.returncode == 0:
+            return
+    webbrowser.open(uri)
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Render analytics JSON into dashboard.html")
+    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT_PATH, help="Input JSON path")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH, help="Output HTML path")
+    parser.add_argument("--no-open", action="store_true", help="Do not open dashboard in Firefox")
+    args, _ = parser.parse_known_args(argv)
+    return args
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    payload = json.loads(args.input.read_text(encoding="utf-8"))
+    html_text = render_dashboard_html(payload)
+    args.output.write_text(html_text, encoding="utf-8")
+    print(f"Rendered dashboard to {args.output}")
+    if not args.no_open:
+        open_in_firefox(args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

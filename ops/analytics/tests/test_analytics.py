@@ -1,0 +1,122 @@
+"""Unit tests for ops/analytics fetch normalization and HTML rendering."""
+
+from datetime import date
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from fetch import (
+    friendly_source_label,
+    merge_page_rows,
+    merge_referrer_rows,
+    normalize_url_path,
+    should_use_cache,
+)
+from render import format_delta, render_dashboard_html
+
+
+def test_normalize_url_path_strips_query_fragment_and_trailing_slash() -> None:
+    assert normalize_url_path("/") == "/"
+    assert normalize_url_path("/recipes/chili/?utm_source=hn&fbclid=123#steps") == "/recipes/chili"
+    assert normalize_url_path("/blog/my-post///") == "/blog/my-post"
+    assert normalize_url_path("about/") == "/about"
+
+
+def test_merge_page_rows_combines_duplicates() -> None:
+    rows = [
+        {
+            "page_path": "/recipes/chili/",
+            "page_title": "Chili | Eddie Welker",
+            "views": 10,
+            "users": 8,
+            "sessions": 9,
+            "engagement_seconds": 180.0,
+            "prior_views": 5,
+            "prior_users": 4,
+            "prior_sessions": 4,
+        },
+        {
+            "page_path": "/recipes/chili?utm_source=reddit",
+            "page_title": "Chili | Eddie Welker",
+            "views": 4,
+            "users": 3,
+            "sessions": 3,
+            "engagement_seconds": 60.0,
+            "prior_views": 0,
+            "prior_users": 0,
+            "prior_sessions": 0,
+        },
+    ]
+    merged = merge_page_rows(rows)
+    assert len(merged) == 1
+    assert merged[0]["path"] == "/recipes/chili"
+    assert merged[0]["title"] == "Chili"
+    assert merged[0]["views"] == 14
+    assert merged[0]["prior_views"] == 5
+    assert merged[0]["avg_engagement_seconds"] == 20.0
+
+
+def test_friendly_source_label_and_merge() -> None:
+    assert friendly_source_label("(direct) / (none)") == ("Direct / Bookmarks", "Direct")
+    assert friendly_source_label("google / organic") == ("Google Search", "Search")
+    assert friendly_source_label("chatgpt.com / referral") == ("chatgpt.com", "AI Assistants")
+    assert friendly_source_label("github.com / referral") == ("GitHub", "Code & Dev")
+
+    refs = merge_referrer_rows(
+        [
+            {"source_medium": "google / organic", "sessions": 12, "users": 10, "views": 15, "engagement_seconds": 90.0},
+            {"source_medium": "(direct) / (none)", "sessions": 20, "users": 18, "views": 25, "engagement_seconds": 120.0},
+        ]
+    )
+    assert refs[0]["label"] == "Direct / Bookmarks"
+    assert refs[1]["label"] == "Google Search"
+
+
+def test_should_use_cache(tmp_path: Path) -> None:
+    cache_file = tmp_path / "latest.json"
+    today = date(2026, 12, 5)
+    cache_file.write_text(
+        json.dumps({"meta": {"days": 30, "cache_date": "2026-12-05"}}),
+        encoding="utf-8",
+    )
+    assert should_use_cache(cache_file, days=30, refresh=False, today=today) is True
+    assert should_use_cache(cache_file, days=30, refresh=True, today=today) is False
+    assert should_use_cache(cache_file, days=7, refresh=False, today=today) is False
+    assert should_use_cache(cache_file, days=30, refresh=False, today=date(2026, 12, 6)) is False
+
+
+def test_format_delta_and_render_html_escapes_content() -> None:
+    assert format_delta(150, 100, 30) == ("+50% vs prior 30d", "delta-up")
+    assert format_delta(80, 100, 30) == ("-20% vs prior 30d", "delta-down")
+    assert format_delta(10, 0, 30) == ("new vs prior 30d", "delta-up")
+
+    html = render_dashboard_html(
+        {
+            "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-05T12:00:00Z"},
+            "summary": {
+                "current": {"users": 100, "views": 200, "sessions": 120, "engagement_seconds": 6000},
+                "prior": {"users": 80, "views": 160, "sessions": 100, "engagement_seconds": 4000},
+            },
+            "daily": [{"date": "2026-12-04", "views": 12, "users": 8, "sessions": 9}],
+            "top_pages": [
+                {
+                    "path": "/blog/test",
+                    "title": "<script>alert(1)</script>",
+                    "views": 12,
+                    "prior_views": 6,
+                    "users": 8,
+                    "avg_engagement_seconds": 45.0,
+                }
+            ],
+            "referrers": [],
+            "geography": {"countries": [{"country": "United States", "users": 90, "views": 180}], "cities": []},
+            "custom_events": {"totals": {"profile_click": 3}, "details": []},
+            "search_queries": [{"query": "eddie welker", "clicks": 4, "impressions": 40, "position": 2.1}],
+        }
+    )
+    assert "<svg " in html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "<script>alert(1)</script>" not in html
+    assert "+25% vs prior 30d" in html

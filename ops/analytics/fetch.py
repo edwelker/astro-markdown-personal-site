@@ -1,0 +1,650 @@
+"""Fetch GA4 and Google Search Console data into a normalized local JSON cache."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import date, datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import re
+from typing import Any
+from urllib.parse import quote, urlsplit
+
+from google.analytics.data_v1beta import BetaAnalyticsDataClient
+from google.analytics.data_v1beta.types import (
+    BatchRunReportsRequest,
+    DateRange,
+    Dimension,
+    Filter,
+    FilterExpression,
+    FilterExpressionList,
+    Metric,
+    OrderBy,
+    RunReportRequest,
+)
+from google.auth.transport.requests import AuthorizedSession
+from google.oauth2 import service_account
+
+DEFAULT_PROPERTY_ID = "392365637"
+DEFAULT_CREDENTIALS_PATH = "~/.config/google/site-analytics-sa.json"
+GSC_SITE_URL = "sc-domain:eddiewelker.com"
+SCOPES = [
+    "https://www.googleapis.com/auth/analytics.readonly",
+    "https://www.googleapis.com/auth/webmasters.readonly",
+]
+CUSTOM_EVENTS = [
+    "profile_click",
+    "recipe_tool_used",
+    "gas_tool_used",
+    "page_not_found",
+]
+
+CACHE_DIR = Path(__file__).resolve().parent / "cache"
+LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
+
+AI_SOURCE_HINTS = (
+    "chatgpt",
+    "openai",
+    "perplexity",
+    "claude",
+    "gemini",
+    "copilot",
+    "you.com",
+    "phind",
+)
+SOCIAL_SOURCE_HINTS = (
+    "reddit",
+    "linkedin",
+    "mastodon",
+    "bsky",
+    "bluesky",
+    "twitter",
+    "t.co",
+    "x.com",
+    "facebook",
+    "instagram",
+    "threads",
+    "news.ycombinator.com",
+    "lobste.rs",
+)
+
+
+def normalize_url_path(raw_path: str) -> str:
+    """Strip query strings, fragments, and trailing slashes (except root '/')."""
+    text = (raw_path or "").strip()
+    if not text:
+        return "/"
+    parsed = urlsplit(text)
+    path = parsed.path or "/"
+    if not path.startswith("/"):
+        path = "/" + path
+    path = re.sub(r"/+", "/", path)
+    if len(path) > 1 and path.endswith("/"):
+        path = path[:-1]
+    return path
+
+
+def clean_page_title(title: str) -> str:
+    """Remove repetitive site-title suffixes for compact display."""
+    cleaned = (title or "").strip()
+    for suffix in (" | Eddie Welker", " - Eddie Welker", " | eddiewelker.com"):
+        if cleaned.endswith(suffix) and len(cleaned) > len(suffix):
+            cleaned = cleaned[: -len(suffix)].strip()
+    return cleaned or "(untitled)"
+
+
+def friendly_source_label(source_medium: str) -> tuple[str, str]:
+    """Map GA4 sessionSourceMedium to (plain-English label, category)."""
+    raw = (source_medium or "").strip()
+    lower = raw.lower()
+    if not raw or raw in ("(direct) / (none)", "(not set)"):
+        return ("Direct / Bookmarks", "Direct")
+
+    source = raw.split("/")[0].strip()
+    source_lower = source.lower()
+
+    if "organic" in lower:
+        if "google" in source_lower:
+            return ("Google Search", "Search")
+        if "bing" in source_lower:
+            return ("Bing Search", "Search")
+        if "duckduckgo" in source_lower:
+            return ("DuckDuckGo Search", "Search")
+        if "yahoo" in source_lower:
+            return ("Yahoo Search", "Search")
+        if "ecosia" in source_lower:
+            return ("Ecosia Search", "Search")
+        return (f"{source} Search", "Search")
+
+    if any(hint in source_lower for hint in AI_SOURCE_HINTS):
+        return (source, "AI Assistants")
+
+    if "github" in source_lower:
+        return ("GitHub", "Code & Dev")
+
+    if any(hint in source_lower for hint in SOCIAL_SOURCE_HINTS):
+        label = "Hacker News" if "ycombinator" in source_lower else source
+        return (label, "Social & Communities")
+
+    if "(none)" in lower:
+        return (source, "Other")
+
+    return (source, "Referrals")
+
+
+def build_base_dimension_filter() -> FilterExpression:
+    """Exclude trafficheap.cc ghost referral spam and local/preview hostnames."""
+    excluded_hosts = [
+        FilterExpression(
+            not_expression=FilterExpression(
+                filter=Filter(
+                    field_name="hostName",
+                    string_filter=Filter.StringFilter(
+                        match_type=Filter.StringFilter.MatchType.CONTAINS,
+                        value=host_fragment,
+                    ),
+                )
+            )
+        )
+        for host_fragment in ("localhost", "127.0.0.1", ".pages.dev", ".workers.dev")
+    ]
+    exclude_spam = FilterExpression(
+        not_expression=FilterExpression(
+            filter=Filter(
+                field_name="sessionSource",
+                string_filter=Filter.StringFilter(
+                    match_type=Filter.StringFilter.MatchType.CONTAINS,
+                    value="trafficheap.cc",
+                ),
+            )
+        )
+    )
+    return FilterExpression(
+        and_group=FilterExpressionList(expressions=[exclude_spam, *excluded_hosts])
+    )
+
+
+def _metric_int(row: Any, index: int) -> int:
+    return int(float(row.metric_values[index].value or 0))
+
+
+def _metric_float(row: Any, index: int) -> float:
+    return float(row.metric_values[index].value or 0.0)
+
+
+def _date_range_label(row: Any) -> str:
+    # GA4 labels multiple DateRanges as "date_range_0", "date_range_1" in the last dimension
+    # when multiple DateRanges are requested.
+    if not row.dimension_values:
+        return "date_range_0"
+    last_val = row.dimension_values[-1].value
+    if last_val in ("date_range_0", "date_range_1"):
+        return last_val
+    return "date_range_0"
+
+
+def merge_page_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Normalize page paths and merge duplicate rows across query strings/slashes."""
+    merged: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        norm_path = normalize_url_path(row["page_path"])
+        entry = merged.setdefault(
+            norm_path,
+            {
+                "path": norm_path,
+                "title": clean_page_title(row.get("page_title", "")),
+                "_best_views": -1,
+                "views": 0,
+                "users": 0,
+                "sessions": 0,
+                "engagement_seconds": 0.0,
+                "prior_views": 0,
+                "prior_users": 0,
+                "prior_sessions": 0,
+            },
+        )
+        if row.get("views", 0) > entry["_best_views"] and row.get("page_title"):
+            candidate = clean_page_title(row["page_title"])
+            if candidate != "(untitled)":
+                entry["title"] = candidate
+                entry["_best_views"] = row["views"]
+
+        entry["views"] += row.get("views", 0)
+        entry["users"] += row.get("users", 0)
+        entry["sessions"] += row.get("sessions", 0)
+        entry["engagement_seconds"] += row.get("engagement_seconds", 0.0)
+        entry["prior_views"] += row.get("prior_views", 0)
+        entry["prior_users"] += row.get("prior_users", 0)
+        entry["prior_sessions"] += row.get("prior_sessions", 0)
+
+    result = []
+    for item in merged.values():
+        item.pop("_best_views", None)
+        sessions = item["sessions"]
+        item["avg_engagement_seconds"] = (
+            round(item["engagement_seconds"] / sessions, 1) if sessions > 0 else 0.0
+        )
+        item["engagement_seconds"] = round(item["engagement_seconds"], 1)
+        result.append(item)
+
+    result.sort(key=lambda r: (r["views"], r["engagement_seconds"]), reverse=True)
+    return result
+
+
+def merge_referrer_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Group sessionSourceMedium rows into plain-English referrer entries."""
+    merged: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        label, category = friendly_source_label(row["source_medium"])
+        entry = merged.setdefault(
+            label,
+            {
+                "label": label,
+                "category": category,
+                "raw_sources": [],
+                "sessions": 0,
+                "users": 0,
+                "views": 0,
+                "engagement_seconds": 0.0,
+                "prior_sessions": 0,
+                "prior_users": 0,
+            },
+        )
+        raw = row["source_medium"]
+        if raw and raw not in entry["raw_sources"]:
+            entry["raw_sources"].append(raw)
+        entry["sessions"] += row.get("sessions", 0)
+        entry["users"] += row.get("users", 0)
+        entry["views"] += row.get("views", 0)
+        entry["engagement_seconds"] += row.get("engagement_seconds", 0.0)
+        entry["prior_sessions"] += row.get("prior_sessions", 0)
+        entry["prior_users"] += row.get("prior_users", 0)
+
+    result = list(merged.values())
+    for item in result:
+        item["engagement_seconds"] = round(item["engagement_seconds"], 1)
+    result.sort(key=lambda r: (r["sessions"], r["users"]), reverse=True)
+    return result
+
+
+def should_use_cache(cache_path: Path, days: int, refresh: bool, today: date | None = None) -> bool:
+    """Return True if today's cached JSON for the requested window can be reused."""
+    if refresh or not cache_path.exists():
+        return False
+    try:
+        payload = json.loads(cache_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+
+    current_day = (today or date.today()).isoformat()
+    meta = payload.get("meta", {})
+    return meta.get("days") == days and meta.get("cache_date") == current_day
+
+
+def fetch_gsc_queries(credentials: service_account.Credentials, days: int) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch top Google Search Console queries for the requested window."""
+    try:
+        session = AuthorizedSession(credentials)
+        end_dt = date.today() - timedelta(days=1)
+        start_dt = end_dt - timedelta(days=max(days - 1, 1))
+        encoded_site = quote(GSC_SITE_URL, safe="")
+        url = f"https://www.googleapis.com/webmasters/v3/sites/{encoded_site}/searchAnalytics/query"
+        resp = session.post(
+            url,
+            json={
+                "startDate": start_dt.isoformat(),
+                "endDate": end_dt.isoformat(),
+                "dimensions": ["query"],
+                "rowLimit": 20,
+            },
+            timeout=20,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        queries = [
+            {
+                "query": row["keys"][0],
+                "clicks": int(row.get("clicks", 0)),
+                "impressions": int(row.get("impressions", 0)),
+                "ctr_pct": round(float(row.get("ctr", 0.0)) * 100, 1),
+                "position": round(float(row.get("position", 0.0)), 1),
+            }
+            for row in data.get("rows", [])
+            if row.get("keys")
+        ]
+        return queries, None
+    except Exception as exc:  # noqa: BLE001
+        return [], str(exc)
+
+
+def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[str, Any]:
+    """Query GA4 Data API v1beta and GSC, returning normalized dashboard JSON."""
+    if not credentials_path.exists():
+        raise FileNotFoundError(
+            f"Google service account JSON not found at {credentials_path}. "
+            "Set GOOGLE_APPLICATION_CREDENTIALS or place the key there."
+        )
+
+    credentials = service_account.Credentials.from_service_account_file(
+        str(credentials_path), scopes=SCOPES
+    )
+    client = BetaAnalyticsDataClient(credentials=credentials)
+    property_name = f"properties/{property_id}"
+    base_filter = build_base_dimension_filter()
+
+    current_range = DateRange(start_date=f"{max(days - 1, 0)}daysAgo", end_date="today")
+    prior_range = DateRange(start_date=f"{days * 2 - 1}daysAgo", end_date=f"{days}daysAgo")
+
+    # Batch 1: totals, daily series, top pages, top referrers, countries
+    batch_1 = client.batch_run_reports(
+        BatchRunReportsRequest(
+            property=property_name,
+            requests=[
+                # 0: Period totals (current + prior)
+                RunReportRequest(
+                    date_ranges=[current_range, prior_range],
+                    metrics=[
+                        Metric(name="screenPageViews"),
+                        Metric(name="activeUsers"),
+                        Metric(name="sessions"),
+                        Metric(name="userEngagementDuration"),
+                    ],
+                    dimension_filter=base_filter,
+                ),
+                # 1: Daily traffic (current period)
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[Dimension(name="date")],
+                    metrics=[
+                        Metric(name="screenPageViews"),
+                        Metric(name="activeUsers"),
+                        Metric(name="sessions"),
+                    ],
+                    dimension_filter=base_filter,
+                    order_bys=[OrderBy(dimension=OrderBy.DimensionOrderBy(dimension_name="date"))],
+                ),
+                # 2: Top pages (current + prior)
+                RunReportRequest(
+                    date_ranges=[current_range, prior_range],
+                    dimensions=[Dimension(name="pagePath"), Dimension(name="pageTitle")],
+                    metrics=[
+                        Metric(name="screenPageViews"),
+                        Metric(name="activeUsers"),
+                        Metric(name="sessions"),
+                        Metric(name="userEngagementDuration"),
+                    ],
+                    dimension_filter=base_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="screenPageViews"), desc=True)],
+                    limit=200,
+                ),
+                # 3: Top referrers (current + prior)
+                RunReportRequest(
+                    date_ranges=[current_range, prior_range],
+                    dimensions=[Dimension(name="sessionSourceMedium")],
+                    metrics=[
+                        Metric(name="sessions"),
+                        Metric(name="activeUsers"),
+                        Metric(name="screenPageViews"),
+                        Metric(name="userEngagementDuration"),
+                    ],
+                    dimension_filter=base_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="sessions"), desc=True)],
+                    limit=50,
+                ),
+                # 4: Countries
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[Dimension(name="country")],
+                    metrics=[
+                        Metric(name="activeUsers"),
+                        Metric(name="sessions"),
+                        Metric(name="screenPageViews"),
+                    ],
+                    dimension_filter=base_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="activeUsers"), desc=True)],
+                    limit=20,
+                ),
+            ],
+        )
+    )
+
+    # Batch 2: cities + custom event counts + custom event details
+    custom_event_filter = FilterExpression(
+        and_group=FilterExpressionList(
+            expressions=[
+                base_filter,
+                FilterExpression(
+                    filter=Filter(
+                        field_name="eventName",
+                        in_list_filter=Filter.InListFilter(values=CUSTOM_EVENTS),
+                    )
+                ),
+            ]
+        )
+    )
+    batch_2 = client.batch_run_reports(
+        BatchRunReportsRequest(
+            property=property_name,
+            requests=[
+                # 0: Cities
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[Dimension(name="city"), Dimension(name="country")],
+                    metrics=[
+                        Metric(name="activeUsers"),
+                        Metric(name="sessions"),
+                        Metric(name="screenPageViews"),
+                    ],
+                    dimension_filter=base_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="activeUsers"), desc=True)],
+                    limit=25,
+                ),
+                # 1: Custom event totals
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[Dimension(name="eventName")],
+                    metrics=[Metric(name="eventCount")],
+                    dimension_filter=custom_event_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="eventCount"), desc=True)],
+                ),
+                # 2: Custom event parameter details
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[
+                        Dimension(name="eventName"),
+                        Dimension(name="customEvent:profile_platform"),
+                        Dimension(name="customEvent:recipe_slug"),
+                        Dimension(name="customEvent:gas_region"),
+                        Dimension(name="customEvent:tool_action"),
+                        Dimension(name="customEvent:missing_path"),
+                    ],
+                    metrics=[Metric(name="eventCount")],
+                    dimension_filter=custom_event_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="eventCount"), desc=True)],
+                    limit=40,
+                ),
+            ],
+        )
+    )
+
+    r_totals, r_daily, r_pages, r_refs, r_countries = batch_1.reports
+    r_cities, r_events, r_event_details = batch_2.reports
+
+    # Parse period totals
+    totals_current = {"views": 0, "users": 0, "sessions": 0, "engagement_seconds": 0.0}
+    totals_prior = {"views": 0, "users": 0, "sessions": 0, "engagement_seconds": 0.0}
+    for row in r_totals.rows:
+        target = totals_prior if _date_range_label(row) == "date_range_1" else totals_current
+        target["views"] = _metric_int(row, 0)
+        target["users"] = _metric_int(row, 1)
+        target["sessions"] = _metric_int(row, 2)
+        target["engagement_seconds"] = round(_metric_float(row, 3), 1)
+
+    # Parse daily traffic
+    daily = []
+    for row in r_daily.rows:
+        raw_date = row.dimension_values[0].value
+        iso_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}" if len(raw_date) == 8 else raw_date
+        daily.append(
+            {
+                "date": iso_date,
+                "views": _metric_int(row, 0),
+                "users": _metric_int(row, 1),
+                "sessions": _metric_int(row, 2),
+            }
+        )
+
+    # Parse pages (current + prior)
+    raw_pages = []
+    for row in r_pages.rows:
+        is_prior = _date_range_label(row) == "date_range_1"
+        views = _metric_int(row, 0)
+        users = _metric_int(row, 1)
+        sessions = _metric_int(row, 2)
+        eng = _metric_float(row, 3)
+        raw_pages.append(
+            {
+                "page_path": row.dimension_values[0].value,
+                "page_title": row.dimension_values[1].value,
+                "views": 0 if is_prior else views,
+                "users": 0 if is_prior else users,
+                "sessions": 0 if is_prior else sessions,
+                "engagement_seconds": 0.0 if is_prior else eng,
+                "prior_views": views if is_prior else 0,
+                "prior_users": users if is_prior else 0,
+                "prior_sessions": sessions if is_prior else 0,
+            }
+        )
+    pages = merge_page_rows(raw_pages)
+
+    # Parse referrers (current + prior)
+    raw_refs = []
+    for row in r_refs.rows:
+        is_prior = _date_range_label(row) == "date_range_1"
+        sessions = _metric_int(row, 0)
+        users = _metric_int(row, 1)
+        views = _metric_int(row, 2)
+        eng = _metric_float(row, 3)
+        raw_refs.append(
+            {
+                "source_medium": row.dimension_values[0].value,
+                "sessions": 0 if is_prior else sessions,
+                "users": 0 if is_prior else users,
+                "views": 0 if is_prior else views,
+                "engagement_seconds": 0.0 if is_prior else eng,
+                "prior_sessions": sessions if is_prior else 0,
+                "prior_users": users if is_prior else 0,
+            }
+        )
+    referrers = merge_referrer_rows(raw_refs)
+
+    # Parse geography
+    countries = [
+        {
+            "country": row.dimension_values[0].value or "(not set)",
+            "users": _metric_int(row, 0),
+            "sessions": _metric_int(row, 1),
+            "views": _metric_int(row, 2),
+        }
+        for row in r_countries.rows
+        if row.dimension_values[0].value not in ("", "(not set)")
+    ]
+    cities = [
+        {
+            "city": row.dimension_values[0].value,
+            "country": row.dimension_values[1].value,
+            "users": _metric_int(row, 0),
+            "sessions": _metric_int(row, 1),
+            "views": _metric_int(row, 2),
+        }
+        for row in r_cities.rows
+        if row.dimension_values[0].value not in ("", "(not set)")
+    ]
+
+    # Parse custom events
+    event_totals = {name: 0 for name in CUSTOM_EVENTS}
+    for row in r_events.rows:
+        event_totals[row.dimension_values[0].value] = _metric_int(row, 0)
+
+    event_details = []
+    for row in r_event_details.rows:
+        vals = [dv.value for dv in row.dimension_values]
+        name, profile_platform, recipe_slug, gas_region, tool_action, missing_path = vals
+        parts = [
+            p
+            for p in (profile_platform, recipe_slug, gas_region, tool_action, missing_path)
+            if p and p != "(not set)"
+        ]
+        event_details.append(
+            {
+                "event": name,
+                "detail": " / ".join(parts) if parts else "(no detail)",
+                "count": _metric_int(row, 0),
+            }
+        )
+
+    gsc_queries, gsc_error = fetch_gsc_queries(credentials, days)
+
+    now_utc = datetime.now(timezone.utc)
+    return {
+        "meta": {
+            "property_id": property_id,
+            "site": "eddiewelker.com",
+            "days": days,
+            "cache_date": date.today().isoformat(),
+            "generated_at": now_utc.isoformat(),
+        },
+        "summary": {
+            "current": totals_current,
+            "prior": totals_prior,
+        },
+        "daily": daily,
+        "top_pages": pages[:25],
+        "referrers": referrers[:20],
+        "geography": {
+            "countries": countries[:15],
+            "cities": cities[:15],
+        },
+        "custom_events": {
+            "totals": event_totals,
+            "details": event_details[:20],
+        },
+        "search_queries": gsc_queries,
+        "gsc_error": gsc_error,
+    }
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Fetch GA4 + GSC analytics into latest.json")
+    parser.add_argument("--days", type=int, default=30, help="Number of days to fetch (default: 30)")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Hit Google APIs even if today's cached JSON already exists",
+    )
+    args, _ = parser.parse_known_args(argv)
+    if args.days < 1:
+        parser.error("--days must be at least 1")
+    return args
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if should_use_cache(LATEST_CACHE_PATH, args.days, args.refresh):
+        print(f"Using today's cached analytics ({LATEST_CACHE_PATH})")
+        return 0
+
+    property_id = os.environ.get("GA4_PROPERTY_ID", "").strip() or DEFAULT_PROPERTY_ID
+    creds_env = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    credentials_path = Path(os.path.expanduser(creds_env or DEFAULT_CREDENTIALS_PATH))
+
+    payload = fetch_all_data(property_id=property_id, credentials_path=credentials_path, days=args.days)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    LATEST_CACHE_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"Wrote fresh analytics cache to {LATEST_CACHE_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
