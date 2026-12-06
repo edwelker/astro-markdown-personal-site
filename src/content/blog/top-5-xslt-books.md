@@ -1,7 +1,8 @@
 ---
-title: 'My XSLT Toolbox – 5 Favorite XSLT Books'
+title: '5 Favorite XSLT Books'
 description: "My list of the best XSLT books for different skill levels. These are the five references I keep on my shelf for daily programming work."
 date: '2009-01-08T23:42:00-05:00'
+updatedDate: '2026-12-06T10:30:00-05:00'
 slug: 2009/01/08/top-5-xslt-books
 tags: ["programming", "reading", "xslt"]
 ---
@@ -19,3 +20,10 @@ I love reading programming books, especially to learn a new programming language
   The content in this book is totally covered in each of the other books, and it isn't really XSLT, because it only covers XPath. But this book is my simple reference to 90% of the XPath questions I have. It is a nice little book that I could live without, but it certainly makes my life easier having it around. I think new users will likely get the most out of this book. (Another book that can be had for about $3 used.)
 
 (For disclosure, I did make the links amazon referrals. I feel kinda weird, but figured why not. I don't expect any results, but if I got some, it'd go straight to buying a new book.)
+
+## More in the XSLT Toolbox series
+
+- [Advantages of push-style XSLT over pull-style](/blog/2008/11/25/push-style-xslt-vs-pull-style/)
+- [XSLT copy and copy-of](/blog/2008/12/27/xslt-copy-copy-of/)
+- [Recursive XSLT Templates: How to Split and Tokenize Strings in XSLT 1.0](/blog/2008/12/28/recursive-xslt-templates/)
+- [Notes from my 2007 Mulberry Technologies XSLT class](/blog/2007/10/23/xslt-class/)

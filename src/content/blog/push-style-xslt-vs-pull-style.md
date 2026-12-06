@@ -2,6 +2,7 @@
 title: 'Advantages of push-style XSLT over pull-style'
 description: "Why push style XSLT is usually better than pulling data. A look at using functional programming ideas to make your templates more reusable."
 date: '2008-11-25T00:56:24-05:00'
+updatedDate: '2026-12-06T10:30:00-05:00'
 slug: 2008/11/25/push-style-xslt-vs-pull-style
 tags: ["functional programming", "programming", "pull", "push", "scheme", "templates", "typography", "xslt"]
 ---
@@ -78,22 +79,19 @@ which transforms into:
 The real power of XSLT, however, is defining templates for the elements found within the source document. These are push-style XSLTs. They have two main advantages. First, push-style gracefully handles complex source structures, including recursively nested elements. It would be near impossible to handle the following source document using pull-style,
 
 ```xml
-<pre lang="xml">
+<div>
   <div>
-    <div>
-      <div>a</div>
-    </div>
+    <div>a</div>
   </div>
+</div>
 ```
 
 if you didn't know how deep the recursive divs would go. A push-style solution, though, is incredibly simple.
 
 ```xml
-<pre lang="xml">
-  <template match="div">
-    * <apply-templates>
-  </apply-templates> *
-</template>
+<xsl:template match="div">
+  * <xsl:apply-templates/> *
+</xsl:template>
 ```
 
 Will transform the previous source into the following.
@@ -140,7 +138,14 @@ the processor will apply the higher-precedence template first, and then apply th
 ```xml
 <div class="wrapper">
   <img src="https://www.filmjunkie.com/drinks/blixa/blixa.jpg" alt="Blixa!"/>
-  <div>
+</div>
 ```
 
 Push-style XSLTs are not the most obvious thing to pick up unless you've been exposed to a functional programming language like Lisp or Scheme. However, considering their great value, they should be among the first disciplines studied when learning XSLT.
+
+## More in the XSLT Toolbox series
+
+- [XSLT copy and copy-of](/blog/2008/12/27/xslt-copy-copy-of/)
+- [Recursive XSLT Templates: How to Split and Tokenize Strings in XSLT 1.0](/blog/2008/12/28/recursive-xslt-templates/)
+- [5 Favorite XSLT Books](/blog/2009/01/08/top-5-xslt-books/)
+- [Notes from my 2007 Mulberry Technologies XSLT class](/blog/2007/10/23/xslt-class/)

@@ -1,10 +1,13 @@
 ---
-title: 'My XSLT Toolbox – Recursive XSLT templates'
-description: "How to write recursive XSLT templates to solve tricky problems like splitting strings without needing extra libraries or outside functions."
+title: 'Recursive XSLT Templates: How to Split and Tokenize Strings in XSLT 1.0'
+description: "How to split and tokenize comma-separated strings in XSLT 1.0 using recursive templates, without needing XSLT 2.0's tokenize() or EXSLT extensions."
 date: '2008-12-28T17:21:35-05:00'
+updatedDate: '2026-12-06T10:30:00-05:00'
 slug: 2008/12/28/recursive-xslt-templates
 tags: ["programming", "recursive", "templates", "tokenize", "xslt"]
 ---
+*Note (XSLT 1.0): If you're working in XSLT 2.0 or 3.0, you can use the built-in `tokenize()` function directly. This guide is for XSLT 1.0 processors where you don't have `tokenize()` or EXSLT extensions.*
+
 Recursion is one of the core concepts in programming. It's valuable not only as a technique for writing programs, but as a general concept for solving problems. XSLT provides many useful elements such as for-each (and apply-templates), but occasionally you will run into a problem which must be solved with recursion. Let's take a look at a real-world (no Fibonacci!!) example, where we have to operate on a simple string of numbers separated by commas. We'll take a step-by-step approach to writing a recursive template.
 
 Let's say we have the following source document, short and sweet. We want to take each number, and wrap it with an element.
@@ -20,7 +23,7 @@ The easy way to do this is to use the [EXSLT str:tokenize function](https://www.
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   version="1.0" xmlns:str="http://exslt.org/strings"
   extension-element-prefixes="str">
-  <xsl:template match="/>
+  <xsl:template match="/">
   <xsl:for-each select="str:tokenize( comma, ',')">
     <xsl:copy-of select="."/>
   </xsl:for-each>
@@ -155,3 +158,10 @@ When applied to our source document, we get exactly what we wanted, each number 
 So we accomplished what we were looking to accomplish by writing a recursive template, however our template only deals with commas. What if our list was separated by spaces instead of commas? We'd have to either write a new template that deals with spaces, or, better yet, modify our template to be more generic and handle many cases. I invite you to take a look at the [actual implementation of the str:tokenize function](https://www.exslt.org/str/functions/tokenize/str.tokenize.template.xsl). It isn't that much more complicated, but does contain a few interesting wrinkles.
 
 If you're interested in the basics of recursion in general, I highly recommend [*The Little Schemer*](https://www.amazon.com/dp/0262560992) which is the most outstanding book I've read on the subject.
+
+## More in the XSLT Toolbox series
+
+- [Advantages of push-style XSLT over pull-style](/blog/2008/11/25/push-style-xslt-vs-pull-style/)
+- [XSLT copy and copy-of](/blog/2008/12/27/xslt-copy-copy-of/)
+- [5 Favorite XSLT Books](/blog/2009/01/08/top-5-xslt-books/)
+- [Notes from my 2007 Mulberry Technologies XSLT class](/blog/2007/10/23/xslt-class/)
