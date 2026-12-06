@@ -2,6 +2,8 @@
 title: "Onion-dill rice"
 description: "A simple but flavorful rice dish featuring browned onions, red peppers, garlic, and fresh dill. Works great as a savory side dish or a light vegetarian main."
 date: 2011-08-03T21:39:41-05:00
+updatedDate: 2026-12-06T11:18:00-05:00
+coverPhoto: "https://live.staticflickr.com/4072/4461554986_8c273cf79b_b.jpg"
 prepTime: "PT15M"
 cookTime: "PT25M"
 totalTime: "PT40M"

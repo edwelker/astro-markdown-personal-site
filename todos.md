@@ -25,7 +25,7 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   4. Add a link at the bottom of [wordpress-to-hugo-to-astro.md](src/content/blog/wordpress-to-hugo-to-astro/wordpress-to-hugo-to-astro.md) pointing to the new post.
 
 ### Add a cover photo to Onion-Dill Rice
-- [ ] Give [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md) a `coverPhoto`. It's the only published recipe that `npm run audit:content` flags for missing a photo, so it shows a placeholder icon on [/recipes/](https://eddiewelker.com/recipes/).
+- [x] Give [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md) a `coverPhoto`. It's the only published recipe that `npm run audit:content` flags for missing a photo, so it shows a placeholder icon on [/recipes/](https://eddiewelker.com/recipes/).
   1. Next time you make it, snap a photo and upload it to Flickr.
   2. Run `npm run flickr:public -- <photo-url> --title "Onion-Dill Rice" --tags "food,recipe,rice"`.
   3. Paste the returned `live.staticflickr.com` URL into `coverPhoto` in [onion-dill-rice.md](src/content/recipes/onion-dill-rice.md).
