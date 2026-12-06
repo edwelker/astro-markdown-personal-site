@@ -23,7 +23,8 @@
   4. **Always flip any unused candidate photos that were made public back to private at the end:** `npm run flickr:public -- --private <unused-id> [...]`.
 
 ## Deployment, Secrets & External Trigger Topology
-- **Production Worker (`eddiewelker-com`):** Astro 7 + `@astrojs/cloudflare` with Static Assets (`dist/client/` + `dist/server/entry.mjs`). Custom domains (`eddiewelker.com`, `www.eddiewelker.com`) are declared in `wrangler.jsonc`. Cloudflare Workers Builds auto-deploys branch `astro`.
+- **Production Worker (`eddiewelker-com`):** Astro 7 + `@astrojs/cloudflare` with Static Assets (`dist/client/` + `dist/server/entry.mjs`). Custom domains (`eddiewelker.com`, `www.eddiewelker.com`) are declared in `wrangler.jsonc` with `"observability": { "enabled": true }`. Cloudflare Workers Builds auto-deploys branch `astro`.
+- **Edge Caching for `/sports`:** `src/middleware.ts` (`src/lib/sports/edge-cache.ts`) caches `200` `GET /sports` responses in Cloudflare's `caches.default` Cache API (900s TTL via `Cache-Control` in `src/pages/sports.astro`) so repeated hits don't re-run the Worker.
 - **Runtime Secrets vs. Build Variables (configured separately in Cloudflare):**
   - **Runtime Secrets** (managed via `npx wrangler secret put` or Worker Settings → Variables): `ORS_API_KEY` (used at request time by `src/pages/api/matrix.js` via `cloudflare:workers` `env`, calling `https://api.heigit.org/openrouteservice/v2/matrix/driving-car`).
   - **Build Variables** (managed in Dashboard → `eddiewelker-com` → Settings → Build → Variables and Secrets): `FLICKR_API_KEY`, `INTERVALS_API_KEY`, `INTERVALS_ATHLETE_ID`, `LASTFM_API_KEY`, `LASTFM_USERNAME`, `TMDB_API_KEY`, `PLEX_TOKEN` (used by `npm run fetch` at build time for fresh data).
@@ -34,5 +35,6 @@
 - **Cloudflare Dashboard Config (Outside Git — Required if Migrating Off Cloudflare):**
   - **Edge Redirect Rule (`eddiewelker.com` zone → Rules → Redirect Rules):** Single Redirect `"Redirect from WWW to root"` (`https://www.*` → `https://${1}`, `301 Permanent Redirect`, **Preserve query string = ON**).
   - **Custom Domains:** `eddiewelker.com` and `www.eddiewelker.com` declared in `wrangler.jsonc` (Cloudflare manages DNS/TLS automatically).
+  - **Zone Settings (Cloudflare Dashboard):** WAF rate-limit rule on `POST /api/matrix` (protects `ORS_API_KEY` quota), Browser Cache TTL = `Respect Existing Headers` (preserves `max-age=0` on HTML in `public/_headers`), Smart Tiered Cache enabled, SSL/TLS = `Full (strict)` with `Always Use HTTPS` and `HSTS`.
   - **Non-Git State to Recreate on Any Future Host:** `ORS_API_KEY` runtime secret, 7 build-time ETL env vars, deploy hook URL in `strava-webhook-bridge` & `plex-ratings-poller`, `www.` → root 301 redirect, and `_redirects` / `_headers` rules (`public/_redirects`, `public/_headers`).
 - **Backlog & Planning:** `todos.md` (tracked in git) is the canonical site backlog. Consistently read and update `todos.md` when new follow-ups or deferred items come up. `suggestions.md` (gitignored) holds Eddie's untracked publishing, indie-directory, and growth ideas.

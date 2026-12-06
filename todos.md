@@ -67,6 +67,14 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Add [astro-expressive-code](https://expressive-code.com/) before publishing your next engineering post so code blocks get titles, line highlights, and a copy button.
 - [ ] Add [astro-mermaid](https://github.com/joesaby/astro-mermaid) once you write a post that needs architecture diagrams.
 
+## Cloudflare Dashboard settings
+
+Worker observability (`wrangler.jsonc`) and `/sports` edge caching (`src/middleware.ts`) are in git. These zone-level settings live in the Cloudflare Dashboard:
+
+- [ ] Add a WAF rate-limiting rule for `POST /api/matrix` (Security -> WAF -> Rate limiting rules, e.g., 10 requests per 10 seconds per IP -> Block) to protect the `ORS_API_KEY` quota.
+- [ ] Verify **Browser Cache TTL** is set to **Respect Existing Headers** (Caching -> Configuration) and turn on **Smart Tiered Cache** (Caching -> Tiered Cache).
+- [ ] Verify SSL/TLS mode is **Full (strict)**, and turn on **Always Use HTTPS** and **HSTS** (SSL/TLS -> Edge Certificates).
+
 ## Long-term publishing pipeline idea
 
 A rough sketch of the automated pipeline to grow toward over time:
