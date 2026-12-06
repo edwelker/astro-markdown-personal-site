@@ -198,15 +198,6 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${row.Address}, ${row.City} ${row.Zip}`)}`;
 
       const distInfo = row.Address ? currentDistances[row.Address] : undefined;
-      let timeDisplay = '—';
-      let timeClass = 'text-neutral-400 italic';
-
-      if (distInfo && distInfo.duration) {
-        const mins = Math.round(distInfo.duration / 60);
-        const miles = distInfo.distance ? distInfo.distance.toFixed(1) : '?';
-        timeDisplay = `${mins}m <span class="text-[10px] sm:text-xs text-neutral-500">(${miles}mi)</span>`;
-        timeClass = '';
-      }
 
       const tr = document.createElement('tr');
       tr.className =
@@ -214,18 +205,49 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
       tr.dataset.lat = row.lat;
       tr.dataset.lng = row.lng;
 
-      const safeStation = (row.Station || '').replace(/"/g, '&quot;');
-      tr.innerHTML = `
-        <td class="px-2 py-3 font-medium">
-          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" data-gas-station="${safeStation}" class="hover:underline block">
-            <strong>${row.Station || ''}</strong>: <span class="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400">${displayLocation}</span>
-          </a>
-        </td>
-        <td class="px-2 py-3 text-right whitespace-nowrap">${formatPrice(row.Base)}</td>
-        <td class="hidden sm:table-cell px-2 py-3 text-right whitespace-nowrap">${row.Discount || ''}</td>
-        <td class="px-2 py-3 text-right whitespace-nowrap font-bold">${formatPrice(row.Net)}</td>
-        <td class="px-2 py-3 text-right whitespace-nowrap ${timeClass}">${timeDisplay}</td>
-      `;
+      const stationTd = document.createElement('td');
+      stationTd.className = 'px-2 py-3 font-medium';
+      const link = document.createElement('a');
+      link.href = mapsUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.dataset.gasStation = row.Station || '';
+      link.className = 'hover:underline block';
+      const strong = document.createElement('strong');
+      strong.textContent = row.Station || '';
+      const locSpan = document.createElement('span');
+      locSpan.className = 'text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400';
+      locSpan.textContent = displayLocation;
+      link.append(strong, ': ', locSpan);
+      stationTd.appendChild(link);
+
+      const baseTd = document.createElement('td');
+      baseTd.className = 'px-2 py-3 text-right whitespace-nowrap';
+      baseTd.textContent = formatPrice(row.Base);
+
+      const discountTd = document.createElement('td');
+      discountTd.className = 'hidden sm:table-cell px-2 py-3 text-right whitespace-nowrap';
+      discountTd.textContent = row.Discount || '';
+
+      const netTd = document.createElement('td');
+      netTd.className = 'px-2 py-3 text-right whitespace-nowrap font-bold';
+      netTd.textContent = formatPrice(row.Net);
+
+      const timeTd = document.createElement('td');
+      if (distInfo && distInfo.duration) {
+        const mins = Math.round(distInfo.duration / 60);
+        const miles = distInfo.distance ? distInfo.distance.toFixed(1) : '?';
+        timeTd.className = 'px-2 py-3 text-right whitespace-nowrap';
+        const milesSpan = document.createElement('span');
+        milesSpan.className = 'text-[10px] sm:text-xs text-neutral-500';
+        milesSpan.textContent = `(${miles}mi)`;
+        timeTd.append(`${mins}m `, milesSpan);
+      } else {
+        timeTd.className = 'px-2 py-3 text-right whitespace-nowrap text-neutral-400 italic';
+        timeTd.textContent = '—';
+      }
+
+      tr.append(stationTd, baseTd, discountTd, netTd, timeTd);
       tbody.appendChild(tr);
     });
 

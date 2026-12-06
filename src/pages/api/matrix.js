@@ -38,14 +38,14 @@ function isAllowedOrigin(originHeader, refererHeader, isProduction) {
     return true;
   }
 
-  // Allow Cloudflare Pages & Workers preview domains
+  // Allow only this project's Cloudflare Pages & Workers preview domains
   if (
     candidateOrigin.protocol === 'https:' &&
     candidateOrigin.port === '' &&
-    ((candidateOrigin.hostname.endsWith('.pages.dev') &&
-      candidateOrigin.hostname.length > '.pages.dev'.length) ||
+    (candidateOrigin.hostname === 'website.pages.dev' ||
+      candidateOrigin.hostname.endsWith('.website.pages.dev') ||
       (candidateOrigin.hostname.endsWith('.workers.dev') &&
-        candidateOrigin.hostname.length > '.workers.dev'.length))
+        candidateOrigin.hostname.includes('eddiewelker-com')))
   ) {
     return true;
   }

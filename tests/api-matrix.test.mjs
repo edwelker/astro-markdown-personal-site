@@ -114,6 +114,7 @@ describe('API Matrix Endpoint', () => {
       const allowedHeadersList = [
         { origin: 'https://www.eddiewelker.com' },
         { origin: 'https://preview-123.website.pages.dev' },
+        { origin: 'https://preview-eddiewelker-com.example.workers.dev' },
         { referer: 'https://eddiewelker.com/gas/columbia_md/' },
       ];
 
@@ -121,6 +122,15 @@ describe('API Matrix Endpoint', () => {
         const request = createRequest(VALID_BODY, headers);
         const response = await POST({ request, locals: PROD_LOCALS });
         expect(response.status).toBe(200);
+      }
+    });
+
+    it('rejects unrelated .pages.dev and .workers.dev origins', async () => {
+      for (const origin of ['https://evil.pages.dev', 'https://other-site.workers.dev']) {
+        const request = createRequest(VALID_BODY, { origin });
+        const response = await POST({ request, locals: PROD_LOCALS });
+        expect(response.status).toBe(403);
+        expect(fetch).not.toHaveBeenCalled();
       }
     });
   });
