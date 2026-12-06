@@ -26,6 +26,8 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.NAME}
+              data-track-profile={social.NAME.toLowerCase()}
+              data-track-location="header"
               class="flex items-center transition-colors hover:text-black/70 dark:hover:text-white/70"
             >
               <Icon name={social.NAME} class="h-3.5 w-3.5 fill-current" />

@@ -96,6 +96,10 @@ function buildRealisticDigestData() {
         { source: 'duckduckgo', sessions: 12, engSec: 250 },
         { source: 'bing', sessions: 4, engSec: 80 },
       ],
+      customEvents: [
+        { event: 'recipe_tool_used', count: 14 },
+        { event: 'profile_click', count: 5 },
+      ],
     },
     scoredDrafts: [
       {
@@ -179,6 +183,7 @@ describe('Digest Formatting (Discord & CLI)', () => {
     expect(discord).toContain('17 min on page');
     expect(discord).toContain('Drafts worth finishing');
     expect(discord).toContain('Compare 5-year Google Trends');
+    expect(discord).not.toContain('Interactive events:');
     expect(discord.length).toBeLessThanOrEqual(DISCORD_MAX_LENGTH);
   });
 
@@ -189,6 +194,7 @@ describe('Digest Formatting (Discord & CLI)', () => {
       expect(cli).not.toMatch(pattern);
     }
 
+    expect(cli).toContain('Interactive events: recipe_tool_used (14), profile_click (5)');
     expect(cli).toContain('SSR image optimization issue');
     expect(cli).toContain('Astro on Cloudflare Workers');
     expect(cli).toContain('npm run ideas -- --from-drafts');

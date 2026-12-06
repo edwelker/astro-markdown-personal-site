@@ -3,7 +3,7 @@
 const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
 ---
 
-{/* GA4 (native async on prod only, with ?notrack=1 / ?notrack=0 localStorage opt-out) */}
+{/* GA4 (native async on prod only, with webdriver guard and ?notrack=1 / ?notrack=0 opt-out) */}
 <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
   (function () {
     const PROD_HOSTS = new Set(['eddiewelker.com', 'www.eddiewelker.com']);
@@ -21,6 +21,7 @@ const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
       // Ignore storage access errors (e.g., restricted private mode)
     }
 
+    if (navigator.webdriver) return;
     if (!PROD_HOSTS.has(window.location.hostname)) return;
 
     window.dataLayer = window.dataLayer || [];

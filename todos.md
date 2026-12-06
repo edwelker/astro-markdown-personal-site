@@ -37,7 +37,7 @@ These come straight from the December 2026 content audit and monthly digest. Eac
 
 - [ ] Test the new mobile recipe layout on your iPhone. Open a recipe like [Instant Pot Chili](https://eddiewelker.com/recipes/instant_pot_chili/) and try the "Keep screen awake" switch, tapping ingredients to check them off, tapping steps to dim them, the floating "Ingredients" drawer while scrolled down, and the `0.5x` / `1x` / `2x` scaler. Template lives in [RecipeItem.astro](src/templates/RecipeItem.astro).
 - [ ] Check recipe results in about 30 days (early January 2027). The [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will automatically compare before and after search numbers for every recipe whose `updatedDate` changed on December 5.
-- [ ] Clean up Google Analytics. Open [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome), verify engagement time looks normal now that Partytown is gone, and add a referral exclusion for `trafficheap.cc` under Admin -> Data Streams -> Configure tag settings -> List unwanted referrals.
+- [ ] Verify engagement time in [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) looks normal now that Partytown is gone (`trafficheap.cc` referral exclusion is now added).
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas

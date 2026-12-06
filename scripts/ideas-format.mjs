@@ -242,6 +242,12 @@ function buildGa4Section(ga4, fmt, limit, skipStatus) {
     bullets.push(`Top sources: ${refs}`);
   }
 
+  const customEvents = !fmt.isDiscord ? (ga4.customEvents || []).filter((e) => e.count > 0) : [];
+  if (customEvents.length > 0) {
+    const summary = customEvents.map((e) => `${e.event} (${e.count})`).join(', ');
+    bullets.push(`Interactive events: ${summary}`);
+  }
+
   return makeSection(fmt, 'Top pages (last 30 days)', null, bullets);
 }
 

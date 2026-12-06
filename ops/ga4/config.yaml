@@ -17,6 +17,34 @@ data_streams:
     default_uri: "https://eddiewelker.com"
 
 # Empty lists archive/delete unused migration leftovers
-custom_dimensions: []
+custom_dimensions:
+  - parameter_name: "profile_platform"
+    display_name: "Profile Platform"
+    description: "Outbound profile or contact target clicked (github, linkedin, email, etc.)."
+    scope: "EVENT"
+  - parameter_name: "click_location"
+    display_name: "Click Location"
+    description: "Page region where a profile link was clicked (header, about, footer)."
+    scope: "EVENT"
+  - parameter_name: "recipe_slug"
+    display_name: "Recipe Slug"
+    description: "Recipe path slug where an interactive recipe tool was used."
+    scope: "EVENT"
+  - parameter_name: "tool_action"
+    display_name: "Tool Action"
+    description: "Interactive control triggered on recipe or gas pages."
+    scope: "EVENT"
+  - parameter_name: "tool_value"
+    display_name: "Tool Value"
+    description: "Selected value or outcome from an interactive tool action."
+    scope: "EVENT"
+  - parameter_name: "gas_region"
+    display_name: "Gas Region"
+    description: "Regional gas tracker page slug where a gas tool was used."
+    scope: "EVENT"
+  - parameter_name: "missing_path"
+    display_name: "Missing Path"
+    description: "Requested URL pathname that rendered the 404 page."
+    scope: "EVENT"
 key_events: []
 event_create_rules: []

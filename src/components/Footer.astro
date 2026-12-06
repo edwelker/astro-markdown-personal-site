@@ -39,6 +39,8 @@ const buildTimestamp = `${estTime} (${utcTime})`;
               target="_blank"
               rel="me noopener noreferrer"
               aria-label={social.NAME}
+              data-track-profile={social.HREF.startsWith('http') ? social.NAME.toLowerCase().replace(/\./g, '') : undefined}
+              data-track-location={social.HREF.startsWith('http') ? 'footer' : undefined}
               class="text-black/40 transition-colors hover:text-black dark:text-white/40 dark:hover:text-white"
             >
               <Icon name={social.NAME} class="h-5 w-5 fill-current" />

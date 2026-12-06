@@ -389,9 +389,11 @@ async function runGa4Report(token, body) {
   });
 }
 
+const TRACKED_CUSTOM_EVENTS = ['profile_click', 'recipe_tool_used', 'gas_tool_used', 'page_not_found'];
+
 async function fetchGa4Insights(token) {
   try {
-    const [topPagesReport, recipeDevicesReport, referrersReport] = await Promise.all([
+    const [topPagesReport, recipeDevicesReport, referrersReport, customEventsReport] = await Promise.all([
       runGa4Report(token, {
         dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
         dimensions: [{ name: 'pagePath' }],
@@ -431,6 +433,25 @@ async function fetchGa4Insights(token) {
         orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
         limit: 8,
       }),
+      runGa4Report(token, {
+        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+        dimensions: [{ name: 'eventName' }],
+        metrics: [{ name: 'eventCount' }],
+        dimensionFilter: {
+          andGroup: {
+            expressions: [
+              EXCLUDE_TRAFFICHEAP_FILTER,
+              {
+                filter: {
+                  fieldName: 'eventName',
+                  inListFilter: { values: TRACKED_CUSTOM_EVENTS },
+                },
+              },
+            ],
+          },
+        },
+        orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
+      }),
     ]);
 
     const rows = (topPagesReport.rows || [])
@@ -457,7 +478,14 @@ async function fetchGa4Insights(token) {
       }))
       .filter((r) => r.sessions > 0);
 
-    return { rows, recipeDevices, referrers };
+    const customEvents = (customEventsReport.rows || [])
+      .map((r) => ({
+        event: r.dimensionValues[0].value,
+        count: Number(r.metricValues[0].value || 0),
+      }))
+      .filter((r) => r.count > 0);
+
+    return { rows, recipeDevices, referrers, customEvents };
   } catch (err) {
     return { error: err.message };
   }

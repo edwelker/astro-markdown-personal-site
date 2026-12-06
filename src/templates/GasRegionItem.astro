@@ -34,7 +34,7 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
 ---
 
 <Layout title={title} description={description}>
-  <div class="w-full px-2 py-8 sm:px-4">
+  <div class="w-full px-2 py-8 sm:px-4" data-gas-page data-gas-region={region}>
     <div class="animate">
       <div class="mx-auto mb-6 max-w-screen-md">
         <div class="mb-6">
@@ -121,6 +121,7 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
                         href={mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-gas-station={row.Station || ''}
                         class="block hover:underline"
                       >
                         <strong>{row.Station || ''}</strong>:{' '}
@@ -163,7 +164,9 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
   import { sortGasData } from '../lib/gas-sort';
   import { filterGasData } from '../lib/gas-filter';
   import { formatPrice } from '../lib/utils';
+  import { trackEvent } from '@lib/analytics';
 
+  let activeController: AbortController | null = null;
   let currentData: any[] = [];
   let currentDistances: Record<string, any> = {};
   let currentUserCoords: Coords | null = null;
@@ -211,9 +214,10 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
       tr.dataset.lat = row.lat;
       tr.dataset.lng = row.lng;
 
+      const safeStation = (row.Station || '').replace(/"/g, '&quot;');
       tr.innerHTML = `
         <td class="px-2 py-3 font-medium">
-          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline block">
+          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" data-gas-station="${safeStation}" class="hover:underline block">
             <strong>${row.Station || ''}</strong>: <span class="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400">${displayLocation}</span>
           </a>
         </td>
@@ -238,6 +242,24 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
   }
 
   function initGasPage() {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+
+    const gasPage = document.querySelector<HTMLElement>('[data-gas-page]');
+    if (!gasPage) return;
+
+    const gasRegion = gasPage.dataset.gasRegion || window.location.pathname;
+    const controller = new AbortController();
+    const { signal } = controller;
+    activeController = controller;
+
+    currentDistances = {};
+    sortCol = 'Net';
+    sortAsc = true;
+    filterTerm = '';
+
     const dataEl = document.getElementById('gas-data');
     if (dataEl) {
       currentData = JSON.parse(dataEl.textContent || '[]');
@@ -246,65 +268,118 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
     const filterInput = document.getElementById('gas-filter') as HTMLInputElement;
     const sortBtn = document.getElementById('sort-distance') as HTMLButtonElement;
     const statusMsg = document.getElementById('distance-status');
+    const tbody = document.getElementById('gas-table-body');
+
+    let filterTimer: ReturnType<typeof setTimeout> | null = null;
+    let lastTrackedFilter = '';
 
     // Filter Event
     if (filterInput) {
-      filterInput.addEventListener('keyup', () => {
-        filterTerm = filterInput.value;
-        renderTable();
-      });
+      filterInput.addEventListener(
+        'keyup',
+        () => {
+          filterTerm = filterInput.value;
+          renderTable();
+
+          if (filterTimer) clearTimeout(filterTimer);
+          const trimmed = filterTerm.trim();
+          if (trimmed.length >= 2 && trimmed !== lastTrackedFilter) {
+            filterTimer = setTimeout(() => {
+              lastTrackedFilter = trimmed;
+              trackEvent('gas_tool_used', {
+                gas_region: gasRegion,
+                tool_action: 'filter',
+              });
+            }, 800);
+          }
+        },
+        { signal }
+      );
     }
 
     // Sort Events
     document.querySelectorAll('th[data-sort]').forEach((th) => {
-      th.addEventListener('click', () => {
-        const col = th.getAttribute('data-sort');
-        if (!col) return;
+      th.addEventListener(
+        'click',
+        () => {
+          const col = th.getAttribute('data-sort');
+          if (!col) return;
 
-        if (sortCol === col) {
-          sortAsc = !sortAsc;
-        } else {
-          sortCol = col;
-          // Default sort direction logic
-          sortAsc = col !== 'Time'; // Time usually wants shortest first (asc), Price cheapest first (asc).
-          // Actually, let's just default to true (asc) for everything initially.
-          sortAsc = true;
-        }
-        renderTable();
-      });
+          if (sortCol === col) {
+            sortAsc = !sortAsc;
+          } else {
+            sortCol = col;
+            sortAsc = true;
+          }
+          renderTable();
+          trackEvent('gas_tool_used', {
+            gas_region: gasRegion,
+            tool_action: 'sort',
+            tool_value: `${col}:${sortAsc ? 'asc' : 'desc'}`,
+          });
+        },
+        { signal }
+      );
     });
+
+    // Station Google Maps clicks
+    tbody?.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>('a[data-gas-station]');
+        if (!link) return;
+        const station = link.dataset.gasStation || 'unknown';
+        trackEvent('gas_tool_used', {
+          gas_region: gasRegion,
+          tool_action: 'station_maps',
+          tool_value: station,
+        });
+      },
+      { signal }
+    );
 
     // Calculate Distances
     if (sortBtn) {
-      sortBtn.addEventListener('click', async () => {
-        const result = await calculateDistances({
-          initialData: currentData,
-          distances: currentDistances,
-          userCoords: currentUserCoords,
-          uiCallbacks: {
-            setStatus: (text: string, show: boolean) => {
-              if (statusMsg) {
-                statusMsg.textContent = text;
-                statusMsg.style.display = show ? 'block' : 'none';
-              }
+      sortBtn.addEventListener(
+        'click',
+        async () => {
+          const result = await calculateDistances({
+            initialData: currentData,
+            distances: currentDistances,
+            userCoords: currentUserCoords,
+            uiCallbacks: {
+              setStatus: (text: string, show: boolean) => {
+                if (statusMsg) {
+                  statusMsg.textContent = text;
+                  statusMsg.style.display = show ? 'block' : 'none';
+                }
+              },
+              setButtonState: (text: string, disabled: boolean) => {
+                if (sortBtn) {
+                  sortBtn.textContent = text;
+                  sortBtn.disabled = disabled;
+                }
+              },
+              alert: (msg: string) => alert(msg),
+              updateTable: () => {
+                renderTable();
+              },
             },
-            setButtonState: (text: string, disabled: boolean) => {
-              if (sortBtn) {
-                sortBtn.textContent = text;
-                sortBtn.disabled = disabled;
-              }
-            },
-            alert: (msg: string) => alert(msg),
-            updateTable: () => {
-              renderTable();
-            },
-          },
-        });
+          });
 
-        if (result) {
-          currentUserCoords = result.newUserCoords;
-        }
-      });
+          if (result) {
+            currentUserCoords = result.newUserCoords;
+          }
+          trackEvent('gas_tool_used', {
+            gas_region: gasRegion,
+            tool_action: 'driving_times',
+            tool_value: result ? 'success' : 'error',
+          });
+        },
+        { signal }
+      );
     }
   }
 

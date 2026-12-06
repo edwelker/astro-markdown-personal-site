@@ -254,11 +254,63 @@ def _plan_archives(config: dict[str, Any], snapshot: dict[str, Any]) -> list[Pla
     return actions
 
 
+def _plan_custom_dimensions(
+    config: dict[str, Any], snapshot: dict[str, Any]
+) -> list[PlannedAction]:
+    desired_dims = config.get("custom_dimensions") or []
+    by_param = {
+        d.get("parameter_name"): d
+        for d in snapshot.get("custom_dimensions", [])
+        if d.get("parameter_name")
+    }
+    parent = (snapshot.get("property") or {}).get("name") or (
+        f"properties/{_resolve_property_id(config, None)}"
+    )
+    actions: list[PlannedAction] = []
+    for desired in desired_dims:
+        param = desired["parameter_name"]
+        scope = desired.get("scope", "EVENT")
+        current = by_param.get(param)
+        if not current:
+            actions.append(
+                PlannedAction(
+                    kind="create_custom_dimension",
+                    target=parent,
+                    summary=f"Create custom dimension {param!r} ({desired['display_name']}, {scope})",
+                    payload={
+                        "parameter_name": param,
+                        "display_name": desired["display_name"],
+                        "description": desired.get("description", ""),
+                        "scope": scope,
+                    },
+                )
+            )
+            continue
+        if current.get("scope") and current.get("scope") != scope:
+            raise SystemExit(
+                f"Cannot change scope for custom dimension {param!r}: "
+                f"{current.get('scope')} -> {scope} (archive and recreate instead)"
+            )
+        changes = _changed_fields(desired, current, ("display_name", "description"))
+        if changes:
+            summary = ", ".join(f"{k}: {old!r} -> {new!r}" for k, (old, new) in changes.items())
+            actions.append(
+                PlannedAction(
+                    kind="update_custom_dimension",
+                    target=current["name"],
+                    summary=f"Update custom dimension {param!r} ({summary})",
+                    payload={"fields": {k: new for k, (_, new) in changes.items()}},
+                )
+            )
+    return actions
+
+
 def build_plan(config: dict[str, Any], snapshot: dict[str, Any]) -> list[PlannedAction]:
     return [
         *_plan_property(config, snapshot),
         *_plan_retention(config, snapshot),
         *_plan_streams(config, snapshot),
+        *_plan_custom_dimensions(config, snapshot),
         *_plan_archives(config, snapshot),
     ]
 
@@ -302,6 +354,30 @@ def _apply_stream(
     )
 
 
+def _apply_create_custom_dimension(
+    beta: admin_v1beta.AnalyticsAdminServiceClient, _alpha: Any, action: PlannedAction
+) -> None:
+    p = action.payload
+    dim = admin_v1beta.CustomDimension(
+        parameter_name=p["parameter_name"],
+        display_name=p["display_name"],
+        description=p.get("description", ""),
+        scope=p["scope"],
+    )
+    beta.create_custom_dimension(parent=action.target, custom_dimension=dim)
+
+
+def _apply_update_custom_dimension(
+    beta: admin_v1beta.AnalyticsAdminServiceClient, _alpha: Any, action: PlannedAction
+) -> None:
+    fields = action.payload["fields"]
+    dim = admin_v1beta.CustomDimension(name=action.target, **fields)
+    beta.update_custom_dimension(
+        custom_dimension=dim,
+        update_mask=FieldMask(paths=list(fields.keys())),
+    )
+
+
 def _apply_archive_dim(
     beta: admin_v1beta.AnalyticsAdminServiceClient, _alpha: Any, action: PlannedAction
 ) -> None:
@@ -324,6 +400,8 @@ ACTION_HANDLERS: dict[str, Callable[[Any, Any, PlannedAction], None]] = {
     "update_property": _apply_property,
     "update_data_retention": _apply_retention,
     "update_data_stream": _apply_stream,
+    "create_custom_dimension": _apply_create_custom_dimension,
+    "update_custom_dimension": _apply_update_custom_dimension,
     "archive_custom_dimension": _apply_archive_dim,
     "delete_key_event": _apply_delete_key_event,
     "delete_event_create_rule": _apply_delete_event_rule,

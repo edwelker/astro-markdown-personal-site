@@ -17,7 +17,57 @@
       "name": "properties/392365637/audiences/5683849207"
     }
   ],
-  "custom_dimensions": [],
+  "custom_dimensions": [
+    {
+      "description": "Regional gas tracker page slug where a gas tool was used.",
+      "display_name": "Gas Region",
+      "name": "properties/392365637/customDimensions/16487631806",
+      "parameter_name": "gas_region",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Selected value or outcome from an interactive tool action.",
+      "display_name": "Tool Value",
+      "name": "properties/392365637/customDimensions/16487658423",
+      "parameter_name": "tool_value",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Requested URL pathname that rendered the 404 page.",
+      "display_name": "Missing Path",
+      "name": "properties/392365637/customDimensions/16487689241",
+      "parameter_name": "missing_path",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Recipe path slug where an interactive recipe tool was used.",
+      "display_name": "Recipe Slug",
+      "name": "properties/392365637/customDimensions/16487715366",
+      "parameter_name": "recipe_slug",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Interactive control triggered on recipe or gas pages.",
+      "display_name": "Tool Action",
+      "name": "properties/392365637/customDimensions/16487718008",
+      "parameter_name": "tool_action",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Outbound profile or contact target clicked (github, linkedin, email, etc.).",
+      "display_name": "Profile Platform",
+      "name": "properties/392365637/customDimensions/16487723868",
+      "parameter_name": "profile_platform",
+      "scope": "EVENT"
+    },
+    {
+      "description": "Page region where a profile link was clicked (header, about, footer).",
+      "display_name": "Click Location",
+      "name": "properties/392365637/customDimensions/16487748930",
+      "parameter_name": "click_location",
+      "scope": "EVENT"
+    }
+  ],
   "custom_metrics": [],
   "data_retention_settings": {
     "event_data_retention": "FOURTEEN_MONTHS",

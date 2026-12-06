@@ -440,6 +440,7 @@ const ldJson = {
 
 <script>
   import { scaleIngredientLine } from '@lib/recipe';
+  import { trackEvent } from '@lib/analytics';
 
   let activeController: AbortController | null = null;
   let activeWakeLock: WakeLockSentinel | null = null;
@@ -611,8 +612,16 @@ const ldJson = {
         () => {
           const factor = Number(btn.dataset.scaleBtn);
           if (!Number.isFinite(factor)) return;
+          const changed = factor !== currentScale;
           applyScale(factor);
           saveState();
+          if (changed) {
+            trackEvent('recipe_tool_used', {
+              recipe_slug: slug,
+              tool_action: 'scale',
+              tool_value: `${factor}x`,
+            });
+          }
         },
         { signal }
       );
@@ -627,6 +636,10 @@ const ldJson = {
         applySteps();
         syncResetVisibility();
         saveState();
+        trackEvent('recipe_tool_used', {
+          recipe_slug: slug,
+          tool_action: 'reset',
+        });
       },
       { signal }
     );
@@ -678,9 +691,21 @@ const ldJson = {
             wakeDesired = false;
             releaseWakeLock();
             updateWakeBtn(false);
+            trackEvent('recipe_tool_used', {
+              recipe_slug: slug,
+              tool_action: 'wake_lock',
+              tool_value: 'off',
+            });
           } else {
             wakeDesired = true;
             await requestWakeLock();
+            if (activeWakeLock) {
+              trackEvent('recipe_tool_used', {
+                recipe_slug: slug,
+                tool_action: 'wake_lock',
+                tool_value: 'on',
+              });
+            }
           }
         },
         { signal }
@@ -721,6 +746,11 @@ const ldJson = {
       document.body.classList.add('overflow-hidden');
       updateFabVisibility();
       drawerClose?.focus();
+      trackEvent('recipe_tool_used', {
+        recipe_slug: slug,
+        tool_action: 'ingredients_drawer',
+        tool_value: 'open',
+      });
     };
 
     const closeDrawer = () => {
@@ -746,6 +776,26 @@ const ldJson = {
 
     window.addEventListener('scroll', updateFabVisibility, { passive: true, signal });
     window.addEventListener('resize', updateFabVisibility, { passive: true, signal });
+    ingredientsSection?.addEventListener(
+      'copy',
+      () => {
+        trackEvent('recipe_tool_used', {
+          recipe_slug: slug,
+          tool_action: 'copy_ingredients',
+        });
+      },
+      { signal }
+    );
+    window.addEventListener(
+      'beforeprint',
+      () => {
+        trackEvent('recipe_tool_used', {
+          recipe_slug: slug,
+          tool_action: 'print',
+        });
+      },
+      { signal }
+    );
 
     applyScale(currentScale);
     applyCheckboxes();
