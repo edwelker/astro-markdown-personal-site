@@ -69,11 +69,12 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 
 ## Cloudflare Dashboard settings
 
-Worker observability (`wrangler.jsonc`) and `/sports` edge caching (`src/middleware.ts`) are in git. These zone-level settings live in the Cloudflare Dashboard:
+Worker observability (`wrangler.jsonc`) and `/sports` edge caching (`src/middleware.ts`) are in git. These zone-level settings are configured in the Cloudflare Dashboard:
 
-- [ ] Add a WAF rate-limiting rule for `POST /api/matrix` (Security -> WAF -> Rate limiting rules, e.g., 10 requests per 10 seconds per IP -> Block) to protect the `ORS_API_KEY` quota.
-- [ ] Verify **Browser Cache TTL** is set to **Respect Existing Headers** (Caching -> Configuration) and turn on **Smart Tiered Cache** (Caching -> Tiered Cache).
-- [ ] Verify SSL/TLS mode is **Full (strict)**, and turn on **Always Use HTTPS** and **HSTS** (SSL/TLS -> Edge Certificates).
+- [x] Add a WAF rate-limiting rule for `POST /api/matrix` (Security -> WAF -> Rate limiting rules: 10 requests per 10 seconds per IP -> Block) to protect the `ORS_API_KEY` quota.
+- [x] Verify **Browser Cache TTL** is set to **Respect Existing Headers** (Caching -> Configuration) and turn on **Smart Tiered Cache** (Caching -> Tiered Cache).
+- [x] Verify SSL/TLS mode is **Full (strict)**, and turn on **Always Use HTTPS** and **HSTS** (6-month max-age, SSL/TLS -> Edge Certificates).
+- [x] **Bot Fight Mode** enabled (Security -> Bots). Note: challenges `curl` and some automated bots with `403 cf-mitigated: challenge`; disable here if RSS readers or prod link checks get blocked.
 
 ## Long-term publishing pipeline idea
 
