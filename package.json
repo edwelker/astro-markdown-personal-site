@@ -23,7 +23,7 @@
     "clean": "rm -rf dist .astro src/data/*.json",
     "mvdata": "mkdir -p public/data; cp src/data/*.json public/data",
     "ideas": "node scripts/ideas.mjs",
-    "stats": "sh -c 'ops/analytics/.venv/bin/python ops/analytics/fetch.py \"$@\" && ops/analytics/.venv/bin/python ops/analytics/render.py \"$@\"' --",
+    "stats": "sh -c 'uv run --project ops/analytics python ops/analytics/fetch.py \"$@\" && uv run --project ops/analytics python ops/analytics/render.py \"$@\"' --",
     "audit:content": "node scripts/audit-content.mjs",
     "flickr:public": "node scripts/flickr-public.mjs",
     "knip": "knip"
