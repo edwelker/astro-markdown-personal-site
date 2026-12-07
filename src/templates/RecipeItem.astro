@@ -172,12 +172,21 @@ const ldJson = {
       </div>
 
       {metadataPills.length > 0 && (
-        <div class="not-prose mb-4 flex flex-wrap gap-2 text-xs sm:text-sm">
-          {metadataPills.map((pill) => (
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/70 px-3 py-1 text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200">
-              <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>
-              <span class="font-medium tabular-nums">{pill.value}</span>
-            </span>
+        <div class="not-prose mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-y border-black/10 py-2.5 text-sm text-neutral-700 dark:border-white/10 dark:text-neutral-300">
+          {metadataPills.map((pill, idx) => (
+            <>
+              {idx > 0 && (
+                <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-600">
+                  &middot;
+                </span>
+              )}
+              <span>
+                <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>{' '}
+                <span class="font-medium text-neutral-900 tabular-nums dark:text-neutral-100">
+                  {pill.value}
+                </span>
+              </span>
+            </>
           ))}
         </div>
       )}
@@ -221,7 +230,7 @@ const ldJson = {
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="mb-4 h-auto w-full rounded-lg"
+            class="mb-4 h-auto w-full rounded-lg sm:max-h-[420px] sm:object-cover"
           />
         ) : (
           <img
@@ -229,7 +238,7 @@ const ldJson = {
             alt={data.title}
             loading="eager"
             decoding="async"
-            class="mb-4 w-full rounded-lg"
+            class="mb-4 w-full rounded-lg sm:max-h-[420px] sm:object-cover"
           />
         ))}
 
@@ -333,7 +342,7 @@ const ldJson = {
       </section>
 
       <Content />
-      <div class="mt-24">
+      <div class="mt-14">
         <PostNavigation
           prevPost={prevPost ? { ...prevPost, href: prevHref } : undefined}
           nextPost={nextPost ? { ...nextPost, href: nextHref } : undefined}

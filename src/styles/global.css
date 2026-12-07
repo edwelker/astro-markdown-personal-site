@@ -89,9 +89,19 @@
   }
 
   article {
-    @apply prose prose-neutral dark:prose-invert prose-img:mx-auto prose-img:my-auto max-w-full;
+    @apply prose prose-neutral dark:prose-invert prose-img:mx-auto prose-img:my-auto prose-img:rounded-lg max-w-full;
     @apply prose-headings:font-semibold;
     @apply prose-headings:text-black dark:prose-headings:text-white;
+    @apply prose-figcaption:mt-2 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-neutral-600 dark:prose-figcaption:text-neutral-400;
+  }
+
+  article :not(pre) > code::before,
+  article :not(pre) > code::after {
+    content: none;
+  }
+
+  article :not(pre) > code {
+    @apply rounded bg-black/[0.06] px-1.5 py-0.5 text-[0.875em] font-medium dark:bg-white/10;
   }
 }
 

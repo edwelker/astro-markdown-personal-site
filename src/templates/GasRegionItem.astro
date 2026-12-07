@@ -53,7 +53,7 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
         <button
           type="button"
           id="sort-distance"
-          class="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+          class="cursor-pointer rounded-lg border border-black/15 bg-white/80 px-4 py-2 text-sm font-medium whitespace-nowrap text-neutral-800 shadow-xs transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
         >
           Calculate Driving Times
         </button>
@@ -76,12 +76,12 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
               <th
                 class="w-full cursor-pointer px-2 py-3 select-none hover:text-black dark:hover:text-white"
                 data-sort="Station"
-                data-label="Station / Location">Station / Location ↕</th
+                data-label="Station / Location">Station / Location &#x2195;&#xFE0E;</th
               >
               <th
                 class="cursor-pointer px-2 py-3 text-right whitespace-nowrap select-none hover:text-black dark:hover:text-white"
                 data-sort="Base"
-                data-label="Price">Price ↕</th
+                data-label="Price">Price &#x2195;&#xFE0E;</th
               >
               <th class="hidden px-2 py-3 text-right whitespace-nowrap select-none sm:table-cell"
                 >Discount</th
@@ -94,7 +94,7 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
               <th
                 class="cursor-pointer px-2 py-3 text-right whitespace-nowrap select-none hover:text-black dark:hover:text-white"
                 data-sort="Time"
-                data-label="Time">Time ↕</th
+                data-label="Time">Time &#x2195;&#xFE0E;</th
               >
             </tr>
           </thead>
@@ -256,7 +256,7 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
     document.querySelectorAll('th[data-sort]').forEach((th) => {
       const col = th.getAttribute('data-sort');
       const label = th.getAttribute('data-label');
-      let arrow = '↕';
+      let arrow = '↕\uFE0E';
       if (col === sortCol) {
         arrow = sortAsc ? '↑' : '↓';
       }
