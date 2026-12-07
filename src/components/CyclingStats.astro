@@ -47,7 +47,7 @@ const formatDistance = (val: string | number | undefined) => {
     <h3 class="text-lg font-semibold text-black dark:text-white">Cycling</h3>
     <a
       href="https://www.strava.com/athletes/43444098"
-      class="group text-right font-mono text-[9px] tracking-[0.1em] text-neutral-400 uppercase transition-colors hover:text-black dark:hover:text-white"
+      class="group text-right font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
     >
       {year?.count || 0} rides in {currentYear}
       <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
@@ -66,7 +66,7 @@ const formatDistance = (val: string | number | undefined) => {
             />
           ))}
         </div>
-        <div class="mt-2 flex justify-between border-t border-black/10 pt-1 font-mono text-[10px] tracking-widest text-neutral-400 uppercase dark:border-white/10">
+        <div class="mt-2 flex justify-between border-t border-black/10 pt-1 font-mono text-[11px] tracking-widest text-neutral-600 uppercase dark:border-white/10 dark:text-neutral-400">
           <>
             <span>Jan</span>
             <span>Jun</span>
@@ -80,7 +80,7 @@ const formatDistance = (val: string | number | undefined) => {
   <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
     <div class="space-y-6">
       <div>
-        <h4 class="mb-3 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
+        <h4 class="mb-3 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
           Year to Date
         </h4>
         <div class="flex flex-col">
@@ -95,7 +95,7 @@ const formatDistance = (val: string | number | undefined) => {
         </div>
       </div>
       <div>
-        <h4 class="mb-3 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
+        <h4 class="mb-3 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
           {month?.name}
         </h4>
         <div class="flex flex-col">
@@ -111,7 +111,7 @@ const formatDistance = (val: string | number | undefined) => {
       </div>
     </div>
     <div>
-      <h4 class="mb-4 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
+      <h4 class="mb-4 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
         Recent Rides
       </h4>
       {
@@ -124,7 +124,7 @@ const formatDistance = (val: string | number | undefined) => {
                     <span class="truncate text-sm text-neutral-800 transition-colors group-hover/ride:text-orange-500 dark:text-neutral-200">
                       {r.name}
                     </span>
-                    <span class="ml-4 shrink-0 font-mono text-[9px] text-neutral-400">
+                    <span class="ml-4 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
                       {r.date}
                     </span>
                   </div>

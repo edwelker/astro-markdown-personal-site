@@ -63,7 +63,7 @@ function getDayName(dateStr: string) {
       </div>
       <a
         href="/music/"
-        class="group block font-mono text-[9px] tracking-[0.1em] text-neutral-400 uppercase transition-colors hover:text-black dark:hover:text-white"
+        class="group block font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
       >
         Full music stats <span class="inline-block transition-transform group-hover:translate-x-0.5"
           >→</span
@@ -86,7 +86,7 @@ function getDayName(dateStr: string) {
             <div class="group relative text-xs">
               {/* Mobile Layout */}
               <div class="grid grid-cols-[2rem_1fr] items-center gap-3 md:hidden">
-                <div class="font-mono text-[10px] tracking-wider text-neutral-400 uppercase">
+                <div class="font-mono text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
                   {getDayName(d.date)}
                 </div>
 
@@ -104,14 +104,14 @@ function getDayName(dateStr: string) {
                   </div>
 
                   {/* Hours */}
-                  <div class="ml-3 font-mono text-[10px] whitespace-nowrap text-neutral-500">
+                  <div class="ml-3 font-mono text-[11px] whitespace-nowrap text-neutral-600 dark:text-neutral-400">
                     {d.hours}h <span class="text-neutral-400">{diffStr}</span>
                   </div>
 
                   {/* Artist */}
                   {d.topArtist && (
                     <div class="ml-3 min-w-0 flex-1 truncate text-[10px] font-medium text-neutral-600 dark:text-neutral-400">
-                      <span class="mr-1 text-[9px] tracking-wider text-neutral-400 uppercase">
+                      <span class="mr-1 text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
                         Top Artist:
                       </span>
                       <a
@@ -130,7 +130,7 @@ function getDayName(dateStr: string) {
               <div class="hidden items-center md:flex">
                 {/* Left Half */}
                 <div class="flex w-1/2 items-center gap-3 pr-8">
-                  <div class="w-8 shrink-0 font-mono text-[10px] tracking-wider text-neutral-400 uppercase">
+                  <div class="w-8 shrink-0 font-mono text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
                     {getDayName(d.date)}
                   </div>
                   <div class="group/chart relative h-6 w-full max-w-[160px]">
@@ -143,7 +143,7 @@ function getDayName(dateStr: string) {
                       style={`width: ${w}%`}
                     />
                   </div>
-                  <div class="font-mono text-[10px] whitespace-nowrap text-neutral-500">
+                  <div class="font-mono text-[11px] whitespace-nowrap text-neutral-600 dark:text-neutral-400">
                     {d.hours}h <span class="text-neutral-400">{diffStr}</span>
                   </div>
                 </div>
@@ -152,7 +152,7 @@ function getDayName(dateStr: string) {
                 <div class="flex w-1/2 items-center pl-8">
                   {d.topArtist && (
                     <div class="min-w-0 flex-1 truncate text-[10px] font-medium text-neutral-600 sm:text-xs dark:text-neutral-400">
-                      <span class="mr-1 text-[9px] tracking-wider text-neutral-400 uppercase">
+                      <span class="mr-1 text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
                         Top Artist:
                       </span>
                       <a
@@ -175,10 +175,10 @@ function getDayName(dateStr: string) {
 
   <div class="grid gap-8 divide-black/10 md:grid-cols-2 md:gap-0 md:divide-x dark:divide-white/10">
     <div class="min-w-0 space-y-8 md:pr-8">
-      <h4 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Last 7 Days</h4>
+      <h4 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">Last 7 Days</h4>
       <div class="space-y-6">
         <div class="space-y-3">
-          <h5 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
             Top Albums
           </h5>
           <ul class="space-y-2">
@@ -220,7 +220,7 @@ function getDayName(dateStr: string) {
           </ul>
         </div>
         <div class="space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
-          <h5 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
             Top Artists
           </h5>
           <ul class="space-y-1">
@@ -228,7 +228,7 @@ function getDayName(dateStr: string) {
               weekArtists.slice(0, 5).map((art: Item, i: number) => (
                 <li class="group flex items-center justify-between">
                   <div class="flex min-w-0 items-center gap-2">
-                    <span class="w-3 shrink-0 font-mono text-[10px] text-neutral-400">{i + 1}</span>
+                    <span class="w-3 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">{i + 1}</span>
                     <a
                       href={art.url}
                       target="_blank"
@@ -246,10 +246,10 @@ function getDayName(dateStr: string) {
       </div>
     </div>
     <div class="min-w-0 space-y-8 md:pl-8">
-      <h4 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Last 3 Months</h4>
+      <h4 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">Last 3 Months</h4>
       <div class="space-y-6">
         <div class="space-y-3">
-          <h5 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
             Top Albums
           </h5>
           <ul class="space-y-2">
@@ -291,7 +291,7 @@ function getDayName(dateStr: string) {
           </ul>
         </div>
         <div class="space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
-          <h5 class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
             Top Artists
           </h5>
           <ul class="space-y-1">
@@ -299,7 +299,7 @@ function getDayName(dateStr: string) {
               monthArtists.slice(0, 5).map((art: Item, i: number) => (
                 <li class="group flex items-center justify-between">
                   <div class="flex min-w-0 items-center gap-2">
-                    <span class="w-3 shrink-0 font-mono text-[10px] text-neutral-400">{i + 1}</span>
+                    <span class="w-3 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">{i + 1}</span>
                     <a
                       href={art.url}
                       target="_blank"
