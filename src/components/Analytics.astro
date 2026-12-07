@@ -1,10 +1,11 @@
 ---
 // src/components/Analytics.astro
 const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
+const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
 ---
 
-{/* GA4 (native async on prod only, with webdriver guard and ?notrack=1 / ?notrack=0 opt-out) */}
-<script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+{/* GA4 & Microsoft Clarity (native async on prod only, with webdriver guard and ?notrack=1 / ?notrack=0 opt-out) */}
+<script is:inline define:vars={{ GA_MEASUREMENT_ID, CLARITY_PROJECT_ID }}>
   (function () {
     const PROD_HOSTS = new Set(['eddiewelker.com', 'www.eddiewelker.com']);
     const OPT_OUT_KEY = 'ga_opt_out';
@@ -36,5 +37,16 @@ const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     document.head.appendChild(script);
+
+    window.clarity =
+      window.clarity ||
+      function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+
+    const clarityScript = document.createElement('script');
+    clarityScript.async = true;
+    clarityScript.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
+    document.head.appendChild(clarityScript);
   })();
 </script>

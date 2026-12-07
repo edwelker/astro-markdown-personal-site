@@ -56,19 +56,20 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   const scriptBody = loadAnalyticsInlineScript();
   const fn = new Function(
     'GA_MEASUREMENT_ID',
+    'CLARITY_PROJECT_ID',
     'window',
     'navigator',
     'localStorage',
     'document',
     scriptBody
   );
-  fn('G-19CWWGK0FL', mockWindow, mockNavigator, mockLocalStorage, mockDocument);
+  fn('G-19CWWGK0FL', 'v3zc1i6h5v', mockWindow, mockNavigator, mockLocalStorage, mockDocument);
 
   return { mockWindow, store, appendedScripts };
 }
 
 describe('Analytics.astro inline script', () => {
-  it('loads gtag.js and configures GA4 on production host for normal browsers', () => {
+  it('loads gtag.js and Clarity on production host for normal browsers', () => {
     const { mockWindow, appendedScripts } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       webdriver: false,
@@ -76,12 +77,15 @@ describe('Analytics.astro inline script', () => {
 
     expect(typeof mockWindow.gtag).toBe('function');
     expect(Array.isArray(mockWindow.dataLayer)).toBe(true);
-    expect(appendedScripts).toHaveLength(1);
+    expect(typeof mockWindow.clarity).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
     expect(appendedScripts[0].async).toBe(true);
     expect(appendedScripts[0].src).toBe('https://www.googletagmanager.com/gtag/js?id=G-19CWWGK0FL');
+    expect(appendedScripts[1].async).toBe(true);
+    expect(appendedScripts[1].src).toBe('https://www.clarity.ms/tag/v3zc1i6h5v');
   });
 
-  it('skips GA4 initialization and gtag.js loading when navigator.webdriver is true', () => {
+  it('skips GA4 and Clarity initialization when navigator.webdriver is true', () => {
     const { mockWindow, appendedScripts } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       webdriver: true,
@@ -89,6 +93,7 @@ describe('Analytics.astro inline script', () => {
 
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.dataLayer).toBeUndefined();
+    expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
   });
 
@@ -101,10 +106,11 @@ describe('Analytics.astro inline script', () => {
 
     expect(store.get('ga_opt_out')).toBe('1');
     expect(mockWindow.gtag).toBeUndefined();
+    expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
   });
 
-  it('clears opt-out on ?notrack=0 and loads GA4 on non-webdriver prod visits', () => {
+  it('clears opt-out on ?notrack=0 and loads GA4 and Clarity on non-webdriver prod visits', () => {
     const { mockWindow, store, appendedScripts } = runAnalyticsScript({
       hostname: 'www.eddiewelker.com',
       search: '?notrack=0',
@@ -114,16 +120,18 @@ describe('Analytics.astro inline script', () => {
 
     expect(store.has('ga_opt_out')).toBe(false);
     expect(typeof mockWindow.gtag).toBe('function');
-    expect(appendedScripts).toHaveLength(1);
+    expect(typeof mockWindow.clarity).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
   });
 
-  it('skips GA4 on preview and localhost hosts', () => {
+  it('skips GA4 and Clarity on preview and localhost hosts', () => {
     const { mockWindow, appendedScripts } = runAnalyticsScript({
       hostname: 'localhost',
       webdriver: false,
     });
 
     expect(mockWindow.gtag).toBeUndefined();
+    expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
   });
 });
