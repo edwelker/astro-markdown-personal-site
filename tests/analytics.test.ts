@@ -324,4 +324,18 @@ describe('analytics client helpers', () => {
       'Sunset over Patapsco'
     );
   });
+
+  it('wires UI interaction tracking for search, code copy, sports tabs, and recipe print', () => {
+    const pagefind = readFileSync(resolve(process.cwd(), 'src/components/Pagefind.astro'), 'utf8');
+    const head = readFileSync(resolve(process.cwd(), 'src/components/Head.astro'), 'utf8');
+    const sports = readFileSync(resolve(process.cwd(), 'src/pages/sports.astro'), 'utf8');
+    const recipe = readFileSync(resolve(process.cwd(), 'src/templates/RecipeItem.astro'), 'utf8');
+
+    expect(pagefind).toContain("event', 'search_open'");
+    expect(pagefind).toContain("event', 'search'");
+    expect(head).toContain("event', 'code_copy'");
+    expect(sports).toContain("trackEvent('sports_tab_click'");
+    expect(recipe).toContain("'beforeprint'");
+    expect(recipe).toContain("tool_action: 'print'");
+  });
 });

@@ -168,6 +168,10 @@ const { title, description, image, imageAlt, noindex } = Astro.props;
       const textToCopy = codeText.replace(buttonText, '');
 
       await navigator.clipboard.writeText(textToCopy);
+      window.gtag?.('event', 'code_copy', {
+        tool_action: 'copy_code',
+        tool_value: (codeBlock.dataset.language || 'unknown').slice(0, 100),
+      });
       copyButton.innerText = '✅';
 
       setTimeout(() => {

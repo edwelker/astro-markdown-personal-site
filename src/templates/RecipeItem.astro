@@ -134,7 +134,10 @@ const ldJson = {
       {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
     >
       {isDraft && (
-        <aside aria-label="Draft notice" class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <aside
+          aria-label="Draft notice"
+          class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
+        >
           <span class="flex items-center gap-2 font-medium">
             <span>⚠️</span>
             <span>Draft Recipe - Work in progress, unlisted preview</span>
@@ -632,6 +635,17 @@ const ldJson = {
         { signal }
       );
     }
+
+    window.addEventListener(
+      'beforeprint',
+      () => {
+        trackEvent('recipe_tool_used', {
+          recipe_slug: slug,
+          tool_action: 'print',
+        });
+      },
+      { signal }
+    );
 
     resetBtn?.addEventListener(
       'click',

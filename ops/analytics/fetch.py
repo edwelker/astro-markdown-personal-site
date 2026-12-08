@@ -34,9 +34,14 @@ SCOPES = [
     "https://www.googleapis.com/auth/webmasters.readonly",
 ]
 CUSTOM_EVENTS = [
+    "link_click",
     "profile_click",
     "recipe_tool_used",
     "gas_tool_used",
+    "search_open",
+    "search",
+    "code_copy",
+    "sports_tab_click",
     "page_not_found",
 ]
 
