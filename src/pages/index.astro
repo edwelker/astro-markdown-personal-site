@@ -32,7 +32,7 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
     <div data-pagefind-ignore>
       <h1 class="text-3xl font-extrabold text-black dark:text-white">Eddie Welker</h1>
       <div class="mt-3 space-y-12">
-        <section>
+        <section data-track-section="intro">
           <article class="space-y-4">
             <p>
               {HOME.DESCRIPTION}
@@ -51,9 +51,13 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
 
         <Flickr />
 
-        <section class="animate" data-testid="cycling-section"><CyclingStats /></section>
+        <section class="animate" data-testid="cycling-section">
+          <CyclingStats />
+        </section>
 
-        <section class="animate" data-testid="music-section"><MusicStats /></section>
+        <section class="animate" data-testid="music-section">
+          <MusicStats />
+        </section>
 
         <TeaserBlogList posts={blog} />
 

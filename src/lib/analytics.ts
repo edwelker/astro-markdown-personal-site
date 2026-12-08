@@ -86,14 +86,121 @@ export function classifyProfileLink(
   return null;
 }
 
-let profileDelegationBound = false;
+export type LinkClickPayload = {
+  link_url: string;
+  link_domain: string;
+  link_text: string;
+  link_section: string;
+  is_outbound: boolean;
+  page_path: string;
+};
+
+const MAX_GA_PARAM_LEN = 100;
+
+function truncateParam(value: string, maxLen = MAX_GA_PARAM_LEN): string {
+  const collapsed = value.replace(/\s+/g, ' ').trim();
+  return collapsed.length > maxLen ? collapsed.slice(0, maxLen) : collapsed;
+}
+
+function normalizeHostname(hostname: string): string {
+  return hostname.toLowerCase().replace(/^www\./, '');
+}
 
 /**
- * Attach a single delegated click listener for profile/hiring outbound links.
+ * Resolve the logical section name for a clicked anchor from nearest DOM landmarks.
  */
-export function bindProfileClickTracking(): void {
-  if (typeof document === 'undefined' || profileDelegationBound) return;
-  profileDelegationBound = true;
+export function resolveLinkSection(anchor: Element): string {
+  const tagged = anchor.closest('[data-track-section], [data-track-location], [data-testid]');
+  if (tagged) {
+    const section =
+      tagged.getAttribute('data-track-section') ||
+      tagged.getAttribute('data-track-location') ||
+      tagged.getAttribute('data-testid')?.replace(/-section$/, '');
+    if (section) return section;
+  }
+
+  const landmark = anchor.closest('header, footer, nav, main');
+  return landmark ? landmark.tagName.toLowerCase() : 'page';
+}
+
+/**
+ * Extract human-readable label text from an anchor (aria-label, text, or nested image alt).
+ */
+export function extractLinkText(anchor: Element): string {
+  const candidates = [
+    anchor.getAttribute('aria-label'),
+    anchor.textContent,
+    anchor.querySelector('img')?.getAttribute('alt'),
+  ];
+  const raw = candidates.map((c) => c?.trim() || '').find(Boolean) || '';
+  return truncateParam(raw);
+}
+
+/**
+ * Build a GA4 `link_click` payload for any real anchor click (skips empty, hash-only, and javascript: links).
+ */
+export function classifyLinkClick(
+  href: string | null | undefined,
+  options: {
+    text?: string;
+    section?: string;
+    currentUrl?: string;
+  } = {}
+): LinkClickPayload | null {
+  const trimmedHref = href?.trim();
+  if (!trimmedHref || trimmedHref === '#' || /^javascript:/i.test(trimmedHref)) {
+    return null;
+  }
+
+  const currentUrl = options.currentUrl || 'https://eddiewelker.com/';
+  let parsedCurrent: URL;
+  let parsedTarget: URL;
+  try {
+    parsedCurrent = new URL(currentUrl);
+    parsedTarget = new URL(trimmedHref, parsedCurrent);
+  } catch {
+    return null;
+  }
+
+  const page_path = parsedCurrent.pathname || '/';
+  const link_section = truncateParam(options.section || 'page');
+  const link_text = truncateParam(options.text || '');
+
+  if (parsedTarget.protocol === 'mailto:' || parsedTarget.protocol === 'tel:') {
+    return {
+      link_url: truncateParam(trimmedHref),
+      link_domain: parsedTarget.protocol.replace(':', ''),
+      link_text,
+      link_section,
+      is_outbound: true,
+      page_path,
+    };
+  }
+
+  const is_outbound =
+    normalizeHostname(parsedTarget.hostname) !== normalizeHostname(parsedCurrent.hostname);
+  const link_url = is_outbound
+    ? truncateParam(parsedTarget.href)
+    : truncateParam(`${parsedTarget.pathname}${parsedTarget.hash}`);
+
+  return {
+    link_url,
+    link_domain: parsedTarget.hostname.toLowerCase(),
+    link_text,
+    link_section,
+    is_outbound,
+    page_path,
+  };
+}
+
+let clickDelegationBound = false;
+
+/**
+ * Attach a single delegated click listener for site-wide link_click and profile_click tracking.
+ */
+export function bindClickTracking(): void {
+  if (typeof document === 'undefined' || clickDelegationBound) return;
+  clickDelegationBound = true;
 
   document.addEventListener('click', (event) => {
     const target = event.target;
@@ -101,8 +208,19 @@ export function bindProfileClickTracking(): void {
     const anchor = target.closest('a');
     if (!anchor) return;
 
-    const match = classifyProfileLink(
-      anchor.getAttribute('href'),
+    const href = anchor.getAttribute('href');
+    const linkMatch = classifyLinkClick(href, {
+      text: extractLinkText(anchor),
+      section: resolveLinkSection(anchor),
+      currentUrl: window.location.href,
+    });
+
+    if (linkMatch) {
+      trackEvent('link_click', linkMatch);
+    }
+
+    const profileMatch = classifyProfileLink(
+      href,
       {
         trackProfile: anchor.getAttribute('data-track-profile') || undefined,
         trackLocation: anchor.getAttribute('data-track-location') || undefined,
@@ -110,8 +228,8 @@ export function bindProfileClickTracking(): void {
       window.location.pathname
     );
 
-    if (match) {
-      trackEvent('profile_click', match);
+    if (profileMatch) {
+      trackEvent('profile_click', profileMatch);
     }
   });
 }

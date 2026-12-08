@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { classifyProfileLink, trackEvent } from '../src/lib/analytics';
+import {
+  classifyLinkClick,
+  classifyProfileLink,
+  extractLinkText,
+  resolveLinkSection,
+  trackEvent,
+} from '../src/lib/analytics';
 
 interface AnalyticsRunOptions {
   hostname?: string;
@@ -182,9 +188,7 @@ describe('analytics client helpers', () => {
   });
 
   it('classifyProfileLink matches /about/ outbound hiring links and ignores other pages', () => {
-    expect(
-      classifyProfileLink('https://www.linkedin.com/in/eddiewelker/', {}, '/about/')
-    ).toEqual({
+    expect(classifyProfileLink('https://www.linkedin.com/in/eddiewelker/', {}, '/about/')).toEqual({
       profile_platform: 'linkedin',
       click_location: 'about',
       link_url: 'https://www.linkedin.com/in/eddiewelker/',
@@ -204,5 +208,120 @@ describe('analytics client helpers', () => {
 
     expect(classifyProfileLink('https://github.com/edwelker', {}, '/blog/')).toBeNull();
     expect(classifyProfileLink('https://astro.build', {}, '/about/')).toBeNull();
+  });
+
+  it('classifyLinkClick tracks internal, outbound, and mailto links and ignores no-op hrefs', () => {
+    expect(
+      classifyLinkClick('/recipes/no-knead-dutch-oven-bread/', {
+        text: '  No-Knead   Bread  ',
+        section: 'recipes',
+        currentUrl: 'https://eddiewelker.com/',
+      })
+    ).toEqual({
+      link_url: '/recipes/no-knead-dutch-oven-bread/',
+      link_domain: 'eddiewelker.com',
+      link_text: 'No-Knead Bread',
+      link_section: 'recipes',
+      is_outbound: false,
+      page_path: '/',
+    });
+
+    expect(
+      classifyLinkClick('https://www.eddiewelker.com/about/#work', {
+        text: 'more ->',
+        section: 'intro',
+        currentUrl: 'https://eddiewelker.com/',
+      })
+    ).toEqual({
+      link_url: '/about/#work',
+      link_domain: 'www.eddiewelker.com',
+      link_text: 'more ->',
+      link_section: 'intro',
+      is_outbound: false,
+      page_path: '/',
+    });
+
+    expect(
+      classifyLinkClick('https://github.com/edwelker/astro-markdown-personal-site/tree/astro', {
+        text: 'Personal Website Github Repo',
+        section: 'highlights',
+        currentUrl: 'https://eddiewelker.com/',
+      })
+    ).toEqual({
+      link_url: 'https://github.com/edwelker/astro-markdown-personal-site/tree/astro',
+      link_domain: 'github.com',
+      link_text: 'Personal Website Github Repo',
+      link_section: 'highlights',
+      is_outbound: true,
+      page_path: '/',
+    });
+
+    expect(
+      classifyLinkClick('mailto:eddie@eddiewelker.com', {
+        text: 'Email',
+        section: 'footer',
+        currentUrl: 'https://eddiewelker.com/about/',
+      })
+    ).toEqual({
+      link_url: 'mailto:eddie@eddiewelker.com',
+      link_domain: 'mailto',
+      link_text: 'Email',
+      link_section: 'footer',
+      is_outbound: true,
+      page_path: '/about/',
+    });
+
+    expect(classifyLinkClick('', {})).toBeNull();
+    expect(classifyLinkClick('#', {})).toBeNull();
+    expect(classifyLinkClick('javascript:void(0)', {})).toBeNull();
+  });
+
+  it('classifyLinkClick truncates link_url and link_text to GA4 100-char limit', () => {
+    const longText = 'A'.repeat(140);
+    const longUrl = `https://example.com/${'x'.repeat(120)}`;
+    const payload = classifyLinkClick(longUrl, {
+      text: longText,
+      section: 'posts',
+      currentUrl: 'https://eddiewelker.com/',
+    });
+
+    expect(payload?.link_text).toHaveLength(100);
+    expect(payload?.link_url).toHaveLength(100);
+  });
+
+  it('resolveLinkSection prefers explicit tracking attributes, then data-testid, then landmarks', () => {
+    const makeAnchor = (attrs: Record<string, string | null>, landmarkTag?: string) =>
+      ({
+        closest: (selector: string) => {
+          if (selector.includes('data-track-section')) {
+            const hasAny = Object.values(attrs).some(Boolean);
+            return hasAny ? { getAttribute: (name: string) => attrs[name] ?? null } : null;
+          }
+          return landmarkTag ? { tagName: landmarkTag } : null;
+        },
+      }) as unknown as Element;
+
+    expect(resolveLinkSection(makeAnchor({ 'data-track-section': 'intro' }))).toBe('intro');
+    expect(resolveLinkSection(makeAnchor({ 'data-track-location': 'header' }))).toBe('header');
+    expect(resolveLinkSection(makeAnchor({ 'data-testid': 'recipes-section' }))).toBe('recipes');
+    expect(resolveLinkSection(makeAnchor({}, 'FOOTER'))).toBe('footer');
+    expect(resolveLinkSection(makeAnchor({}))).toBe('page');
+  });
+
+  it('extractLinkText falls back from aria-label to textContent to nested img alt', () => {
+    const makeAnchor = (aria: string | null, text: string | null, imgAlt: string | null) =>
+      ({
+        getAttribute: (name: string) => (name === 'aria-label' ? aria : null),
+        textContent: text,
+        querySelector: () => (imgAlt ? { getAttribute: () => imgAlt } : null),
+      }) as unknown as Element;
+
+    expect(extractLinkText(makeAnchor('GitHub Profile', 'Ignored', 'Img'))).toBe('GitHub Profile');
+    expect(extractLinkText(makeAnchor(null, '  See All Recipes → ', 'Img'))).toBe(
+      'See All Recipes →'
+    );
+    expect(extractLinkText(makeAnchor(null, '   ', 'Sunset over Patapsco'))).toBe(
+      'Sunset over Patapsco'
+    );
   });
 });
