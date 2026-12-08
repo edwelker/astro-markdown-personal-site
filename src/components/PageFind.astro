@@ -16,8 +16,11 @@ import Search from 'astro-pagefind/components/Search.astro';
         <Search className="pagefind-ui" />
       </div>
       <div class="dark:prose-invert mr-2 pt-4 pb-1 text-right text-xs">
-        Press <span class="prose dark:prose-invert text-xs"><kbd class="">Esc</kbd></span> or click anywhere
-        to close
+        Press{' '}
+        <span class="prose dark:prose-invert text-xs">
+          <kbd class="">Esc</kbd>
+        </span>{' '}
+        or click anywhere to close
       </div>
     </div>
   </div>
@@ -27,9 +30,26 @@ import Search from 'astro-pagefind/components/Search.astro';
   const magnifyingGlass = document.getElementById('magnifying-glass');
   const backdrop = document.getElementById('backdrop');
 
-  function openPagefind() {
+  let searchDebounceTimer;
+  let lastTrackedQuery = '';
+
+  function trackSearchQuery() {
+    const searchDiv = document.getElementById('search');
+    const input = searchDiv?.querySelector('input');
+    const query = input?.value?.trim() || '';
+    if (query.length < 2 || query === lastTrackedQuery) return;
+    lastTrackedQuery = query;
+    const resultCount = searchDiv ? searchDiv.querySelectorAll('.pagefind-ui__result').length : 0;
+    window.gtag?.('event', 'search', {
+      search_term: query.slice(0, 100),
+      tool_value: resultCount === 0 ? 'zero_results' : String(resultCount),
+    });
+  }
+
+  function openPagefind(trigger = 'button') {
     backdrop?.classList.remove('hidden');
     backdrop?.classList.add('flex');
+    window.gtag?.('event', 'search_open', { click_location: trigger });
     const searchDiv = document.getElementById('search');
     const search = searchDiv?.querySelector('input');
     setTimeout(() => {
@@ -38,6 +58,8 @@ import Search from 'astro-pagefind/components/Search.astro';
   }
 
   function closePagefind() {
+    clearTimeout(searchDebounceTimer);
+    lastTrackedQuery = '';
     const searchDiv = document.getElementById('search');
     const search = searchDiv?.querySelector('input');
     if (search) search.value = '';
@@ -47,16 +69,23 @@ import Search from 'astro-pagefind/components/Search.astro';
 
   // open pagefind
   magnifyingGlass?.addEventListener('click', () => {
-    openPagefind();
+    openPagefind('button');
+  });
+
+  document.getElementById('search')?.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement) {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(trackSearchQuery, 700);
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === '/') {
       e.preventDefault();
-      openPagefind();
+      openPagefind('slash');
     } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
-      openPagefind();
+      openPagefind('shortcut');
     }
   });
 
