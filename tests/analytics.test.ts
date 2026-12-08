@@ -221,7 +221,7 @@ describe('analytics client helpers', () => {
       link_url: '/recipes/no-knead-dutch-oven-bread/',
       link_domain: 'eddiewelker.com',
       link_text: 'No-Knead Bread',
-      link_section: 'recipes',
+      click_location: 'recipes',
       is_outbound: false,
       page_path: '/',
     });
@@ -236,7 +236,7 @@ describe('analytics client helpers', () => {
       link_url: '/about/#work',
       link_domain: 'www.eddiewelker.com',
       link_text: 'more ->',
-      link_section: 'intro',
+      click_location: 'intro',
       is_outbound: false,
       page_path: '/',
     });
@@ -251,7 +251,7 @@ describe('analytics client helpers', () => {
       link_url: 'https://github.com/edwelker/astro-markdown-personal-site/tree/astro',
       link_domain: 'github.com',
       link_text: 'Personal Website Github Repo',
-      link_section: 'highlights',
+      click_location: 'highlights',
       is_outbound: true,
       page_path: '/',
     });
@@ -266,7 +266,7 @@ describe('analytics client helpers', () => {
       link_url: 'mailto:eddie@eddiewelker.com',
       link_domain: 'mailto',
       link_text: 'Email',
-      link_section: 'footer',
+      click_location: 'footer',
       is_outbound: true,
       page_path: '/about/',
     });

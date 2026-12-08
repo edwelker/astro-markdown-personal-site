@@ -90,7 +90,7 @@ export type LinkClickPayload = {
   link_url: string;
   link_domain: string;
   link_text: string;
-  link_section: string;
+  click_location: string;
   is_outbound: boolean;
   page_path: string;
 };
@@ -163,7 +163,7 @@ export function classifyLinkClick(
   }
 
   const page_path = parsedCurrent.pathname || '/';
-  const link_section = truncateParam(options.section || 'page');
+  const click_location = truncateParam(options.section || 'page');
   const link_text = truncateParam(options.text || '');
 
   if (parsedTarget.protocol === 'mailto:' || parsedTarget.protocol === 'tel:') {
@@ -171,7 +171,7 @@ export function classifyLinkClick(
       link_url: truncateParam(trimmedHref),
       link_domain: parsedTarget.protocol.replace(':', ''),
       link_text,
-      link_section,
+      click_location,
       is_outbound: true,
       page_path,
     };
@@ -187,7 +187,7 @@ export function classifyLinkClick(
     link_url,
     link_domain: parsedTarget.hostname.toLowerCase(),
     link_text,
-    link_section,
+    click_location,
     is_outbound,
     page_path,
   };
