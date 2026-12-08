@@ -47,8 +47,6 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
           </article>
         </section>
 
-        <HighlightsList items={recentHighlights} />
-
         <Flickr />
 
         <section class="animate" data-testid="cycling-section">
@@ -58,6 +56,8 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
         <section class="animate" data-testid="music-section">
           <MusicStats />
         </section>
+
+        <HighlightsList items={recentHighlights} />
 
         <RecipesList recipes={recipes} />
 
