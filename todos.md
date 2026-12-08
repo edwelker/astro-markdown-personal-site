@@ -63,6 +63,7 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 
 ## Build speed and Astro plugins
 
+- [ ] Set up Cloudflare Workers Builds failure notifications (Discord webhook or email via Cloudflare Dashboard -> Notifications -> Workers Builds) so failed deploys alert you right away instead of failing silently.
 - [ ] Speed up Cloudflare deploys by 15 to 18 seconds. Right now `npm run build` runs `npm run fetch` on every deploy even though [rebuild.yml](.github/workflows/rebuild.yml) already refreshes `src/data/cache/` every 6 hours. Decide if you want prod builds to read from the cache instead.
 - [ ] Add a plain-text [`src/pages/llms.txt.ts`](https://llmstxt.org/) endpoint so AI tools can read your site cleanly (excluding drafts and `/dash/`). Zero dependencies.
 - [ ] Add [rehype-autolink-headings](https://github.com/rehypejs/rehype-autolink-headings) and [rehype-external-links](https://github.com/rehypejs/rehype-external-links) in [astro.config.mjs](astro.config.mjs) for clickable heading anchors and safe external links.
