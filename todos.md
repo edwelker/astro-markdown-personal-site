@@ -53,6 +53,7 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Make one rotating Highlights card for recent work or writing, or let any item be pinned as a highlight (if you want custom notes on pins, store them in a separate data file or table).
 - [ ] Add a small daily activity sparkline to the homepage, since it already works like a `/now` page.
 - [ ] Optional `MusicStats.astro` album layout alternative: featured #1 album (`80px` cover with corner play-count pill) above compact `36px` #2 and #3 rows (evaluated as Variant A in Dec 2026; currently using uniform `48px` cover rows).
+- [ ] Consider applying the `MusicStats.astro` refactors and visual patterns from [DESIGN.md](DESIGN.md) (shared `music-stats.ts` helpers, daily top artist + top album, clean `48px` album rows, `no-underline` lists, 50/50 grid alignment) to the full `/music/` page ([src/pages/music.astro](src/pages/music.astro)).
 - [ ] Refresh the [/about/](https://eddiewelker.com/about/) page (both about you and about how the site works).
 - [ ] Build a dedicated photo gallery page.
 - [ ] Export and visualize your Concert Archives history.
