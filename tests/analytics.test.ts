@@ -326,7 +326,7 @@ describe('analytics client helpers', () => {
   });
 
   it('wires UI interaction tracking for search, code copy, sports tabs, and recipe print', () => {
-    const pagefind = readFileSync(resolve(process.cwd(), 'src/components/Pagefind.astro'), 'utf8');
+    const pagefind = readFileSync(resolve(process.cwd(), 'src/components/PageFind.astro'), 'utf8');
     const head = readFileSync(resolve(process.cwd(), 'src/components/Head.astro'), 'utf8');
     const sports = readFileSync(resolve(process.cwd(), 'src/pages/sports.astro'), 'utf8');
     const recipe = readFileSync(resolve(process.cwd(), 'src/templates/RecipeItem.astro'), 'utf8');
