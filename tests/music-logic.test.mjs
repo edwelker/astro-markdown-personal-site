@@ -416,4 +416,46 @@ describe('Music Logic: transformMusicData', () => {
     expect(todayStat.topArtist).toBe('Evening Band');
     expect(todayStat.hours).toBe('0.1');
   });
+
+  it('computes topAlbum and topAlbumArtist per day while ignoring empty album names', () => {
+    const noonTs = Math.floor(new Date('2026-10-13T16:00:00Z').getTime() / 1000).toString();
+    vi.setSystemTime(new Date('2026-10-13T18:00:00Z'));
+
+    const mockInfo = { user: { playcount: '100' } };
+    const mockRecent = {
+      recenttracks: {
+        track: [
+          { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
+          { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
+          { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
+          { date: { uts: noonTs }, artist: { '#text': 'Artist B' }, album: { '#text': 'Album One' } },
+          { date: { uts: noonTs }, artist: { '#text': 'Artist B' }, album: { '#text': 'Album One' } },
+          { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': 'Album Two' } },
+        ],
+      },
+    };
+    const emptyList = {};
+
+    const result = transformMusicData(
+      mockInfo,
+      mockRecent,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList,
+      emptyList
+    );
+
+    const todayStat = result.history[6];
+    expect(todayStat.topArtist).toBe('Artist A');
+    expect(todayStat.topAlbum).toBe('Album One');
+    expect(todayStat.topAlbumArtist).toBe('Artist B');
+  });
 });

@@ -1,320 +1,271 @@
 ---
 import musicData from '../data/music.json';
 import { truncateString } from '../lib/utils';
-
-interface Item {
-  name: string;
-  url: string;
-  image?: string;
-  artist?: string;
-  plays?: string | number;
-}
-
-interface DayStat {
-  dayName: string;
-  date: string;
-  hours: string;
-  lastHours: string;
-  topArtist: string | null;
-}
+import {
+  summarizeWeekHistory,
+  type DayStat,
+  type DeltaSign,
+  type MusicItem,
+} from '../lib/music-stats';
 
 const data = musicData || {};
 const history = (data.history || []) as DayStat[];
 const week = data.week || { artists: [], albums: [], tracks: [] };
 const month = data.month || { artists: [], albums: [], tracks: [] };
-const weekAlbums = Array.isArray(week.albums) ? week.albums : [];
-const weekArtists = Array.isArray(week.artists) ? week.artists : [];
-const monthAlbums = Array.isArray(month.albums) ? month.albums : [];
-const monthArtists = Array.isArray(month.artists) ? month.artists : [];
 
-// Calculate totals for header
-const totalThisWeek = history.reduce((acc, d) => acc + parseFloat(d.hours), 0).toFixed(1);
-const totalLastWeek = history.reduce((acc, d) => acc + parseFloat(d.lastHours), 0).toFixed(1);
-const trend = (parseFloat(totalThisWeek) - parseFloat(totalLastWeek)).toFixed(1);
-const isPositive = parseFloat(trend) > 0;
+const { totalThisWeek, trend, rows } = summarizeWeekHistory(history);
 
-// Calculate max value for bar scaling
-const maxVal = Math.max(
-  ...history.map((d) => Math.max(parseFloat(d.hours), parseFloat(d.lastHours))),
-  0.1 // prevent divide by zero
-);
+const periods = [
+  {
+    id: 'week',
+    label: 'Last 7 Days',
+    albums: (Array.isArray(week.albums) ? week.albums : []).slice(0, 3) as MusicItem[],
+    artists: (Array.isArray(week.artists) ? week.artists : []).slice(0, 5) as MusicItem[],
+  },
+  {
+    id: 'month',
+    label: 'Last 3 Months',
+    albums: (Array.isArray(month.albums) ? month.albums : []).slice(0, 3) as MusicItem[],
+    artists: (Array.isArray(month.artists) ? month.artists : []).slice(0, 5) as MusicItem[],
+  },
+];
 
-function getDayName(dateStr: string) {
-  if (!dateStr) return '';
-  const date = new Date(dateStr);
-  return date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+const weekAlbumByArtist = new Map<string, MusicItem>();
+for (const album of (Array.isArray(week.albums) ? week.albums : []) as MusicItem[]) {
+  if (album.artist && !weekAlbumByArtist.has(album.artist)) {
+    weekAlbumByArtist.set(album.artist, album);
+  }
 }
+
+const deltaTone: Record<DeltaSign, string> = {
+  positive: 'text-emerald-600 dark:text-emerald-400',
+  negative: 'text-rose-600 dark:text-rose-400',
+  neutral: 'text-neutral-500 dark:text-neutral-400',
+};
 ---
 
-<div class="space-y-12">
-  <div class="space-y-6">
-    <div class="flex items-end justify-between">
-      <div class="space-y-1">
-        <h3 class="text-lg font-semibold text-black dark:text-white">Recent Music</h3>
-        <div class="flex items-baseline gap-3 text-xs">
-          <span class="font-bold text-black dark:text-white">{totalThisWeek}h</span>
-          <span class="text-neutral-400">past 7 days</span>
-          <span
-            class={`font-medium ${isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}
-          >
-            {isPositive ? '+' : ''}{trend}h vs prev week
-          </span>
-        </div>
-      </div>
-      <a
-        href="/music/"
-        class="group block font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+<div class="space-y-8">
+  <div
+    class="flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10"
+  >
+    <h3 class="text-lg font-semibold text-black dark:text-white">Recent Music</h3>
+    <a
+      href="/music/"
+      class="group block font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+    >
+      Full music stats <span class="inline-block transition-transform group-hover:translate-x-0.5"
+        >→</span
       >
-        Full music stats <span class="inline-block transition-transform group-hover:translate-x-0.5"
-          >→</span
-        >
-      </a>
+    </a>
+  </div>
+
+  <!-- Weekly Summary + Daily Bullet Chart -->
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span class="font-mono text-3xl text-black dark:text-white"
+        >{totalThisWeek}<span class="ml-1 font-sans text-sm text-neutral-400">h</span></span
+      >
+      <span class="text-xs text-neutral-500 dark:text-neutral-400">past 7 days</span>
+      <span class={`font-mono text-xs font-medium tabular-nums ${deltaTone[trend.sign]}`}>
+        {trend.text} vs prev
+      </span>
     </div>
 
-    <!-- Daily Log Visualization -->
-    <div class="space-y-2 border-t border-black/10 pt-4 dark:border-white/10">
-      {
-        history.map((d) => {
-          const h = parseFloat(d.hours);
-          const lh = parseFloat(d.lastHours);
-          const w = (h / maxVal) * 100;
-          const lw = (lh / maxVal) * 100;
-          const diff = h - lh;
-          const diffStr = (diff > 0 ? '+' : '') + diff.toFixed(1) + 'h';
+    <div class="space-y-1">
+      {/* Column Headers — aligned to the 50/50 center spine */}
+      <div
+        class="grid grid-cols-1 pb-1 font-mono text-[10px] tracking-wider text-neutral-400 uppercase md:grid-cols-2 dark:text-neutral-500"
+      >
+        <div class="grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 md:pr-8">
+          <span>Day</span>
+          <span class="inline-flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-[3px] w-2.5 rounded-full bg-black dark:bg-white"></span>
+              This
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2 w-2.5 rounded-[2px] bg-neutral-300 dark:bg-neutral-700"
+              ></span>
+              Prev
+            </span>
+          </span>
+          <span class="text-right">Daily / Δ</span>
+        </div>
+        <div class="hidden md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-3 md:pl-8">
+          <span>Top artist</span>
+          <span>Top album</span>
+        </div>
+      </div>
 
-          return (
-            <div class="group relative text-xs">
-              {/* Mobile Layout */}
-              <div class="grid grid-cols-[2rem_1fr] items-center gap-3 md:hidden">
-                <div class="font-mono text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-                  {getDayName(d.date)}
+      {/* Daily Rows — aligned to the 50/50 center spine */}
+      <div class="group/days space-y-1">
+        {
+          rows.map((row) => {
+            const fallbackAlbum = row.topArtist ? weekAlbumByArtist.get(row.topArtist) : undefined;
+            const dailyAlbumName = row.topAlbum ?? fallbackAlbum?.name ?? null;
+            const dailyAlbumArtist = row.topAlbumArtist ?? fallbackAlbum?.artist ?? row.topArtist;
+            const dailyAlbumUrl =
+              dailyAlbumName && dailyAlbumArtist
+                ? `https://www.last.fm/music/${encodeURIComponent(dailyAlbumArtist)}/${encodeURIComponent(dailyAlbumName)}`
+                : fallbackAlbum?.url;
+            return (
+              <div
+                title={row.tooltip}
+                class="grid grid-cols-1 items-center gap-y-0.5 text-xs transition-opacity duration-200 group-hover/days:opacity-45 hover:!opacity-100 md:grid-cols-2"
+              >
+                {/* Left Half: Day + Bar + Daily/Delta */}
+                <div class="grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 md:pr-8">
+                  <div class="font-mono text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
+                    {row.dayName}
+                  </div>
+
+                  <div class="relative h-6 w-full">
+                    <div
+                      class="absolute top-1 bottom-1 left-0 rounded-[2px] bg-neutral-300 transition-all dark:bg-neutral-700"
+                      style={`width: ${row.lastWidthPct}%`}
+                    />
+                    <div
+                      class="absolute top-2.5 bottom-2.5 left-0 rounded-full bg-black shadow-xs transition-all dark:bg-white"
+                      style={`width: ${row.widthPct}%`}
+                    />
+                  </div>
+
+                  <div class="text-right font-mono text-[11px] whitespace-nowrap tabular-nums">
+                    <span class="text-neutral-700 dark:text-neutral-300">{row.hours}h</span>
+                    <span class={`ml-1.5 text-[10px] ${deltaTone[row.delta.sign]}`}>
+                      {row.delta.text}
+                    </span>
+                  </div>
                 </div>
 
-                <div class="relative flex h-6 min-w-0 items-center">
-                  {/* Bar */}
-                  <div class="group/chart relative h-full w-[100px] shrink-0">
-                    <div
-                      class="absolute top-1 bottom-1 rounded-sm bg-neutral-300 transition-all dark:bg-neutral-700"
-                      style={`width: ${lw}%`}
-                    />
-                    <div
-                      class="absolute top-2.5 bottom-2.5 rounded-full bg-black shadow-sm transition-all dark:bg-white"
-                      style={`width: ${w}%`}
-                    />
-                  </div>
-
-                  {/* Hours */}
-                  <div class="ml-3 font-mono text-[11px] whitespace-nowrap text-neutral-600 dark:text-neutral-400">
-                    {d.hours}h <span class="text-neutral-400">{diffStr}</span>
-                  </div>
-
-                  {/* Artist */}
-                  {d.topArtist && (
-                    <div class="ml-3 min-w-0 flex-1 truncate text-[10px] font-medium text-neutral-600 dark:text-neutral-400">
-                      <span class="mr-1 text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-                        Top Artist:
-                      </span>
+                {/* Right Half: Top Artist + Top Album (aligned with Last 3 Months below) */}
+                <div class="grid min-w-0 grid-cols-1 items-center gap-x-3 pl-[3rem] text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:pl-8">
+                  <div class="min-w-0 truncate text-neutral-700 dark:text-neutral-300">
+                    {row.topArtist ? (
                       <a
-                        href={`https://www.last.fm/music/${encodeURIComponent(d.topArtist)}`}
+                        href={`https://www.last.fm/music/${encodeURIComponent(row.topArtist)}`}
                         target="_blank"
-                        class="transition-colors hover:text-black hover:underline dark:hover:text-white"
+                        rel="noopener noreferrer"
+                        class="no-underline transition-colors hover:text-black hover:underline dark:hover:text-white"
                       >
-                        {truncateString(d.topArtist, 150)}
+                        {truncateString(row.topArtist, 150)}
                       </a>
-                    </div>
-                  )}
+                    ) : (
+                      <span class="text-neutral-400 dark:text-neutral-600">—</span>
+                    )}
+                  </div>
+                  <div class="hidden min-w-0 truncate text-xs text-neutral-500 md:block dark:text-neutral-400">
+                    {dailyAlbumName && dailyAlbumUrl ? (
+                      <a
+                        href={dailyAlbumUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={dailyAlbumName}
+                        class="no-underline transition-colors hover:text-black hover:underline dark:hover:text-white"
+                      >
+                        {dailyAlbumName}
+                      </a>
+                    ) : (
+                      <span class="text-neutral-400 dark:text-neutral-600">—</span>
+                    )}
+                  </div>
                 </div>
               </div>
-
-              {/* Desktop Layout */}
-              <div class="hidden items-center md:flex">
-                {/* Left Half */}
-                <div class="flex w-1/2 items-center gap-3 pr-8">
-                  <div class="w-8 shrink-0 font-mono text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-                    {getDayName(d.date)}
-                  </div>
-                  <div class="group/chart relative h-6 w-full max-w-[160px]">
-                    <div
-                      class="absolute top-1 bottom-1 rounded-sm bg-neutral-300 transition-all dark:bg-neutral-700"
-                      style={`width: ${lw}%`}
-                    />
-                    <div
-                      class="absolute top-2.5 bottom-2.5 rounded-full bg-black shadow-sm transition-all dark:bg-white"
-                      style={`width: ${w}%`}
-                    />
-                  </div>
-                  <div class="font-mono text-[11px] whitespace-nowrap text-neutral-600 dark:text-neutral-400">
-                    {d.hours}h <span class="text-neutral-400">{diffStr}</span>
-                  </div>
-                </div>
-
-                {/* Right Half */}
-                <div class="flex w-1/2 items-center pl-8">
-                  {d.topArtist && (
-                    <div class="min-w-0 flex-1 truncate text-[10px] font-medium text-neutral-600 sm:text-xs dark:text-neutral-400">
-                      <span class="mr-1 text-[11px] tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-                        Top Artist:
-                      </span>
-                      <a
-                        href={`https://www.last.fm/music/${encodeURIComponent(d.topArtist)}`}
-                        target="_blank"
-                        class="transition-colors hover:text-black hover:underline dark:hover:text-white"
-                      >
-                        {truncateString(d.topArtist, 150)}
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })
-      }
+            );
+          })
+        }
+      </div>
     </div>
   </div>
 
-  <div class="grid gap-8 divide-black/10 md:grid-cols-2 md:gap-0 md:divide-x dark:divide-white/10">
-    <div class="min-w-0 space-y-8 md:pr-8">
-      <h4 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">Last 7 Days</h4>
-      <div class="space-y-6">
-        <div class="space-y-3">
-          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-            Top Albums
-          </h5>
-          <ul class="space-y-2">
-            {
-              weekAlbums.slice(0, 3).map((alb: Item, i: number) => (
-                <li class="group flex items-center gap-3">
-                  <span class="w-3 font-mono text-xs text-neutral-400">{i + 1}</span>
-                  {alb.image ? (
-                    <img
-                      src={alb.image}
-                      alt={truncateString(alb.name, 150)}
-                      loading="lazy"
-                      decoding="async"
-                      class="h-8 w-8 rounded border border-black/10 object-cover dark:border-white/10"
-                    />
-                  ) : (
-                    <div class="flex h-8 w-8 items-center justify-center rounded border border-black/10 bg-neutral-100 text-[10px] text-neutral-500 dark:border-white/10 dark:bg-neutral-800">
-                      CD
-                    </div>
-                  )}
-                  <div class="min-w-0 flex-1 overflow-hidden">
-                    <>
-                      <a
-                        href={alb.url}
-                        target="_blank"
-                        class="block truncate text-sm text-neutral-700 decoration-1 underline-offset-2 transition-colors group-hover:text-black group-hover:underline dark:text-neutral-300 dark:group-hover:text-white"
-                      >
-                        {truncateString(alb.name, 150)}
-                      </a>
-                      <div class="truncate text-xs text-neutral-500">
-                        {truncateString(alb.artist || '', 150)}
-                      </div>
-                    </>
-                  </div>
-                  <span class="font-mono text-xs text-neutral-400">{alb.plays}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
-          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-            Top Artists
-          </h5>
-          <ul class="space-y-1">
-            {
-              weekArtists.slice(0, 5).map((art: Item, i: number) => (
-                <li class="group flex items-center justify-between">
-                  <div class="flex min-w-0 items-center gap-2">
-                    <span class="w-3 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">{i + 1}</span>
+  <!-- Side-by-Side Last 7 Days / Last 3 Months -->
+  <div
+    class="grid gap-8 divide-black/10 border-t border-black/10 pt-6 md:grid-cols-2 md:gap-0 md:divide-x dark:divide-white/10 dark:border-white/10"
+  >
+    {
+      periods.map((period, idx) => (
+        <div class={`min-w-0 space-y-5 ${idx === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
+          <h4 class="text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
+            {period.label}
+          </h4>
+          <div class="space-y-5">
+            <div class="space-y-2.5">
+              <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
+                Top Albums
+              </h5>
+              <ul class="space-y-2.5">
+                {period.albums.map((alb) => (
+                  <li>
                     <a
-                      href={art.url}
+                      href={alb.url}
                       target="_blank"
-                      class="truncate text-sm text-neutral-600 transition-colors group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white"
+                      rel="noopener noreferrer"
+                      class="group flex items-center gap-3 no-underline"
+                      title={`${alb.name}${alb.artist ? ` by ${alb.artist}` : ''} (${alb.plays} plays)`}
                     >
-                      {truncateString(art.name, 150)}
-                    </a>
-                  </div>
-                  <span class="ml-2 font-mono text-xs text-neutral-400">{art.plays}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="min-w-0 space-y-8 md:pl-8">
-      <h4 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">Last 3 Months</h4>
-      <div class="space-y-6">
-        <div class="space-y-3">
-          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-            Top Albums
-          </h5>
-          <ul class="space-y-2">
-            {
-              monthAlbums.slice(0, 3).map((alb: Item, i: number) => (
-                <li class="group flex items-center gap-3">
-                  <span class="w-3 font-mono text-xs text-neutral-400">{i + 1}</span>
-                  {alb.image ? (
-                    <img
-                      src={alb.image}
-                      alt={truncateString(alb.name, 150)}
-                      loading="lazy"
-                      decoding="async"
-                      class="h-8 w-8 rounded border border-black/10 object-cover dark:border-white/10"
-                    />
-                  ) : (
-                    <div class="flex h-8 w-8 items-center justify-center rounded border border-black/10 bg-neutral-100 text-[10px] text-neutral-500 dark:border-white/10 dark:bg-neutral-800">
-                      CD
-                    </div>
-                  )}
-                  <div class="min-w-0 flex-1 overflow-hidden">
-                    <>
-                      <a
-                        href={alb.url}
-                        target="_blank"
-                        class="block truncate text-sm text-neutral-700 decoration-1 underline-offset-2 transition-colors group-hover:text-black group-hover:underline dark:text-neutral-300 dark:group-hover:text-white"
-                      >
-                        {truncateString(alb.name, 150)}
-                      </a>
-                      <div class="truncate text-xs text-neutral-500">
-                        {truncateString(alb.artist || '', 150)}
+                      <div class="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-black/10 bg-neutral-100 shadow-xs dark:border-white/10 dark:bg-neutral-900">
+                        {alb.image ? (
+                          <img
+                            src={alb.image}
+                            alt={truncateString(alb.name, 150)}
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div class="flex h-full w-full items-center justify-center p-1.5">
+                            <div class="flex h-1/2 w-1/2 items-center justify-center rounded-full border-2 border-neutral-300 dark:border-neutral-600">
+                              <div class="h-1/3 w-1/3 rounded-full bg-neutral-300 dark:bg-neutral-600" />
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    </>
-                  </div>
-                  <span class="font-mono text-xs text-neutral-400">{alb.plays}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
-          <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
-            Top Artists
-          </h5>
-          <ul class="space-y-1">
-            {
-              monthArtists.slice(0, 5).map((art: Item, i: number) => (
-                <li class="group flex items-center justify-between">
-                  <div class="flex min-w-0 items-center gap-2">
-                    <span class="w-3 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">{i + 1}</span>
-                    <a
-                      href={art.url}
-                      target="_blank"
-                      class="truncate text-sm text-neutral-600 transition-colors group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white"
-                    >
-                      {truncateString(art.name, 150)}
+                      <div class="min-w-0 flex-1">
+                        <div class="truncate text-sm font-medium text-neutral-700 transition-colors group-hover:text-black group-hover:underline dark:text-neutral-200 dark:group-hover:text-white">
+                          {truncateString(alb.name, 150)}
+                        </div>
+                        <div class="truncate text-xs text-neutral-500 dark:text-neutral-400">
+                          {truncateString(alb.artist || '', 150)}
+                        </div>
+                      </div>
+                      <span class="shrink-0 font-mono text-xs text-neutral-400 tabular-nums">
+                        {alb.plays}
+                      </span>
                     </a>
-                  </div>
-                  <span class="ml-2 font-mono text-xs text-neutral-400">{art.plays}</span>
-                </li>
-              ))
-            }
-          </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="space-y-2 border-t border-black/10 pt-4 dark:border-white/10">
+              <h5 class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase dark:text-neutral-400">
+                Top Artists
+              </h5>
+              <ul class="space-y-1">
+                {period.artists.map((art, i) => (
+                  <li class="group flex items-center justify-between gap-2">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="w-3 shrink-0 font-mono text-[11px] text-neutral-400 tabular-nums dark:text-neutral-500">
+                        {i + 1}
+                      </span>
+                      <a
+                        href={art.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="truncate text-sm text-neutral-600 no-underline transition-colors group-hover:text-black group-hover:underline dark:text-neutral-400 dark:group-hover:text-white"
+                      >
+                        {truncateString(art.name, 150)}
+                      </a>
+                    </div>
+                    <span class="shrink-0 font-mono text-xs text-neutral-400 tabular-nums">
+                      {art.plays}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      ))
+    }
   </div>
 </div>

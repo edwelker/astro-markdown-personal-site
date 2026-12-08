@@ -61,11 +61,19 @@ export function transformMusicData(
         const dateObj = new Date(ts * 1000);
         const date = getLocalDateKey(dateObj);
 
-        if (!daysMap[date]) daysMap[date] = { count: 0, artists: {} };
+        if (!daysMap[date]) daysMap[date] = { count: 0, artists: {}, albums: {} };
 
         daysMap[date].count += 1;
         const artist = t.artist['#text'];
         daysMap[date].artists[artist] = (daysMap[date].artists[artist] || 0) + 1;
+        const albumName = t.album?.['#text']?.trim();
+        if (albumName) {
+          const albumKey = `${artist}\0${albumName}`;
+          if (!daysMap[date].albums[albumKey]) {
+            daysMap[date].albums[albumKey] = { name: albumName, artist, count: 0 };
+          }
+          daysMap[date].albums[albumKey].count += 1;
+        }
       });
     }
 
@@ -97,14 +105,24 @@ export function transformMusicData(
       const thisDayData = daysMap[dateStr];
       const lastDayData = daysMap[dateStrLast];
 
-      // Find top artist for the day
+      // Find top artist and top album for the day
       let topArtist = null;
       let maxPlays = 0;
+      let topAlbum = null;
+      let topAlbumArtist = null;
+      let maxAlbumPlays = 0;
       if (thisDayData) {
         Object.entries(thisDayData.artists).forEach(([art, count]) => {
           if (count > maxPlays) {
             maxPlays = count;
             topArtist = art;
+          }
+        });
+        Object.values(thisDayData.albums).forEach(({ name, artist, count }) => {
+          if (count > maxAlbumPlays) {
+            maxAlbumPlays = count;
+            topAlbum = name;
+            topAlbumArtist = artist;
           }
         });
       }
@@ -115,6 +133,8 @@ export function transformMusicData(
         hours: (((thisDayData?.count || 0) * 3.5) / 60).toFixed(1),
         lastHours: (((lastDayData?.count || 0) * 3.5) / 60).toFixed(1),
         topArtist,
+        topAlbum,
+        topAlbumArtist,
       });
     }
 

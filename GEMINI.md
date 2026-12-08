@@ -8,6 +8,8 @@
 - **Draft frontmatter images:** For `draft: true` posts, comment out `coverImage` and `coverImageAlt` if the photo is still private on Flickr or a `TODO` placeholder (Astro optimizes `live.staticflickr.com` `coverImage` URLs at build time even for drafts, and private photos return `410`).
 - **Always be deterministic:** Prefer deterministic checks, tests, and automation over manual reminders or best-effort conventions. Whenever Eddie suggests something, proactively point out if it can be made more deterministic.
 
+- **Visual design patterns:** Documented in `DESIGN.md` (cover/poster corner badge pill, 50/50 vertical center spine, headline stat typography, and clean data-list links). Check `DESIGN.md` before changing homepage widgets or adding new visual patterns.
+
 ## Engineering & Architecture Preferences
 - **Keep the simple git-backed cache architecture** (`src/data/cache/` updated by `.github/workflows/rebuild.yml` as redundancy/fallback; live Cloudflare builds also run `npm run fetch` for fresh data).
 - **Keep `npm test` gating `astro build`** in `npm run build` (runs in tandem with Cloudflare Workers Builds; `npm run test:smoke` runs locally and in GitHub Actions CI, and auto-skips when `WORKERS_CI=1` or `CF_PAGES=1`).

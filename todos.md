@@ -52,6 +52,7 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Reorder the homepage ([src/pages/index.astro](src/pages/index.astro)) so your own writing (Blog, Recipes, Highlights) sits above the fold ahead of outbound feeds (Flickr, Cycling, Music, Media).
 - [ ] Make one rotating Highlights card for recent work or writing, or let any item be pinned as a highlight (if you want custom notes on pins, store them in a separate data file or table).
 - [ ] Add a small daily activity sparkline to the homepage, since it already works like a `/now` page.
+- [ ] Optional `MusicStats.astro` album layout alternative: featured #1 album (`80px` cover with corner play-count pill) above compact `36px` #2 and #3 rows (evaluated as Variant A in Dec 2026; currently using uniform `48px` cover rows).
 - [ ] Refresh the [/about/](https://eddiewelker.com/about/) page (both about you and about how the site works).
 - [ ] Build a dedicated photo gallery page.
 - [ ] Export and visualize your Concert Archives history.
