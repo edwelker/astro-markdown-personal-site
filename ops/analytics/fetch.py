@@ -63,6 +63,8 @@ def load_dotenv_fallback(env_path: Path = REPO_ENV_PATH) -> dict[str, str]:
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
         key, val = line.split("=", 1)
         values[key.strip()] = val.strip().strip('"').strip("'")
     return values

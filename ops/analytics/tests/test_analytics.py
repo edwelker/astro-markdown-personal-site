@@ -174,3 +174,15 @@ def test_parse_cloudflare_groups_aggregates_xml_and_renders_card() -> None:
     assert "GA4 saw 90 of 200 edge page views" in html
     assert "XML / RSS Requests" in html
     assert ">60<" in html
+
+
+def test_load_dotenv_fallback_handles_export_prefix(tmp_path):
+    from fetch import load_dotenv_fallback
+
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        '# comment\nexport CLOUDFLARE_ZONE_ID="zone123"\nCLOUDFLARE_API_TOKEN=tok456\n',
+        encoding="utf-8",
+    )
+    parsed = load_dotenv_fallback(env_file)
+    assert parsed == {"CLOUDFLARE_ZONE_ID": "zone123", "CLOUDFLARE_API_TOKEN": "tok456"}
