@@ -59,9 +59,9 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
           <MusicStats />
         </section>
 
-        <TeaserBlogList posts={blog} />
-
         <RecipesList recipes={recipes} />
+
+        <TeaserBlogList posts={blog} />
 
         <MediaTeaser />
       </div>
