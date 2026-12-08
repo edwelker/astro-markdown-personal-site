@@ -16,9 +16,14 @@ DEFAULT_INPUT_PATH = ANALYTICS_DIR / "cache" / "latest.json"
 DEFAULT_OUTPUT_PATH = ANALYTICS_DIR / "dashboard.html"
 
 EVENT_LABELS = {
+    "link_click": "All Link Clicks",
     "profile_click": "Profile & Contact Links",
     "recipe_tool_used": "Recipe Tools",
     "gas_tool_used": "Gas Tracker Tools",
+    "search_open": "Search Opened",
+    "search": "Site Searches",
+    "code_copy": "Code Block Copies",
+    "sports_tab_click": "Sports Tabs",
     "page_not_found": "404 Missing Pages",
 }
 
@@ -219,6 +224,31 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
         for c in geo.get("cities", [])[:10]
     )
 
+    # Cloudflare Edge Traffic (server-side: includes RSS & ad-blocker visitors)
+    cf = data.get("cloudflare")
+    cf_error = data.get("cloudflare_error")
+    if cf:
+        ga_views = int(cur.get("views", 0))
+        cf_pvs = int(cf.get("page_views", 0))
+        gap_note = (
+            f"GA4 saw {ga_views:,} of {cf_pvs:,} edge page views"
+            if cf_pvs > 0
+            else "No edge page views recorded in this window"
+        )
+        cf_body = (
+            '<div class="mini-grid">'
+            f'<div class="mini-stat"><div class="mini-label">Edge Page Views</div><div class="mini-val">{cf_pvs:,}</div></div>'
+            f'<div class="mini-stat"><div class="mini-label">Edge Uniques (sum of daily)</div><div class="mini-val">{int(cf.get("unique_visitors", 0)):,}</div></div>'
+            f'<div class="mini-stat"><div class="mini-label">XML / RSS Requests</div><div class="mini-val">{int(cf.get("xml_feed_requests", 0)):,}</div></div>'
+            f'<div class="mini-stat"><div class="mini-label">Total HTTP Requests</div><div class="mini-val">{int(cf.get("total_requests", 0)):,}</div></div>'
+            "</div>"
+            f'<p class="muted">{escape(gap_note)} (Cloudflare counts ad-blocker browsers, RSS readers, and bots).</p>'
+        )
+    elif cf_error:
+        cf_body = f'<p class="empty">{escape(cf_error)}</p>'
+    else:
+        cf_body = '<p class="empty">Cloudflare edge metrics not configured.</p>'
+
     # Custom events
     events = data.get("custom_events", {})
     totals = events.get("totals", {})
@@ -415,6 +445,11 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
         {f"<table><thead><tr><th>City</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{city_rows}</tbody></table>" if city_rows else '<p class="empty">No city data yet.</p>'}
       </section>
     </div>
+
+    <section class="card">
+      <h2>Edge Traffic &amp; Invisible Readers (Cloudflare)</h2>
+      {cf_body}
+    </section>
 
     <div class="grid-2">
       <section class="card">

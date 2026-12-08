@@ -9,7 +9,9 @@ import os
 from pathlib import Path
 import re
 from typing import Any
+from urllib.error import URLError
 from urllib.parse import quote, urlsplit
+from urllib.request import Request, urlopen
 
 from google.analytics.data_v1beta import BetaAnalyticsDataClient
 from google.analytics.data_v1beta.types import (
@@ -47,6 +49,147 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
+REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
+XML_CONTENT_TYPES = {"xml", "rss", "atom"}
+
+
+def load_dotenv_fallback(env_path: Path = REPO_ENV_PATH) -> dict[str, str]:
+    """Read simple KEY=VALUE lines from repo .env without overriding existing process env."""
+    if not env_path.exists():
+        return {}
+    values: dict[str, str] = {}
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        values[key.strip()] = val.strip().strip('"').strip("'")
+    return values
+
+
+def parse_cloudflare_groups(groups: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate Cloudflare httpRequests1dGroups rows into summary totals and daily series."""
+    total_requests = 0
+    page_views = 0
+    unique_visitors = 0
+    xml_feed_requests = 0
+    html_requests = 0
+    daily: list[dict[str, Any]] = []
+
+    for row in groups:
+        row_sum = row.get("sum") or {}
+        row_uniq = row.get("uniq") or {}
+        row_dim = row.get("dimensions") or {}
+        reqs = int(row_sum.get("requests") or 0)
+        pvs = int(row_sum.get("pageViews") or 0)
+        uniques = int(row_uniq.get("uniques") or 0)
+
+        total_requests += reqs
+        page_views += pvs
+        unique_visitors += uniques
+
+        for ct in row_sum.get("contentTypeMap") or []:
+            ct_name = str(ct.get("edgeResponseContentTypeName") or "").lower()
+            ct_reqs = int(ct.get("requests") or 0)
+            if ct_name in XML_CONTENT_TYPES:
+                xml_feed_requests += ct_reqs
+            elif ct_name == "html":
+                html_requests += ct_reqs
+
+        if row_dim.get("date"):
+            daily.append(
+                {
+                    "date": str(row_dim["date"]),
+                    "page_views": pvs,
+                    "uniques": uniques,
+                    "requests": reqs,
+                }
+            )
+
+    return {
+        "total_requests": total_requests,
+        "page_views": page_views,
+        "unique_visitors": unique_visitors,
+        "xml_feed_requests": xml_feed_requests,
+        "html_requests": html_requests,
+        "daily": daily,
+    }
+
+
+def fetch_cloudflare_metrics(days: int) -> tuple[dict[str, Any] | None, str | None]:
+    """Fetch server-side Cloudflare Zone Analytics (captures RSS & ad-blocker traffic)."""
+    dotenv = load_dotenv_fallback()
+    token = (os.environ.get("CLOUDFLARE_API_TOKEN") or dotenv.get("CLOUDFLARE_API_TOKEN") or "").strip()
+    zone_id = (os.environ.get("CLOUDFLARE_ZONE_ID") or dotenv.get("CLOUDFLARE_ZONE_ID") or "").strip()
+    if not token or not zone_id:
+        return (
+            None,
+            "Set CLOUDFLARE_API_TOKEN (Zone -> Analytics: Read) and CLOUDFLARE_ZONE_ID in .env to pull edge traffic.",
+        )
+
+    end_day = date.today() - timedelta(days=1)
+    start_day = end_day - timedelta(days=max(days - 1, 0))
+    query = """
+    query ($zoneTag: string!, $since: Date!, $until: Date!) {
+      viewer {
+        zones(filter: { zoneTag: $zoneTag }) {
+          httpRequests1dGroups(
+            limit: 100
+            filter: { date_geq: $since, date_leq: $until }
+            orderBy: [date_ASC]
+          ) {
+            dimensions { date }
+            sum {
+              requests
+              pageViews
+              contentTypeMap {
+                edgeResponseContentTypeName
+                requests
+              }
+            }
+            uniq { uniques }
+          }
+        }
+      }
+    }
+    """
+    body = json.dumps(
+        {
+            "query": query,
+            "variables": {
+                "zoneTag": zone_id,
+                "since": start_day.isoformat(),
+                "until": end_day.isoformat(),
+            },
+        }
+    ).encode("utf-8")
+    req = Request(
+        CLOUDFLARE_GRAPHQL_URL,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+        return None, f"Cloudflare Analytics fetch failed: {exc}"
+
+    errors = payload.get("errors")
+    if errors:
+        msg = errors[0].get("message") if isinstance(errors[0], dict) else str(errors[0])
+        return None, f"Cloudflare Analytics API error: {msg}"
+
+    zones = ((payload.get("data") or {}).get("viewer") or {}).get("zones") or []
+    if not zones:
+        return None, "No Cloudflare zone data returned for CLOUDFLARE_ZONE_ID."
+
+    groups = zones[0].get("httpRequests1dGroups") or []
+    return parse_cloudflare_groups(groups), None
 
 AI_SOURCE_HINTS = (
     "chatgpt",
@@ -590,6 +733,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         )
 
     gsc_queries, gsc_error = fetch_gsc_queries(credentials, days)
+    cf_metrics, cf_error = fetch_cloudflare_metrics(days)
 
     now_utc = datetime.now(timezone.utc)
     return {
@@ -617,6 +761,8 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         },
         "search_queries": gsc_queries,
         "gsc_error": gsc_error,
+        "cloudflare": cf_metrics,
+        "cloudflare_error": cf_error,
     }
 
 

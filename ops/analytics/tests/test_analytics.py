@@ -12,6 +12,7 @@ from fetch import (
     merge_page_rows,
     merge_referrer_rows,
     normalize_url_path,
+    parse_cloudflare_groups,
     should_use_cache,
 )
 from render import format_delta, render_dashboard_html
@@ -120,3 +121,56 @@ def test_format_delta_and_render_html_escapes_content() -> None:
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
     assert "<script>alert(1)</script>" not in html
     assert "+25% vs prior 30d" in html
+    assert "Edge Traffic &amp; Invisible Readers (Cloudflare)" in html
+
+
+def test_parse_cloudflare_groups_aggregates_xml_and_renders_card() -> None:
+    parsed = parse_cloudflare_groups(
+        [
+            {
+                "dimensions": {"date": "2026-12-04"},
+                "sum": {
+                    "requests": 500,
+                    "pageViews": 120,
+                    "contentTypeMap": [
+                        {"edgeResponseContentTypeName": "html", "requests": 120},
+                        {"edgeResponseContentTypeName": "xml", "requests": 35},
+                        {"edgeResponseContentTypeName": "rss", "requests": 10},
+                    ],
+                },
+                "uniq": {"uniques": 40},
+            },
+            {
+                "dimensions": {"date": "2026-12-05"},
+                "sum": {
+                    "requests": 300,
+                    "pageViews": 80,
+                    "contentTypeMap": [
+                        {"edgeResponseContentTypeName": "html", "requests": 80},
+                        {"edgeResponseContentTypeName": "xml", "requests": 15},
+                    ],
+                },
+                "uniq": {"uniques": 25},
+            },
+        ]
+    )
+    assert parsed["total_requests"] == 800
+    assert parsed["page_views"] == 200
+    assert parsed["unique_visitors"] == 65
+    assert parsed["xml_feed_requests"] == 60
+    assert parsed["html_requests"] == 200
+    assert len(parsed["daily"]) == 2
+
+    html = render_dashboard_html(
+        {
+            "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-05T12:00:00Z"},
+            "summary": {
+                "current": {"users": 50, "views": 90, "sessions": 60, "engagement_seconds": 1200},
+                "prior": {"users": 40, "views": 80, "sessions": 50, "engagement_seconds": 1000},
+            },
+            "cloudflare": parsed,
+        }
+    )
+    assert "GA4 saw 90 of 200 edge page views" in html
+    assert "XML / RSS Requests" in html
+    assert ">60<" in html
