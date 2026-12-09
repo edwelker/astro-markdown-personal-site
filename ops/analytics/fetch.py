@@ -49,6 +49,7 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
+CACHE_SCHEMA_VERSION = 2
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 XML_CONTENT_TYPES = {"xml", "rss", "atom"}
@@ -446,7 +447,11 @@ def should_use_cache(cache_path: Path, days: int, refresh: bool, today: date | N
 
     current_day = (today or date.today()).isoformat()
     meta = payload.get("meta", {})
-    return meta.get("days") == days and meta.get("cache_date") == current_day
+    return (
+        meta.get("days") == days
+        and meta.get("cache_date") == current_day
+        and meta.get("schema_version") == CACHE_SCHEMA_VERSION
+    )
 
 
 def fetch_gsc_queries(credentials: service_account.Credentials, days: int) -> tuple[list[dict[str, Any]], str | None]:
@@ -777,6 +782,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
             "site": "eddiewelker.com",
             "days": days,
             "cache_date": date.today().isoformat(),
+            "schema_version": CACHE_SCHEMA_VERSION,
             "generated_at": now_utc.isoformat(),
         },
         "summary": {

@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fetch import (
+    CACHE_SCHEMA_VERSION,
     SPAM_REFERRER_SOURCES,
     build_base_dimension_filter,
     friendly_source_label,
@@ -102,13 +103,28 @@ def test_should_use_cache(tmp_path: Path) -> None:
     cache_file = tmp_path / "latest.json"
     today = date(2026, 12, 5)
     cache_file.write_text(
-        json.dumps({"meta": {"days": 30, "cache_date": "2026-12-05"}}),
+        json.dumps(
+            {
+                "meta": {
+                    "days": 30,
+                    "cache_date": "2026-12-05",
+                    "schema_version": CACHE_SCHEMA_VERSION,
+                }
+            }
+        ),
         encoding="utf-8",
     )
     assert should_use_cache(cache_file, days=30, refresh=False, today=today) is True
     assert should_use_cache(cache_file, days=30, refresh=True, today=today) is False
     assert should_use_cache(cache_file, days=7, refresh=False, today=today) is False
     assert should_use_cache(cache_file, days=30, refresh=False, today=date(2026, 12, 6)) is False
+
+    # Stale cache without schema_version must trigger a refresh
+    cache_file.write_text(
+        json.dumps({"meta": {"days": 30, "cache_date": "2026-12-05"}}),
+        encoding="utf-8",
+    )
+    assert should_use_cache(cache_file, days=30, refresh=False, today=today) is False
 
 
 def test_format_delta_and_render_html_escapes_content() -> None:
