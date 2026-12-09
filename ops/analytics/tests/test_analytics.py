@@ -16,6 +16,7 @@ from fetch import (
     merge_referrer_rows,
     normalize_url_path,
     parse_cloudflare_groups,
+    parse_excluded_cities,
     should_use_cache,
 )
 from render import format_delta, render_dashboard_html
@@ -87,7 +88,9 @@ def test_friendly_source_label_and_merge() -> None:
 
 
 def test_base_dimension_filter_excludes_spam_referrers_and_local_hosts() -> None:
-    expr = build_base_dimension_filter()
+    expr = build_base_dimension_filter(
+        excluded_cities=parse_excluded_cities("Springfield, Austin")
+    )
     excluded = [
         (e.not_expression.filter.field_name, e.not_expression.filter.string_filter.value)
         for e in expr.and_group.expressions
@@ -97,6 +100,8 @@ def test_base_dimension_filter_excludes_spam_referrers_and_local_hosts() -> None
     assert ("sessionSource", "trafficheap.cc") in excluded
     assert ("sessionSource", "serpcraft.online") in excluded
     assert ("hostName", "localhost") in excluded
+    assert ("city", "Springfield") in excluded
+    assert ("city", "Austin") in excluded
 
 
 def test_should_use_cache(tmp_path: Path) -> None:

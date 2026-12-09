@@ -49,7 +49,7 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
-CACHE_SCHEMA_VERSION = 2
+CACHE_SCHEMA_VERSION = 3
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 XML_CONTENT_TYPES = {"xml", "rss", "atom"}
@@ -290,8 +290,23 @@ SPAM_REFERRER_SOURCES = (
 )
 
 
-def build_base_dimension_filter() -> FilterExpression:
-    """Exclude known referral spam domains and local/preview hostnames."""
+def parse_excluded_cities(raw: str) -> list[str]:
+    """Parse comma-separated city names from ANALYTICS_EXCLUDE_CITIES."""
+    return [city.strip() for city in (raw or "").split(",") if city.strip()]
+
+
+def load_excluded_cities() -> list[str]:
+    """Read optional owner/test cities to exclude from env or repo .env."""
+    raw = os.environ.get("ANALYTICS_EXCLUDE_CITIES")
+    if raw is None:
+        raw = load_dotenv_fallback().get("ANALYTICS_EXCLUDE_CITIES", "")
+    return parse_excluded_cities(raw)
+
+
+def build_base_dimension_filter(
+    excluded_cities: list[str] | None = None,
+) -> FilterExpression:
+    """Exclude known referral spam domains, local/preview hostnames, and configured cities."""
     excluded_hosts = [
         FilterExpression(
             not_expression=FilterExpression(
@@ -320,8 +335,25 @@ def build_base_dimension_filter() -> FilterExpression:
         )
         for spam_source in SPAM_REFERRER_SOURCES
     ]
+    city_filters = [
+        FilterExpression(
+            not_expression=FilterExpression(
+                filter=Filter(
+                    field_name="city",
+                    string_filter=Filter.StringFilter(
+                        match_type=Filter.StringFilter.MatchType.EXACT,
+                        value=city,
+                        case_sensitive=False,
+                    ),
+                )
+            )
+        )
+        for city in (excluded_cities or [])
+    ]
     return FilterExpression(
-        and_group=FilterExpressionList(expressions=[*excluded_spam, *excluded_hosts])
+        and_group=FilterExpressionList(
+            expressions=[*excluded_spam, *excluded_hosts, *city_filters]
+        )
     )
 
 
@@ -503,7 +535,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
     )
     client = BetaAnalyticsDataClient(credentials=credentials)
     property_name = f"properties/{property_id}"
-    base_filter = build_base_dimension_filter()
+    base_filter = build_base_dimension_filter(load_excluded_cities())
 
     current_range = DateRange(start_date=f"{max(days - 1, 0)}daysAgo", end_date="today")
     prior_range = DateRange(start_date=f"{days * 2 - 1}daysAgo", end_date=f"{days}daysAgo")
