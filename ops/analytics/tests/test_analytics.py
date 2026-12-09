@@ -8,6 +8,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fetch import (
+    SPAM_REFERRER_SOURCES,
+    build_base_dimension_filter,
     friendly_source_label,
     merge_page_rows,
     merge_referrer_rows,
@@ -33,10 +35,12 @@ def test_merge_page_rows_combines_duplicates() -> None:
             "views": 10,
             "users": 8,
             "sessions": 9,
+            "engaged_sessions": 6,
             "engagement_seconds": 180.0,
             "prior_views": 5,
             "prior_users": 4,
             "prior_sessions": 4,
+            "prior_engaged_sessions": 2,
         },
         {
             "page_path": "/recipes/chili?utm_source=reddit",
@@ -44,10 +48,12 @@ def test_merge_page_rows_combines_duplicates() -> None:
             "views": 4,
             "users": 3,
             "sessions": 3,
+            "engaged_sessions": 2,
             "engagement_seconds": 60.0,
             "prior_views": 0,
             "prior_users": 0,
             "prior_sessions": 0,
+            "prior_engaged_sessions": 0,
         },
     ]
     merged = merge_page_rows(rows)
@@ -55,7 +61,9 @@ def test_merge_page_rows_combines_duplicates() -> None:
     assert merged[0]["path"] == "/recipes/chili"
     assert merged[0]["title"] == "Chili"
     assert merged[0]["views"] == 14
+    assert merged[0]["engaged_sessions"] == 8
     assert merged[0]["prior_views"] == 5
+    assert merged[0]["prior_engaged_sessions"] == 2
     assert merged[0]["avg_engagement_seconds"] == 20.0
 
 
@@ -67,12 +75,27 @@ def test_friendly_source_label_and_merge() -> None:
 
     refs = merge_referrer_rows(
         [
-            {"source_medium": "google / organic", "sessions": 12, "users": 10, "views": 15, "engagement_seconds": 90.0},
-            {"source_medium": "(direct) / (none)", "sessions": 20, "users": 18, "views": 25, "engagement_seconds": 120.0},
+            {"source_medium": "google / organic", "sessions": 12, "engaged_sessions": 9, "users": 10, "views": 15, "engagement_seconds": 90.0},
+            {"source_medium": "(direct) / (none)", "sessions": 20, "engaged_sessions": 4, "users": 18, "views": 25, "engagement_seconds": 120.0},
         ]
     )
     assert refs[0]["label"] == "Direct / Bookmarks"
+    assert refs[0]["engaged_sessions"] == 4
     assert refs[1]["label"] == "Google Search"
+    assert refs[1]["engaged_sessions"] == 9
+
+
+def test_base_dimension_filter_excludes_spam_referrers_and_local_hosts() -> None:
+    expr = build_base_dimension_filter()
+    excluded = [
+        (e.not_expression.filter.field_name, e.not_expression.filter.string_filter.value)
+        for e in expr.and_group.expressions
+    ]
+    for spam_source in SPAM_REFERRER_SOURCES:
+        assert ("sessionSource", spam_source) in excluded
+    assert ("sessionSource", "trafficheap.cc") in excluded
+    assert ("sessionSource", "serpcraft.online") in excluded
+    assert ("hostName", "localhost") in excluded
 
 
 def test_should_use_cache(tmp_path: Path) -> None:
@@ -97,10 +120,10 @@ def test_format_delta_and_render_html_escapes_content() -> None:
         {
             "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-05T12:00:00Z"},
             "summary": {
-                "current": {"users": 100, "views": 200, "sessions": 120, "engagement_seconds": 6000},
-                "prior": {"users": 80, "views": 160, "sessions": 100, "engagement_seconds": 4000},
+                "current": {"users": 100, "views": 200, "sessions": 120, "engaged_sessions": 48, "engagement_seconds": 6000},
+                "prior": {"users": 80, "views": 160, "sessions": 100, "engaged_sessions": 32, "engagement_seconds": 4000},
             },
-            "daily": [{"date": "2026-12-04", "views": 12, "users": 8, "sessions": 9}],
+            "daily": [{"date": "2026-12-04", "views": 12, "users": 8, "sessions": 9, "engaged_sessions": 5}],
             "top_pages": [
                 {
                     "path": "/blog/test",
@@ -111,8 +134,10 @@ def test_format_delta_and_render_html_escapes_content() -> None:
                     "avg_engagement_seconds": 45.0,
                 }
             ],
-            "referrers": [],
-            "geography": {"countries": [{"country": "United States", "users": 90, "views": 180}], "cities": []},
+            "referrers": [
+                {"label": "Google Search", "category": "Search", "sessions": 20, "engaged_sessions": 14, "prior_sessions": 10, "users": 18}
+            ],
+            "geography": {"countries": [{"country": "United States", "users": 90, "views": 180, "engaged_sessions": 42}], "cities": []},
             "custom_events": {"totals": {"profile_click": 3}, "details": []},
             "search_queries": [{"query": "eddie welker", "clicks": 4, "impressions": 40, "position": 2.1}],
         }
@@ -121,6 +146,9 @@ def test_format_delta_and_render_html_escapes_content() -> None:
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
     assert "<script>alert(1)</script>" not in html
     assert "+25% vs prior 30d" in html
+    assert "Engaged Visits" in html
+    assert "+50% vs prior 30d" in html
+    assert "(5 engaged)" in html
     assert "Edge Traffic &amp; Invisible Readers (Cloudflare)" in html
 
 

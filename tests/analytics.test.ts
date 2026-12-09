@@ -14,6 +14,7 @@ interface AnalyticsRunOptions {
   search?: string;
   webdriver?: boolean;
   initialOptOut?: string | null;
+  visibilityState?: 'visible' | 'hidden';
 }
 
 function loadAnalyticsInlineScript(): string {
@@ -32,10 +33,30 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   }
 
   const appendedScripts: Array<{ async?: boolean; src?: string }> = [];
+  const windowListeners = new Map<string, Set<() => void>>();
+  const docListeners = new Map<string, Set<() => void>>();
+  const timers = new Map<number, { fn: () => void; delay: number }>();
+  let nextTimerId = 1;
+
   const mockWindow: Record<string, unknown> = {
     location: {
       hostname: options.hostname ?? 'eddiewelker.com',
       search: options.search ?? '',
+    },
+    addEventListener: (event: string, fn: () => void) => {
+      if (!windowListeners.has(event)) windowListeners.set(event, new Set());
+      windowListeners.get(event)!.add(fn);
+    },
+    removeEventListener: (event: string, fn: () => void) => {
+      windowListeners.get(event)?.delete(fn);
+    },
+    setTimeout: (fn: () => void, delay: number) => {
+      const id = nextTimerId++;
+      timers.set(id, { fn, delay });
+      return id;
+    },
+    clearTimeout: (id: number) => {
+      timers.delete(id);
     },
   };
   const mockNavigator = {
@@ -51,6 +72,14 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
     },
   };
   const mockDocument = {
+    visibilityState: options.visibilityState ?? 'visible',
+    addEventListener: (event: string, fn: () => void) => {
+      if (!docListeners.has(event)) docListeners.set(event, new Set());
+      docListeners.get(event)!.add(fn);
+    },
+    removeEventListener: (event: string, fn: () => void) => {
+      docListeners.get(event)?.delete(fn);
+    },
     createElement: () => ({ async: false, src: '' }),
     head: {
       appendChild: (node: { async?: boolean; src?: string }) => {
@@ -71,16 +100,50 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   );
   fn('G-19CWWGK0FL', 'v3zc1i6h5v', mockWindow, mockNavigator, mockLocalStorage, mockDocument);
 
-  return { mockWindow, store, appendedScripts };
+  const triggerWindowEvent = (event: string) => {
+    for (const listener of [...(windowListeners.get(event) ?? [])]) {
+      listener();
+    }
+  };
+  const setVisibility = (state: 'visible' | 'hidden') => {
+    mockDocument.visibilityState = state;
+    for (const listener of [...(docListeners.get('visibilitychange') ?? [])]) {
+      listener();
+    }
+  };
+  const flushTimers = () => {
+    for (const [id, timer] of [...timers.entries()]) {
+      timers.delete(id);
+      timer.fn();
+    }
+  };
+
+  return {
+    mockWindow,
+    store,
+    appendedScripts,
+    timers,
+    windowListeners,
+    triggerWindowEvent,
+    setVisibility,
+    flushTimers,
+  };
 }
 
 describe('Analytics.astro inline script', () => {
-  it('loads gtag.js and Clarity on production host for normal browsers', () => {
-    const { mockWindow, appendedScripts } = runAnalyticsScript({
+  it('waits for human interaction or visible dwell before loading GA4 and Clarity', () => {
+    const { mockWindow, appendedScripts, timers, triggerWindowEvent } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       webdriver: false,
     });
 
+    // Not loaded synchronously on initial page load (blocks 0s headless scrapers)
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(appendedScripts).toHaveLength(0);
+    expect(timers.size).toBe(1);
+
+    // Loads once on first human interaction and clears pending dwell timer
+    triggerWindowEvent('pointerdown');
     expect(typeof mockWindow.gtag).toBe('function');
     expect(Array.isArray(mockWindow.dataLayer)).toBe(true);
     expect(typeof mockWindow.clarity).toBe('function');
@@ -89,22 +152,67 @@ describe('Analytics.astro inline script', () => {
     expect(appendedScripts[0].src).toBe('https://www.googletagmanager.com/gtag/js?id=G-19CWWGK0FL');
     expect(appendedScripts[1].async).toBe(true);
     expect(appendedScripts[1].src).toBe('https://www.clarity.ms/tag/v3zc1i6h5v');
+    expect(timers.size).toBe(0);
+
+    // Subsequent events do not double-load scripts
+    triggerWindowEvent('scroll');
+    expect(appendedScripts).toHaveLength(2);
+  });
+
+  it('loads GA4 and Clarity after visible dwell without interaction', () => {
+    const { mockWindow, appendedScripts, timers, flushTimers } = runAnalyticsScript({
+      hostname: 'eddiewelker.com',
+      webdriver: false,
+    });
+
+    expect(timers.size).toBe(1);
+    const [{ delay }] = [...timers.values()];
+    expect(delay).toBe(2500);
+
+    flushTimers();
+    expect(typeof mockWindow.gtag).toBe('function');
+    expect(typeof mockWindow.clarity).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
+  });
+
+  it('pauses dwell timer while tab is hidden and starts it when visible', () => {
+    const { mockWindow, appendedScripts, timers, setVisibility, flushTimers } = runAnalyticsScript({
+      hostname: 'eddiewelker.com',
+      webdriver: false,
+      visibilityState: 'hidden',
+    });
+
+    expect(timers.size).toBe(0);
+    expect(appendedScripts).toHaveLength(0);
+
+    setVisibility('visible');
+    expect(timers.size).toBe(1);
+
+    setVisibility('hidden');
+    expect(timers.size).toBe(0);
+
+    setVisibility('visible');
+    flushTimers();
+    expect(typeof mockWindow.gtag).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
   });
 
   it('skips GA4 and Clarity initialization when navigator.webdriver is true', () => {
-    const { mockWindow, appendedScripts } = runAnalyticsScript({
+    const { mockWindow, appendedScripts, timers, triggerWindowEvent } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       webdriver: true,
     });
 
+    triggerWindowEvent('pointerdown');
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.dataLayer).toBeUndefined();
     expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
+    expect(timers.size).toBe(0);
   });
 
   it('still processes ?notrack=1 before exiting for webdriver or prod checks', () => {
-    const { mockWindow, store, appendedScripts } = runAnalyticsScript({
+    const { mockWindow, store, appendedScripts, timers } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       search: '?notrack=1',
       webdriver: true,
@@ -114,10 +222,11 @@ describe('Analytics.astro inline script', () => {
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
+    expect(timers.size).toBe(0);
   });
 
   it('clears opt-out on ?notrack=0 and loads GA4 and Clarity on non-webdriver prod visits', () => {
-    const { mockWindow, store, appendedScripts } = runAnalyticsScript({
+    const { mockWindow, store, appendedScripts, triggerWindowEvent } = runAnalyticsScript({
       hostname: 'www.eddiewelker.com',
       search: '?notrack=0',
       initialOptOut: '1',
@@ -125,20 +234,23 @@ describe('Analytics.astro inline script', () => {
     });
 
     expect(store.has('ga_opt_out')).toBe(false);
+    triggerWindowEvent('scroll');
     expect(typeof mockWindow.gtag).toBe('function');
     expect(typeof mockWindow.clarity).toBe('function');
     expect(appendedScripts).toHaveLength(2);
   });
 
   it('skips GA4 and Clarity on preview and localhost hosts', () => {
-    const { mockWindow, appendedScripts } = runAnalyticsScript({
+    const { mockWindow, appendedScripts, timers, triggerWindowEvent } = runAnalyticsScript({
       hostname: 'localhost',
       webdriver: false,
     });
 
+    triggerWindowEvent('pointerdown');
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
+    expect(timers.size).toBe(0);
   });
 });
 

@@ -283,8 +283,14 @@ def friendly_source_label(source_medium: str) -> tuple[str, str]:
     return (source, "Referrals")
 
 
+SPAM_REFERRER_SOURCES = (
+    "trafficheap.cc",
+    "serpcraft.online",
+)
+
+
 def build_base_dimension_filter() -> FilterExpression:
-    """Exclude trafficheap.cc ghost referral spam and local/preview hostnames."""
+    """Exclude known referral spam domains and local/preview hostnames."""
     excluded_hosts = [
         FilterExpression(
             not_expression=FilterExpression(
@@ -299,19 +305,22 @@ def build_base_dimension_filter() -> FilterExpression:
         )
         for host_fragment in ("localhost", "127.0.0.1", ".pages.dev", ".workers.dev")
     ]
-    exclude_spam = FilterExpression(
-        not_expression=FilterExpression(
-            filter=Filter(
-                field_name="sessionSource",
-                string_filter=Filter.StringFilter(
-                    match_type=Filter.StringFilter.MatchType.CONTAINS,
-                    value="trafficheap.cc",
-                ),
+    excluded_spam = [
+        FilterExpression(
+            not_expression=FilterExpression(
+                filter=Filter(
+                    field_name="sessionSource",
+                    string_filter=Filter.StringFilter(
+                        match_type=Filter.StringFilter.MatchType.CONTAINS,
+                        value=spam_source,
+                    ),
+                )
             )
         )
-    )
+        for spam_source in SPAM_REFERRER_SOURCES
+    ]
     return FilterExpression(
-        and_group=FilterExpressionList(expressions=[exclude_spam, *excluded_hosts])
+        and_group=FilterExpressionList(expressions=[*excluded_spam, *excluded_hosts])
     )
 
 
@@ -348,10 +357,12 @@ def merge_page_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "views": 0,
                 "users": 0,
                 "sessions": 0,
+                "engaged_sessions": 0,
                 "engagement_seconds": 0.0,
                 "prior_views": 0,
                 "prior_users": 0,
                 "prior_sessions": 0,
+                "prior_engaged_sessions": 0,
             },
         )
         if row.get("views", 0) > entry["_best_views"] and row.get("page_title"):
@@ -363,10 +374,12 @@ def merge_page_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         entry["views"] += row.get("views", 0)
         entry["users"] += row.get("users", 0)
         entry["sessions"] += row.get("sessions", 0)
+        entry["engaged_sessions"] += row.get("engaged_sessions", 0)
         entry["engagement_seconds"] += row.get("engagement_seconds", 0.0)
         entry["prior_views"] += row.get("prior_views", 0)
         entry["prior_users"] += row.get("prior_users", 0)
         entry["prior_sessions"] += row.get("prior_sessions", 0)
+        entry["prior_engaged_sessions"] += row.get("prior_engaged_sessions", 0)
 
     result = []
     for item in merged.values():
@@ -394,10 +407,12 @@ def merge_referrer_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "category": category,
                 "raw_sources": [],
                 "sessions": 0,
+                "engaged_sessions": 0,
                 "users": 0,
                 "views": 0,
                 "engagement_seconds": 0.0,
                 "prior_sessions": 0,
+                "prior_engaged_sessions": 0,
                 "prior_users": 0,
             },
         )
@@ -405,10 +420,12 @@ def merge_referrer_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if raw and raw not in entry["raw_sources"]:
             entry["raw_sources"].append(raw)
         entry["sessions"] += row.get("sessions", 0)
+        entry["engaged_sessions"] += row.get("engaged_sessions", 0)
         entry["users"] += row.get("users", 0)
         entry["views"] += row.get("views", 0)
         entry["engagement_seconds"] += row.get("engagement_seconds", 0.0)
         entry["prior_sessions"] += row.get("prior_sessions", 0)
+        entry["prior_engaged_sessions"] += row.get("prior_engaged_sessions", 0)
         entry["prior_users"] += row.get("prior_users", 0)
 
     result = list(merged.values())
@@ -499,6 +516,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="activeUsers"),
                         Metric(name="sessions"),
                         Metric(name="userEngagementDuration"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                 ),
@@ -510,6 +528,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="screenPageViews"),
                         Metric(name="activeUsers"),
                         Metric(name="sessions"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                     order_bys=[OrderBy(dimension=OrderBy.DimensionOrderBy(dimension_name="date"))],
@@ -523,6 +542,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="activeUsers"),
                         Metric(name="sessions"),
                         Metric(name="userEngagementDuration"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="screenPageViews"), desc=True)],
@@ -537,6 +557,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="activeUsers"),
                         Metric(name="screenPageViews"),
                         Metric(name="userEngagementDuration"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="sessions"), desc=True)],
@@ -550,6 +571,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="activeUsers"),
                         Metric(name="sessions"),
                         Metric(name="screenPageViews"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="activeUsers"), desc=True)],
@@ -585,6 +607,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Metric(name="activeUsers"),
                         Metric(name="sessions"),
                         Metric(name="screenPageViews"),
+                        Metric(name="engagedSessions"),
                     ],
                     dimension_filter=base_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="activeUsers"), desc=True)],
@@ -622,14 +645,15 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
     r_cities, r_events, r_event_details = batch_2.reports
 
     # Parse period totals
-    totals_current = {"views": 0, "users": 0, "sessions": 0, "engagement_seconds": 0.0}
-    totals_prior = {"views": 0, "users": 0, "sessions": 0, "engagement_seconds": 0.0}
+    totals_current = {"views": 0, "users": 0, "sessions": 0, "engaged_sessions": 0, "engagement_seconds": 0.0}
+    totals_prior = {"views": 0, "users": 0, "sessions": 0, "engaged_sessions": 0, "engagement_seconds": 0.0}
     for row in r_totals.rows:
         target = totals_prior if _date_range_label(row) == "date_range_1" else totals_current
         target["views"] = _metric_int(row, 0)
         target["users"] = _metric_int(row, 1)
         target["sessions"] = _metric_int(row, 2)
         target["engagement_seconds"] = round(_metric_float(row, 3), 1)
+        target["engaged_sessions"] = _metric_int(row, 4)
 
     # Parse daily traffic
     daily = []
@@ -642,6 +666,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                 "views": _metric_int(row, 0),
                 "users": _metric_int(row, 1),
                 "sessions": _metric_int(row, 2),
+                "engaged_sessions": _metric_int(row, 3),
             }
         )
 
@@ -653,6 +678,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         users = _metric_int(row, 1)
         sessions = _metric_int(row, 2)
         eng = _metric_float(row, 3)
+        engaged_sessions = _metric_int(row, 4)
         raw_pages.append(
             {
                 "page_path": row.dimension_values[0].value,
@@ -660,10 +686,12 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                 "views": 0 if is_prior else views,
                 "users": 0 if is_prior else users,
                 "sessions": 0 if is_prior else sessions,
+                "engaged_sessions": 0 if is_prior else engaged_sessions,
                 "engagement_seconds": 0.0 if is_prior else eng,
                 "prior_views": views if is_prior else 0,
                 "prior_users": users if is_prior else 0,
                 "prior_sessions": sessions if is_prior else 0,
+                "prior_engaged_sessions": engaged_sessions if is_prior else 0,
             }
         )
     pages = merge_page_rows(raw_pages)
@@ -676,14 +704,17 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         users = _metric_int(row, 1)
         views = _metric_int(row, 2)
         eng = _metric_float(row, 3)
+        engaged_sessions = _metric_int(row, 4)
         raw_refs.append(
             {
                 "source_medium": row.dimension_values[0].value,
                 "sessions": 0 if is_prior else sessions,
+                "engaged_sessions": 0 if is_prior else engaged_sessions,
                 "users": 0 if is_prior else users,
                 "views": 0 if is_prior else views,
                 "engagement_seconds": 0.0 if is_prior else eng,
                 "prior_sessions": sessions if is_prior else 0,
+                "prior_engaged_sessions": engaged_sessions if is_prior else 0,
                 "prior_users": users if is_prior else 0,
             }
         )
@@ -696,6 +727,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
             "users": _metric_int(row, 0),
             "sessions": _metric_int(row, 1),
             "views": _metric_int(row, 2),
+            "engaged_sessions": _metric_int(row, 3),
         }
         for row in r_countries.rows
         if row.dimension_values[0].value not in ("", "(not set)")
@@ -707,6 +739,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
             "users": _metric_int(row, 0),
             "sessions": _metric_int(row, 1),
             "views": _metric_int(row, 2),
+            "engaged_sessions": _metric_int(row, 3),
         }
         for row in r_cities.rows
         if row.dimension_values[0].value not in ("", "(not set)")

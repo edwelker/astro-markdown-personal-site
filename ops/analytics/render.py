@@ -96,7 +96,10 @@ def render_traffic_svg(daily: list[dict[str, Any]]) -> str:
         bar_h = (views / max_views) * plot_h
         bar_y = pad_top + plot_h - bar_h
         user_y = pad_top + plot_h - (users / max_views) * plot_h
-        tip = escape(f"{day['date']}: {views} views, {users} people, {day.get('sessions', 0)} visits")
+        engaged = day.get("engaged_sessions", 0)
+        tip = escape(
+            f"{day['date']}: {views} views, {users} people, {day.get('sessions', 0)} visits ({engaged} engaged)"
+        )
         bars.append(
             f'<rect x="{cx - bar_w / 2:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" '
             f'height="{max(bar_h, 1.0):.1f}" rx="2" fill="#93c5fd">'
@@ -155,6 +158,8 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
 
     cur_sessions = cur.get("sessions", 0)
     prior_sessions = prior.get("sessions", 0)
+    cur_engaged = cur.get("engaged_sessions", 0)
+    prior_engaged = prior.get("engaged_sessions", 0)
     cur_avg_eng = (cur.get("engagement_seconds", 0.0) / cur_sessions) if cur_sessions > 0 else 0.0
     prior_avg_eng = (
         (prior.get("engagement_seconds", 0.0) / prior_sessions) if prior_sessions > 0 else 0.0
@@ -162,9 +167,10 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
 
     kpis_html = "".join(
         [
+            _render_kpi_card("Engaged Visits", f"{cur_engaged:,}", *format_delta(cur_engaged, prior_engaged, days)),
             _render_kpi_card("People", f"{cur.get('users', 0):,}", *format_delta(cur.get("users", 0), prior.get("users", 0), days)),
             _render_kpi_card("Page Views", f"{cur.get('views', 0):,}", *format_delta(cur.get("views", 0), prior.get("views", 0), days)),
-            _render_kpi_card("Visits", f"{cur_sessions:,}", *format_delta(cur_sessions, prior_sessions, days)),
+            _render_kpi_card("All Visits", f"{cur_sessions:,}", *format_delta(cur_sessions, prior_sessions, days)),
             _render_kpi_card("Avg Time per Visit", format_duration(cur_avg_eng), *format_delta(cur_avg_eng, prior_avg_eng, days)),
         ]
     )
@@ -199,14 +205,15 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
             "<tr>"
             f'<td><div class="row-title">{escape(r.get("label", ""))}</div>'
             f'<div class="row-sub">{escape(r.get("category", ""))}</div></td>'
+            f'<td class="num">{r.get("engaged_sessions", 0):,}</td>'
             f'<td class="num">{r.get("sessions", 0):,}</td>'
             f'<td class="num"><span class="pill {delta_cls}">{escape(delta_txt.split(" vs ")[0])}</span></td>'
             f'<td class="num">{r.get("users", 0):,}</td>'
             "</tr>"
         )
     refs_table = (
-        "<table><thead><tr><th>Source</th><th class='num'>Visits</th><th class='num'>Change</th>"
-        "<th class='num'>People</th></tr></thead>"
+        "<table><thead><tr><th>Source</th><th class='num'>Engaged</th><th class='num'>Visits</th>"
+        "<th class='num'>Change</th><th class='num'>People</th></tr></thead>"
         f"<tbody>{''.join(ref_rows)}</tbody></table>"
         if ref_rows
         else '<p class="empty">No referrer data recorded in this window.</p>'
@@ -215,11 +222,13 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
     # Geography
     geo = data.get("geography", {})
     country_rows = "".join(
-        f'<tr><td>{escape(c["country"])}</td><td class="num">{c["users"]:,}</td><td class="num">{c["views"]:,}</td></tr>'
+        f'<tr><td>{escape(c["country"])}</td><td class="num">{c.get("engaged_sessions", 0):,}</td>'
+        f'<td class="num">{c["users"]:,}</td><td class="num">{c["views"]:,}</td></tr>'
         for c in geo.get("countries", [])[:10]
     )
     city_rows = "".join(
         f'<tr><td>{escape(c["city"])} <span class="muted">({escape(c["country"])})</span></td>'
+        f'<td class="num">{c.get("engaged_sessions", 0):,}</td>'
         f'<td class="num">{c["users"]:,}</td><td class="num">{c["views"]:,}</td></tr>'
         for c in geo.get("cities", [])[:10]
     )
@@ -437,12 +446,12 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
     <div class="grid-2">
       <section class="card">
         <h2>Where People Are (Countries)</h2>
-        {f"<table><thead><tr><th>Country</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{country_rows}</tbody></table>" if country_rows else '<p class="empty">No country data yet.</p>'}
+        {f"<table><thead><tr><th>Country</th><th class='num'>Engaged</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{country_rows}</tbody></table>" if country_rows else '<p class="empty">No country data yet.</p>'}
       </section>
 
       <section class="card">
         <h2>Where People Are (Cities)</h2>
-        {f"<table><thead><tr><th>City</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{city_rows}</tbody></table>" if city_rows else '<p class="empty">No city data yet.</p>'}
+        {f"<table><thead><tr><th>City</th><th class='num'>Engaged</th><th class='num'>People</th><th class='num'>Views</th></tr></thead><tbody>{city_rows}</tbody></table>" if city_rows else '<p class="empty">No city data yet.</p>'}
       </section>
     </div>
 

@@ -4,11 +4,13 @@ const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
 const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
 ---
 
-{/* GA4 & Microsoft Clarity (native async on prod only, with webdriver guard and ?notrack=1 / ?notrack=0 opt-out) */}
+{/* GA4 & Microsoft Clarity (native async on prod only, with webdriver guard, human-signal gate, and ?notrack=1 / ?notrack=0 opt-out) */}
 <script is:inline define:vars={{ GA_MEASUREMENT_ID, CLARITY_PROJECT_ID }}>
   (function () {
     const PROD_HOSTS = new Set(['eddiewelker.com', 'www.eddiewelker.com']);
     const OPT_OUT_KEY = 'ga_opt_out';
+    const HUMAN_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    const VISIBLE_DWELL_MS = 2500;
 
     try {
       const params = new URLSearchParams(window.location.search);
@@ -25,28 +27,64 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
     if (navigator.webdriver) return;
     if (!PROD_HOSTS.has(window.location.hostname)) return;
 
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
+    let loaded = false;
+    let dwellTimer = null;
+
+    function clearDwellTimer() {
+      if (dwellTimer !== null) {
+        window.clearTimeout(dwellTimer);
+        dwellTimer = null;
+      }
     }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID);
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-    document.head.appendChild(script);
+    function detachListeners() {
+      HUMAN_EVENTS.forEach((evt) => window.removeEventListener(evt, loadAnalytics));
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      clearDwellTimer();
+    }
 
-    window.clarity =
-      window.clarity ||
-      function () {
-        (window.clarity.q = window.clarity.q || []).push(arguments);
-      };
+    function loadAnalytics() {
+      if (loaded) return;
+      loaded = true;
+      detachListeners();
 
-    const clarityScript = document.createElement('script');
-    clarityScript.async = true;
-    clarityScript.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
-    document.head.appendChild(clarityScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID);
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+      document.head.appendChild(script);
+
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+
+      const clarityScript = document.createElement('script');
+      clarityScript.async = true;
+      clarityScript.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
+      document.head.appendChild(clarityScript);
+    }
+
+    function onVisibilityChange() {
+      if (document.visibilityState === 'hidden') {
+        clearDwellTimer();
+        return;
+      }
+      if (!loaded && dwellTimer === null) {
+        dwellTimer = window.setTimeout(loadAnalytics, VISIBLE_DWELL_MS);
+      }
+    }
+
+    HUMAN_EVENTS.forEach((evt) => window.addEventListener(evt, loadAnalytics, { passive: true }));
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    onVisibilityChange();
   })();
 </script>
