@@ -2,6 +2,7 @@
 title: "Bikes: Bassi Rachel"
 description: "A look at my maroon 59cm Bassi Rachel setup, current specs, and the planned friction-thumbie and wide-range gearing upgrades."
 date: 2026-11-28T10:00:00-05:00
+updatedDate: 2026-12-10T12:01:00-05:00
 slug: "2026/11/28/bassi_rachel"
 coverImage: "https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg"
 coverImageAlt: "Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag"
@@ -40,7 +41,7 @@ With its stretched-out rear end (490mm chainstays) and semi-wide 700c x 45mm tir
 | | Cassette | 8-speed, 11-32t *(current low gear: 21.1")* |
 | | Chain | 8-speed *(extra links spliced in to span the 490mm stays)* |
 | | Pedals | [MKS Lambda](https://www.mkspedal.com/?q=en/product/node/79) platforms |
-| *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) *($10 for both sets from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
+| *Brakes* | Calipers | Promax linear-pull V-brakes with [Kool-Stop Mountain Pads](https://koolstop.com/products/ks-mt-threaded-mountain-pads) *(ten bucks for both sets from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria)* |
 | | Levers | [Shimano Alivio BL-T4000](https://productinfo.shimano.com/en/product/BL-T4000) V-brake levers (silver) |
 | *Wheels* | | |
 | | Rims | [Velocity Quill](https://velocityusa.com/products/quill-rim-700c) (front), [Alexrims DC19](https://alexrims.com/products/dc19/) (rear) |
