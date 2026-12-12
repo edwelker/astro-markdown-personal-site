@@ -1,92 +1,366 @@
 ---
-const { items } = Astro.props;
+import {
+  ACTIVITY_SOURCES,
+  type ActivityFeed,
+  type ActivitySource,
+} from '../lib/activity-sparkline';
 
-// Determine the window: Last 30 days
-const now = new Date();
-const thirtyDaysAgo = new Date(now);
-thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-thirtyDaysAgo.setHours(0, 0, 0, 0);
+interface Props {
+  feed: ActivityFeed;
+  title?: string;
+  initialLimit?: number;
+}
 
-// Filter items to last 30 days
-const recentItems = items.filter((item: any) => item.data.date >= thirtyDaysAgo);
+const { feed, title = 'Recent Activity', initialLimit = 12 } = Astro.props;
 
-// Bin data by day for the sparkline
-const dayCounts = new Array(30).fill(0);
-recentItems.forEach((item: any) => {
-  const dayDiff = Math.floor(
-    (item.data.date.getTime() - thirtyDaysAgo.getTime()) / (1000 * 60 * 60 * 24)
+const sourceMap = new Map(ACTIVITY_SOURCES.map((s) => [s.id, s]));
+const activeSources = ACTIVITY_SOURCES.filter((s) => feed.sourceCounts[s.id] > 0);
+const componentId = `activity-sparkline-${Math.random().toString(36).slice(2, 8)}`;
+
+function buildDayTitle(day: ActivityFeed['days'][number]): string {
+  if (day.total === 0) return `${day.label}: no logged activity`;
+  const parts = ACTIVITY_SOURCES.filter((s) => day.bySource[s.id] > 0).map(
+    (s) => `${day.bySource[s.id]} ${s.label.toLowerCase()}`
   );
-  if (dayDiff >= 0 && dayDiff < 30) {
-    dayCounts[dayDiff]++;
-  }
-});
-
-const maxCount = Math.max(...dayCounts, 1);
-
-const formatDate = (date: Date) => {
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-};
-
-const rangeLabel = `${formatDate(thirtyDaysAgo)} - ${formatDate(now)}`;
+  return `${day.label}: ${parts.join(', ')}`;
+}
 ---
 
-<section class="animate space-y-4">
+<section
+  id={componentId}
+  class="animate space-y-5"
+  data-activity-sparkline
+  data-initial-limit={initialLimit}
+>
+  <!-- Header -->
   <div
-    class="flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10"
+    class="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/10 pb-4 dark:border-white/10"
   >
-    <h3 class="text-lg font-semibold text-black dark:text-white">Recent Activity</h3>
-    <span class="font-mono text-[9px] tracking-[0.1em] text-neutral-400 uppercase"
-      >{rangeLabel}</span
-    >
+    <div class="flex items-baseline gap-3">
+      <h2 class="text-lg font-semibold text-black dark:text-white">{title}</h2>
+      <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-500 uppercase dark:text-neutral-400">
+        {feed.rangeLabel}
+      </span>
+    </div>
+    <div class="flex items-baseline gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <span>
+        <span class="font-mono text-base font-medium text-black dark:text-white">{feed.items.length}</span><span class="ml-1">events</span>
+      </span>
+      <span>
+        <span class="font-mono text-base font-medium text-black dark:text-white">{feed.activeDays}</span><span class="ml-1">/ {feed.windowDays} active days</span>
+      </span>
+    </div>
   </div>
 
-  <div class="space-y-4">
-    <!-- Sparkline Visualization -->
-    <div class="h-8 w-full" aria-hidden="true">
-      <svg viewBox="0 0 30 10" preserveAspectRatio="none" class="h-full w-full">
-        {
-          dayCounts.map((count, index) => {
-            // Scale height: if count > 0, scale between 20% and 100% of height. If 0, show tiny blip.
-            const height = count > 0 ? (count / maxCount) * 8 + 2 : 0.5;
-            const y = 10 - height;
-            return (
-              <rect
-                x={index}
-                y={y}
-                width="0.6"
-                height={height}
-                class={
-                  count > 0
-                    ? 'fill-black dark:fill-white'
-                    : 'fill-neutral-200 dark:fill-neutral-800'
-                }
-                rx="0.2"
-              />
-            );
-          })
-        }
-      </svg>
-    </div>
+  <!-- Source Filter Pills -->
+  <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter activity by source">
+    <button
+      type="button"
+      data-source-filter="all"
+      aria-pressed="true"
+      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black bg-black px-2.5 py-1 text-xs font-medium text-white transition-colors dark:border-white dark:bg-white dark:text-black"
+    >
+      <span>All</span>
+      <span class="font-mono text-[10px] opacity-75">{feed.items.length}</span>
+    </button>
+    {
+      activeSources.map((src) => (
+        <button
+          type="button"
+          data-source-filter={src.id}
+          aria-pressed="false"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/15 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black/40 hover:text-black dark:border-white/15 dark:text-neutral-300 dark:hover:border-white/40 dark:hover:text-white"
+        >
+          <span class={`h-2 w-2 rounded-full ${src.dotClass}`} aria-hidden="true" />
+          <span>{src.label}</span>
+          <span class="font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+            {feed.sourceCounts[src.id]}
+          </span>
+        </button>
+      ))
+    }
+    <button
+      type="button"
+      data-clear-day
+      hidden
+      class="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/15 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/40 hover:text-black dark:border-white/15 dark:text-neutral-300 dark:hover:border-white/40 dark:hover:text-white"
+    >
+      <span data-clear-day-label>Selected day</span>
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
 
-    <!-- Horizontal Scroll List -->
-    <div class="-mx-1 flex overflow-x-auto px-1 pb-2">
+  <!-- 30-Day Stacked Bar Sparkline -->
+  <div class="space-y-1.5">
+    <div
+      class="grid h-16 items-end gap-1 rounded border border-black/10 bg-neutral-50/70 p-2 dark:border-white/10 dark:bg-neutral-900/50"
+      style={`grid-template-columns: repeat(${feed.days.length}, minmax(0, 1fr));`}
+      role="group"
+      aria-label="Daily activity counts across the last 30 days"
+    >
       {
-        recentItems.map((item: any) => (
-          <a
-            href={item.type === 'blog' ? `/blog/${item.data?.slug || item.id}/` : `/${item.type}/${item.id}/`}
-            class="group w-48 flex-none pr-6"
-          >
-            <div class="flex flex-col gap-1">
-              <span class="font-mono text-[10px] tracking-wider text-neutral-500 uppercase">
-                {formatDate(item.data.date)} • {item.type}
-              </span>
-              <h4 class="line-clamp-2 text-sm leading-snug font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
-                {item.data.title}
-              </h4>
-            </div>
-          </a>
-        ))
+        feed.days.map((day) => {
+          const segments: Array<{ source: ActivitySource; count: number }> = ACTIVITY_SOURCES.filter(
+            (s) => day.bySource[s.id] > 0
+          ).map((s) => ({ source: s.id, count: day.bySource[s.id] }));
+          const heightPct = day.total > 0 ? Math.max(18, Math.round((day.total / feed.maxDayCount) * 100)) : 8;
+          return (
+            <button
+              type="button"
+              data-day-bar={day.dateKey}
+              data-day-label={day.label}
+              data-day-total={day.total}
+              data-day-sources={segments.map((s) => s.source).join(',')}
+              title={buildDayTitle(day)}
+              aria-label={buildDayTitle(day)}
+              aria-pressed="false"
+              disabled={day.total === 0}
+              class="group flex h-full w-full cursor-pointer flex-col justify-end rounded-xs p-0 transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-black disabled:cursor-default dark:focus-visible:ring-white"
+            >
+              {day.total > 0 ? (
+                <span
+                  class="flex w-full flex-col-reverse overflow-hidden rounded-[2px] transition-transform group-hover:scale-y-105"
+                  style={`height: ${heightPct}%;`}
+                >
+                  {segments.map((seg) => {
+                    const meta = sourceMap.get(seg.source)!;
+                    const segPct = (seg.count / day.total) * 100;
+                    return (
+                      <span
+                        data-segment-source={seg.source}
+                        class={`block w-full ${meta.barClass}`}
+                        style={`height: ${segPct}%;`}
+                      />
+                    );
+                  })}
+                </span>
+              ) : (
+                <span
+                  class="block w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-800"
+                  style="height: 3px;"
+                />
+              )}
+            </button>
+          );
+        })
       }
     </div>
+    <div class="flex items-center justify-between font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+      <span>{feed.days[0]?.label}</span>
+      <span>Click a bar or pill to filter</span>
+      <span>{feed.days[feed.days.length - 1]?.label}</span>
+    </div>
   </div>
+
+  <!-- Activity List -->
+  {
+    feed.items.length > 0 ? (
+      <div class="space-y-3">
+        <ul class="not-prose divide-y divide-black/5 dark:divide-white/5" data-activity-list>
+          {feed.items.map((item, idx) => {
+            const meta = sourceMap.get(item.source)!;
+            const hiddenInitially = idx >= initialLimit;
+            return (
+              <li
+                data-activity-item
+                data-item-source={item.source}
+                data-item-day={item.dateKey}
+                class={hiddenInitially ? 'hidden' : ''}
+              >
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  class="group flex items-baseline justify-between gap-3 py-2.5 text-sm no-underline transition-colors"
+                >
+                  <div class="flex min-w-0 items-baseline gap-2.5">
+                    <span
+                      class={`mt-1 h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
+                      aria-hidden="true"
+                    />
+                    <span class="w-12 shrink-0 font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+                      {item.dateLabel}
+                    </span>
+                    <span
+                      class={`hidden w-16 shrink-0 font-mono text-[10px] tracking-wider uppercase sm:inline ${meta.badgeClass}`}
+                    >
+                      {meta.label}
+                    </span>
+                    <span class="truncate font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
+                      {item.title}
+                    </span>
+                  </div>
+                  <div class="flex shrink-0 items-baseline gap-2">
+                    {item.detail && (
+                      <span class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                        {item.detail}
+                      </span>
+                    )}
+                    {item.external && (
+                      <span
+                        class="text-[10px] text-neutral-400 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      >
+                        ↗
+                      </span>
+                    )}
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p data-empty-filter hidden class="py-4 text-center text-sm text-neutral-500 italic">
+          No matching items for this filter.
+        </p>
+
+        {feed.items.length > initialLimit && (
+          <div class="pt-1">
+            <button
+              type="button"
+              data-toggle-all
+              class="cursor-pointer font-mono text-[11px] tracking-wider text-neutral-500 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+            >
+              Show all {feed.items.length} items ↓
+            </button>
+          </div>
+        )}
+      </div>
+    ) : (
+      <p class="text-sm text-neutral-500 italic">No activity logged in the last {feed.windowDays} days.</p>
+    )
+  }
 </section>
+
+<script>
+  function initActivitySparklines() {
+    document.querySelectorAll<HTMLElement>('[data-activity-sparkline]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const initialLimit = Number(root.dataset.initialLimit || '12');
+      let selectedSource = 'all';
+      let selectedDay: string | null = null;
+      let selectedDayLabel = '';
+      let expanded = false;
+
+      const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-source-filter]'));
+      const dayBars = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-day-bar]'));
+      const items = Array.from(root.querySelectorAll<HTMLLIElement>('[data-activity-item]'));
+      const clearDayBtn = root.querySelector<HTMLButtonElement>('[data-clear-day]');
+      const clearDayLabel = root.querySelector<HTMLElement>('[data-clear-day-label]');
+      const toggleAllBtn = root.querySelector<HTMLButtonElement>('[data-toggle-all]');
+      const emptyMsg = root.querySelector<HTMLElement>('[data-empty-filter]');
+
+      const activePillClasses = ['border-black', 'bg-black', 'text-white', 'dark:border-white', 'dark:bg-white', 'dark:text-black'];
+      const idlePillClasses = ['border-black/15', 'text-neutral-700', 'hover:border-black/40', 'hover:text-black', 'dark:border-white/15', 'dark:text-neutral-300', 'dark:hover:border-white/40', 'dark:hover:text-white'];
+
+      function render() {
+        filterBtns.forEach((btn) => {
+          const isActive = btn.dataset.sourceFilter === selectedSource;
+          btn.setAttribute('aria-pressed', String(isActive));
+          activePillClasses.forEach((c) => btn.classList.toggle(c, isActive));
+          idlePillClasses.forEach((c) => btn.classList.toggle(c, !isActive));
+        });
+
+        dayBars.forEach((bar) => {
+          const key = bar.dataset.dayBar || '';
+          const total = Number(bar.dataset.dayTotal || '0');
+          const sources = (bar.dataset.daySources || '').split(',').filter(Boolean);
+          const matchesSource = selectedSource === 'all' || sources.includes(selectedSource);
+          const isSelectedDay = selectedDay === key;
+
+          bar.setAttribute('aria-pressed', String(isSelectedDay));
+          bar.classList.toggle('ring-1', isSelectedDay);
+          bar.classList.toggle('ring-black', isSelectedDay);
+          bar.classList.toggle('dark:ring-white', isSelectedDay);
+
+          const dimmed =
+            total > 0 &&
+            ((selectedDay !== null && !isSelectedDay) || (selectedSource !== 'all' && !matchesSource));
+          bar.classList.toggle('opacity-25', dimmed);
+
+          bar.querySelectorAll<HTMLElement>('[data-segment-source]').forEach((seg) => {
+            const segDimmed = selectedSource !== 'all' && seg.dataset.segmentSource !== selectedSource;
+            seg.classList.toggle('opacity-20', segDimmed);
+          });
+        });
+
+        if (clearDayBtn && clearDayLabel) {
+          clearDayBtn.hidden = selectedDay === null;
+          clearDayLabel.textContent = selectedDayLabel ? `Day: ${selectedDayLabel}` : '';
+        }
+
+        const isFiltered = selectedSource !== 'all' || selectedDay !== null;
+        let matchedCount = 0;
+
+        items.forEach((item) => {
+          const matchesSource = selectedSource === 'all' || item.dataset.itemSource === selectedSource;
+          const matchesDay = selectedDay === null || item.dataset.itemDay === selectedDay;
+          const matches = matchesSource && matchesDay;
+          if (matches) {
+            matchedCount++;
+            const show = isFiltered || expanded || matchedCount <= initialLimit;
+            item.classList.toggle('hidden', !show);
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (emptyMsg) {
+          emptyMsg.hidden = matchedCount > 0;
+        }
+
+        if (toggleAllBtn) {
+          if (isFiltered || matchedCount <= initialLimit) {
+            toggleAllBtn.hidden = true;
+          } else {
+            toggleAllBtn.hidden = false;
+            toggleAllBtn.textContent = expanded
+              ? 'Show fewer ↑'
+              : `Show all ${matchedCount} items ↓`;
+          }
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSource = btn.dataset.sourceFilter || 'all';
+          render();
+        });
+      });
+
+      dayBars.forEach((bar) => {
+        bar.addEventListener('click', () => {
+          const key = bar.dataset.dayBar || '';
+          if (!key) return;
+          if (selectedDay === key) {
+            selectedDay = null;
+            selectedDayLabel = '';
+          } else {
+            selectedDay = key;
+            selectedDayLabel = bar.dataset.dayLabel || key;
+          }
+          render();
+        });
+      });
+
+      clearDayBtn?.addEventListener('click', () => {
+        selectedDay = null;
+        selectedDayLabel = '';
+        render();
+      });
+
+      toggleAllBtn?.addEventListener('click', () => {
+        expanded = !expanded;
+        render();
+      });
+
+      render();
+    });
+  }
+
+  initActivitySparklines();
+  document.addEventListener('astro:page-load', initActivitySparklines);
+</script>

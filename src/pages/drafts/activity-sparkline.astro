@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+import Container from '@components/Container.astro';
+import ActivitySparkline from '@components/ActivitySparkline.astro';
+import { getPostHref } from '../../lib/blog';
+import { ACTIVITY_SOURCES, buildActivityFeed } from '../../lib/activity-sparkline';
+import { highlights } from '../../data/highlights';
+import cyclingData from '../../data/cycling.json';
+import plexData from '../../data/plex.json';
+import flickrPhotos from '../../data/flickr-photos.json';
+import musicData from '../../data/music.json';
+
+const publishedPosts = (await getCollection('blog', ({ data }) => data.draft !== true)).map(
+  (post) => ({
+    id: post.id,
+    title: post.data.title,
+    date: post.data.date,
+    href: getPostHref(post),
+    detail: post.data.tags?.[0] ? `Post · ${post.data.tags[0]}` : 'Post',
+  })
+);
+
+const publishedRecipes = (await getCollection('recipes', ({ data }) => data.draft !== true)).map(
+  (recipe) => ({
+    id: recipe.id,
+    title: recipe.data.title,
+    date: recipe.data.date,
+    href: `/recipes/${recipe.id}/`,
+    detail: recipe.data.recipeCategory || 'Recipe',
+  })
+);
+
+const feed = buildActivityFeed({
+  rides: cyclingData?.recent ?? [],
+  ratings: plexData?.allRatings ?? [],
+  photos: Array.isArray(flickrPhotos) ? flickrPhotos : [],
+  musicHistory: musicData?.history ?? [],
+  blogPosts: publishedPosts,
+  recipes: publishedRecipes,
+  highlights,
+});
+
+const includedSources = [
+  {
+    id: 'cycling' as const,
+    name: 'Cycling rides',
+    origin: 'src/data/cycling.json (Intervals.icu)',
+    note: 'Uses recent rides with distance and elevation. Currently capped at the 10 most recent rides in the JSON.',
+  },
+  {
+    id: 'media' as const,
+    name: 'Movies & TV ratings',
+    origin: 'src/data/plex.json (Plex + TMDB)',
+    note: 'Includes every rated movie or show with an ISO rating timestamp and score out of 10.',
+  },
+  {
+    id: 'photos' as const,
+    name: 'Flickr photos',
+    origin: 'src/data/flickr-photos.json (Flickr API)',
+    note: 'Grouped by calendar day so a batch upload shows up as one clean line instead of crowding out other days.',
+  },
+  {
+    id: 'music' as const,
+    name: 'Daily music listening',
+    origin: 'src/data/music.json (Last.fm)',
+    note: 'Shows listening hours and top artist per day. Currently only stores a 7-day rolling window in the JSON.',
+  },
+  {
+    id: 'blog' as const,
+    name: 'Blog posts',
+    origin: 'src/content/blog (published only)',
+    note: 'Pulls published posts from the Astro content collection using canonical blog slugs.',
+  },
+  {
+    id: 'recipes' as const,
+    name: 'Recipes',
+    origin: 'src/content/recipes (published only)',
+    note: 'Pulls published recipes with category labels from the recipes collection.',
+  },
+  {
+    id: 'highlights' as const,
+    name: 'Highlights',
+    origin: 'src/data/highlights.ts',
+    note: 'Wired up for curated photo albums, repos, and links. Lights up automatically whenever a new highlight lands in the 30-day window.',
+  },
+];
+
+const sourceMetaMap = new Map(ACTIVITY_SOURCES.map((s) => [s.id, s]));
+
+const futureIdeas = [
+  {
+    title: 'Expand cycling and music fetch windows to 30 days',
+    body: 'No new APIs needed. Today cycling.json keeps 10 recent rides and music.json keeps 7 days of daily history. Extending both ETL scripts to 30 days fills the whole chart evenly.',
+  },
+  {
+    title: 'GitHub commits, PRs, or releases',
+    body: 'A tiny build-time fetch of public GitHub activity (or just site deploys and repo releases) would show coding work right alongside rides and writing.',
+  },
+  {
+    title: 'Plex watch history beyond ratings',
+    body: 'Right now plex.json only captures movies and shows you explicitly rated. Including recently watched items would make media activity more complete.',
+  },
+  {
+    title: 'Last.fm new artist or album discoveries',
+    body: 'Daily listening hours happen almost every day. Highlighting first-time artists or binge albums could make music feel more like real events instead of background noise.',
+  },
+  {
+    title: 'Cycling milestones and gear tags',
+    body: 'Flagging a longest ride of the month, a big elevation day, or which bike you rode (like the Bassi Rachel vs. road bike) would give ride titles more personality.',
+  },
+  {
+    title: 'Reading log or saved links',
+    body: 'If you ever track finished books (Hardcover, Goodreads, or a small local JSON/Markdown list) or bookmarks, they drop straight into the same ActivityEvent format.',
+  },
+  {
+    title: 'Why gas prices are left out on purpose',
+    body: 'src/data/gas.json updates every build, but regional fuel prices are a utility lookup rather than personal activity, so they stay out of this stream.',
+  },
+];
+---
+
+<Layout
+  title="Activity Sparkline Prototype (Draft)"
+  description="Unlisted draft prototype wiring ActivitySparkline to all current site data streams."
+  noindex={true}
+>
+  <Container>
+    <div class="space-y-12" data-pagefind-ignore>
+      <!-- Top Header -->
+      <div class="space-y-3">
+        <a
+          href="/drafts/"
+          class="inline-flex items-center gap-1 font-mono text-xs text-neutral-500 no-underline transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        >
+          ← Back to Drafts
+        </a>
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-3xl font-semibold text-black dark:text-white">
+            Activity Sparkline Prototype
+          </h1>
+          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+            Unlisted Draft
+          </span>
+        </div>
+        <p class="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Originally, <code class="text-xs">ActivitySparkline.astro</code> only looked at blog posts and recipes, which left most of the 30-day bar chart empty between publishing days. Here is what it looks like wired up to all seven live data streams already built into the site.
+        </p>
+      </div>
+
+      <!-- Live Prototype Widget -->
+      <div class="rounded-lg border border-black/10 p-5 sm:p-6 dark:border-white/10">
+        <ActivitySparkline feed={feed} title="Last 30 Days Across the Site" initialLimit={12} />
+      </div>
+
+      <!-- Section 1: What is included right now -->
+      <section class="space-y-4">
+        <div class="border-b border-black/10 pb-2 dark:border-white/10">
+          <h2 class="text-xl font-semibold text-black dark:text-white">
+            What is included right now
+          </h2>
+        </div>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+          Every stream below comes straight from data files or content collections already fetched at build time. No extra network calls or third-party services were added.
+        </p>
+
+        <div class="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+          {
+            includedSources.map((src) => {
+              const meta = sourceMetaMap.get(src.id)!;
+              const count = feed.sourceCounts[src.id];
+              return (
+                <div class="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                  <div class="flex items-center gap-2 sm:col-span-4">
+                    <span class={`h-2.5 w-2.5 shrink-0 rounded-full ${meta.dotClass}`} aria-hidden="true" />
+                    <span class="text-sm font-medium text-black dark:text-white">{src.name}</span>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <span class="font-mono text-xs text-neutral-600 dark:text-neutral-300">
+                      {count} {count === 1 ? 'item' : 'items'}
+                    </span>
+                  </div>
+                  <div class="space-y-1 sm:col-span-6">
+                    <div class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                      {src.origin}
+                    </div>
+                    <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                      {src.note}
+                    </p>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <!-- Section 2: What could be included later -->
+      <section class="space-y-4">
+        <div class="border-b border-black/10 pb-2 dark:border-white/10">
+          <h2 class="text-xl font-semibold text-black dark:text-white">
+            What could be included later
+          </h2>
+        </div>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+          If this turns into a permanent widget on <code class="text-xs">/</code> or <code class="text-xs">/dash/</code>, these are the natural next upgrades.
+        </p>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            futureIdeas.map((idea) => (
+              <div class="space-y-1.5 rounded-lg border border-black/10 p-4 dark:border-white/10">
+                <h3 class="text-sm font-semibold text-black dark:text-white">{idea.title}</h3>
+                <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {idea.body}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </Container>
+</Layout>
