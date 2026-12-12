@@ -10,7 +10,7 @@ import {
   isGasPage,
   excludeGasPages,
   prioritizeContentPages,
-} from '../scripts/seo-feedback-logic.mjs';
+} from '../ops/ideas/seo-feedback-logic.mjs';
 
 describe('SEO Feedback Loop Logic', () => {
   it('finds striking-distance queries sorted by impressions', () => {

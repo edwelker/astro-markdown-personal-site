@@ -1,5 +1,5 @@
 /**
- * Plain-English digest formatting and safe Discord message splitting for scripts/ideas.mjs.
+ * Plain-English digest formatting and safe Discord message splitting for ops/ideas/ideas.mjs.
  */
 
 export const DISCORD_MAX_LENGTH = 1900;

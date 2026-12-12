@@ -7,7 +7,7 @@ import {
   formatShownAndClicks,
   postToDiscord,
   splitDiscordMessages,
-} from '../scripts/ideas-format.mjs';
+} from '../ops/ideas/ideas-format.mjs';
 
 const FORBIDDEN_JARGON = [
   /\bimpr\b/i,

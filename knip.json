@@ -13,6 +13,7 @@
   },
   "entry": [
     "scripts/**/*.{mjs,cjs}",
+    "ops/**/*.{mjs,cjs}",
     "tests/**/*.{js,mjs,cjs,ts}",
     "migration_scripts/**/*.{mjs,cjs}",
     "src/types/**/*.ts"

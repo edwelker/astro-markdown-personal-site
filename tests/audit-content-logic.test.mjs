@@ -6,7 +6,7 @@ import {
   findPunctuationIssues,
   parseLintPyOutput,
   stripMarkdownCode,
-} from '../scripts/audit-content-logic.mjs';
+} from '../ops/audit-content/audit-content-logic.mjs';
 
 describe('audit-content-logic', () => {
   it('strips fenced code blocks and inline code before prose punctuation checks', () => {

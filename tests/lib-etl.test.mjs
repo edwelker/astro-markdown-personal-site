@@ -85,6 +85,57 @@ describe('lib-etl', () => {
       );
     });
 
+    it('should fall back to cached data when fetch fails and cache exists', async () => {
+      const cached = { items: ['saved'], lastUpdated: '2026-11-20T00:00:00.000Z' };
+      const fetcher = vi.fn().mockRejectedValue(new Error('Upstream 503'));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+
+      vi.mocked(existsSync).mockReturnValue(true);
+      vi.mocked(fs.readFile).mockResolvedValue(JSON.stringify(cached));
+
+      await runETL({
+        name: 'Cycling',
+        fetcher,
+        transform: vi.fn(),
+        outFile: 'src/data/cycling.json',
+        defaultData: { items: [] },
+      });
+
+      expect(fs.readFile).toHaveBeenCalledWith(
+        expect.stringContaining('src/data/cache/cycling.json'),
+        'utf-8'
+      );
+      expect(fs.writeFile).toHaveBeenCalledTimes(1);
+      expect(fs.writeFile).toHaveBeenCalledWith(
+        expect.stringContaining('src/data/cycling.json'),
+        JSON.stringify(cached, null, 2)
+      );
+    });
+
+    it('should fall back to default data when fetch fails and cache is corrupt JSON', async () => {
+      const fetcher = vi.fn().mockRejectedValue(new Error('Upstream 503'));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+
+      vi.mocked(existsSync).mockReturnValue(true);
+      vi.mocked(fs.readFile).mockResolvedValue('{not valid json');
+
+      await runETL({
+        name: 'Cycling',
+        fetcher,
+        transform: vi.fn(),
+        outFile: 'src/data/cycling.json',
+        defaultData: { items: ['fallback'] },
+      });
+
+      expect(fs.writeFile).toHaveBeenCalledTimes(1);
+      expect(fs.writeFile).toHaveBeenCalledWith(
+        expect.stringContaining('src/data/cycling.json'),
+        JSON.stringify({ items: ['fallback'] }, null, 2)
+      );
+    });
+
     it('should skip updating cache when only lastUpdated changed', async () => {
       const cached = { items: [1, 2], lastUpdated: '2026-11-21T00:00:00.000Z' };
       const fresh = { items: [1, 2], lastUpdated: '2026-11-22T00:00:00.000Z' };

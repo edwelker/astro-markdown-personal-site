@@ -4,7 +4,7 @@ import {
   decodeBase58,
   rfc3986Encode,
   signOAuthRequest,
-} from '../scripts/flickr-public.mjs';
+} from '../ops/flickr/flickr-public.mjs';
 
 describe('flickr-public helpers', () => {
   it('extracts photo IDs from standard Flickr URLs, short URLs, and raw IDs', () => {

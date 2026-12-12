@@ -4,8 +4,8 @@ import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import './lib-credentials.mjs';
-import { runIfMain } from './lib-utils.mjs';
+import '../../scripts/lib-credentials.mjs';
+import { runIfMain } from '../../scripts/lib-utils.mjs';
 
 const FLICKR_REST_URL = 'https://api.flickr.com/services/rest';
 const FLICKR_REQUEST_TOKEN_URL = 'https://www.flickr.com/services/oauth/request_token';
@@ -212,7 +212,7 @@ async function runAuthFlow() {
     const envLines = `\nFLICKR_OAUTH_TOKEN=${accessToken}\nFLICKR_OAUTH_TOKEN_SECRET=${accessSecret}\n`;
     if (answer === 'y' || answer === 'yes') {
       const rootDir = path.dirname(fileURLToPath(import.meta.url));
-      const envPath = path.join(rootDir, '../.env');
+      const envPath = path.join(rootDir, '../../.env');
       fs.appendFileSync(envPath, envLines, 'utf-8');
       console.log('Saved to .env.');
     } else {

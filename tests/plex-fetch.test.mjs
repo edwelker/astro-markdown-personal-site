@@ -317,6 +317,47 @@ describe('Plex Fetch Logic', () => {
       expect(items[0].title).toBe('PMS Movie');
     });
 
+    it('auto-discovers server URI and access token when plexUrl is omitted', async () => {
+      global.fetch
+        // 1. Discover resources call
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => [
+            {
+              name: 'HomePlex',
+              provides: 'server',
+              accessToken: 'discovered-server-token',
+              connections: [{ protocol: 'https', uri: 'https://home.plex.direct:32400' }],
+            },
+          ],
+        })
+        // 2. Sections call using discovered URI & token
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: { Directory: [{ key: '4', type: 'movie' }] },
+          }),
+        })
+        // 3. Rated items call
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: { Metadata: [{ title: 'Discovered Film', userRating: 9 }] },
+          }),
+        });
+
+      const items = await fetchPlexServerRatings({ plexUrl: '', plexToken: 'account-token' });
+      expect(items).toHaveLength(1);
+      expect(items[0].title).toBe('Discovered Film');
+      expect(global.fetch).toHaveBeenNthCalledWith(
+        2,
+        'https://home.plex.direct:32400/library/sections',
+        expect.objectContaining({
+          headers: expect.objectContaining({ 'X-Plex-Token': 'discovered-server-token' }),
+        })
+      );
+    });
+
     it('returns empty array and logs warning if server is unreachable', async () => {
       const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
       global.fetch.mockRejectedValueOnce(new Error('Connection refused'));
@@ -478,6 +519,206 @@ describe('Plex Fetch Logic', () => {
         expect.stringContaining('Preserved Historical Film'),
         'utf-8'
       );
+    });
+
+    it('falls back to cachePath when archivePath is missing, reuses cached metadata, enriches via TMDB, and maps PMS ratings', async () => {
+      // 1. archivePath missing -> falls back to cachePath
+      fs.readFile
+        .mockRejectedValueOnce(new Error('ENOENT'))
+        .mockResolvedValueOnce(
+          JSON.stringify({
+            allRatings: [
+              {
+                id: 'cached-1',
+                title: 'Cached Classic',
+                year: 1999,
+                rating: 8,
+                type: 'movie',
+                poster: 'https://cached-poster.jpg',
+                director: 'Cached Director',
+                genres: ['drama'],
+              },
+            ],
+          })
+        );
+
+      global.fetch
+        // 2. User info
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ uuid: 'uuid-20', username: 'edwelker' }),
+        })
+        // 3. Cloud ratings: one cached hit + one uncached item missing poster/director
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            data: {
+              user: {
+                ratingsV2: {
+                  pageInfo: { hasNextPage: false },
+                  nodes: [
+                    {
+                      rating: 10,
+                      date: '2026-11-01T00:00:00.000Z',
+                      metadataItem: { id: 'cloud-cached', title: 'Cached Classic', year: 1999, type: 'MOVIE' },
+                    },
+                    {
+                      rating: 8,
+                      date: '2026-11-02T00:00:00.000Z',
+                      metadataItem: { id: 'cloud-tmdb', title: 'Needs Enrichment', year: 2025, type: 'MOVIE' },
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+        })
+        // 4. Cloud metadata only for uncached item (missing thumb & Director, has tmdb guid)
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: {
+              Metadata: [
+                {
+                  title: 'Needs Enrichment',
+                  year: 2025,
+                  Guid: [{ id: 'tmdb://777' }],
+                },
+              ],
+            },
+          }),
+        })
+        // 5. TMDB movie details
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            poster_path: '/enriched.jpg',
+            genres: [{ name: 'Action' }],
+          }),
+        })
+        // 6. TMDB movie credits
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            crew: [{ job: 'Director', name: 'TMDB Director' }],
+          }),
+        })
+        // 7. PMS sections
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: { Directory: [{ key: '1', type: 'movie' }] },
+          }),
+        })
+        // 8. PMS rated items (movie with tmdb guid + show with imdb guid)
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: {
+              Metadata: [
+                {
+                  ratingKey: 'pms-m1',
+                  type: 'movie',
+                  title: 'Local Movie',
+                  year: 2024,
+                  userRating: 8.6,
+                  lastRatedAt: 1700000000,
+                  thumb: 'https://pms-poster.jpg',
+                  Guid: [{ id: 'tmdb://888' }],
+                  Director: [{ tag: 'Local Dir' }],
+                  Genre: [{ tag: 'Thriller' }],
+                },
+                {
+                  ratingKey: 'pms-s1',
+                  type: 'show',
+                  title: 'Local Show',
+                  year: 2023,
+                  userRating: 9,
+                  Guid: [{ id: 'imdb://tt9999999' }],
+                  Genre: ['Comedy'],
+                },
+              ],
+            },
+          }),
+        });
+
+      fs.writeFile.mockResolvedValueOnce(undefined);
+
+      const result = await fetchAndEnrichPlexData({
+        plexServerUrl: 'http://localhost:32400',
+        plexToken: 'tok',
+        tmdbApiKey: 'tmdb-key',
+        archivePath: 'missing-archive.json',
+        cachePath: 'cache-plex.json',
+      });
+
+      const cachedItem = result.find((r) => r.title === 'Cached Classic');
+      expect(cachedItem).toMatchObject({
+        poster: 'https://cached-poster.jpg',
+        director: 'Cached Director',
+        rating: 10,
+      });
+
+      const enrichedItem = result.find((r) => r.title === 'Needs Enrichment');
+      expect(enrichedItem).toMatchObject({
+        tmdbId: 777,
+        href: 'https://www.themoviedb.org/movie/777',
+        poster: 'https://image.tmdb.org/t/p/w500/enriched.jpg',
+        director: 'TMDB Director',
+        genres: ['action'],
+      });
+
+      const pmsMovie = result.find((r) => r.title === 'Local Movie');
+      expect(pmsMovie).toMatchObject({
+        id: 'pms-m1',
+        rating: 9,
+        href: 'https://www.themoviedb.org/movie/888',
+        poster: 'https://pms-poster.jpg',
+        director: 'Local Dir',
+        genres: ['Thriller'],
+        date: new Date(1700000000 * 1000).toISOString(),
+      });
+
+      const pmsShow = result.find((r) => r.title === 'Local Show');
+      expect(pmsShow).toMatchObject({
+        id: 'pms-s1',
+        type: 'show',
+        href: 'https://www.imdb.com/title/tt9999999/',
+        genres: ['Comedy'],
+      });
+    });
+
+    it('starts with an empty archive when both archivePath and cachePath are unreadable', async () => {
+      fs.readFile
+        .mockRejectedValueOnce(new Error('ENOENT archive'))
+        .mockRejectedValueOnce(new Error('ENOENT cache'));
+
+      global.fetch
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ uuid: 'uuid-30', username: 'edwelker' }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            data: { user: { ratingsV2: { pageInfo: { hasNextPage: false }, nodes: [] } } },
+          }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ MediaContainer: { Directory: [] } }),
+        });
+
+      fs.writeFile.mockResolvedValueOnce(undefined);
+
+      const result = await fetchAndEnrichPlexData({
+        plexServerUrl: 'http://localhost:32400',
+        plexToken: 'tok',
+        archivePath: 'missing-archive.json',
+        cachePath: 'missing-cache.json',
+      });
+
+      expect(result).toEqual([]);
     });
   });
 

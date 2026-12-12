@@ -62,7 +62,7 @@ Using Discord as an activity log for these Workers has been surprisingly handy. 
 
 ### Search, digests, and feed syncs
 
-A few other small automations run around the edges. Production deploys on the `astro` branch trigger `astro-indexnow` to ping search engines about updated pages. On the first of every month, a GitHub Action (`scripts/ideas.mjs`) pulls 30-day numbers from Google Search Console and Google Analytics, compares them against unpublished drafts and search trends, and posts a plain-English digest to Discord. Another GitHub Action in my profile repo reads `/rss.xml` and `/highlights.xml` hourly to keep my GitHub profile README current.
+A few other small automations run around the edges. Production deploys on the `astro` branch trigger `astro-indexnow` to ping search engines about updated pages. On the first of every month, a GitHub Action (`ops/ideas/ideas.mjs`) pulls 30-day numbers from Google Search Console and Google Analytics, compares them against unpublished drafts and search trends, and posts a plain-English digest to Discord. Another GitHub Action in my profile repo reads `/rss.xml` and `/highlights.xml` hourly to keep my GitHub profile README current.
 
 ## Photos, social cards, and recipe UX
 
@@ -94,7 +94,7 @@ Vitest runs unit and Zod schema tests covering content frontmatter, data transfo
 
 Right after `astro build` finishes, a second Vitest pass (`tests/build_artifacts_tests`) inspects `dist/client/` to verify `rss.xml`, `highlights.xml`, `highlights.json`, `sitemap-index.xml` (whose `lastmod` dates come from git commit history), `robots.txt`, `_headers`, `site.webmanifest`, JSON-LD blocks, generated `/open-graph/` PNGs, and every fetched JSON file.
 
-Locally and in GitHub Actions, Playwright then spins up headless Chromium against the built static files (`scripts/smoke-test.mjs`). It checks 10 representative routes for HTTP 200 responses, zero JS errors, and zero broken assets, tests the Pagefind search modal, toggles light and dark mode, verifies copy-code buttons on code blocks, and tests `?notrack=1` analytics opt-out. Those browser checks skip automatically inside Cloudflare's build container so deploys stay quick.
+Locally and in GitHub Actions, Playwright then spins up headless Chromium against the built static files (`tests/smoke-test.mjs`). It checks 10 representative routes for HTTP 200 responses, zero JS errors, and zero broken assets, tests the Pagefind search modal, toggles light and dark mode, verifies copy-code buttons on code blocks, and tests `?notrack=1` analytics opt-out. Those browser checks skip automatically inside Cloudflare's build container so deploys stay quick.
 
 ### Link checks and content audits
 
