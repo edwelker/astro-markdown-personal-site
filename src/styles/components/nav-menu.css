@@ -1,0 +1,85 @@
+@layer components {
+  .nav-dialog {
+    margin: auto;
+    width: 100%;
+    max-width: 24rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-page);
+    padding: 1.5rem;
+    color: var(--ink-strong);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1),
+      0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .nav-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--black) 50%, transparent);
+  }
+
+  html.dark .nav-dialog::backdrop {
+    background-color: color-mix(in oklab, var(--black) 80%, transparent);
+  }
+
+  .nav-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .nav-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-dialog__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: 600;
+  }
+
+  .nav-dialog__close {
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+  }
+
+  .nav-dialog__close:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .nav-dialog__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-dialog__link {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .nav-dialog__link:hover {
+    color: color-mix(in oklab, var(--black) 70%, transparent);
+  }
+
+  html.dark .nav-dialog__link:hover {
+    color: color-mix(in oklab, var(--white) 70%, transparent);
+  }
+
+  .nav-dialog__divider {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .nav-dialog__sublink {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--ink-soft);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .nav-dialog__sublink:hover {
+    color: var(--ink-strong);
+  }
+}

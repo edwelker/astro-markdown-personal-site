@@ -16,71 +16,26 @@ const {
   viewAllLink,
   viewAllText = 'View ↗',
   variant = 'md',
-  titleColorClass = 'text-neutral-500',
+  titleColorClass = '',
 } = Astro.props;
-
-// Variant styles configuration
-const styles = {
-  xl: {
-    container: 'min-w-[150px] sm:min-w-[180px] space-y-2',
-    text: 'text-[12px] text-neutral-800 dark:text-neutral-200',
-    hover: 'hover:scale-[1.02]',
-    border: 'border-black/5 dark:border-white/5',
-  },
-  lg: {
-    container: 'min-w-[120px] space-y-1',
-    text: 'text-[10px] text-neutral-500',
-    hover: 'hover:scale-105',
-    border: 'border-black/5 dark:border-white/5',
-  },
-  md: {
-    container: 'min-w-[110px] space-y-1',
-    text: 'text-[10px] text-neutral-500',
-    hover: 'hover:scale-105',
-    border: 'border-white/5',
-  },
-  sm: {
-    container: 'min-w-[80px] space-y-1',
-    text: 'text-[9px] text-neutral-500',
-    hover: 'hover:scale-105',
-    border: 'border-white/5',
-  },
-};
-
-const style = styles[variant];
 ---
 
-<section class="space-y-4">
-  <div class="flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/10">
-    <h2 class={`text-xs font-mono uppercase tracking-[0.3em] font-bold ${titleColorClass}`}>
-      {title}
-    </h2>
+<section class={`poster-scroll poster-scroll--${variant}`}>
+  <div class="poster-scroll__head">
+    <h2 class={`media-heading ${titleColorClass}`.trim()}>{title}</h2>
     {viewAllLink && (
-      <a
-        href={viewAllLink}
-        target="_blank"
-        class="font-mono text-[9px] font-bold text-neutral-400 uppercase hover:text-orange-600"
-      >
+      <a href={viewAllLink} target="_blank" class="poster-scroll__more">
         {viewAllText}
       </a>
     )}
   </div>
-  <div class="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-4">
+  <div class="poster-scroll__track">
     {items.map((item) => (
-      <div class={`${style.container} snap-start`}>
-        <a
-          href={item.href}
-          target="_blank"
-          class={`relative block aspect-[2/3] w-full overflow-hidden rounded-lg border bg-neutral-900 ${style.border} transition-transform ${style.hover}`}
-        >
-          <img
-            src={item.poster}
-            alt={item.title}
-            class="absolute inset-0 block h-full w-full object-cover"
-            loading="lazy"
-          />
+      <div class="poster-scroll__item">
+        <a href={item.href} target="_blank" class="poster-scroll__card">
+          <img src={item.poster} alt={item.title} class="poster-scroll__img" loading="lazy" />
         </a>
-        <p class={`truncate leading-tight font-bold uppercase ${style.text}`}>{item.title}</p>
+        <p class="poster-scroll__title">{item.title}</p>
       </div>
     ))}
   </div>

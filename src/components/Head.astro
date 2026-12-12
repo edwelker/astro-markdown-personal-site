@@ -72,13 +72,11 @@ const { title, description, image, imageAlt, noindex } = Astro.props;
     const systemThemeButton = document.getElementById('system-theme-button');
 
     function removeActiveButtonTheme(button) {
-      button?.classList.remove('bg-black/5');
-      button?.classList.remove('dark:bg-white/5');
+      button?.classList.remove('is-theme-active');
     }
 
     function addActiveButtonTheme(button) {
-      button?.classList.add('bg-black/5');
-      button?.classList.add('dark:bg-white/5');
+      button?.classList.add('is-theme-active');
     }
 
     removeActiveButtonTheme(lightThemeButton);

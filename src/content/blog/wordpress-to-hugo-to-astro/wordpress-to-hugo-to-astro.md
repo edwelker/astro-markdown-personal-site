@@ -1,15 +1,15 @@
 ---
 title: "From WordPress to Hugo to Astro"
 date: 2026-01-06T22:40:47
-updatedDate: '2026-12-05T13:50:00-05:00'
+updatedDate: '2026-12-12T18:55:00-05:00'
 draft: false
 description: "My process of moving this site from WordPress to Hugo and then to Astro. A look at why I made the switch and how the tools compare."
 slug: "2026/01/06/wordpress-to-hugo-to-astro"
 tags: ["Astro", "Hugo", "WordPress", "Migration", "CSS"]
 ---
 
-<!-- [&_p]:contents removes the <p> wrapper Markdown adds to images, allowing the parent div to control layout. -->
-<div class="float-right ml-2 mb-2 [&_img]:h-16 [&_img]:w-auto [&_p]:contents">
+<!-- .prose-float-logo sets p { display: contents } so the Markdown image wrapper lets the parent div control layout. -->
+<div class="prose-float-logo">
 
 ![WordPress Logo](./wordpress.svg)
 
@@ -31,7 +31,7 @@ I'm *still* cleaning it, fixing broken images and dead links even tonight. But a
 
 ## The Hugo Detour
 
-<div class="float-right ml-2 mb-2 [&_img]:h-16 [&_img]:w-auto [&_p]:contents">
+<div class="prose-float-logo">
 
 ![Hugo Logo](./hugo.svg)
 
@@ -49,7 +49,7 @@ However, at least I stopped paying the $130/yr! I moved everything to Cloudflare
 
 ## Landing on Astro
 
-<div id="listing-image" class="float-right ml-2 mb-2 [&_img]:h-16 [&_img]:w-auto [&_p]:contents">
+<div id="listing-image" class="prose-float-logo">
 
 ![Astro Logo](./astro.png)
 

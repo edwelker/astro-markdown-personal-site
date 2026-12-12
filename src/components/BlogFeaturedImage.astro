@@ -15,7 +15,7 @@ const isFlickrUrl =
 ---
 
 {coverImage && (
-  <figure class="my-6">
+  <figure class="featured-image">
     {typeof coverImage === 'string' ? (
       isFlickrUrl ? (
         <Image
@@ -25,7 +25,7 @@ const isFlickrUrl =
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="h-auto w-full rounded-lg shadow-lg"
+          class="featured-image__img"
         />
       ) : (
         <img
@@ -33,7 +33,7 @@ const isFlickrUrl =
           alt={imageAlt}
           loading="eager"
           decoding="async"
-          class="h-auto w-full rounded-lg shadow-lg"
+          class="featured-image__img"
         />
       )
     ) : (
@@ -43,7 +43,7 @@ const isFlickrUrl =
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="h-auto w-full rounded-lg shadow-lg"
+        class="featured-image__img"
       />
     )}
   </figure>

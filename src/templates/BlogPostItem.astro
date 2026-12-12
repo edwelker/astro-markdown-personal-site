@@ -59,29 +59,20 @@ const nextHref = nextPost ? getPostHref(nextPost) : undefined;
 >
   <BlogSchema post={post} slot="head" />
   <Container>
-    <article
-      class="prose dark:prose-invert mx-auto py-8"
-      {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
-    >
+    <article class="prose post-article" {...(isDraft ? { 'data-pagefind-ignore': true } : {})}>
       {isDraft && (
-        <aside
-          aria-label="Draft notice"
-          class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200 print:hidden"
-        >
-          <span class="flex items-center gap-2 font-medium">
+        <aside aria-label="Draft notice" class="not-prose post-draft-banner print-hidden">
+          <span class="post-draft-banner__label">
             <span>⚠️</span>
             <span>Draft Post — Work in progress, unlisted preview</span>
           </span>
-          <a
-            href="/drafts/"
-            class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100"
-          >
+          <a href="/drafts/" class="post-draft-banner__link">
             View all drafts &rarr;
           </a>
         </aside>
       )}
-      <h1 class="text-3xl font-bold">{post.data.title}</h1>
-      <div class="mb-8 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+      <h1 class="post-title">{post.data.title}</h1>
+      <div class="post-meta">
         <FormattedDate date={post.data.date} />
         {post.data.updatedDate && (
           <>
@@ -105,28 +96,26 @@ const nextHref = nextPost ? getPostHref(nextPost) : undefined;
       <Content />
 
       {showAmazonDisclosure && (
-        <p class="not-prose mt-10 border-t border-neutral-200 pt-4 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+        <p class="not-prose post-disclosure">
           As an Amazon Associate I earn from qualifying purchases.
         </p>
       )}
 
       {post.data.tags && post.data.tags.length > 0 && (
-        <div class="mt-12 flex flex-wrap gap-2">
+        <div class="post-tags">
           {post.data.tags.map((tag) => (
-            <span class="rounded-md bg-neutral-100 px-2 py-1 text-sm text-neutral-700 no-underline transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700">
-              #{tag}
-            </span>
+            <span class="post-tag">#{tag}</span>
           ))}
         </div>
       )}
 
-      <div class="mt-14">
+      <div class="post-nav-wrap">
         <PostNavigation
           prevPost={prevPost ? { ...prevPost, href: prevHref } : undefined}
           nextPost={nextPost ? { ...nextPost, href: nextHref } : undefined}
         />
       </div>
-      <div class="mt-8">
+      <div class="post-back">
         <BackToPrevious href={isDraft ? '/drafts/' : '/blog/'}>
           {isDraft ? 'Back to drafts' : 'Back to blog'}
         </BackToPrevious>

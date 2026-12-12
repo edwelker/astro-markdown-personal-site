@@ -1,7 +1,6 @@
 import { defineConfig, sessionDrivers } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import pagefind from 'astro-pagefind';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import indexNow from 'astro-indexnow';
@@ -158,7 +157,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [
-      tailwindcss(),
       ...(isBuild
         ? [
             {

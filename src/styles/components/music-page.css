@@ -1,0 +1,96 @@
+@layer components {
+  .music-page__back {
+    margin-bottom: 2rem;
+  }
+
+  .music-page__header {
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .music-page__title {
+    margin-bottom: 0.5rem;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .music-page__scrobbles {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--neutral-500);
+  }
+
+  .music-page__scrobble-count {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .music-page__link {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: 600;
+    color: var(--neutral-400);
+    text-decoration: none;
+    transition: color 150ms var(--ease-default);
+  }
+
+  .music-page__link:hover {
+    color: var(--ink-strong);
+  }
+
+  .music-page__link--header {
+    margin-bottom: 0.375rem;
+  }
+
+  .music-page__periods {
+    padding-bottom: 5rem;
+  }
+
+  :where(.music-page__periods > :not(:last-child)) {
+    margin-bottom: 5rem;
+  }
+
+  :where(.music-page__period > :not(:last-child)) {
+    margin-bottom: 2rem;
+  }
+
+  .music-page__period-heading {
+    border-bottom: 2px solid var(--ink-strong);
+    padding-bottom: 0.5rem;
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  :where(.music-page__period-body > :not(:last-child)) {
+    margin-bottom: 3rem;
+  }
+
+  .music-page__period-lists {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .music-page__period-lists {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+
+  .music-page__footer {
+    border-top: 1px solid var(--neutral-100);
+    padding-top: 4rem;
+    text-align: center;
+  }
+
+  html.dark .music-page__footer {
+    border-top-color: var(--neutral-800);
+  }
+}

@@ -1,0 +1,105 @@
+@layer components {
+  /* Homepage Blog teaser section */
+  :where(.blog-teaser > :not(:last-child)) {
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-teaser__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+  }
+
+  .blog-teaser__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .blog-teaser__link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .blog-teaser__link:hover {
+    color: var(--ink-strong);
+  }
+
+  .blog-teaser__link:hover .arrow-shift {
+    transform: translateX(0.125rem);
+  }
+
+  .blog-teaser__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* BlogItem */
+  .blog-item {
+    display: block;
+    text-decoration: none;
+  }
+
+  .blog-item__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .blog-item__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .blog-item__title {
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--ink-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .blog-item:hover .blog-item__title {
+    text-decoration-line: underline;
+  }
+
+  .blog-item__date {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--neutral-500);
+  }
+
+  .blog-item__thumb {
+    height: 6rem;
+    width: 6rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--neutral-100);
+  }
+
+  html.dark .blog-item__thumb {
+    background-color: var(--neutral-800);
+  }
+
+  .blog-item__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 300ms var(--ease-default);
+  }
+
+  .blog-item:hover .blog-item__img {
+    transform: scale(1.05);
+  }
+}

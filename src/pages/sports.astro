@@ -33,53 +33,39 @@ const tabs = [
   title="Sports Feed"
   description="Live aggregated news, scores, standings, and trade rumors for Eddie Welker's favorite MLB and NBA teams from ESPN, MLB Trade Rumors, and Hoops Rumors."
 >
-  <div class="mx-auto max-w-2xl px-4 py-8">
-    <div class="mb-8 flex items-end justify-between">
+  <div class="sports-page">
+    <div class="sports-page__header">
       <div>
-        <h1 class="text-3xl font-bold text-black dark:text-white">Sports Feed</h1>
-        <div class="mt-1 space-x-2 text-xs text-neutral-400">
+        <h1 class="sports-page__title">Sports Feed</h1>
+        <div class="sports-page__sources">
           <span>Sources:</span>
-          <a
-            href="https://www.mlbtraderumors.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-blue-500"
-          >
+          <a href="https://www.mlbtraderumors.com" target="_blank" rel="noopener noreferrer">
             MLB Trade Rumors
           </a>
-          <a
-            href="https://www.hoopsrumors.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-blue-500"
-          >
+          <a href="https://www.hoopsrumors.com" target="_blank" rel="noopener noreferrer">
             Hoops Rumors
           </a>
         </div>
       </div>
-      <span
-        id="last-updated"
-        data-timestamp={now.toISOString()}
-        class="mb-1 font-mono text-xs text-neutral-500"
-      >
+      <span id="last-updated" data-timestamp={now.toISOString()} class="sports-page__updated">
         Updated: {lastUpdated}
       </span>
     </div>
 
     {fetchError && (
-      <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400">
-        <p class="font-bold">Unable to load some sports data.</p>
+      <div class="sports-page__error">
+        <p class="sports-page__error-title">Unable to load some sports data.</p>
         <p>Please try refreshing the page in a few moments.</p>
       </div>
     )}
 
-    <div class="space-y-6">
+    <div class="sports-tabs-container">
       <!-- Tabs Navigation -->
-      <div class="flex gap-6 overflow-x-auto border-b border-neutral-200 pb-1 dark:border-neutral-800">
+      <div class="sports-tabs">
         {tabs.map((tab) => (
           <button
             data-tab={tab.id}
-            class={`px-1 pb-2 text-sm tracking-wider whitespace-nowrap uppercase transition-colors ${tab.id === 'my-teams' ? 'border-b-2 border-blue-500 font-bold text-black dark:text-white' : 'border-b-2 border-transparent text-neutral-500 hover:text-black dark:hover:text-white'}`}
+            class={`sports-tab ${tab.id === 'my-teams' ? 'is-active' : ''}`.trim()}
           >
             {tab.label}
           </button>
@@ -87,20 +73,20 @@ const tabs = [
       </div>
 
       <!-- My Teams Panel -->
-      <div data-panel="my-teams" class="animate-in fade-in space-y-12 duration-300">
+      <div data-panel="my-teams" class="sports-panel sports-panel--teams">
         {/* Jump Links */}
         {teamData.length > 0 && (
-          <div class="flex w-full flex-wrap items-center justify-between gap-4">
+          <div class="sports-jump-links">
             {teamData.map((team) => (
               <a
                 href={`#${team.name.toLowerCase().replace(/\s+/g, '-')}`}
-                class="transition-transform hover:scale-110"
+                class="sports-jump-link"
                 title={team.name}
               >
                 {TEAM_LOGOS[team.name] ? (
-                  <img src={TEAM_LOGOS[team.name]} class="h-8 w-8" alt={team.name} />
+                  <img src={TEAM_LOGOS[team.name]} class="sports-jump-link__logo" alt={team.name} />
                 ) : (
-                  <span class="text-2xl">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
+                  <span class="sports-jump-link__emoji">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
                 )}
               </a>
             ))}
@@ -108,7 +94,7 @@ const tabs = [
         )}
 
         {teamData.length === 0 && !fetchError && (
-          <p class="text-neutral-500 italic">No recent news found for your teams.</p>
+          <p class="sports-empty-note">No recent news found for your teams.</p>
         )}
 
         {teamData.map((team) => (
@@ -117,8 +103,8 @@ const tabs = [
       </div>
 
       <!-- All News Panel -->
-      <div data-panel="all" class="animate-in fade-in hidden space-y-8 duration-300">
-        <ul class="space-y-6">
+      <div data-panel="all" class="sports-panel is-hidden">
+        <ul class="sports-feed">
           {allLeagueNews &&
             allLeagueNews.map((item) => (
               <li>
@@ -126,14 +112,14 @@ const tabs = [
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group block w-full no-underline"
+                  class="sports-news-link no-underline"
                 >
-                  <h3 class="text-sm leading-tight font-medium text-neutral-900 transition-colors group-hover:text-blue-600 dark:text-neutral-100 dark:group-hover:text-blue-400">
-                    <span class="mr-2">{LEAGUE_ICONS[item.league] || '📰'}</span>
+                  <h3 class="sports-news-link__title">
+                    <span class="sports-news-link__icon">{LEAGUE_ICONS[item.league] || '📰'}</span>
                     {decodeHtmlEntities(item.title)}
                   </h3>
                 </a>
-                <div class="mt-1 flex items-center gap-3 font-mono text-xs text-neutral-500">
+                <div class="sports-news-meta">
                   <span>{formatRelativeTime(item.date)}</span>
                 </div>
               </li>
@@ -142,8 +128,8 @@ const tabs = [
       </div>
 
       <!-- MLB Panel -->
-      <div data-panel="mlb" class="animate-in fade-in hidden space-y-8 duration-300">
-        <ul class="space-y-6">
+      <div data-panel="mlb" class="sports-panel is-hidden">
+        <ul class="sports-feed">
           {allLeagueNews &&
             allLeagueNews
               .filter((i) => i.league === 'MLB')
@@ -153,16 +139,14 @@ const tabs = [
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group block w-full no-underline"
+                    class="sports-news-link no-underline"
                   >
-                    <h3 class="text-sm leading-tight font-medium text-neutral-900 transition-colors group-hover:text-blue-600 dark:text-neutral-100 dark:group-hover:text-blue-400">
-                      {decodeHtmlEntities(item.title)}
-                    </h3>
+                    <h3 class="sports-news-link__title">{decodeHtmlEntities(item.title)}</h3>
                   </a>
-                  <div class="mt-1 flex items-center gap-3 font-mono text-xs text-neutral-500">
+                  <div class="sports-news-meta">
                     <span>{formatRelativeTime(item.date)}</span>
-                    <span class="text-neutral-300 dark:text-neutral-700">•</span>
-                    <span class="text-neutral-400">{item.source}</span>
+                    <span class="sports-news-meta__sep">•</span>
+                    <span class="sports-news-meta__source">{item.source}</span>
                   </div>
                 </li>
               ))}
@@ -170,8 +154,8 @@ const tabs = [
       </div>
 
       <!-- NBA Panel -->
-      <div data-panel="nba" class="animate-in fade-in hidden space-y-8 duration-300">
-        <ul class="space-y-6">
+      <div data-panel="nba" class="sports-panel is-hidden">
+        <ul class="sports-feed">
           {allLeagueNews &&
             allLeagueNews
               .filter((i) => i.league === 'NBA')
@@ -181,16 +165,14 @@ const tabs = [
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group block w-full no-underline"
+                    class="sports-news-link no-underline"
                   >
-                    <h3 class="text-sm leading-tight font-medium text-neutral-900 transition-colors group-hover:text-blue-600 dark:text-neutral-100 dark:group-hover:text-blue-400">
-                      {decodeHtmlEntities(item.title)}
-                    </h3>
+                    <h3 class="sports-news-link__title">{decodeHtmlEntities(item.title)}</h3>
                   </a>
-                  <div class="mt-1 flex items-center gap-3 font-mono text-xs text-neutral-500">
+                  <div class="sports-news-meta">
                     <span>{formatRelativeTime(item.date)}</span>
-                    <span class="text-neutral-300 dark:text-neutral-700">•</span>
-                    <span class="text-neutral-400">{item.source}</span>
+                    <span class="sports-news-meta__sep">•</span>
+                    <span class="sports-news-meta__source">{item.source}</span>
                   </div>
                 </li>
               ))}
@@ -198,12 +180,12 @@ const tabs = [
       </div>
 
       <!-- About Panel -->
-      <div data-panel="about" class="animate-in fade-in hidden space-y-8 duration-300">
-        <div class="prose prose-sm dark:prose-invert">
+      <div data-panel="about" class="sports-panel is-hidden">
+        <div class="prose prose--sm">
           <h3>Technical Details</h3>
 
           <h4>Architecture</h4>
-          <ul class="list-disc pl-5">
+          <ul class="sports-about__list">
             <li>
               <strong>Cloudflare Workers:</strong> This page is rendered server-side (SSR) on
               Cloudflare's global edge network. Unlike traditional Node.js servers, it runs on V8
@@ -224,7 +206,7 @@ const tabs = [
           </ul>
 
           <h4>Data Pipeline</h4>
-          <ul class="list-disc pl-5">
+          <ul class="sports-about__list">
             <li>
               <strong>Parallel Execution:</strong> All data fetching happens concurrently using{' '}
               <code>Promise.all</code>. This includes multiple RSS feeds and JSON APIs, ensuring the
@@ -299,20 +281,18 @@ const tabs = [
           // Update tabs
           tabs.forEach((t) => {
             if ((t as HTMLElement).dataset.tab === target) {
-              t.classList.add('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
-              t.classList.remove('text-neutral-500', 'border-transparent');
+              t.classList.add('is-active');
             } else {
-              t.classList.remove('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
-              t.classList.add('text-neutral-500', 'border-transparent');
+              t.classList.remove('is-active');
             }
           });
 
           // Update panels
           panels.forEach((p) => {
             if ((p as HTMLElement).dataset.panel === target) {
-              p.classList.remove('hidden');
+              p.classList.remove('is-hidden');
             } else {
-              p.classList.add('hidden');
+              p.classList.add('is-hidden');
             }
           });
         },

@@ -2,29 +2,17 @@
 import { mainLinks, secondaryLinks } from '../lib/nav-links';
 ---
 
-<div class="flex flex-col items-center gap-y-3">
-  <nav
-    aria-label="Footer primary"
-    class="flex flex-wrap justify-center gap-x-6 text-sm font-medium text-black/60 dark:text-white/60"
-  >
+<div class="site-links">
+  <nav aria-label="Footer primary" class="site-links__nav">
     {mainLinks.map((link) => (
-      <a
-        href={link.href}
-        class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
-      >
+      <a href={link.href} class="site-links__link">
         {link.label}
       </a>
     ))}
   </nav>
-  <nav
-    aria-label="Footer secondary"
-    class="flex flex-wrap justify-center gap-x-6 text-sm font-medium text-black/60 dark:text-white/60"
-  >
+  <nav aria-label="Footer secondary" class="site-links__nav">
     {secondaryLinks.map((link) => (
-      <a
-        href={link.href}
-        class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
-      >
+      <a href={link.href} class="site-links__link">
         {link.label}
       </a>
     ))}

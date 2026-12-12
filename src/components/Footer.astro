@@ -27,11 +27,11 @@ const utcTime = now.toLocaleString('en-US', {
 const buildTimestamp = `${estTime} (${utcTime})`;
 ---
 
-<footer class="mt-auto border-t border-black/5 py-12 dark:border-white/5">
+<footer class="site-footer">
   <Container>
-    <div class="flex flex-col items-center gap-8">
+    <div class="site-footer__inner">
       {/* Social Icons */}
-      <div class="flex flex-wrap justify-center gap-6">
+      <div class="site-footer__socials">
         {SOCIALS.map((social) => (
           <a
             href={social.HREF}
@@ -44,9 +44,9 @@ const buildTimestamp = `${estTime} (${utcTime})`;
                 : undefined
             }
             data-track-location={social.HREF.startsWith('http') ? 'footer' : undefined}
-            class="text-black/40 transition-colors hover:text-black dark:text-white/40 dark:hover:text-white"
+            class="site-footer__social-link"
           >
-            <Icon name={social.NAME} class="h-5 w-5 fill-current" />
+            <Icon name={social.NAME} class="site-footer__social-icon" />
           </a>
         ))}
       </div>
@@ -55,22 +55,17 @@ const buildTimestamp = `${estTime} (${utcTime})`;
       <SiteLinks />
 
       {/* Technical Metadata & API Links */}
-      <div class="flex flex-col items-center gap-4">
-        <div class="flex flex-col items-center gap-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] text-black/40 uppercase dark:text-white/40">
-            Generated via GitHub Actions • {buildTimestamp}
-          </div>
-          <a
-            href="/api/"
-            class="font-mono text-[10px] tracking-[0.2em] text-orange-600/60 uppercase transition-colors hover:text-orange-600 dark:text-orange-400/60 dark:hover:text-orange-400"
-          >
+      <div class="site-footer__meta">
+        <div class="site-footer__meta-lines">
+          <div class="site-footer__build">Generated via GitHub Actions • {buildTimestamp}</div>
+          <a href="/api/" class="site-footer__api-link">
             View Site Architecture &amp; API ↗
           </a>
         </div>
       </div>
 
       {/* Copyright */}
-      <div class="pt-2 text-center text-[11px] tracking-widest text-black/30 uppercase dark:text-white/30">
+      <div class="site-footer__copyright">
         &copy; {now.getFullYear()} Edward Welker - {SITE.TITLE}
       </div>
     </div>

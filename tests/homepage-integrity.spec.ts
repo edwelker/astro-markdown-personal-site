@@ -23,7 +23,7 @@ test.describe('Homepage Component & Data Integrity', () => {
 
     // 3. Media Teaser (Specifically target items inside the grid div)
     // This avoids picking up the "See All" link if it has a .group class
-    const mediaItems = page.locator('[data-testid="media-section"] .grid a');
+    const mediaItems = page.locator('[data-testid="media-section"] .media-teaser__grid a');
     await expect(mediaItems).toHaveCount(8);
 
     // 4. Visual Screenshot

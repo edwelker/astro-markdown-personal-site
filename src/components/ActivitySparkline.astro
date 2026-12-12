@@ -28,78 +28,56 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
 
 <section
   id={componentId}
-  class="animate space-y-5"
+  class="animate activity-sparkline"
   data-activity-sparkline
   data-initial-limit={initialLimit}
 >
   <!-- Header -->
-  <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/10 pb-4 dark:border-white/10">
-    <div class="flex items-baseline gap-3">
-      <h2 class="text-lg font-semibold text-black dark:text-white">{title}</h2>
-      <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-500 uppercase dark:text-neutral-400">
-        {feed.rangeLabel}
-      </span>
+  <div class="activity-sparkline__head">
+    <div class="activity-sparkline__title-group">
+      <h2 class="activity-sparkline__title">{title}</h2>
+      <span class="activity-sparkline__range">{feed.rangeLabel}</span>
     </div>
-    <div class="flex items-baseline gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+    <div class="activity-sparkline__stats">
       <span>
-        <span class="font-mono text-base font-medium text-black dark:text-white">
-          {feed.items.length}
-        </span>
-        <span class="ml-1">events</span>
+        <span class="activity-sparkline__stat-num">{feed.items.length}</span>
+        <span class="activity-sparkline__stat-label">events</span>
       </span>
       <span>
-        <span class="font-mono text-base font-medium text-black dark:text-white">
-          {feed.activeDays}
-        </span>
-        <span class="ml-1">/ {feed.windowDays} active days</span>
+        <span class="activity-sparkline__stat-num">{feed.activeDays}</span>
+        <span class="activity-sparkline__stat-label">/ {feed.windowDays} active days</span>
       </span>
     </div>
   </div>
 
   <!-- Source Filter Pills -->
-  <div
-    class="flex flex-wrap items-center gap-1.5"
-    role="group"
-    aria-label="Filter activity by source"
-  >
+  <div class="activity-sparkline__filters" role="group" aria-label="Filter activity by source">
     <button
       type="button"
       data-source-filter="all"
       aria-pressed="true"
-      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black bg-black px-2.5 py-1 text-xs font-medium text-white transition-colors dark:border-white dark:bg-white dark:text-black"
+      class="activity-pill is-active"
     >
       <span>All</span>
-      <span class="font-mono text-[10px] opacity-75">{feed.items.length}</span>
+      <span class="activity-pill__count--all">{feed.items.length}</span>
     </button>
     {activeSources.map((src) => (
-      <button
-        type="button"
-        data-source-filter={src.id}
-        aria-pressed="false"
-        class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/15 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black/40 hover:text-black dark:border-white/15 dark:text-neutral-300 dark:hover:border-white/40 dark:hover:text-white"
-      >
-        <span class={`h-2 w-2 rounded-full ${src.dotClass}`} aria-hidden="true" />
+      <button type="button" data-source-filter={src.id} aria-pressed="false" class="activity-pill">
+        <span class={`activity-dot activity-dot--${src.id}`} aria-hidden="true" />
         <span>{src.label}</span>
-        <span class="font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
-          {feed.sourceCounts[src.id]}
-        </span>
+        <span class="activity-pill__count">{feed.sourceCounts[src.id]}</span>
       </button>
     ))}
-    <button
-      type="button"
-      data-clear-day
-      hidden
-      class="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/15 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/40 hover:text-black dark:border-white/15 dark:text-neutral-300 dark:hover:border-white/40 dark:hover:text-white"
-    >
+    <button type="button" data-clear-day hidden class="activity-clear-btn">
       <span data-clear-day-label>Selected day</span>
       <span aria-hidden="true">×</span>
     </button>
   </div>
 
   <!-- 30-Day Stacked Bar Sparkline -->
-  <div class="space-y-1.5">
+  <div class="activity-chart">
     <div
-      class="grid h-16 items-end gap-1 rounded border border-black/10 bg-neutral-50/70 p-2 dark:border-white/10 dark:bg-neutral-900/50"
+      class="activity-chart__bars"
       style={`grid-template-columns: repeat(${feed.days.length}, minmax(0, 1fr));`}
       role="group"
       aria-label="Daily activity counts across the last 30 days"
@@ -121,36 +99,29 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
             aria-label={buildDayTitle(day)}
             aria-pressed="false"
             disabled={day.total === 0}
-            class="group flex h-full w-full cursor-pointer flex-col justify-end rounded-xs p-0 transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-black disabled:cursor-default dark:focus-visible:ring-white"
+            class="activity-day-bar"
           >
             {day.total > 0 ? (
-              <span
-                class="flex w-full flex-col-reverse overflow-hidden rounded-[2px] transition-transform group-hover:scale-y-105"
-                style={`height: ${heightPct}%;`}
-              >
+              <span class="activity-day-bar__stack" style={`height: ${heightPct}%;`}>
                 {segments.map((seg) => {
-                  const meta = sourceMap.get(seg.source)!;
                   const segPct = (seg.count / day.total) * 100;
                   return (
                     <span
                       data-segment-source={seg.source}
-                      class={`block w-full ${meta.barClass}`}
+                      class={`activity-day-bar__seg activity-bar-seg--${seg.source}`}
                       style={`height: ${segPct}%;`}
                     />
                   );
                 })}
               </span>
             ) : (
-              <span
-                class="block w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-800"
-                style="height: 3px;"
-              />
+              <span class="activity-day-bar__empty" style="height: 3px;" />
             )}
           </button>
         );
       })}
     </div>
-    <div class="flex items-center justify-between font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+    <div class="activity-chart__axis">
       <span>{feed.days[0]?.label}</span>
       <span>Click a bar or pill to filter</span>
       <span>{feed.days[feed.days.length - 1]?.label}</span>
@@ -159,8 +130,8 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
 
   <!-- Activity List -->
   {feed.items.length > 0 ? (
-    <div class="space-y-3">
-      <ul class="not-prose divide-y divide-black/5 dark:divide-white/5" data-activity-list>
+    <div class="activity-list-wrap">
+      <ul class="not-prose activity-list" data-activity-list>
         {feed.items.map((item, idx) => {
           const meta = sourceMap.get(item.source)!;
           const hiddenInitially = idx >= initialLimit;
@@ -169,42 +140,27 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
               data-activity-item
               data-item-source={item.source}
               data-item-day={item.dateKey}
-              class={hiddenInitially ? 'hidden' : ''}
+              class={hiddenInitially ? 'is-hidden' : ''}
             >
               <a
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="group flex items-baseline justify-between gap-3 py-2.5 text-sm no-underline transition-colors"
+                class="activity-item__link no-underline"
               >
-                <div class="flex min-w-0 items-baseline gap-2.5">
+                <div class="activity-item__left">
                   <span
-                    class={`mt-1 h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
+                    class={`activity-dot activity-dot--item activity-dot--${item.source}`}
                     aria-hidden="true"
                   />
-                  <span class="w-12 shrink-0 font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
-                    {item.dateLabel}
-                  </span>
-                  <span
-                    class={`hidden w-16 shrink-0 font-mono text-[10px] tracking-wider uppercase sm:inline ${meta.badgeClass}`}
-                  >
-                    {meta.label}
-                  </span>
-                  <span class="truncate font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
-                    {item.title}
-                  </span>
+                  <span class="activity-item__date">{item.dateLabel}</span>
+                  <span class={`activity-badge activity-badge--${item.source}`}>{meta.label}</span>
+                  <span class="activity-item__title truncate">{item.title}</span>
                 </div>
-                <div class="flex shrink-0 items-baseline gap-2">
-                  {item.detail && (
-                    <span class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                      {item.detail}
-                    </span>
-                  )}
+                <div class="activity-item__right">
+                  {item.detail && <span class="activity-item__detail">{item.detail}</span>}
                   {item.external && (
-                    <span
-                      class="text-[10px] text-neutral-400 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    >
+                    <span class="activity-item__ext" aria-hidden="true">
                       ↗
                     </span>
                   )}
@@ -215,26 +171,20 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
         })}
       </ul>
 
-      <p data-empty-filter hidden class="py-4 text-center text-sm text-neutral-500 italic">
+      <p data-empty-filter hidden class="activity-empty-filter">
         No matching items for this filter.
       </p>
 
       {feed.items.length > initialLimit && (
-        <div class="pt-1">
-          <button
-            type="button"
-            data-toggle-all
-            class="cursor-pointer font-mono text-[11px] tracking-wider text-neutral-500 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-          >
+        <div class="activity-toggle-wrap">
+          <button type="button" data-toggle-all class="activity-toggle-btn">
             Show all {feed.items.length} items ↓
           </button>
         </div>
       )}
     </div>
   ) : (
-    <p class="text-sm text-neutral-500 italic">
-      No activity logged in the last {feed.windowDays} days.
-    </p>
+    <p class="activity-empty-all">No activity logged in the last {feed.windowDays} days.</p>
   )}
 </section>
 
@@ -260,31 +210,11 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
       const toggleAllBtn = root.querySelector<HTMLButtonElement>('[data-toggle-all]');
       const emptyMsg = root.querySelector<HTMLElement>('[data-empty-filter]');
 
-      const activePillClasses = [
-        'border-black',
-        'bg-black',
-        'text-white',
-        'dark:border-white',
-        'dark:bg-white',
-        'dark:text-black',
-      ];
-      const idlePillClasses = [
-        'border-black/15',
-        'text-neutral-700',
-        'hover:border-black/40',
-        'hover:text-black',
-        'dark:border-white/15',
-        'dark:text-neutral-300',
-        'dark:hover:border-white/40',
-        'dark:hover:text-white',
-      ];
-
       function render() {
         filterBtns.forEach((btn) => {
           const isActive = btn.dataset.sourceFilter === selectedSource;
           btn.setAttribute('aria-pressed', String(isActive));
-          activePillClasses.forEach((c) => btn.classList.toggle(c, isActive));
-          idlePillClasses.forEach((c) => btn.classList.toggle(c, !isActive));
+          btn.classList.toggle('is-active', isActive);
         });
 
         dayBars.forEach((bar) => {
@@ -295,20 +225,18 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
           const isSelectedDay = selectedDay === key;
 
           bar.setAttribute('aria-pressed', String(isSelectedDay));
-          bar.classList.toggle('ring-1', isSelectedDay);
-          bar.classList.toggle('ring-black', isSelectedDay);
-          bar.classList.toggle('dark:ring-white', isSelectedDay);
+          bar.classList.toggle('is-selected', isSelectedDay);
 
           const dimmed =
             total > 0 &&
             ((selectedDay !== null && !isSelectedDay) ||
               (selectedSource !== 'all' && !matchesSource));
-          bar.classList.toggle('opacity-25', dimmed);
+          bar.classList.toggle('is-dimmed', dimmed);
 
           bar.querySelectorAll<HTMLElement>('[data-segment-source]').forEach((seg) => {
             const segDimmed =
               selectedSource !== 'all' && seg.dataset.segmentSource !== selectedSource;
-            seg.classList.toggle('opacity-20', segDimmed);
+            seg.classList.toggle('is-dimmed', segDimmed);
           });
         });
 
@@ -328,9 +256,9 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
           if (matches) {
             matchedCount++;
             const show = isFiltered || expanded || matchedCount <= initialLimit;
-            item.classList.toggle('hidden', !show);
+            item.classList.toggle('is-hidden', !show);
           } else {
-            item.classList.add('hidden');
+            item.classList.add('is-hidden');
           }
         });
 

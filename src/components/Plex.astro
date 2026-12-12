@@ -29,7 +29,7 @@ const { topGenres, topDirectors } = mapTopLists(
 );
 ---
 
-<div class="space-y-16">
+<div class="plex-sections">
   <HistoryGraph sparkline={sparkline} />
 
   <div class="animate">
@@ -37,7 +37,7 @@ const { topGenres, topDirectors } = mapTopLists(
       title={`The 10/10 Collection (${tens.length})`}
       items={tens}
       variant="xl"
-      titleColorClass="text-orange-600"
+      titleColorClass="media-heading--accent"
     />
   </div>
 
@@ -51,27 +51,27 @@ const { topGenres, topDirectors } = mapTopLists(
         }
         viewAllText="Credits ↗"
         variant="lg"
-        titleColorClass="text-orange-600"
+        titleColorClass="media-heading--accent"
       />
     </div>
   )}
 
-  <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
+  <div class="animate plex-grid">
     <PosterScroll
       title="The 9/10 Tier"
       items={nines.slice(0, 15)}
       variant="md"
-      titleColorClass="text-orange-500"
+      titleColorClass="media-heading--warm"
     />
     <PosterScroll title="The 8/10 Tier" items={eights.slice(0, 15)} variant="md" />
   </div>
 
-  <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
+  <div class="animate plex-grid">
     <TopLists title="Top Genres" items={topGenres} />
     <TopLists title="Top Directors" items={topDirectors} />
   </div>
 
-  <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
+  <div class="animate plex-grid">
     <PosterScroll title="6.0 - 7.9 range" items={midQuality.slice(0, 15)} variant="sm" />
     <PosterScroll title="5.0 and below" items={lowQuality.slice(0, 15)} variant="sm" />
   </div>

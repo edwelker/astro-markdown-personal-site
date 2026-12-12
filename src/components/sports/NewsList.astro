@@ -4,8 +4,8 @@ import SportsNewsArticle from './SportsNewsArticle.astro';
 const { recentItems = [], olderItems = [] } = Astro.props;
 ---
 
-<div class="space-y-4">
-  <ul class="space-y-4">
+<div class="news-list">
+  <ul class="news-list__items">
     {recentItems.map((item: any) => (
       <SportsNewsArticle item={item} />
     ))}
@@ -13,10 +13,8 @@ const { recentItems = [], olderItems = [] } = Astro.props;
 
   {olderItems.length > 0 && (
     <div>
-      <button class="toggle-older-news text-xs font-bold text-neutral-500 transition-colors hover:text-blue-600 focus:outline-none">
-        Show {olderItems.length} older articles...
-      </button>
-      <ul class="mt-4 hidden space-y-4">
+      <button class="toggle-older-news">Show {olderItems.length} older articles...</button>
+      <ul class="news-list__items news-list__older is-hidden">
         {olderItems.map((item: any) => (
           <SportsNewsArticle item={item} />
         ))}
@@ -25,7 +23,7 @@ const { recentItems = [], olderItems = [] } = Astro.props;
   )}
 
   {recentItems.length === 0 && olderItems.length === 0 && (
-    <li class="list-none text-sm text-neutral-500 italic">No recent news.</li>
+    <li class="news-list__empty">No recent news.</li>
   )}
 </div>
 
@@ -37,7 +35,7 @@ const { recentItems = [], olderItems = [] } = Astro.props;
       const button = e.target;
       const container = button.nextElementSibling;
       if (container) {
-        container.classList.remove('hidden');
+        container.classList.remove('is-hidden');
         button.remove();
       }
     }

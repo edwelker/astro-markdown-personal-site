@@ -12,11 +12,11 @@ const description =
 <Layout title={title} description={description}>
   <Container>
     <div class="animate">
-      <div class="mb-8">
+      <div class="gas-index__back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
-      <h1 class="mb-6 text-2xl font-semibold">Local Gas Prices</h1>
-      <div class="prose prose-neutral dark:prose-invert">
+      <h1 class="gas-index__title">Local Gas Prices</h1>
+      <div class="prose prose--neutral">
         <p>
           Automated gas price tracking for central Maryland, Eastern Long Island, and Western
           Massachusetts, in the places I frequent.
@@ -37,7 +37,7 @@ const description =
             </Link>
           </li>
         </ul>
-        <p class="mt-8 text-sm text-neutral-500">
+        <p class="gas-index__source">
           Data is sourced from{' '}
           <Link href="https://github.com/edwelker/find_cheap_local_gas">
             edwelker/find_cheap_local_gas

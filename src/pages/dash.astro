@@ -29,41 +29,35 @@ const links = [
 
 <Layout title="Dashboard" description="Private Site Management" noindex={true}>
   <Container>
-    <div class="space-y-12">
+    <div class="dash-page">
       <section>
-        <h1 class="mb-2 text-3xl font-bold text-black dark:text-white">Dashboard</h1>
-        <p class="text-sm text-neutral-500">Private management links for edwelker.com</p>
+        <h1 class="dash-title">Dashboard</h1>
+        <p class="dash-subtitle">Private management links for edwelker.com</p>
       </section>
 
-      <div class="grid gap-12">
+      <div class="dash-sections">
         {/* Profile README Section */}
-        <section class="space-y-4">
-          <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
-            Profile README Automation
-          </h5>
-          <div class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]">
-            <div class="mb-4 flex items-start justify-between">
+        <section class="dash-section">
+          <h5 class="dash-section__heading">Profile README Automation</h5>
+          <div class="dash-card">
+            <div class="dash-card__header">
               <div>
                 <a
                   href="https://github.com/edwelker/edwelker"
                   target="_blank"
-                  class="text-lg font-medium text-black decoration-1 underline-offset-2 hover:underline dark:text-white"
+                  class="dash-card__title-link"
                 >
                   edwelker/edwelker
                 </a>
-                <p class="mt-1 text-xs text-neutral-500">
-                  Self-updating GitHub Profile via GitHub Actions.
-                </p>
+                <p class="dash-card__desc">Self-updating GitHub Profile via GitHub Actions.</p>
               </div>
-              <span class="text-xs text-neutral-400">↗</span>
+              <span class="dash-arrow">↗</span>
             </div>
 
-            <div class="space-y-4">
+            <div class="dash-card__body">
               <div>
-                <p class="mb-1 font-mono text-xs tracking-tighter text-neutral-400 uppercase">
-                  Logic
-                </p>
-                <p class="text-sm text-neutral-600 dark:text-neutral-400">
+                <p class="dash-card__label">Logic</p>
+                <p class="dash-card__text">
                   A scheduled GitHub Action runs hourly to fetch the latest content from this site.
                   It parses the RSS feeds and injects them into the README.md markers using a
                   two-step sync to avoid commit conflicts.
@@ -71,21 +65,15 @@ const links = [
               </div>
 
               <div>
-                <p class="mb-1 font-mono text-xs tracking-tighter text-neutral-400 uppercase">
-                  Required Endpoints
-                </p>
-                <ul class="grid grid-cols-1 gap-2 md:grid-cols-2">
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-                    <code class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400">
-                      /rss.xml
-                    </code>
+                <p class="dash-card__label">Required Endpoints</p>
+                <ul class="dash-endpoints">
+                  <li class="dash-endpoint">
+                    <span class="dash-endpoint__dot"></span>
+                    <code class="dash-endpoint__code">/rss.xml</code>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-                    <code class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400">
-                      /highlights.xml
-                    </code>
+                  <li class="dash-endpoint">
+                    <span class="dash-endpoint__dot"></span>
+                    <code class="dash-endpoint__code">/highlights.xml</code>
                   </li>
                 </ul>
               </div>
@@ -95,24 +83,15 @@ const links = [
 
         {/* Standard Categories */}
         {links.map((group) => (
-          <section class="space-y-4">
-            <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
-              {group.category}
-            </h5>
-            <ul class="not-prose flex list-none flex-col gap-2 p-0">
+          <section class="dash-section">
+            <h5 class="dash-section__heading">{group.category}</h5>
+            <ul class="not-prose dash-links">
               {group.items.map((item) => (
                 <li>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group -mx-2 block rounded-lg p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
-                  >
-                    <div class="flex items-center justify-between">
-                      <span class="font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
-                        {item.name}
-                      </span>
-                      <span class="text-xs text-neutral-400">↗</span>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="dash-link">
+                    <div class="dash-link__inner">
+                      <span class="dash-link__name">{item.name}</span>
+                      <span class="dash-arrow">↗</span>
                     </div>
                   </a>
                 </li>
@@ -122,17 +101,13 @@ const links = [
         ))}
 
         {/* Debugging Section */}
-        <section class="space-y-4">
-          <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
-            Debugging
-          </h5>
-          <div class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]">
-            <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">
+        <section class="dash-section">
+          <h5 class="dash-section__heading">Debugging</h5>
+          <div class="dash-card">
+            <p class="dash-debug-text">
               To view real-time logs from the Cloudflare Worker (SSR pages):
             </p>
-            <code class="block rounded bg-black/5 p-2 font-mono text-xs select-all dark:bg-white/10">
-              npx wrangler pages deployment tail
-            </code>
+            <code class="dash-debug-cmd">npx wrangler pages deployment tail</code>
           </div>
         </section>
       </div>

@@ -1,0 +1,79 @@
+@layer utilities {
+  .is-hidden {
+    display: none;
+  }
+
+  .is-flex {
+    display: flex;
+  }
+
+  .is-block {
+    display: block;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .no-underline {
+    text-decoration: none;
+  }
+
+  .underline {
+    text-decoration: underline;
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .overflow-hidden {
+    overflow: hidden;
+  }
+
+  .text-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-strong {
+    color: var(--ink-strong);
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .w-full {
+    width: 100%;
+  }
+
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+}

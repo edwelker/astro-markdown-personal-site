@@ -30,11 +30,11 @@ I love riding my bicycles, and I own too many of them. I've done 3 straight year
 
 I've played the cello since fourth grade. I love music (of almost all genres) and enjoy listening to, playing, and reading about music history. My favorite cellist has always been [Mstislav Rostropovich](https://en.wikipedia.org/wiki/Mstislav_Rostropovich), and I am especially fond of 20th-century Russian composers like [Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev), [Shostakovich](https://en.wikipedia.org/wiki/Dmitri_Shostakovich), and [Miaskovsky](https://en.wikipedia.org/wiki/Nikolai_Myaskovsky). I used to be principal cellist of the [Columbia Orchestra](https://columbiaorchestra.org/), and a member of the [University of Maryland](https://music.umd.edu/) and [Greater Baltimore Youth Orchestras](https://bsomusic.org/education-community/young-musicians/baltimore-symphony-youth-orchestras/). You can see what I've been listening to on my [music](/music/) page.
 
-<figure class="my-6 text-center">
+<figure class="prose-figure">
   <a href="https://www.flickr.com/photos/ed_welker/2109275877/" title="Me in front of the Lincoln Center fountain by eddie.welker, on Flickr">
     <img src="https://farm3.static.flickr.com/2399/2109275877_a5f83c80a0_m.jpg" alt="Me in front of the Lincoln Center fountain" />
   </a>
-  <figcaption class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">In front of the Lincoln Center fountain, taken by my dad.</figcaption>
+  <figcaption>In front of the Lincoln Center fountain, taken by my dad.</figcaption>
 </figure>
 
 I love to cook, pickle things, and hunt down great ingredients. You can browse what I make on my [recipes](/recipes/) page.

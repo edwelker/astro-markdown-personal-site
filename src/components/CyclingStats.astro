@@ -40,30 +40,27 @@ const formatDistance = (val: string | number | undefined) => {
 };
 ---
 
-<div class="space-y-8">
-  <div class="flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10">
-    <h3 class="text-lg font-semibold text-black dark:text-white">Cycling</h3>
-    <a
-      href="https://www.strava.com/athletes/43444098"
-      class="group text-right font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-    >
+<div class="cycling">
+  <div class="cycling__head">
+    <h3 class="cycling__title">Cycling</h3>
+    <a href="https://www.strava.com/athletes/43444098" class="cycling__link">
       {year?.count || 0} rides in {currentYear}
-      <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+      <span class="arrow-shift">→</span>
     </a>
   </div>
 
   {chart && chart.length > 0 && (
-    <div class="group">
-      <div class="flex h-10 w-full items-end gap-[2px]">
+    <div class="cycling-chart">
+      <div class="cycling-chart__bars">
         {chart.map((m: number) => (
           <div
-            class="flex-1 rounded-t-[1px] bg-neutral-200 transition-all duration-300 group-hover:opacity-40 hover:bg-orange-500 hover:!opacity-100 dark:bg-neutral-800 dark:hover:bg-orange-500"
+            class="cycling-chart__bar"
             style={`height: ${Math.max((m / maxWeekly) * 100, 4)}%`}
             title={`${m} miles`}
           />
         ))}
       </div>
-      <div class="mt-2 flex justify-between border-t border-black/10 pt-1 font-mono text-[11px] tracking-widest text-neutral-600 uppercase dark:border-white/10 dark:text-neutral-400">
+      <div class="cycling-chart__axis">
         <>
           <span>Jan</span>
           <span>Jun</span>
@@ -73,60 +70,50 @@ const formatDistance = (val: string | number | undefined) => {
     </div>
   )}
 
-  <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
-    <div class="space-y-6">
+  <div class="cycling__grid">
+    <div class="cycling__totals">
       <div>
-        <h4 class="mb-3 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
-          Year to Date
-        </h4>
-        <div class="flex flex-col">
-          <span class="font-mono text-3xl text-black dark:text-white">
+        <h4 class="cycling__subhead">Year to Date</h4>
+        <div class="cycling-stat">
+          <span class="stat__value">
             {formatDistance(year?.distance)}
-            <span class="ml-1 font-sans text-sm text-neutral-400">mi</span>
+            <span class="stat__unit">mi</span>
           </span>
-          <span class="mt-1 text-xs text-neutral-500">
-            <span class="dark:text-neutral-300">{year?.elevation || 0}</span> vertical feet
+          <span class="cycling-stat__sub">
+            <span class="cycling-stat__elev">{year?.elevation || 0}</span> vertical feet
           </span>
         </div>
       </div>
       <div>
-        <h4 class="mb-3 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
-          {month?.name}
-        </h4>
-        <div class="flex flex-col">
-          <span class="font-mono text-3xl text-black dark:text-white">
+        <h4 class="cycling__subhead">{month?.name}</h4>
+        <div class="cycling-stat">
+          <span class="stat__value">
             {formatDistance(month?.distance)}
-            <span class="ml-1 font-sans text-sm text-neutral-400">mi</span>
+            <span class="stat__unit">mi</span>
           </span>
-          <span class="mt-1 text-xs text-neutral-500">
-            <span class="dark:text-neutral-300">{month?.elevation || 0}</span> vertical feet
+          <span class="cycling-stat__sub">
+            <span class="cycling-stat__elev">{month?.elevation || 0}</span> vertical feet
           </span>
         </div>
       </div>
     </div>
     <div>
-      <h4 class="mb-4 text-[11px] font-bold tracking-widest text-neutral-600 uppercase dark:text-neutral-400">
-        Recent Rides
-      </h4>
+      <h4 class="cycling__subhead cycling__subhead--rides">Recent Rides</h4>
       {filteredRides.length > 0 ? (
-        <ul class="space-y-4">
+        <ul class="cycling-rides data-list">
           {filteredRides.map((r: RecentRide) => (
-            <li class="group/ride">
+            <li class="cycling-ride">
               <a
                 href={r.url || `https://www.strava.com/activities/${r.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block no-underline"
+                class="cycling-ride__link no-underline"
               >
-                <div class="flex items-baseline justify-between">
-                  <span class="truncate text-sm text-neutral-800 transition-colors group-hover/ride:text-orange-500 dark:text-neutral-200">
-                    {r.name}
-                  </span>
-                  <span class="ml-4 shrink-0 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
-                    {r.date}
-                  </span>
+                <div class="cycling-ride__top">
+                  <span class="cycling-ride__name truncate">{r.name}</span>
+                  <span class="cycling-ride__date shrink-0">{r.date}</span>
                 </div>
-                <div class="mt-0.5 font-mono text-[11px] text-neutral-500">
+                <div class="cycling-ride__meta">
                   {r.distance}mi / {r.elevation}ft
                 </div>
               </a>
@@ -134,7 +121,7 @@ const formatDistance = (val: string | number | undefined) => {
           ))}
         </ul>
       ) : (
-        <div class="font-mono text-xs text-neutral-400 italic">No recent outdoor rides found.</div>
+        <div class="cycling-rides__empty">No recent outdoor rides found.</div>
       )}
     </div>
   </div>

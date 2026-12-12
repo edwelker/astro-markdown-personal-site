@@ -4,41 +4,32 @@ import Link from '@components/Link.astro';
 const { recipes } = Astro.props;
 ---
 
-<section class="animate space-y-6" data-testid="recipes-section">
-  <div class="flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10">
-    <h3 class="text-lg font-semibold text-black dark:text-white">Recipes</h3>
-    <Link
-      href="/recipes/"
-      class="group font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-    >
-      See All Recipes{' '}
-      <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+<section class="animate recipes-section" data-testid="recipes-section">
+  <div class="recipes-section__head">
+    <h3 class="recipes-section__title">Recipes</h3>
+    <Link href="/recipes/" class="recipes-section__link">
+      See All Recipes <span class="arrow-shift">→</span>
     </Link>
   </div>
 
-  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+  <div class="recipes-teaser-grid">
     {recipes.map((recipe: any) => (
-      <a
-        href={`/recipes/${recipe.id}/`}
-        class="group relative aspect-square overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800"
-      >
+      <a href={`/recipes/${recipe.id}/`} class="recipe-tile no-underline">
         {recipe.data.coverPhoto ? (
           <img
             src={recipe.data.coverPhoto}
             alt={recipe.data.title}
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="recipe-tile__img"
           />
         ) : (
-          <div class="absolute inset-0 bg-gradient-to-br from-neutral-200 to-neutral-300 transition-transform duration-500 group-hover:scale-105 dark:from-neutral-700 dark:to-neutral-800" />
+          <div class="recipe-tile__fallback" />
         )}
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div class="recipe-tile__scrim" />
 
-        <div class="absolute bottom-0 left-0 w-full p-4">
-          <p class="line-clamp-3 text-sm leading-tight font-medium text-white decoration-white/50 underline-offset-2 group-hover:underline">
-            {recipe.data.title}
-          </p>
+        <div class="recipe-tile__caption">
+          <p class="recipe-tile__title">{recipe.data.title}</p>
         </div>
       </a>
     ))}

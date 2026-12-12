@@ -7,12 +7,12 @@ import Link from './Link.astro';
 const { heading } = Astro.props;
 ---
 
-<li class="list-inside list-disc px-2 py-0.5 text-sm">
-  <Link href={'#' + heading.slug} underline class="ml-1">
+<li class="toc__item">
+  <Link href={'#' + heading.slug} underline class="toc__link">
     {heading.text}
   </Link>
   {heading.subheadings.length > 0 && (
-    <ul class="translate-x-3">
+    <ul class="toc__sublist">
       {heading.subheadings.map((subheading: Heading) => (
         <Astro.self heading={subheading} />
       ))}

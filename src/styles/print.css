@@ -1,0 +1,281 @@
+@layer print {
+  @media print {
+    @page {
+      margin: 0.5in 0.6in;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    html,
+    html.dark,
+    body,
+    html.dark body {
+      height: auto !important;
+      overflow: visible !important;
+      background: #fff !important;
+      color: #111 !important;
+      color-scheme: light !important;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    body > header,
+    body > footer,
+    dialog,
+    #backdrop,
+    .copy-code,
+    a.heading-anchor,
+    [data-print-hide],
+    .print-hidden {
+      display: none !important;
+    }
+
+    .animate {
+      opacity: 1 !important;
+      transform: none !important;
+      translate: none !important;
+    }
+
+    main {
+      flex: none !important;
+      padding: 0 !important;
+    }
+
+    main > div {
+      max-width: none !important;
+      padding-right: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    article {
+      max-width: none !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      color: #111 !important;
+      --prose-body: #111;
+      --prose-headings: #000;
+      --prose-lead: #222;
+      --prose-links: #111;
+      --prose-bold: #000;
+      --prose-counters: #333;
+      --prose-bullets: #444;
+      --prose-hr: #ccc;
+      --prose-quotes: #111;
+      --prose-quote-borders: #bbb;
+      --prose-captions: #444;
+      --prose-code: #111;
+      --prose-pre-code: #111;
+      --prose-pre-bg: #f6f6f6;
+      --prose-th-borders: #bbb;
+      --prose-td-borders: #ddd;
+    }
+
+    article :is(p, li, h1, h2, h3, h4, h5, h6, strong, em, span, td, th, blockquote) {
+      color: #111 !important;
+    }
+
+    main a,
+    article a {
+      color: #111 !important;
+      text-decoration: none !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    pre,
+    blockquote,
+    table,
+    figure,
+    img {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    pre {
+      border: 1px solid #ccc !important;
+      background: #f6f6f6 !important;
+      color: #111 !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+    }
+
+    article :not(pre) > code {
+      border: 1px solid #ddd !important;
+      background: #f6f6f6 !important;
+      color: #111 !important;
+    }
+
+    /* Recipe kitchen-card print layout */
+    article[data-recipe-page] {
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+
+    article[data-recipe-page] h1 {
+      margin-top: 0 !important;
+      margin-bottom: 0.35rem !important;
+      font-size: 18pt !important;
+      line-height: 1.15 !important;
+    }
+
+    article[data-recipe-page] [data-recipe-meta] {
+      margin-bottom: 0.5rem !important;
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.25rem !important;
+      border-color: #bbb !important;
+      font-size: 9pt !important;
+    }
+
+    article[data-recipe-page] [data-recipe-description] {
+      margin-bottom: 0.65rem !important;
+      font-size: 9.5pt !important;
+      color: #333 !important;
+    }
+
+    article[data-recipe-page] aside[aria-label='Related recipe'] {
+      display: none !important;
+    }
+
+    article[data-recipe-page] #ingredients > div:first-child {
+      margin-top: 0.6rem !important;
+      margin-bottom: 0.35rem !important;
+    }
+
+    article[data-recipe-page] #ingredients h2,
+    article[data-recipe-page] #instructions h2 {
+      margin-top: 0.75rem !important;
+      margin-bottom: 0.3rem !important;
+      font-size: 12.5pt !important;
+      line-height: 1.2 !important;
+    }
+
+    article[data-recipe-page] #ingredients > div:first-child h2 {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    article[data-recipe-page] #ingredients h3,
+    article[data-recipe-page] #instructions h3 {
+      margin-top: 0.45rem !important;
+      margin-bottom: 0.15rem !important;
+      font-size: 9.5pt !important;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    article[data-recipe-page] #ingredients > div > div {
+      margin-bottom: 0.35rem !important;
+    }
+
+    article[data-recipe-page] #ingredients ul {
+      margin: 0 !important;
+    }
+
+    article[data-recipe-page] #ingredients li {
+      border: 0 !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    article[data-recipe-page] #ingredients label {
+      min-height: 0 !important;
+      padding-top: 1.5pt !important;
+      padding-bottom: 1.5pt !important;
+      gap: 0.45rem !important;
+      font-size: 9.5pt !important;
+      line-height: 1.35 !important;
+    }
+
+    article[data-recipe-page] input[data-ingredient-checkbox] {
+      width: 10pt !important;
+      height: 10pt !important;
+      margin-top: 2pt !important;
+      accent-color: #111 !important;
+    }
+
+    article[data-recipe-page] [data-ingredient-text],
+    article[data-recipe-page] [data-step-text] {
+      opacity: 1 !important;
+      text-decoration: none !important;
+      color: #111 !important;
+    }
+
+    article[data-recipe-page] #instructions ol {
+      margin: 0 !important;
+    }
+
+    article[data-recipe-page] #instructions li {
+      margin-bottom: 0.35rem !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    article[data-recipe-page] [data-step-btn] {
+      min-height: 0 !important;
+      padding: 1.5pt 0 !important;
+      gap: 0.55rem !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+
+    article[data-recipe-page] [data-step-badge] {
+      width: 15pt !important;
+      height: 15pt !important;
+      margin-top: 1pt !important;
+      border: 1px solid #555 !important;
+      background: transparent !important;
+      color: #111 !important;
+      font-size: 8.5pt !important;
+    }
+
+    article[data-recipe-page] [data-step-text] {
+      font-size: 9.5pt !important;
+      line-height: 1.4 !important;
+    }
+
+    article[data-recipe-page] .recipe-print-scale-badge[data-scaled='true'] {
+      display: inline-block !important;
+      border: 1px solid #555;
+      border-radius: 3px;
+      padding: 1pt 5pt;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #111 !important;
+    }
+
+    article[data-recipe-page] > h2,
+    article[data-recipe-page] > h3 {
+      margin-top: 0.8rem !important;
+      margin-bottom: 0.25rem !important;
+      font-size: 11pt !important;
+    }
+
+    article[data-recipe-page] > p,
+    article[data-recipe-page] > ul {
+      margin-top: 0.2rem !important;
+      margin-bottom: 0.35rem !important;
+      font-size: 9pt !important;
+      line-height: 1.38 !important;
+    }
+
+    article[data-recipe-page] .recipe-print-source {
+      display: block !important;
+      margin-top: 0.85rem !important;
+      padding-top: 0.4rem !important;
+      border-top: 1px solid #ccc;
+      font-size: 8pt !important;
+      color: #555 !important;
+    }
+  }
+}

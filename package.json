@@ -36,7 +36,6 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource/inter": "^5.2.8",
-    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "astro-indexnow": "^2.3.10",
     "astro-og-canvas": "^0.13.3",
@@ -44,16 +43,12 @@
     "astro-seo": "^1.2.0",
     "astro-seo-schema": "^7.0.2",
     "canvaskit-wasm": "^0.42.0",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.3.1",
-    "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@adobe/structured-data-validator": "^1.7.1",
     "@marbec/web-auto-extractor": "^2.2.1",
     "@playwright/test": "^1.57.0",
-    "@tailwindcss/typography": "^0.5.18",
     "@vitest/coverage-istanbul": "^5.1.2",
     "gray-matter": "^4.0.3",
     "html-validate": "^11.26.0",
@@ -61,7 +56,6 @@
     "path-browserify": "^1.0.1",
     "prettier": "^3.7.4",
     "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.7.2",
     "typescript": "^5.7.3",
     "vitest": "^5.1.2"
   }

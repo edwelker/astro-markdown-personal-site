@@ -1,0 +1,68 @@
+@layer components {
+  .search-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    background-color: color-mix(in oklab, var(--black) 50%, transparent);
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .search-modal {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    max-height: 80%;
+    width: 100%;
+    max-width: 40rem;
+    overflow: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-page);
+    padding: 0.75rem 1rem;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .search-modal__hint {
+    margin-right: 0.5rem;
+    padding-top: 1rem;
+    padding-bottom: 0.25rem;
+    text-align: right;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .search-modal__kbd-wrap {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  html:not(.dark) .search-modal__kbd-wrap {
+    --prose-kbd: oklch(21% 0.034 264.665);
+    --prose-kbd-shadows: oklab(21% -0.00316127 -0.0338527 / 0.1);
+  }
+
+  #search input {
+    font-weight: normal;
+  }
+
+  #search p {
+    font-weight: normal;
+  }
+
+  #search .pagefind-ui__result-title {
+    font-weight: 600;
+  }
+
+  #search .pagefind-ui__message {
+    padding: 0;
+    padding-bottom: 0.75rem;
+  }
+}
