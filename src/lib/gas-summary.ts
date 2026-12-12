@@ -1,19 +1,19 @@
 import { formatPrice } from './utils';
 
-export interface GasStationSummaryRow {
+interface GasStationSummaryRow {
   Station?: unknown;
   City?: unknown;
   Net?: unknown;
 }
 
-export interface CheapestGasStation {
+interface CheapestGasStation {
   price: string;
   station: string;
   city: string;
   locationLabel: string;
 }
 
-export interface GasUpdatedTimestamp {
+interface GasUpdatedTimestamp {
   iso: string;
   label: string;
 }
