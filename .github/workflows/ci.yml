@@ -33,8 +33,8 @@ jobs:
       - name: Hydrate Data from Cache
         run: cp src/data/cache/*.json src/data/
 
-      # Typecheck Astro & TypeScript
-      - name: Run Astro Check
+      # Typecheck Astro & TypeScript and check for unused code with Knip
+      - name: Run Knip & Astro Check
         run: npm run check
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
@@ -42,10 +42,6 @@ jobs:
       # Audit posts and recipes (published and drafts) for frontmatter, salt precision, and banned punctuation
       - name: Run Content Audit
         run: npm run audit:content
-
-      # Run Knip to catch unused files, exports, and dependencies
-      - name: Run Knip (Unused Code Check)
-        run: npm run knip
 
       # Run Tests with coverage for Codecov
       - name: Run Tests
