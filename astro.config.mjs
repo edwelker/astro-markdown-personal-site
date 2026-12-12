@@ -11,6 +11,10 @@ import path from 'node:path'; // This fixes the 'path is not defined' error
 import { SITE } from './src/consts.ts';
 import { satteri } from '@astrojs/markdown-satteri';
 import { createAmazonAffiliatePlugin } from './src/lib/amazon-affiliate.mjs';
+import {
+  createExternalLinksPlugin,
+  createHeadingAnchorsPlugin,
+} from './src/lib/markdown-plugins.mjs';
 
 const isBuild = process.argv.includes('build');
 const isProdDeploy =
@@ -179,7 +183,11 @@ export default defineConfig({
   },
   markdown: {
     processor: satteri({
-      hastPlugins: [createAmazonAffiliatePlugin({ tag: SITE.AMAZON_ASSOCIATES_TAG })],
+      hastPlugins: [
+        createAmazonAffiliatePlugin({ tag: SITE.AMAZON_ASSOCIATES_TAG }),
+        createExternalLinksPlugin({ siteHost: SITE.TITLE }),
+        createHeadingAnchorsPlugin(),
+      ],
     }),
     shikiConfig: {
       theme: 'css-variables',

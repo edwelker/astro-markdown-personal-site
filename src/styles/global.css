@@ -115,6 +115,25 @@
     @apply text-black dark:text-white;
     @apply decoration-black/50 dark:decoration-white/50;
   }
+
+  article a.heading-anchor {
+    @apply ml-2 inline-block font-normal no-underline opacity-0 transition-opacity duration-150;
+    @apply text-neutral-400 dark:text-neutral-500;
+  }
+
+  article a.heading-anchor::after {
+    content: '#';
+  }
+
+  article :is(h2, h3, h4, h5, h6):hover a.heading-anchor,
+  article a.heading-anchor:focus-visible {
+    @apply opacity-100;
+  }
+
+  article a.heading-anchor:hover,
+  article a.heading-anchor:focus-visible {
+    @apply text-neutral-700 no-underline dark:text-neutral-200;
+  }
 }
 
 .animate {
