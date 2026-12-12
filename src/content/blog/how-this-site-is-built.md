@@ -98,7 +98,7 @@ Locally and in GitHub Actions, Playwright then spins up headless Chromium agains
 
 ### Link checks and content audits
 
-On every push or pull request, GitHub Actions runs `lychee` across the generated HTML (skipping `/drafts/`). Locally, `npm run audit:content` checks every published post and recipe for frontmatter completeness, `updatedDate` formatting, qualified kosher salt measurements (Diamond Crystal, Morton, or gram weights), banned dash characters, and my writing-style linter.
+On every push or pull request, GitHub Actions runs `lychee` across the generated HTML (skipping `/drafts/`) and `npm run audit:content` across every published post and recipe for frontmatter completeness, `updatedDate` formatting, qualified kosher salt measurements (Diamond Crystal, Morton, or gram weights), and banned dash characters (with my writing-style linter layered on locally).
 
 ## What it costs
 

@@ -32,6 +32,10 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
 
+      # Audit published posts and recipes for frontmatter, salt precision, and banned punctuation
+      - name: Run Content Audit
+        run: npm run audit:content
+
       # Run Knip. If it fails, we log it but don't stop the build.
       - name: Run Knip (Unused Code Check)
         run: npm run knip
