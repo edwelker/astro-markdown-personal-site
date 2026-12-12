@@ -18,6 +18,7 @@ from fetch import (
     parse_cloudflare_groups,
     parse_excluded_cities,
     should_use_cache,
+    write_cache_snapshot,
 )
 from render import format_delta, render_dashboard_html
 
@@ -235,3 +236,26 @@ def test_load_dotenv_fallback_handles_export_prefix(tmp_path):
     )
     parsed = load_dotenv_fallback(env_file)
     assert parsed == {"CLOUDFLARE_ZONE_ID": "zone123", "CLOUDFLARE_API_TOKEN": "tok456"}
+
+
+def test_write_cache_snapshot_saves_latest_and_dated_archive(tmp_path: Path) -> None:
+    """Guards against: dropping dated archive snapshots or clobbering 30d archives with short windows."""
+    payload_30d = {
+        "meta": {"days": 30, "cache_date": "2026-12-12", "schema_version": CACHE_SCHEMA_VERSION},
+        "summary": {"current": {"views": 42}},
+    }
+    latest_path, dated_path = write_cache_snapshot(payload_30d, cache_dir=tmp_path)
+    assert latest_path == tmp_path / "latest.json"
+    assert dated_path == tmp_path / "2026-12-12.json"
+    assert json.loads(latest_path.read_text(encoding="utf-8")) == payload_30d
+    assert json.loads(dated_path.read_text(encoding="utf-8")) == payload_30d
+
+    payload_7d = {
+        "meta": {"days": 7, "cache_date": "2026-12-12", "schema_version": CACHE_SCHEMA_VERSION},
+        "summary": {"current": {"views": 10}},
+    }
+    _, dated_7d = write_cache_snapshot(payload_7d, cache_dir=tmp_path)
+    assert dated_7d == tmp_path / "2026-12-12-7d.json"
+    assert json.loads(dated_7d.read_text(encoding="utf-8")) == payload_7d
+    # 30-day archive snapshot remains intact after a 7-day fetch on the same day.
+    assert json.loads(dated_path.read_text(encoding="utf-8")) == payload_30d

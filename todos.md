@@ -33,7 +33,7 @@ These come straight from the December 2026 content audit and monthly digest. Eac
 - [ ] Add a 1-line "Cheapest right now: $X.XX at [Station]" summary and `Last updated` timestamp at the top of each `/gas/` region page. Over Nov 12 to Dec 12, the 4 region pages had 2,020 combined impressions at avg positions 8 to 10, but only 7 clicks (0.35% CTR).
 
 ### Check why `/music/` lost search traffic
-- [ ] Look at [/music/](https://eddiewelker.com/music/) (source in [src/pages/music.astro](src/pages/music.astro)). Google appearances dropped from 40 to 15 over the last 28 days (-62.5%). Open the [Search Console Performance report](https://search.google.com/search-console?resource_id=sc-domain:eddiewelker.com), filter by `/music/`, and check whether the page broke, lost Last.fm data, or just cooled off seasonally.
+- [x] Look at [/music/](https://eddiewelker.com/music/) (source in [src/pages/music.astro](src/pages/music.astro)). Checked Dec 12: nothing broke; over the prior 60 days its only search query was `sophia jani` (12 impressions), which tapered off after mid-November as recent listening rotated.
 
 ## Things to check on a phone and in analytics
 
@@ -41,8 +41,8 @@ These come straight from the December 2026 content audit and monthly digest. Eac
 - [ ] Check recipe results in about 30 days (early January 2027). The [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will automatically compare before and after search numbers for every recipe whose `updatedDate` changed on December 5. Leave `frozen_pelmeni.md` and `irish-boxty.md` alone until then. Early 7-day check (Nov 28 to Dec 4 vs. Dec 5 to Dec 11):
   - `/recipes/frozen_pelmeni/`: 53 to 70 impressions (+32%), weighted avg pos 8.5 to 4.2, 9 to 13 queries, 0 clicks.
   - `/recipes/irish-boxty/`: 15 to 27 impressions (+80%), `boxty wedges` 3 to 9 impressions (pos 6.7 to 7.4), broad `boxty` pos 87.5 to 61.6, 0 clicks.
-- [ ] Verify engagement time in [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) looks normal now that Partytown is gone (`trafficheap.cc` referral exclusion is now added).
-- [ ] Save dated snapshots (for example `ops/analytics/cache/YYYY-MM-DD.json`) in [ops/analytics/fetch.py](ops/analytics/fetch.py) on each fetch so we keep our own historical archive for long-term trends.
+- [x] Verify engagement time in [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) looks normal now that Partytown is gone (`trafficheap.cc` referral exclusion is now added). Verified Dec 12: Google organic sessions jumped from 18% engaged (305s) to 45% engaged (1,694s, ~51s/session) over the last 14 days, and Bing/Yahoo/DuckDuckGo stopped reporting 0s.
+- [x] Save dated snapshots (for example `ops/analytics/cache/YYYY-MM-DD.json`) in [ops/analytics/fetch.py](ops/analytics/fetch.py) on each fetch so we keep our own historical archive for long-term trends.
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas

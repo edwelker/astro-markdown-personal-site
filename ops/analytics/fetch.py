@@ -853,6 +853,28 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return args
 
 
+def snapshot_path_for(payload: dict[str, Any], cache_dir: Path = CACHE_DIR) -> Path:
+    """Return the dated archive snapshot path for a fetched payload."""
+    meta = payload.get("meta") or {}
+    cache_day = str(meta.get("cache_date") or date.today().isoformat())
+    days = meta.get("days")
+    suffix = "" if days in (None, 30) else f"-{days}d"
+    return cache_dir / f"{cache_day}{suffix}.json"
+
+
+def write_cache_snapshot(
+    payload: dict[str, Any], cache_dir: Path = CACHE_DIR
+) -> tuple[Path, Path]:
+    """Write payload to latest.json and a dated archive snapshot in cache_dir."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(payload, indent=2)
+    latest_path = cache_dir / "latest.json"
+    dated_path = snapshot_path_for(payload, cache_dir=cache_dir)
+    latest_path.write_text(serialized, encoding="utf-8")
+    dated_path.write_text(serialized, encoding="utf-8")
+    return latest_path, dated_path
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if should_use_cache(LATEST_CACHE_PATH, args.days, args.refresh):
@@ -864,9 +886,8 @@ def main(argv: list[str] | None = None) -> int:
     credentials_path = Path(os.path.expanduser(creds_env or DEFAULT_CREDENTIALS_PATH))
 
     payload = fetch_all_data(property_id=property_id, credentials_path=credentials_path, days=args.days)
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    LATEST_CACHE_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Wrote fresh analytics cache to {LATEST_CACHE_PATH}")
+    latest_path, dated_path = write_cache_snapshot(payload, cache_dir=CACHE_DIR)
+    print(f"Wrote fresh analytics cache to {latest_path} and snapshot {dated_path}")
     return 0
 
 
