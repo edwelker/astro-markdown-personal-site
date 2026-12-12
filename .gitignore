@@ -1,9 +1,6 @@
 .tags
-resources
-.hugo_build.lock
 .DS_Store
 node_modules
-.astro
 
 # Production build output
 dist/
@@ -24,8 +21,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-.env
-create.sh
 public/posters/*.*
 public/data/*.json
 src/data/*.json
@@ -35,7 +30,6 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
-.aider*
 coverage
 .astro-indexnow-cache.json
 .wrangler/
