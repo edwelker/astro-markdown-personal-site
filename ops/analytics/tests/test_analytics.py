@@ -11,7 +11,9 @@ from fetch import (
     CACHE_SCHEMA_VERSION,
     SPAM_REFERRER_SOURCES,
     build_base_dimension_filter,
+    compute_experiment_windows,
     friendly_source_label,
+    load_tracked_experiments,
     merge_page_rows,
     merge_referrer_rows,
     normalize_url_path,
@@ -259,3 +261,102 @@ def test_write_cache_snapshot_saves_latest_and_dated_archive(tmp_path: Path) -> 
     assert json.loads(dated_7d.read_text(encoding="utf-8")) == payload_7d
     # 30-day archive snapshot remains intact after a 7-day fetch on the same day.
     assert json.loads(dated_path.read_text(encoding="utf-8")) == payload_30d
+
+
+def test_load_tracked_experiments_normalizes_paths_and_skips_invalid(tmp_path: Path) -> None:
+    tracked_file = tmp_path / "tracked.json"
+    tracked_file.write_text(
+        json.dumps(
+            [
+                {
+                    "type": "page",
+                    "title": "Columbia Gas",
+                    "urlPath": "gas/columbia_md",
+                    "updatedDate": "2026-12-12",
+                    "note": "Added cheapest summary",
+                    "baseline": {"clicks": 1, "impressions": 301, "ctr": 0.33, "position": 8.1},
+                },
+                {"urlPath": "/gas/bad/", "updatedDate": "not-a-date"},
+                {"urlPath": "", "updatedDate": "2026-12-12"},
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    entries = load_tracked_experiments(tracked_file)
+    assert len(entries) == 1
+    assert entries[0]["url_path"] == "/gas/columbia_md/"
+    assert entries[0]["updated_date"] == "2026-12-12"
+    assert entries[0]["baseline"]["impressions"] == 301
+    assert load_tracked_experiments(tmp_path / "missing.json") == []
+
+
+def test_compute_experiment_windows_handles_pending_early_and_complete() -> None:
+    pending = compute_experiment_windows("2026-12-12", today=date(2026, 12, 12))
+    assert pending["status"] == "pending"
+    assert pending["window_days"] == 0
+    assert pending["pre_start"] == "2026-11-14"
+    assert pending["pre_end"] == "2026-12-11"
+    assert pending["post_start"] is None
+
+    early = compute_experiment_windows("2026-12-05", today=date(2026, 12, 12))
+    assert early == {
+        "status": "early",
+        "window_days": 6,
+        "target_days": 28,
+        "pre_start": "2026-11-29",
+        "pre_end": "2026-12-04",
+        "post_start": "2026-12-06",
+        "post_end": "2026-12-11",
+    }
+
+    complete = compute_experiment_windows("2026-12-05", today=date(2027, 1, 10))
+    assert complete == {
+        "status": "complete",
+        "window_days": 28,
+        "target_days": 28,
+        "pre_start": "2026-11-07",
+        "pre_end": "2026-12-04",
+        "post_start": "2026-12-06",
+        "post_end": "2027-01-02",
+    }
+
+
+def test_render_tracked_experiments_card_shows_pending_and_early_deltas() -> None:
+    html = render_dashboard_html(
+        {
+            "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-12T12:00:00Z"},
+            "summary": {"current": {}, "prior": {}},
+            "tracked_experiments": [
+                {
+                    "title": "Columbia Gas",
+                    "url_path": "/gas/columbia_md/",
+                    "updated_date": "2026-12-12",
+                    "note": "Added cheapest summary",
+                    "status": "pending",
+                    "window_days": 0,
+                    "target_days": 28,
+                    "baseline": {"clicks": 1, "impressions": 301, "ctr": 0.33, "position": 8.1},
+                    "pre": None,
+                    "post": None,
+                },
+                {
+                    "title": "Frozen Pelmeni",
+                    "url_path": "/recipes/frozen_pelmeni/",
+                    "updated_date": "2026-12-05",
+                    "note": "Refreshed copy",
+                    "status": "early",
+                    "window_days": 6,
+                    "target_days": 28,
+                    "pre": {"clicks": 1, "impressions": 50, "ctr_pct": 2.0, "position": 8.5},
+                    "post": {"clicks": 2, "impressions": 75, "ctr_pct": 2.67, "position": 4.2},
+                },
+            ],
+        }
+    )
+    assert "Tracked Search Changes (Before vs. After)" in html
+    assert "Waiting (0/28d)" in html
+    assert "301" in html
+    assert "6d / 28d" in html
+    assert "+50%" in html
+    assert "#8.5 &rarr; #4.2" in html

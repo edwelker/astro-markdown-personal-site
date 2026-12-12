@@ -10,6 +10,7 @@ import {
   isGasPage,
   excludeGasPages,
   prioritizeContentPages,
+  mergeTrackedRefreshEntries,
 } from '../ops/ideas/seo-feedback-logic.mjs';
 
 describe('SEO Feedback Loop Logic', () => {
@@ -213,6 +214,64 @@ describe('SEO Feedback Loop Logic', () => {
       '/blog/all_city_mr_pink/',
       '/gas/',
       '/gas/local/',
+    ]);
+  });
+
+  it('merges tracked non-markdown page updates with scanned content and keeps the newest date', () => {
+    const scanned = [
+      {
+        type: 'recipe',
+        title: 'Chili',
+        urlPath: '/recipes/instant_pot_chili/',
+        updatedDate: '2026-12-01',
+        draft: false,
+      },
+      {
+        type: 'recipe',
+        title: 'Draft',
+        urlPath: '/recipes/draft/',
+        updatedDate: '2026-12-10',
+        draft: true,
+      },
+    ];
+    const tracked = [
+      {
+        title: 'Columbia, MD Gas Prices',
+        urlPath: 'gas/columbia_md',
+        updatedDate: '2026-12-12',
+      },
+      {
+        type: 'recipe',
+        title: 'Chili (newer)',
+        urlPath: '/recipes/instant_pot_chili',
+        updatedDate: '2026-12-12',
+      },
+      {
+        urlPath: '/gas/invalid/',
+        updatedDate: 'not-a-date',
+      },
+      {
+        urlPath: '',
+        updatedDate: '2026-12-12',
+      },
+    ];
+
+    const merged = mergeTrackedRefreshEntries(scanned, tracked);
+    expect(merged).toEqual([
+      {
+        type: 'recipe',
+        title: 'Chili (newer)',
+        urlPath: '/recipes/instant_pot_chili/',
+        updatedDate: '2026-12-12',
+        draft: false,
+      },
+      {
+        type: 'page',
+        title: 'Columbia, MD Gas Prices',
+        urlPath: '/gas/columbia_md/',
+        updatedDate: '2026-12-12',
+        draft: false,
+      },
     ]);
   });
 });

@@ -135,6 +135,93 @@ def render_traffic_svg(daily: list[dict[str, Any]]) -> str:
     )
 
 
+def _render_experiment_row(exp: dict[str, Any]) -> str:
+    title = escape(str(exp.get("title") or exp.get("url_path") or ""))
+    url_path = escape(str(exp.get("url_path") or ""))
+    updated_date = escape(str(exp.get("updated_date") or ""))
+    note = escape(str(exp.get("note") or ""))
+    status = str(exp.get("status") or "pending")
+    window_days = int(exp.get("window_days") or 0)
+    target_days = int(exp.get("target_days") or 28)
+
+    if status == "complete":
+        status_pill = f'<span class="pill delta-up">Done ({target_days}d)</span>'
+    elif status == "early":
+        status_pill = f'<span class="pill delta-flat">{window_days}d / {target_days}d</span>'
+    else:
+        status_pill = f'<span class="pill delta-flat">Waiting (0/{target_days}d)</span>'
+
+    note_line = f"<div class='row-sub'>{updated_date} &middot; {note}</div>" if note else f"<div class='row-sub'>{updated_date}</div>"
+
+    if status == "pending" or not exp.get("pre") or not exp.get("post"):
+        base = exp.get("baseline") or {}
+        if base:
+            imp_cell = f'{int(base.get("impressions", 0)):,} <span class="muted">(28d base)</span>'
+            clicks_cell = f'{int(base.get("clicks", 0)):,}'
+            ctr_cell = f'{float(base.get("ctr", 0)):.2f}%'
+            pos_val = base.get("position")
+            pos_cell = f"#{float(pos_val):.1f}" if pos_val is not None else "n/a"
+        else:
+            imp_cell = clicks_cell = ctr_cell = pos_cell = '<span class="muted">waiting</span>'
+    else:
+        pre = exp["pre"]
+        post = exp["post"]
+        pre_imp = int(pre.get("impressions", 0))
+        post_imp = int(post.get("impressions", 0))
+        imp_delta_text, imp_delta_cls = format_delta(post_imp, pre_imp, window_days)
+        imp_short = imp_delta_text.split(" vs ")[0]
+        imp_cell = f'{pre_imp:,} &rarr; {post_imp:,} <span class="pill {imp_delta_cls}">{escape(imp_short)}</span>'
+
+        pre_clicks = int(pre.get("clicks", 0))
+        post_clicks = int(post.get("clicks", 0))
+        clicks_cell = f"{pre_clicks:,} &rarr; {post_clicks:,}"
+
+        pre_ctr = float(pre.get("ctr_pct", 0.0))
+        post_ctr = float(post.get("ctr_pct", 0.0))
+        ctr_cell = f"{pre_ctr:.2f}% &rarr; {post_ctr:.2f}%"
+
+        pre_pos = pre.get("position")
+        post_pos = post.get("position")
+        pre_pos_str = f"#{float(pre_pos):.1f}" if pre_pos is not None else "n/a"
+        post_pos_str = f"#{float(post_pos):.1f}" if post_pos is not None else "n/a"
+        pos_cell = f"{pre_pos_str} &rarr; {post_pos_str}"
+
+    return (
+        "<tr>"
+        f"<td><div class='row-title'>{title}</div><div class='row-sub'>{url_path}</div>{note_line}</td>"
+        f"<td>{status_pill}</td>"
+        f"<td class='num'>{imp_cell}</td>"
+        f"<td class='num'>{clicks_cell}</td>"
+        f"<td class='num'>{ctr_cell}</td>"
+        f"<td class='num'>{pos_cell}</td>"
+        "</tr>"
+    )
+
+
+def _render_tracked_experiments_section(
+    experiments: list[dict[str, Any]], error: str | None
+) -> str:
+    if error:
+        body = f'<p class="empty">Tracked experiments unavailable: {escape(str(error))}</p>'
+    elif not experiments:
+        return ""
+    else:
+        rows = "".join(_render_experiment_row(exp) for exp in experiments)
+        body = (
+            '<p class="muted" style="margin:0 0 10px">Symmetric Google Search before vs. after windows from ops/ideas/tracked-refreshes.json (grows day by day up to 28d).</p>'
+            "<table><thead><tr><th>Page &amp; Change</th><th>Window</th>"
+            "<th class='num'>Impressions</th><th class='num'>Clicks</th>"
+            "<th class='num'>CTR</th><th class='num'>Avg Spot</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"
+        )
+    return (
+        '<section class="card">'
+        "<h2>Tracked Search Changes (Before vs. After)</h2>"
+        f"{body}"
+        "</section>"
+    )
+
+
 def _render_kpi_card(label: str, value_str: str, delta_text: str, delta_cls: str) -> str:
     return (
         '<div class="kpi">'
@@ -305,6 +392,11 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
             f"<tbody>{q_rows}</tbody></table>"
         )
 
+    experiments_section = _render_tracked_experiments_section(
+        data.get("tracked_experiments", []),
+        data.get("tracked_experiments_error"),
+    )
+
     chart_svg = render_traffic_svg(data.get("daily", []))
 
     return f"""<!DOCTYPE html>
@@ -471,6 +563,8 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
         {gsc_body}
       </section>
     </div>
+
+    {experiments_section}
   </div>
 </body>
 </html>

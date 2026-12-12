@@ -49,8 +49,10 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
-CACHE_SCHEMA_VERSION = 3
+CACHE_SCHEMA_VERSION = 4
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+TRACKED_REFRESHES_PATH = Path(__file__).resolve().parents[1] / "ideas" / "tracked-refreshes.json"
+SITE_ORIGIN = "https://eddiewelker.com"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 XML_CONTENT_TYPES = {"xml", "rss", "atom"}
 
@@ -522,6 +524,173 @@ def fetch_gsc_queries(credentials: service_account.Credentials, days: int) -> tu
         return [], str(exc)
 
 
+def _normalize_experiment_path(raw_path: Any) -> str:
+    trimmed = str(raw_path or "").strip()
+    if not trimmed:
+        return ""
+    if not trimmed.startswith("/"):
+        trimmed = f"/{trimmed}"
+    if not trimmed.endswith("/"):
+        trimmed = f"{trimmed}/"
+    return trimmed
+
+
+def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[str, Any]]:
+    """Load tracked search/content experiments from ops/ideas/tracked-refreshes.json."""
+    if not path.exists():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(raw, list):
+        return []
+
+    entries: list[dict[str, Any]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        url_path = _normalize_experiment_path(item.get("urlPath"))
+        raw_date = str(item.get("updatedDate") or "").strip()[:10]
+        if not url_path or not raw_date:
+            continue
+        try:
+            date.fromisoformat(raw_date)
+        except ValueError:
+            continue
+        entries.append(
+            {
+                "type": str(item.get("type") or "page"),
+                "title": str(item.get("title") or url_path),
+                "url_path": url_path,
+                "updated_date": raw_date,
+                "note": str(item.get("note") or ""),
+                "baseline": item.get("baseline") if isinstance(item.get("baseline"), dict) else None,
+            }
+        )
+    entries.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)
+    return entries
+
+
+def compute_experiment_windows(
+    updated_date_str: str, today: date | None = None, max_days: int = 28
+) -> dict[str, Any]:
+    """Compute symmetric pre/post GSC comparison windows around an update date."""
+    updated = date.fromisoformat(updated_date_str[:10])
+    latest_complete_day = (today or date.today()) - timedelta(days=1)
+    elapsed_days = (latest_complete_day - updated).days
+
+    if elapsed_days < 1:
+        return {
+            "status": "pending",
+            "window_days": 0,
+            "target_days": max_days,
+            "pre_start": (updated - timedelta(days=max_days)).isoformat(),
+            "pre_end": (updated - timedelta(days=1)).isoformat(),
+            "post_start": None,
+            "post_end": None,
+        }
+
+    window_days = min(elapsed_days, max_days)
+    return {
+        "status": "complete" if window_days >= max_days else "early",
+        "window_days": window_days,
+        "target_days": max_days,
+        "pre_start": (updated - timedelta(days=window_days)).isoformat(),
+        "pre_end": (updated - timedelta(days=1)).isoformat(),
+        "post_start": (updated + timedelta(days=1)).isoformat(),
+        "post_end": (updated + timedelta(days=window_days)).isoformat(),
+    }
+
+
+def _summarize_gsc_page_row(row: dict[str, Any] | None) -> dict[str, Any]:
+    if not row:
+        return {"clicks": 0, "impressions": 0, "ctr_pct": 0.0, "position": None}
+    pos = row.get("position")
+    return {
+        "clicks": int(row.get("clicks", 0)),
+        "impressions": int(row.get("impressions", 0)),
+        "ctr_pct": round(float(row.get("ctr", 0.0)) * 100, 2),
+        "position": round(float(pos), 1) if pos else None,
+    }
+
+
+def _query_gsc_page_window(
+    session: AuthorizedSession,
+    gsc_url: str,
+    full_page_url: str,
+    start_date: str,
+    end_date: str,
+) -> dict[str, Any]:
+    resp = session.post(
+        gsc_url,
+        json={
+            "startDate": start_date,
+            "endDate": end_date,
+            "dataState": "all",
+            "dimensionFilterGroups": [
+                {
+                    "filters": [
+                        {
+                            "dimension": "page",
+                            "operator": "equals",
+                            "expression": full_page_url,
+                        }
+                    ]
+                }
+            ],
+            "rowLimit": 1,
+        },
+        timeout=20,
+    )
+    resp.raise_for_status()
+    rows = resp.json().get("rows") or []
+    return _summarize_gsc_page_row(rows[0] if rows else None)
+
+
+def fetch_tracked_experiments(
+    credentials: service_account.Credentials,
+    experiments: list[dict[str, Any]] | None = None,
+    today: date | None = None,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch symmetric before/after GSC metrics for each tracked search experiment."""
+    entries = load_tracked_experiments() if experiments is None else experiments
+    if not entries:
+        return [], None
+
+    try:
+        session = AuthorizedSession(credentials)
+        encoded_site = quote(GSC_SITE_URL, safe="")
+        gsc_url = f"https://www.googleapis.com/webmasters/v3/sites/{encoded_site}/searchAnalytics/query"
+        results: list[dict[str, Any]] = []
+
+        for entry in entries:
+            windows = compute_experiment_windows(entry["updated_date"], today=today)
+            if windows["status"] == "pending":
+                pre_metrics = None
+                post_metrics = None
+            else:
+                full_url = f"{SITE_ORIGIN}{entry['url_path']}"
+                pre_metrics = _query_gsc_page_window(
+                    session, gsc_url, full_url, windows["pre_start"], windows["pre_end"]
+                )
+                post_metrics = _query_gsc_page_window(
+                    session, gsc_url, full_url, windows["post_start"], windows["post_end"]
+                )
+
+            results.append(
+                {
+                    **entry,
+                    **windows,
+                    "pre": pre_metrics,
+                    "post": post_metrics,
+                }
+            )
+        return results, None
+    except Exception as exc:  # noqa: BLE001
+        return [], str(exc)
+
+
 def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[str, Any]:
     """Query GA4 Data API v1beta and GSC, returning normalized dashboard JSON."""
     if not credentials_path.exists():
@@ -805,6 +974,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         )
 
     gsc_queries, gsc_error = fetch_gsc_queries(credentials, days)
+    tracked_experiments, tracked_experiments_error = fetch_tracked_experiments(credentials)
     cf_metrics, cf_error = fetch_cloudflare_metrics(days)
 
     now_utc = datetime.now(timezone.utc)
@@ -834,6 +1004,8 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         },
         "search_queries": gsc_queries,
         "gsc_error": gsc_error,
+        "tracked_experiments": tracked_experiments,
+        "tracked_experiments_error": tracked_experiments_error,
         "cloudflare": cf_metrics,
         "cloudflare_error": cf_error,
     }

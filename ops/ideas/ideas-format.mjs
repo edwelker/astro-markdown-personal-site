@@ -112,9 +112,9 @@ function buildAnalyticsStatusSections(gsc, ga4, fmt) {
 
 function getLimits(isDiscord) {
   if (isDiscord) {
-    return { ctr: 2, striking: 2, rising: 2, regressions: 2, refreshes: 1, ga4: 2, drafts: 2 };
+    return { ctr: 2, striking: 2, rising: 2, regressions: 2, refreshes: 2, ga4: 2, drafts: 2 };
   }
-  return { ctr: 6, striking: 6, rising: 6, regressions: 6, refreshes: 6, ga4: 6, drafts: 6 };
+  return { ctr: 6, striking: 6, rising: 6, regressions: 6, refreshes: 12, ga4: 6, drafts: 6 };
 }
 
 function buildGscSections(gsc, fmt, limits) {
@@ -202,7 +202,7 @@ function buildGscSections(gsc, fmt, limits) {
         : '';
     return `${fmt.path(item.urlPath)} (${item.daysSinceUpdate}d ago): shown ${s.impressions_pre} to ${s.impressions_post} (${formatSignedDelta(s.impressions_delta)}), ${s.clicks_pre} to ${s.clicks_post} clicks (${formatSignedDelta(s.clicks_delta)})${spotMove}`;
   });
-  sections.push(makeSection(fmt, 'Recent post updates', null, refreshes));
+  sections.push(makeSection(fmt, 'Recent page updates', null, refreshes));
 
   return sections.filter(Boolean);
 }

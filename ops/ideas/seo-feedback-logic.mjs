@@ -205,3 +205,42 @@ export function excludeGasPages(rows) {
 export function prioritizeContentPages(rows) {
   return [...rows.filter((r) => !isGasPage(r.page)), ...rows.filter((r) => isGasPage(r.page))];
 }
+
+function normalizeUrlPath(rawPath) {
+  const trimmed = String(rawPath || '').trim();
+  if (!trimmed) return '';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+/**
+ * Merge scanned frontmatter entries with manually tracked non-markdown page updates.
+ * Normalizes paths, skips invalid entries, and keeps the newest updatedDate per urlPath.
+ * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} scannedEntries
+ * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} trackedEntries
+ */
+export function mergeTrackedRefreshEntries(scannedEntries = [], trackedEntries = []) {
+  const byPath = new Map();
+
+  for (const raw of [...scannedEntries, ...trackedEntries]) {
+    if (!raw || raw.draft === true || !raw.updatedDate) continue;
+    const urlPath = normalizeUrlPath(raw.urlPath);
+    const updatedMs = new Date(raw.updatedDate).getTime();
+    if (!urlPath || Number.isNaN(updatedMs)) continue;
+
+    const candidate = {
+      type: String(raw.type || 'page'),
+      title: String(raw.title || urlPath),
+      urlPath,
+      updatedDate: raw.updatedDate,
+      draft: false,
+    };
+
+    const existing = byPath.get(urlPath);
+    if (!existing || updatedMs > new Date(existing.updatedDate).getTime()) {
+      byPath.set(urlPath, candidate);
+    }
+  }
+
+  return [...byPath.values()];
+}

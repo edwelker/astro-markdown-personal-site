@@ -21,6 +21,7 @@ import {
   findStrikingDistance,
   getRefreshComparisonWindows,
   isIncludedGa4Path,
+  mergeTrackedRefreshEntries,
   prioritizeContentPages,
   selectEligibleRefreshedContent,
   summarizeRefreshDelta,
@@ -193,11 +194,22 @@ async function queryGsc(gscUrl, headers, payload) {
   return data.rows || [];
 }
 
+function loadTrackedRefreshes(filePath = path.join('ops', 'ideas', 'tracked-refreshes.json')) {
+  if (!fs.existsSync(filePath)) return [];
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const parsed = JSON.parse(raw);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
 async function fetchRefreshChecks(gscUrl, headers) {
-  const eligible = selectEligibleRefreshedContent(scanPublishedUpdatedContent(), {
+  const allEntries = mergeTrackedRefreshEntries(
+    scanPublishedUpdatedContent(),
+    loadTrackedRefreshes()
+  );
+  const eligible = selectEligibleRefreshedContent(allEntries, {
     minDays: 28,
     maxDays: 60,
-  }).slice(0, 6);
+  }).slice(0, 12);
 
   return Promise.all(
     eligible.map(async (item) => {
