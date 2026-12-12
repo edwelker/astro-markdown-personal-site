@@ -20,6 +20,20 @@ function decodeHTMLEntities(text: string) {
     .replace(/<!\[CDATA\[(.*?)\]\]>/g, '$1');
 }
 
+export function sanitizeExternalUrl(rawUrl: string): string | null {
+  const decoded = decodeHTMLEntities(rawUrl.trim());
+  if (!decoded) return null;
+  try {
+    const parsed = new URL(decoded);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return decoded;
+    }
+  } catch {
+    // Reject malformed or relative feed URLs
+  }
+  return null;
+}
+
 async function fetchAndParse(
   url: string,
   source: string,
@@ -51,14 +65,17 @@ async function fetchAndParse(
         const summaryMatch = content.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
 
         if (titleMatch && linkMatch && dateMatch) {
-          items.push({
-            title: decodeHTMLEntities(titleMatch[1].trim()),
-            url: decodeHTMLEntities(linkMatch[1].trim()),
-            date: new Date(dateMatch[1]),
-            description: summaryMatch ? decodeHTMLEntities(summaryMatch[1].trim()) : undefined,
-            source,
-            league,
-          });
+          const safeUrl = sanitizeExternalUrl(linkMatch[1]);
+          if (safeUrl) {
+            items.push({
+              title: decodeHTMLEntities(titleMatch[1].trim()),
+              url: safeUrl,
+              date: new Date(dateMatch[1]),
+              description: summaryMatch ? decodeHTMLEntities(summaryMatch[1].trim()) : undefined,
+              source,
+              league,
+            });
+          }
         }
       }
     } else {
@@ -73,14 +90,17 @@ async function fetchAndParse(
         const descMatch = content.match(/<description>([\s\S]*?)<\/description>/);
 
         if (titleMatch && linkMatch && dateMatch) {
-          items.push({
-            title: decodeHTMLEntities(titleMatch[1].trim()),
-            url: decodeHTMLEntities(linkMatch[1].trim()),
-            date: new Date(dateMatch[1]),
-            description: descMatch ? decodeHTMLEntities(descMatch[1].trim()) : undefined,
-            source,
-            league,
-          });
+          const safeUrl = sanitizeExternalUrl(linkMatch[1]);
+          if (safeUrl) {
+            items.push({
+              title: decodeHTMLEntities(titleMatch[1].trim()),
+              url: safeUrl,
+              date: new Date(dateMatch[1]),
+              description: descMatch ? decodeHTMLEntities(descMatch[1].trim()) : undefined,
+              source,
+              league,
+            });
+          }
         }
       }
     }
@@ -121,13 +141,16 @@ export async function fetchHoopsRumorsNews(slug: string, teamName: string) {
       const descMatch = itemContent.match(/<description>([\s\S]*?)<\/description>/);
 
       if (titleMatch && linkMatch && dateMatch) {
-        items.push({
-          title: decodeHTMLEntities(titleMatch[1].trim()),
-          url: decodeHTMLEntities(linkMatch[1].trim()),
-          date: new Date(dateMatch[1]),
-          description: descMatch ? decodeHTMLEntities(descMatch[1].trim()) : undefined,
-          source: teamName,
-        });
+        const safeUrl = sanitizeExternalUrl(linkMatch[1]);
+        if (safeUrl) {
+          items.push({
+            title: decodeHTMLEntities(titleMatch[1].trim()),
+            url: safeUrl,
+            date: new Date(dateMatch[1]),
+            description: descMatch ? decodeHTMLEntities(descMatch[1].trim()) : undefined,
+            source: teamName,
+          });
+        }
       }
     }
     return items;

@@ -13,7 +13,7 @@ function jsonResponse(payload, status) {
   });
 }
 
-function isAllowedOrigin(originHeader, refererHeader, isProduction) {
+function isAllowedOrigin(originHeader, refererHeader, isProduction, requestUrl) {
   let candidateOrigin = null;
 
   if (originHeader) {
@@ -38,8 +38,19 @@ function isAllowedOrigin(originHeader, refererHeader, isProduction) {
     return true;
   }
 
-  // Allow only this project's Cloudflare Pages & Workers preview domains
+  // Allow this project's Cloudflare Pages & Workers preview domains only on same-origin requests
+  let parsedRequestOrigin = null;
+  if (requestUrl) {
+    try {
+      parsedRequestOrigin = new URL(requestUrl).origin;
+    } catch {
+      parsedRequestOrigin = null;
+    }
+  }
+
   if (
+    parsedRequestOrigin &&
+    candidateOrigin.origin === parsedRequestOrigin &&
     candidateOrigin.protocol === 'https:' &&
     candidateOrigin.port === '' &&
     (candidateOrigin.hostname === 'website.pages.dev' ||
@@ -160,7 +171,7 @@ export async function POST({ request, locals }) {
   const origin = request.headers?.get('origin');
   const referer = request.headers?.get('referer');
 
-  if (!isAllowedOrigin(origin, referer, isProduction)) {
+  if (!isAllowedOrigin(origin, referer, isProduction, request.url)) {
     return jsonResponse({ message: 'Forbidden' }, 403);
   }
 
@@ -198,10 +209,19 @@ export async function POST({ request, locals }) {
       body: JSON.stringify(payload),
     });
 
-    const data = await response.json();
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      console.error('ORS API returned non-JSON response:', response.status);
+      return jsonResponse({ message: 'Failed to calculate route matrix' }, 502);
+    }
 
     if (!response.ok) {
       console.error('ORS API error response:', response.status);
+      if (response.status >= 500) {
+        return jsonResponse({ message: 'Failed to calculate route matrix' }, 502);
+      }
     }
 
     return jsonResponse(data, response.status);

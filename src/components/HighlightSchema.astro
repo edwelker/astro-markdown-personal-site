@@ -1,5 +1,6 @@
 ---
 import type { Highlight } from '@data/highlights';
+import { safeJsonForScript } from '@lib/schema';
 
 interface Props {
   items: Highlight[];
@@ -35,4 +36,4 @@ const listSchema = {
 };
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+<script is:inline type="application/ld+json" set:html={safeJsonForScript(listSchema)} />

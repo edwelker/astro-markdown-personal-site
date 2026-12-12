@@ -3,6 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import Plex from '@components/Plex.astro';
+import { safeJsonForScript } from '@lib/schema';
 import plexData from '../data/plex.json';
 
 const title = 'Movies & TV';
@@ -35,7 +36,7 @@ const schema = {
 ---
 
 <Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={safeJsonForScript(schema)} />
   <Container>
     <div class="animate">
       <div class="mb-8">

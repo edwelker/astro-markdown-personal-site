@@ -1,8 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { POST } from '../src/pages/api/matrix.js';
 
-function createRequest(body, headers = { origin: 'https://eddiewelker.com' }) {
+function createRequest(
+  body,
+  headers = { origin: 'https://eddiewelker.com' },
+  url = 'https://eddiewelker.com/api/matrix'
+) {
   return {
+    url,
     headers: new Headers(headers),
     json: vi.fn().mockResolvedValue(body),
   };
@@ -111,23 +116,37 @@ describe('API Matrix Endpoint', () => {
         json: vi.fn().mockResolvedValue({ distances: [[1.2]], durations: [[120]] }),
       });
 
-      const allowedHeadersList = [
-        { origin: 'https://www.eddiewelker.com' },
-        { origin: 'https://preview-123.website.pages.dev' },
-        { origin: 'https://preview-eddiewelker-com.example.workers.dev' },
-        { referer: 'https://eddiewelker.com/gas/columbia_md/' },
+      const allowedCases = [
+        { headers: { origin: 'https://www.eddiewelker.com' }, url: 'https://eddiewelker.com/api/matrix' },
+        {
+          headers: { origin: 'https://preview-123.website.pages.dev' },
+          url: 'https://preview-123.website.pages.dev/api/matrix',
+        },
+        {
+          headers: { origin: 'https://preview-eddiewelker-com.example.workers.dev' },
+          url: 'https://preview-eddiewelker-com.example.workers.dev/api/matrix',
+        },
+        {
+          headers: { referer: 'https://eddiewelker.com/gas/columbia_md/' },
+          url: 'https://eddiewelker.com/api/matrix',
+        },
       ];
 
-      for (const headers of allowedHeadersList) {
-        const request = createRequest(VALID_BODY, headers);
+      for (const { headers, url } of allowedCases) {
+        const request = createRequest(VALID_BODY, headers, url);
         const response = await POST({ request, locals: PROD_LOCALS });
         expect(response.status).toBe(200);
       }
     });
 
-    it('rejects unrelated .pages.dev and .workers.dev origins', async () => {
-      for (const origin of ['https://evil.pages.dev', 'https://other-site.workers.dev']) {
-        const request = createRequest(VALID_BODY, { origin });
+    it('rejects unrelated or cross-origin .pages.dev and .workers.dev origins', async () => {
+      for (const origin of [
+        'https://evil.pages.dev',
+        'https://other-site.workers.dev',
+        'https://evil-eddiewelker-com.attacker.workers.dev',
+        'https://preview-123.website.pages.dev',
+      ]) {
+        const request = createRequest(VALID_BODY, { origin }, 'https://eddiewelker.com/api/matrix');
         const response = await POST({ request, locals: PROD_LOCALS });
         expect(response.status).toBe(403);
         expect(fetch).not.toHaveBeenCalled();
@@ -353,18 +372,36 @@ describe('API Matrix Endpoint', () => {
       expect(response.status).toBe(200);
     });
 
-    it('forwards error status from ORS', async () => {
-      fetch.mockResolvedValue({
+    it('forwards 4xx error status from ORS and masks 5xx or non-JSON upstream errors', async () => {
+      fetch.mockResolvedValueOnce({
         ok: false,
         status: 400,
         json: vi.fn().mockResolvedValue({ error: 'Bad Request' }),
       });
 
-      const request = createRequest(VALID_BODY);
-      const response = await POST({ request, locals: PROD_LOCALS });
+      const response400 = await POST({ request: createRequest(VALID_BODY), locals: PROD_LOCALS });
+      expect(response400.status).toBe(400);
+      expect(await response400.json()).toEqual({ error: 'Bad Request' });
 
-      expect(response.status).toBe(400);
-      expect(await response.json()).toEqual({ error: 'Bad Request' });
+      fetch.mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        json: vi.fn().mockResolvedValue({ error: 'internal upstream trace' }),
+      });
+
+      const response503 = await POST({ request: createRequest(VALID_BODY), locals: PROD_LOCALS });
+      expect(response503.status).toBe(502);
+      expect(await response503.json()).toEqual({ message: 'Failed to calculate route matrix' });
+
+      fetch.mockResolvedValueOnce({
+        ok: false,
+        status: 502,
+        json: vi.fn().mockRejectedValue(new SyntaxError('Unexpected token <')),
+      });
+
+      const responseHtml = await POST({ request: createRequest(VALID_BODY), locals: PROD_LOCALS });
+      expect(responseHtml.status).toBe(502);
+      expect(await responseHtml.json()).toEqual({ message: 'Failed to calculate route matrix' });
     });
 
     it('returns 502 without leaking internals when upstream fetch throws', async () => {

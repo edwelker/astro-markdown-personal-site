@@ -8,7 +8,7 @@ import PostNavigation from '@components/PostNavigation.astro';
 import { formatIsoDuration, groupRecipeSections, indexRecipeGroups } from '@lib/recipe';
 import { createHeadingSlugger } from '@lib/markdown-plugins.mjs';
 import { getOgImagePath } from '@lib/og';
-import { getAuthorSchema } from '@lib/schema';
+import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
@@ -110,7 +110,7 @@ const ldJson = {
   imageAlt={data.title}
   noindex={isDraft}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ldJson)} />
+  <script slot="head" type="application/ld+json" set:html={safeJsonForScript(ldJson)} />
   <Container>
     <article
       class="prose dark:prose-invert mx-auto py-8"

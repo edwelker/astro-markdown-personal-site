@@ -21,3 +21,16 @@ export function getAuthorSchema(site?: URL) {
     sameAs: [...PERSON_SAME_AS],
   };
 }
+
+/**
+ * Serialize data as JSON safe to inline inside an HTML <script> tag.
+ * Escapes characters that could break out of </script> or invalidate JS parsers.
+ */
+export function safeJsonForScript(data: unknown): string {
+  return (JSON.stringify(data) ?? 'null')
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}

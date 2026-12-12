@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getPostHref } from '@lib/blog';
 import { extractSeoDescription, getOgImagePath } from '@lib/og';
-import { getAuthorSchema } from '@lib/schema';
+import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -41,4 +41,4 @@ const schema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script type="application/ld+json" set:html={safeJsonForScript(schema)} />
