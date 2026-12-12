@@ -2,7 +2,150 @@ import { describe, it, expect } from 'vitest';
 import fs from 'fs/promises';
 import path from 'path';
 
+const ASTRO_LIFECYCLE_EVENTS = new Set([
+  'astro:page-load',
+  'astro:before-swap',
+  'astro:after-swap',
+  'DOMContentLoaded',
+]);
+
+// Head-only inline scripts execute once per document, not on View Transitions body swaps.
+const HEAD_ONLY_INLINE_SCRIPTS = new Set([
+  'src/components/Head.astro',
+  'src/components/Analytics.astro',
+]);
+
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+}
+
+async function listSourceFiles(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await listSourceFiles(fullPath)));
+    } else if (
+      /\.(astro|ts|js|mjs)$/.test(entry.name) &&
+      !/\.test\.(ts|js|mjs)$/.test(entry.name)
+    ) {
+      files.push(fullPath);
+    }
+  }
+
+  return files;
+}
+
+function auditEventListeners(relPath, rawSource) {
+  const source = stripComments(rawSource);
+  const violations = [];
+
+  // 1. No duplicate window/document addEventListener calls for the same event in a single file
+  const globalListenerPattern =
+    /(?:^|[^\w$.])(window|document)\s*\.\s*addEventListener\(\s*(['"`])([^'"`]+)\2/gm;
+  const counts = new Map();
+  const nonLifecycleGlobals = [];
+
+  for (const match of source.matchAll(globalListenerPattern)) {
+    const [, target, , eventName] = match;
+    const key = `${target}.${eventName}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    if (!ASTRO_LIFECYCLE_EVENTS.has(eventName)) {
+      nonLifecycleGlobals.push(key);
+    }
+  }
+
+  for (const [key, count] of counts.entries()) {
+    if (count > 1) {
+      violations.push(`${relPath}: duplicate global listener "${key}" registered ${count} times`);
+    }
+  }
+
+  // 2. No document.body.addEventListener (View Transitions swaps <body> on soft navigation)
+  if (/document\s*\.\s*body(?:\?\.|\.)addEventListener\s*\(/.test(source)) {
+    violations.push(
+      `${relPath}: uses document.body.addEventListener (use document.addEventListener or clean up on astro:before-swap)`
+    );
+  }
+
+  // 3. Files registering astro:page-load that attach global listeners must clean them up
+  const usesPageLoad = /addEventListener\(\s*['"]astro:page-load['"]/.test(source);
+  if (usesPageLoad && nonLifecycleGlobals.length > 0) {
+    const hasAbortCleanup =
+      source.includes('AbortController') &&
+      /addEventListener\(\s*['"]astro:before-swap['"]/.test(source);
+    const hasRemoveCleanup = source.includes('removeEventListener');
+    if (!hasAbortCleanup && !hasRemoveCleanup) {
+      violations.push(
+        `${relPath}: registers astro:page-load with global listener(s) (${nonLifecycleGlobals.join(', ')}) without AbortController + astro:before-swap or removeEventListener cleanup`
+      );
+    }
+  }
+
+  // 4. Inline scripts outside <head> that bind listeners must guard against re-execution
+  if (!HEAD_ONLY_INLINE_SCRIPTS.has(relPath)) {
+    const inlineScriptPattern = /<script\b[^>]*\bis:inline\b[^>]*>([\s\S]*?)<\/script>/gi;
+    for (const match of source.matchAll(inlineScriptPattern)) {
+      const scriptBody = match[1];
+      if (!scriptBody.includes('addEventListener')) continue;
+      const hasGuard = /window\.__[A-Za-z0-9_]+|dataset\.[A-Za-z0-9_]+/.test(scriptBody);
+      if (!hasGuard) {
+        violations.push(
+          `${relPath}: <script is:inline> calls addEventListener without an idempotency guard (e.g. window.__*Bound)`
+        );
+      }
+    }
+  }
+
+  return violations;
+}
+
 describe('Astro View Transitions Lifecycle', () => {
+  it('repo-wide listener audit passes for all source files in src/', async () => {
+    const srcRoot = path.resolve(process.cwd(), 'src');
+    const files = await listSourceFiles(srcRoot);
+    const allViolations = [];
+
+    for (const filePath of files) {
+      const relPath = path.relative(process.cwd(), filePath).replaceAll(path.sep, '/');
+      const content = await fs.readFile(filePath, 'utf-8');
+      allViolations.push(...auditEventListeners(relPath, content));
+    }
+
+    expect(allViolations).toEqual([]);
+  });
+
+  it('listener audit catches duplicate globals, body delegation, leaks, and unguarded inline scripts', () => {
+    expect(
+      auditEventListeners(
+        'src/example.astro',
+        `window.addEventListener('beforeprint', a); window.addEventListener('beforeprint', b);`
+      )
+    ).toEqual([
+      'src/example.astro: duplicate global listener "window.beforeprint" registered 2 times',
+    ]);
+
+    expect(
+      auditEventListeners('src/example.astro', `document.body.addEventListener('click', handler);`)
+    ).toHaveLength(1);
+
+    expect(
+      auditEventListeners(
+        'src/example.astro',
+        `document.addEventListener('astro:page-load', () => { window.addEventListener('scroll', onScroll); });`
+      )
+    ).toHaveLength(1);
+
+    expect(
+      auditEventListeners(
+        'src/example.astro',
+        `<script is:inline>document.addEventListener('keydown', onKey);</script>`
+      )
+    ).toHaveLength(1);
+  });
+
   it('gas page script should be initialized with astro:page-load', async () => {
     const filePath = path.resolve(process.cwd(), 'src/templates/GasRegionItem.astro');
     const content = await fs.readFile(filePath, 'utf-8');

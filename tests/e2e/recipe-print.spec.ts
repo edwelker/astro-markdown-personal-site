@@ -49,6 +49,61 @@ test.describe('Recipe Print Stylesheet & Button', () => {
     expect(result.printEvents[0].params.recipe_slug).toBe('fannie-farmer-cranberry-orange-bread');
   });
 
+  test('beforeprint does not stack across View Transitions soft navigation', async ({ page }) => {
+    // Guards against: astro:page-load re-binding listeners without astro:before-swap cleanup
+    await page.addInitScript(() => {
+      const events: Array<{ name: string; params: Record<string, unknown> }> = [];
+      (window as unknown as Record<string, unknown>).__trackedEvents = events;
+      (window as unknown as Record<string, unknown>).__printCallCount = 0;
+      (window as unknown as Record<string, unknown>).gtag = (
+        command: string,
+        name: string,
+        params: Record<string, unknown>
+      ) => {
+        if (command === 'event') {
+          events.push({ name, params });
+        }
+      };
+      window.print = () => {
+        (window as unknown as Record<string, number>).__printCallCount += 1;
+        window.dispatchEvent(new Event('beforeprint'));
+      };
+    });
+
+    await page.goto(RECIPE_URL);
+    await page.evaluate(() => {
+      (window as unknown as Record<string, string>).__navMarker = 'same-window';
+    });
+
+    // Soft-navigate away to /recipes/ and back to the recipe via Astro View Transitions
+    await page.locator('main a[href="/recipes/"]').first().click();
+    await expect(page).toHaveURL(/\/recipes\/$/);
+
+    await page.locator(`main a[href="${RECIPE_URL}"]`).first().click();
+    await expect(page).toHaveURL(new RegExp(`${RECIPE_URL}$`));
+
+    const printBtn = page.locator('#recipe-print-btn');
+    await expect(printBtn).toBeVisible();
+    await printBtn.click();
+
+    const result = await page.evaluate(() => ({
+      navMarker: (window as unknown as Record<string, string>).__navMarker,
+      printCalls: (window as unknown as Record<string, number>).__printCallCount,
+      printEvents: (
+        (
+          window as unknown as Record<
+            string,
+            Array<{ name: string; params: Record<string, unknown> }>
+          >
+        ).__trackedEvents || []
+      ).filter((e) => e.name === 'recipe_tool_used' && e.params?.tool_action === 'print'),
+    }));
+
+    expect(result.navMarker).toBe('same-window');
+    expect(result.printCalls).toBe(1);
+    expect(result.printEvents).toHaveLength(1);
+  });
+
   test('hides chrome and cover photo in print media, forces light mode, and preserves 2x scale', async ({
     page,
   }) => {
