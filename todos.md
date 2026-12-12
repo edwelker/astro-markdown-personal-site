@@ -30,6 +30,15 @@ These come straight from the December 2026 content audit and monthly digest. Eac
 - [ ] Check recipe results in about 30 days (early January 2027). The [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will automatically compare before and after search numbers for every recipe whose `updatedDate` changed on December 5. Leave `frozen_pelmeni.md` and `irish-boxty.md` alone until then. Early 7-day check (Nov 28 to Dec 4 vs. Dec 5 to Dec 11):
   - `/recipes/frozen_pelmeni/`: 53 to 70 impressions (+32%), weighted avg pos 8.5 to 4.2, 9 to 13 queries, 0 clicks.
   - `/recipes/irish-boxty/`: 15 to 27 impressions (+80%), `boxty wedges` 3 to 9 impressions (pos 6.7 to 7.4), broad `boxty` pos 87.5 to 61.6, 0 clicks.
+- [ ] Check December 12 content and `/gas/` updates after January 9, 2027 (compare 28-day pre window Nov 14 to Dec 11 against post window Dec 13 to Jan 9; leave these pages alone until Jan 10 so the comparison stays clean). The three recipes (`2b85a62`) have `updatedDate: 2026-12-12` so [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will check them automatically; the four `/gas/` template pages (`d924bee`) need a manual GSC check. Baselines (Nov 14 to Dec 11, 2026):
+  - `/recipes/instant_pot_chili/`: 1 click, 59 impressions, 1.69% CTR, avg pos 8.5 (retitled for dried beans / no soak, added notes, corn at end).
+  - `/recipes/pressure_cooker_pulled_pork/`: 0 clicks, 1 impression, 0% CTR, avg pos 8.0 (added Instant Pot cook-time and sandwich notes).
+  - `/recipes/tofu_or_chicken_and_broccoli/`: 0 clicks, 4 impressions, 0% CTR, avg pos 17.0 (retitled to stir-fry, added sauce and 0-min broccoli notes).
+  - `/gas/columbia_md/`: 1 click, 301 impressions, 0.33% CTR, avg pos 8.1.
+  - `/gas/frederick_md/`: 2 clicks, 547 impressions, 0.37% CTR, avg pos 9.8.
+  - `/gas/long_island/`: 1 click, 402 impressions, 0.25% CTR, avg pos 9.6.
+  - `/gas/western_ma/`: 3 clicks, 701 impressions, 0.43% CTR, avg pos 10.2.
+  - Combined `/gas/` baseline: 7 clicks, 1,951 impressions, 0.36% CTR (added cheapest station summary, `Last updated` timestamp, and price-led meta description).
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas
