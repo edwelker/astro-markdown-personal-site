@@ -259,46 +259,65 @@ const tabs = [
   import { trackEvent } from '@lib/analytics';
 
   let updateInterval: ReturnType<typeof setInterval> | undefined;
+  let activeController: AbortController | null = null;
 
-  function initSportsPage() {
-    // Clear any existing interval to prevent duplicates on page navigation
+  function teardownSportsPage() {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
     if (updateInterval) {
       clearInterval(updateInterval);
+      updateInterval = undefined;
     }
+  }
+
+  function initSportsPage() {
+    teardownSportsPage();
+
     const tabs = document.querySelectorAll('[data-tab]');
     const panels = document.querySelectorAll('[data-panel]');
+    if (tabs.length === 0) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    activeController = controller;
 
     // Handle Tabs
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = (tab as HTMLElement).dataset.tab;
-        if (target) {
-          trackEvent('sports_tab_click', {
-            tool_action: 'tab',
-            tool_value: target,
+      tab.addEventListener(
+        'click',
+        () => {
+          const target = (tab as HTMLElement).dataset.tab;
+          if (target) {
+            trackEvent('sports_tab_click', {
+              tool_action: 'tab',
+              tool_value: target,
+            });
+          }
+
+          // Update tabs
+          tabs.forEach((t) => {
+            if ((t as HTMLElement).dataset.tab === target) {
+              t.classList.add('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
+              t.classList.remove('text-neutral-500', 'border-transparent');
+            } else {
+              t.classList.remove('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
+              t.classList.add('text-neutral-500', 'border-transparent');
+            }
           });
-        }
 
-        // Update tabs
-        tabs.forEach((t) => {
-          if ((t as HTMLElement).dataset.tab === target) {
-            t.classList.add('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
-            t.classList.remove('text-neutral-500', 'border-transparent');
-          } else {
-            t.classList.remove('border-blue-500', 'text-black', 'dark:text-white', 'font-bold');
-            t.classList.add('text-neutral-500', 'border-transparent');
-          }
-        });
-
-        // Update panels
-        panels.forEach((p) => {
-          if ((p as HTMLElement).dataset.panel === target) {
-            p.classList.remove('hidden');
-          } else {
-            p.classList.add('hidden');
-          }
-        });
-      });
+          // Update panels
+          panels.forEach((p) => {
+            if ((p as HTMLElement).dataset.panel === target) {
+              p.classList.remove('hidden');
+            } else {
+              p.classList.add('hidden');
+            }
+          });
+        },
+        { signal }
+      );
     });
 
     // Handle Relative Time Update for Caching
@@ -329,4 +348,5 @@ const tabs = [
     updateInterval = setInterval(updateLastUpdated, 60000);
   }
   document.addEventListener('astro:page-load', initSportsPage);
+  document.addEventListener('astro:before-swap', teardownSportsPage);
 </script>

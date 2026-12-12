@@ -27,93 +27,93 @@ import Search from 'astro-pagefind/components/Search.astro';
 </aside>
 
 <script is:inline>
-  const magnifyingGlass = document.getElementById('magnifying-glass');
-  const backdrop = document.getElementById('backdrop');
+  (function () {
+    if (window.__pagefindUiBound) return;
+    window.__pagefindUiBound = true;
 
-  let searchDebounceTimer;
-  let lastTrackedQuery = '';
+    const magnifyingGlass = document.getElementById('magnifying-glass');
+    const backdrop = document.getElementById('backdrop');
 
-  function trackSearchQuery() {
-    const searchDiv = document.getElementById('search');
-    const input = searchDiv?.querySelector('input');
-    const query = input?.value?.trim() || '';
-    if (query.length < 2 || query === lastTrackedQuery) return;
-    lastTrackedQuery = query;
-    const resultCount = searchDiv ? searchDiv.querySelectorAll('.pagefind-ui__result').length : 0;
-    window.gtag?.('event', 'search', {
-      search_term: query.slice(0, 100),
-      tool_value: resultCount === 0 ? 'zero_results' : String(resultCount),
-    });
-  }
+    let searchDebounceTimer;
+    let lastTrackedQuery = '';
 
-  function openPagefind(trigger = 'button') {
-    backdrop?.classList.remove('hidden');
-    backdrop?.classList.add('flex');
-    window.gtag?.('event', 'search_open', { click_location: trigger });
-    const searchDiv = document.getElementById('search');
-    const search = searchDiv?.querySelector('input');
-    setTimeout(() => {
-      search?.focus();
-    }, 0);
-  }
+    function trackSearchQuery() {
+      const searchDiv = document.getElementById('search');
+      const input = searchDiv?.querySelector('input');
+      const query = input?.value?.trim() || '';
+      if (query.length < 2 || query === lastTrackedQuery) return;
+      lastTrackedQuery = query;
+      const resultCount = searchDiv ? searchDiv.querySelectorAll('.pagefind-ui__result').length : 0;
+      window.gtag?.('event', 'search', {
+        search_term: query.slice(0, 100),
+        tool_value: resultCount === 0 ? 'zero_results' : String(resultCount),
+      });
+    }
 
-  function closePagefind() {
-    clearTimeout(searchDebounceTimer);
-    lastTrackedQuery = '';
-    const searchDiv = document.getElementById('search');
-    const search = searchDiv?.querySelector('input');
-    if (search) search.value = '';
-    backdrop?.classList.remove('flex');
-    backdrop?.classList.add('hidden');
-  }
+    function openPagefind(trigger = 'button') {
+      backdrop?.classList.remove('hidden');
+      backdrop?.classList.add('flex');
+      window.gtag?.('event', 'search_open', { click_location: trigger });
+      const searchDiv = document.getElementById('search');
+      const search = searchDiv?.querySelector('input');
+      setTimeout(() => {
+        search?.focus();
+      }, 0);
+    }
 
-  // open pagefind
-  magnifyingGlass?.addEventListener('click', () => {
-    openPagefind('button');
-  });
-
-  document.getElementById('search')?.addEventListener('input', (event) => {
-    if (event.target instanceof HTMLInputElement) {
+    function closePagefind() {
       clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(trackSearchQuery, 700);
+      lastTrackedQuery = '';
+      const searchDiv = document.getElementById('search');
+      const search = searchDiv?.querySelector('input');
+      if (search) search.value = '';
+      backdrop?.classList.remove('flex');
+      backdrop?.classList.add('hidden');
     }
-  });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/') {
-      e.preventDefault();
-      openPagefind('slash');
-    } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      openPagefind('shortcut');
-    }
-  });
+    // open pagefind
+    magnifyingGlass?.addEventListener('click', () => {
+      openPagefind('button');
+    });
 
-  // close pagefind
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closePagefind();
-    }
-  });
+    document.getElementById('search')?.addEventListener('input', (event) => {
+      if (event.target instanceof HTMLInputElement) {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(trackSearchQuery, 700);
+      }
+    });
 
-  // close pagefind when searched result(link) clicked
-  document.addEventListener('click', (event) => {
-    if (event.target.classList.contains('pagefind-ui__result-link')) {
-      closePagefind();
-    }
-  });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/') {
+        e.preventDefault();
+        openPagefind('slash');
+      } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        openPagefind('shortcut');
+      } else if (e.key === 'Escape') {
+        closePagefind();
+      }
+    });
 
-  backdrop?.addEventListener('click', (event) => {
-    if (!event.target.closest('#pagefind-container')) {
-      closePagefind();
-    }
-  });
+    // close pagefind when searched result(link) clicked
+    document.addEventListener('click', (event) => {
+      if (event.target.classList.contains('pagefind-ui__result-link')) {
+        closePagefind();
+      }
+    });
 
-  // prevent form submission
-  const form = document.getElementById('form');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-  });
+    backdrop?.addEventListener('click', (event) => {
+      if (!event.target.closest('#pagefind-container')) {
+        closePagefind();
+      }
+    });
+
+    // prevent form submission
+    const form = document.getElementById('form');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
+  })();
 </script>
 
 <style is:global>

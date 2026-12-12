@@ -10,6 +10,7 @@ export default defineConfig({
     '**/homepage.spec.mjs',
     '**/e2e/gas.spec.ts',
     '**/e2e/media.spec.ts',
+    '**/e2e/recipe-print.spec.ts',
   ],
   fullyParallel: false,
   workers: 1,

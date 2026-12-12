@@ -180,6 +180,7 @@ const { title, description, image, imageAlt, noindex } = Astro.props;
     }
 
     for (let codeBlock of codeBlocks) {
+      if (codeBlock.querySelector('.copy-code')) continue;
       const wrapper = document.createElement('div');
       wrapper.style.position = 'relative';
 

@@ -7,7 +7,7 @@ const prevHref = prevPost?.href ?? (prevPost?.data.slug ? getPostHref(prevPost.d
 const nextHref = nextPost?.href ?? (nextPost?.data.slug ? getPostHref(nextPost.data.slug) : null);
 ---
 
-<div class="grid grid-cols-2 gap-1.5 sm:gap-3">
+<div class="grid grid-cols-2 gap-1.5 sm:gap-3 print:hidden">
   {prevPost?.id ? (
     <a
       href={prevHref}

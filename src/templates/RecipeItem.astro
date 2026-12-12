@@ -49,6 +49,7 @@ const ogImage = !isDraft ? getOgImagePath('recipes', recipe.id) : data.coverPhot
 
 const prevHref = prevPost ? `/recipes/${prevPost.id}/` : undefined;
 const nextHref = nextPost ? `/recipes/${nextPost.id}/` : undefined;
+const recipeDisplayUrl = `${(Astro.site?.host ?? 'eddiewelker.com').replace(/^www\./, '')}/recipes/${recipe.id}/`;
 
 const sectionSlugger = createHeadingSlugger();
 sectionSlugger.markUsed('ingredients');
@@ -121,7 +122,7 @@ const ldJson = {
       {isDraft && (
         <aside
           aria-label="Draft notice"
-          class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
+          class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200 print:hidden"
         >
           <span class="flex items-center gap-2 font-medium">
             <span>⚠️</span>
@@ -136,7 +137,7 @@ const ldJson = {
         </aside>
       )}
       <h1 class="mb-3 text-3xl font-bold">{data.title}</h1>
-      <div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+      <div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 print:hidden">
         <span>
           {new Date(data.date).toLocaleDateString('en-US', {
             year: 'numeric',
@@ -160,7 +161,10 @@ const ldJson = {
       </div>
 
       {metadataPills.length > 0 && (
-        <div class="not-prose mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-y border-black/10 py-2.5 text-sm text-neutral-700 dark:border-white/10 dark:text-neutral-300">
+        <div
+          data-recipe-meta
+          class="not-prose mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-y border-black/10 py-2.5 text-sm text-neutral-700 dark:border-white/10 dark:text-neutral-300"
+        >
           {metadataPills.map((pill, idx) => (
             <>
               {idx > 0 && (
@@ -179,7 +183,7 @@ const ldJson = {
         </div>
       )}
 
-      <div class="not-prose mb-6 flex flex-wrap items-center gap-2">
+      <div class="not-prose mb-6 flex flex-wrap items-center gap-2 print:hidden">
         <a
           href="#ingredients"
           class="recipe-jump-button inline-flex min-h-[40px] items-center rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-900 no-underline transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-100 dark:hover:bg-white/10"
@@ -202,6 +206,29 @@ const ldJson = {
         </button>
         <button
           type="button"
+          id="recipe-print-btn"
+          class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200 dark:hover:bg-white/10"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span>Print</span>
+        </button>
+        <button
+          type="button"
           id="recipe-reset-btn"
           class="hidden min-h-[40px] cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-neutral-600 underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
@@ -218,7 +245,7 @@ const ldJson = {
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="mb-4 h-auto w-full rounded-lg sm:max-h-[420px] sm:object-cover"
+            class="mb-4 h-auto w-full rounded-lg sm:max-h-[420px] sm:object-cover print:hidden"
           />
         ) : (
           <img
@@ -226,22 +253,31 @@ const ldJson = {
             alt={data.title}
             loading="eager"
             decoding="async"
-            class="mb-4 w-full rounded-lg sm:max-h-[420px] sm:object-cover"
+            class="mb-4 w-full rounded-lg sm:max-h-[420px] sm:object-cover print:hidden"
           />
         ))}
 
       {data.description && (
-        <p class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">{data.description}</p>
+        <p data-recipe-description class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">
+          {data.description}
+        </p>
       )}
 
       <section id="ingredients" class="scroll-mt-24">
         <div class="not-prose mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-2xl font-bold text-black dark:text-white">
-            Ingredients
-            <a class="heading-anchor" href="#ingredients" aria-label="Link to Ingredients"></a>
-          </h2>
+          <div class="flex items-center gap-2">
+            <h2 class="text-2xl font-bold text-black dark:text-white">
+              Ingredients
+              <a class="heading-anchor" href="#ingredients" aria-label="Link to Ingredients"></a>
+            </h2>
+            <span
+              id="print-scale-badge"
+              data-scaled="false"
+              class="recipe-print-scale-badge"
+            ></span>
+          </div>
           <div
-            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60"
+            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60 print:hidden"
             role="group"
             aria-label="Scale ingredient quantities"
           >
@@ -356,13 +392,16 @@ const ldJson = {
       </section>
 
       <Content />
-      <div class="mt-14">
+      <p class="not-prose recipe-print-source">
+        Recipe from Eddie Welker &middot; {recipeDisplayUrl}
+      </p>
+      <div class="mt-14 print:hidden">
         <PostNavigation
           prevPost={prevPost ? { ...prevPost, href: prevHref } : undefined}
           nextPost={nextPost ? { ...nextPost, href: nextHref } : undefined}
         />
       </div>
-      <div class="mt-8">
+      <div class="mt-8 print:hidden">
         <BackToPrevious href={isDraft ? '/drafts/' : '/recipes/'}>
           {isDraft ? 'Back to drafts' : 'Back to recipes'}
         </BackToPrevious>
@@ -375,7 +414,7 @@ const ldJson = {
     id="mobile-ingredients-fab"
     aria-haspopup="dialog"
     aria-controls="mobile-ingredients-drawer"
-    class="fixed right-4 bottom-5 z-40 hidden cursor-pointer items-center gap-2 rounded-full border border-black/15 bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform active:scale-95 sm:hidden dark:border-white/20 dark:bg-neutral-100 dark:text-neutral-900"
+    class="fixed right-4 bottom-5 z-40 hidden cursor-pointer items-center gap-2 rounded-full border border-black/15 bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform active:scale-95 sm:hidden dark:border-white/20 dark:bg-neutral-100 dark:text-neutral-900 print:hidden"
   >
     <span>Ingredients</span>
     <span id="mobile-fab-scale" class="hidden text-xs opacity-75 tabular-nums"></span>
@@ -386,7 +425,7 @@ const ldJson = {
     role="dialog"
     aria-modal="true"
     aria-labelledby="drawer-ingredients-title"
-    class="fixed inset-0 z-50 hidden sm:hidden"
+    class="fixed inset-0 z-50 hidden sm:hidden print:hidden"
   >
     <div data-drawer-backdrop class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
     <div class="fixed inset-x-0 bottom-0 z-10 max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-black/10 bg-neutral-100 p-5 shadow-2xl dark:border-white/15 dark:bg-neutral-900">
@@ -552,6 +591,8 @@ const ldJson = {
     );
     const stepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-step-btn]'));
     const mobileFabScale = document.getElementById('mobile-fab-scale');
+    const printScaleBadge = document.getElementById('print-scale-badge');
+    const printBtn = document.getElementById('recipe-print-btn');
 
     function applyCheckboxes() {
       for (const cb of checkboxes) {
@@ -586,6 +627,15 @@ const ldJson = {
         } else {
           mobileFabScale.textContent = `${factor}x`;
           mobileFabScale.classList.remove('hidden');
+        }
+      }
+      if (printScaleBadge) {
+        if (factor === 1) {
+          printScaleBadge.textContent = '';
+          printScaleBadge.dataset.scaled = 'false';
+        } else {
+          printScaleBadge.textContent = `Scaled ${factor}x`;
+          printScaleBadge.dataset.scaled = 'true';
         }
       }
     }
@@ -646,6 +696,14 @@ const ldJson = {
         { signal }
       );
     }
+
+    printBtn?.addEventListener(
+      'click',
+      () => {
+        window.print();
+      },
+      { signal }
+    );
 
     window.addEventListener(
       'beforeprint',
@@ -813,16 +871,6 @@ const ldJson = {
         trackEvent('recipe_tool_used', {
           recipe_slug: slug,
           tool_action: 'copy_ingredients',
-        });
-      },
-      { signal }
-    );
-    window.addEventListener(
-      'beforeprint',
-      () => {
-        trackEvent('recipe_tool_used', {
-          recipe_slug: slug,
-          tool_action: 'print',
         });
       },
       { signal }

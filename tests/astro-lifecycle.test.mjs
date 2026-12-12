@@ -46,5 +46,45 @@ describe('Astro View Transitions Lifecycle', () => {
       hasEventListener,
       'The sports page script must register `initSportsPage` with `astro:page-load`'
     ).toBe(true);
+    expect(content).toContain('new AbortController()');
+    expect(content).toContain("document.addEventListener('astro:before-swap', teardownSportsPage)");
+  });
+
+  it('recipe page registers beforeprint once and wires print button cleanly', async () => {
+    // Guards against: duplicate beforeprint listener in RecipeItem.astro double-counting GA4 print events
+    const filePath = path.resolve(process.cwd(), 'src/templates/RecipeItem.astro');
+    const content = await fs.readFile(filePath, 'utf-8');
+
+    const beforePrintMatches = content.match(/addEventListener\(\s*['"]beforeprint['"]/g) ?? [];
+    expect(beforePrintMatches).toHaveLength(1);
+    expect(content).toContain('id="recipe-print-btn"');
+    expect(content).toContain('window.print()');
+    expect(content).toContain("document.addEventListener('astro:before-swap'");
+  });
+
+  it('pagefind inline script guards against duplicate listener binding across navigations', async () => {
+    // Guards against: PageFind.astro inline script stacking listeners on persisted elements after soft nav
+    const filePath = path.resolve(process.cwd(), 'src/components/PageFind.astro');
+    const content = await fs.readFile(filePath, 'utf-8');
+
+    expect(content).toContain('window.__pagefindUiBound');
+    const keydownMatches = content.match(/addEventListener\(\s*['"]keydown['"]/g) ?? [];
+    expect(keydownMatches).toHaveLength(1);
+  });
+
+  it('news list delegates on document and head guards copy-code button insertion', async () => {
+    // Guards against: NewsList click delegation breaking after body swap and Head duplicating copy buttons
+    const newsList = await fs.readFile(
+      path.resolve(process.cwd(), 'src/components/sports/NewsList.astro'),
+      'utf-8'
+    );
+    const head = await fs.readFile(
+      path.resolve(process.cwd(), 'src/components/Head.astro'),
+      'utf-8'
+    );
+
+    expect(newsList).not.toContain('document.body.addEventListener');
+    expect(newsList).toContain("document.addEventListener('click'");
+    expect(head).toContain("codeBlock.querySelector('.copy-code')");
   });
 });

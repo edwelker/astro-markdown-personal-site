@@ -31,8 +31,8 @@ const { recentItems = [], olderItems = [] } = Astro.props;
 
 <script>
   // Handle Older News Toggles
-  // Using body delegation to handle multiple instances safely
-  document.body.addEventListener('click', (e) => {
+  // Using document delegation so listeners survive Astro View Transitions body swaps
+  document.addEventListener('click', (e) => {
     if (e.target instanceof Element && e.target.classList.contains('toggle-older-news')) {
       const button = e.target;
       const container = button.nextElementSibling;
