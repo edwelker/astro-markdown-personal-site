@@ -18,12 +18,12 @@ export interface DayStat {
 
 export type DeltaSign = 'positive' | 'negative' | 'neutral';
 
-export interface FormattedDelta {
+interface FormattedDelta {
   text: string;
   sign: DeltaSign;
 }
 
-export interface DayRowView {
+interface DayRowView {
   dayName: string;
   date: string;
   hours: string;

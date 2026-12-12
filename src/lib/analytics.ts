@@ -1,4 +1,4 @@
-export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
+type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
   interface Window {
@@ -36,7 +36,7 @@ const PROFILE_HOSTS: Array<[RegExp, string]> = [
   [/^bsky\.app$/i, 'bluesky'],
 ];
 
-export type ProfileClickMatch = {
+type ProfileClickMatch = {
   profile_platform: string;
   click_location: string;
   link_url: string;
@@ -86,7 +86,7 @@ export function classifyProfileLink(
   return null;
 }
 
-export type LinkClickPayload = {
+type LinkClickPayload = {
   link_url: string;
   link_domain: string;
   link_text: string;

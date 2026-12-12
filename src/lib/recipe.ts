@@ -205,12 +205,12 @@ export function scaleIngredientLine(line: string, factor: number): string {
   return `${prefix}${restored}`;
 }
 
-export interface RecipeSectionGroup {
+interface RecipeSectionGroup {
   header: string | null;
   items: string[];
 }
 
-export interface IndexedRecipeSectionGroup {
+interface IndexedRecipeSectionGroup {
   header: string | null;
   slug: string | null;
   items: Array<{ text: string; index: number }>;

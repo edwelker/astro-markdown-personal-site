@@ -2,7 +2,7 @@ interface RawGasStation {
   [key: string]: any;
 }
 
-export interface NormalizedGasStation {
+interface NormalizedGasStation {
   Station?: any;
   Address?: any;
   City?: any;
