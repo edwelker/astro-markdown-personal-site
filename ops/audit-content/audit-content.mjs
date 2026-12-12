@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Audit published blog posts and recipes for frontmatter completeness,
+ * Audit blog posts and recipes (published and drafts) for frontmatter completeness,
  * kosher salt precision, banned punctuation in YAML/body, and writing-style lint.
  */
 
@@ -74,14 +74,14 @@ function main() {
 
   const resultsByFile = new Map();
   const lintTargets = [];
-  let publishedCount = 0;
+  let checkedCount = 0;
 
   for (const file of blogFiles) {
     const raw = fs.readFileSync(file, 'utf8');
     const parsed = matter(raw);
     const result = auditBlogEntry({ file, data: parsed.data, body: parsed.content });
     if (result.skipped) continue;
-    publishedCount++;
+    checkedCount++;
     resultsByFile.set(file, result);
     if (result.needsLintPy) lintTargets.push(file);
   }
@@ -91,7 +91,7 @@ function main() {
     const parsed = matter(raw);
     const result = auditRecipeEntry({ file, data: parsed.data, body: parsed.content });
     if (result.skipped) continue;
-    publishedCount++;
+    checkedCount++;
     resultsByFile.set(file, result);
     if (result.needsLintPy) lintTargets.push(file);
   }
@@ -125,7 +125,7 @@ function main() {
   }
 
   console.log(
-    `\nContent audit complete: ${publishedCount} published files checked, ${totalErrors} error(s), ${totalWarnings} warning(s).`,
+    `\nContent audit complete: ${checkedCount} files checked (published + drafts), ${totalErrors} error(s), ${totalWarnings} warning(s).`,
   );
 
   if (lintResult.error || totalErrors > 0) {

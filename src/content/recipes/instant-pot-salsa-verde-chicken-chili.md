@@ -20,7 +20,7 @@ recipeIngredient:
   - "1.5 cups (300g) dry pinto beans, rinsed"
   - "1 cup (200g) dry Great Northern or cannellini beans, rinsed"
   - "8 cups cold water"
-  - "1.5 tsp kosher salt"
+  - "1.5 tsp Diamond Crystal kosher salt (halve if using Morton or fine salt)"
   - "=== To the cutting board ==="
   - "1 large yellow onion (about 300g), diced"
   - "3 medium poblano peppers (350-450g), seeded and diced"
@@ -46,7 +46,7 @@ recipeIngredient:
   - "1-2 tsp brown sugar or honey"
   - "1/2 avocado (70g), fresh lime, and cilantro per bowl"
 recipeInstructions:
-  - "Put the rinsed pinto beans, white beans, 8 cups cold water, and 1.5 tsp kosher salt in the Instant Pot. Lock the lid, set the valve to Sealing, and pressure cook on High for 5 minutes. Let it sit for 10-15 minutes of natural release, vent the rest, drain and rinse the beans, and wipe out the pot."
+  - "Put the rinsed pinto beans, white beans, 8 cups cold water, and the salt in the Instant Pot. Lock the lid, set the valve to Sealing, and pressure cook on High for 5 minutes. Let it sit for 10-15 minutes of natural release, vent the rest, drain and rinse the beans, and wipe out the pot."
   - "While the beans soak, prep your cutting board (onion, poblanos, celery, garlic, and cilantro set aside for the finish) and measure all the spice bowl ingredients into one small bowl."
   - "Set the Instant Pot to Sauté (Normal) and heat the oil or butter. Cook the onion, poblanos, and celery for 3-4 minutes until softened."
   - "Add the garlic and dump in the entire spice bowl. Stir for 1 minute until fragrant, then pour in the 1.25 cups water or unsalted broth and scrape the bottom completely clean. Turn off Sauté."
@@ -61,7 +61,6 @@ A 6-quart Instant Pot batch chili built around quick-soaked pinto and white bean
 
 ## Notes
 
-- **Cumin upgrade:** Swap half the ground cumin for 1 tbsp dry-toasted, freshly ground cumin seeds if you have them.
-- **Sodium:** Using water or unsalted broth instead of bouillon cuts about 350-450mg of sodium per bowl.
-- **Smoky heat:** Add 1-2 tbsp minced chipotle peppers in adobo to the spice bowl if you want more heat and smoke.
-- **Topping swap:** 150g cold 0% plain Greek yogurt works in place of avocado on non-iron days.
+Swap half the ground cumin for 1 tbsp dry-toasted, freshly ground cumin seeds if you have them. Using water or unsalted broth instead of bouillon cuts about 350-450mg of sodium per bowl.
+
+Add 1-2 tbsp minced chipotle peppers in adobo to the spice bowl if you want more heat and smoke. On non-iron days, 150g cold 0% plain Greek yogurt works in place of avocado on top.

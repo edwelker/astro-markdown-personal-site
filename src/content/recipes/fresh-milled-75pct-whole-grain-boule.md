@@ -41,8 +41,10 @@ This is a 77% hydration no-knead loaf milled fresh at 75% whole grains and oats 
 
 ## Notes
 
-- **Vital wheat gluten:** Adding 15-20g (and bumping water from 460g to 475g) gives noticeably better oven spring at 75% whole grain.
-- **Faster counter bulk:** If you want a shorter 6-8 hour counter bulk, bump the yeast to 1.2-1.5g.
-- **Cold-proof cap:** Keep total fridge time to 12-24 hours. Leaving 75% fresh-milled dough for 48 hours lets the rye and spelt enzymes break down the gluten and flatten the loaf.
-- **Why these grains:** Milling fresh keeps intact magnesium, zinc, iron, and B vitamins. Quinoa and amaranth supply the lysine wheat lacks, and rolled oats add soluble beta-glucan fiber. The 12-24 hour fridge ferment lets the dark rye's natural phytase break down phytic acid while building tangy flavor. Slicing to 50g, freezing half, and toasting from frozen builds resistant starch.
-- **Nutrition (per 50g slice, about 19 slices total):** 110 kcal, 4.2g protein, 22.7g carbs (2.9g fiber, 19.8g net), 0.7g fat, about 245mg sodium.
+Adding 15-20g vital wheat gluten (and bumping water from 460g to 475g) gives noticeably better oven spring at 75% whole grain. If you want a shorter 6-8 hour counter bulk, bump the yeast to 1.2-1.5g.
+
+Keep total fridge time to 12-24 hours. Leaving 75% fresh-milled dough for 48 hours lets the rye and spelt enzymes break down the gluten and flatten the loaf.
+
+Milling fresh keeps intact magnesium, zinc, iron, and B vitamins. Quinoa and amaranth supply the lysine wheat lacks, and rolled oats add soluble beta-glucan fiber. The 12-24 hour fridge ferment lets the dark rye's natural phytase break down phytic acid while building tangy flavor. Slicing to 50g, freezing half, and toasting from frozen builds resistant starch.
+
+Per 50g slice (about 19 slices total): 110 kcal, 4.2g protein, 22.7g carbs (2.9g fiber, 19.8g net), 0.7g fat, and about 245mg sodium.

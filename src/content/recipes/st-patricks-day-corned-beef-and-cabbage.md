@@ -51,6 +51,8 @@ Pulling flat-cut corned beef at 190°F internal after a gentle 200°F simmer mel
 
 ## Notes
 
-- **Temperature target:** 190°F is the target internal temperature for the brisket, not the water. Keeping the water around 200°F gives steady, gentle heat transfer.
-- **Why cook the vegetables after:** Dropping the potatoes and root vegetables into the hot broth while the meat rests keeps them from turning to mush during the long simmer.
-- **Serving idea:** Put a good full-fat sour cream (Fage or an Eastern European brand) on the table to balance the salt and earthiness of the broth.
+190°F is the target internal temperature for the brisket, not the water. Keeping the water around 200°F gives steady, gentle heat transfer.
+
+Dropping the potatoes and root vegetables into the hot broth while the meat rests keeps them from turning to mush during the long simmer.
+
+Put a good full-fat sour cream (Fage or an Eastern European brand) on the table to balance the salt and earthiness of the broth.

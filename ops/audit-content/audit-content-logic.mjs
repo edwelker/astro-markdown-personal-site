@@ -1,5 +1,5 @@
 /**
- * Pure, deterministic helpers for auditing published blog posts and recipes.
+ * Pure, deterministic helpers for auditing blog posts and recipes (published and drafts).
  */
 
 const DASH_RULES = [
@@ -127,10 +127,7 @@ export function findKosherSaltIssues({ ingredients = [], instructions = [], body
  * @param {{ file: string, data: Record<string, any>, body?: string }} entry
  */
 export function auditRecipeEntry({ file, data, body = '' }) {
-  if (data?.draft === true) {
-    return { file, skipped: true, needsLintPy: false, errors: [], warnings: [] };
-  }
-
+  const isDraft = data?.draft === true;
   const errors = [];
   const warnings = [];
 
@@ -141,7 +138,7 @@ export function auditRecipeEntry({ file, data, body = '' }) {
     }
   }
 
-  if (typeof data?.coverPhoto !== 'string' || !data.coverPhoto.trim()) {
+  if (!isDraft && (typeof data?.coverPhoto !== 'string' || !data.coverPhoto.trim())) {
     warnings.push({ rule: 'missing-cover-photo', message: 'Missing coverPhoto' });
   }
 
@@ -179,10 +176,6 @@ export function auditRecipeEntry({ file, data, body = '' }) {
  * @param {{ file: string, data: Record<string, any>, body?: string, modernYear?: number }} entry
  */
 export function auditBlogEntry({ file, data, body = '', modernYear = 2024 }) {
-  if (data?.draft === true) {
-    return { file, skipped: true, needsLintPy: false, errors: [], warnings: [] };
-  }
-
   const errors = [];
   const warnings = [];
 

@@ -44,6 +44,8 @@ A fast, no-yeast cast-iron loaf with a soft, nutty Irish brown-bread chew. Using
 
 ## Notes
 
-- **Why bake immediately:** Mixing room-temp cultured dairy into a preheated 425F covered skillet triggers an immediate rise before the crust sets.
-- **Pairings and timing:** Great with soups, eggs, sardines, or clam chowder. Best on rest days or after rides (not within 4 hours before a hard ride due to unfermented fructans), and I keep it separate from bean chili since dairy calcium can reduce non-heme iron absorption.
-- **Nutrition:** About 113 kcal, 5.4g protein, 21.3g carbs (2.9g fiber), and 1.1g fat per 50g slice.
+Bake right after mixing. Putting room-temp cultured dairy into a preheated 425F covered skillet triggers an immediate rise before the crust sets.
+
+This pairs well with soups, eggs, sardines, or clam chowder. It's best on rest days or after rides (not within 4 hours before a hard ride due to unfermented fructans), and I keep it separate from bean chili since dairy calcium can reduce non-heme iron absorption.
+
+Each 50g slice runs about 113 kcal, 5.4g protein, 21.3g carbs (2.9g fiber), and 1.1g fat.

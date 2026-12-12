@@ -21,7 +21,7 @@ recipeIngredient:
   - "1 tbsp chili powder (or ancho chile powder)"
   - "1 tsp garlic powder"
   - "1 tsp dried oregano, crushed"
-  - "1 tsp kosher salt"
+  - "1 tsp Diamond Crystal kosher salt (halve if using Morton or fine salt)"
   - "=== To the mixing bowl (filling) ==="
   - "1 can (15 oz) black or pinto beans, rinsed and drained well"
   - "1.5 lbs boneless skinless chicken thighs, cooked and finely diced (or 3 cups shredded rotisserie chicken, or 1 lb browned 93/7 ground turkey)"
@@ -51,13 +51,19 @@ Homemade taquitos don't need three pans or toothpicks. This batch makes 16-18 ta
 
 ## Notes and Tips
 
-- **Preventing blowouts:** Keep moisture low (drain green chiles or strain jarred salsa for 30 seconds), fork-mash 70% of the beans into a binder paste so they don't roll out the ends, and stick to 1.5 level tablespoons of filling per 6-inch tortilla.
-- **Tortilla swap:** Standard 6-inch corn tortillas save about 250-350mg sodium compared to flour tortillas. If using thin 6-inch flour tortillas, microwave 4 at a time for 15 seconds (no damp towel needed).
-- **Double-decker freezing:** On a 9x13 pan, lay 8-9 taquitos seam-side down on parchment, put a second sheet of parchment on top, and stack the rest.
-- **Oil:** Brush or use a pump mister with pure avocado or olive oil; skip propellant aerosol sprays, which leave a gummy residue on air-fryer baskets.
-- **Greek yogurt crema:** Stir 1 cup 0% Greek yogurt, 2 tbsp thick salsa, lime juice, and a pinch of garlic salt in a small bowl (adds about 15g protein to a 3-taquito dinner).
-- **Cook times if fresh (not frozen):** Air fryer 6-8 minutes at 380F; convection oven 10-12 minutes at 400F; standard oven 14-16 minutes at 425F.
-- **Nutrition:** About 165 kcal, 13g protein, 15g carbs (2.2g fiber), 5.5g fat, and 230mg sodium per taquito (a 3-taquito meal with crema is about 520 kcal and 45g protein).
+Keep moisture low to prevent blowouts: drain green chiles or strain jarred salsa for 30 seconds, fork-mash 70% of the beans into a binder paste so they don't roll out the ends, and stick to 1.5 level tablespoons of filling per 6-inch tortilla.
+
+Standard 6-inch corn tortillas save about 250-350mg sodium compared to flour tortillas. If using thin 6-inch flour tortillas, microwave 4 at a time for 15 seconds (no damp towel needed).
+
+For double-decker freezing on a 9x13 pan, lay 8-9 taquitos seam-side down on parchment, put a second sheet of parchment on top, and stack the rest.
+
+Brush or use a pump mister with pure avocado or olive oil. Skip propellant aerosol sprays, which leave a gummy residue on air-fryer baskets.
+
+For a quick Greek yogurt crema, stir 1 cup 0% Greek yogurt, 2 tbsp thick salsa, lime juice, and a pinch of garlic salt in a small bowl (adds about 15g protein to a 3-taquito dinner).
+
+If cooking fresh instead of frozen: air fryer 6-8 minutes at 380F; convection oven 10-12 minutes at 400F; standard oven 14-16 minutes at 425F.
+
+Each taquito comes out to about 165 kcal, 13g protein, 15g carbs (2.2g fiber), 5.5g fat, and 230mg sodium (a 3-taquito meal with crema is about 520 kcal and 45g protein).
 
 ## Optional Pantry Prep: Instant Pot Dried Beans
 

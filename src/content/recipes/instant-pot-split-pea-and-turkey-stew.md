@@ -48,7 +48,8 @@ A full-pot 6-quart Instant Pot batch stew with no bean soaking and no browning. 
 
 ## Notes
 
-- **6-quart fill limit:** 8.5 cups of broth plus the vegetables and legumes sits about 1.5 inches below the 2/3 max fill line, which is right at the safe ceiling for expanding peas and lentils.
-- **No blender needed:** Red lentils disintegrate under pressure while split peas soften, so 45 seconds of brisk whisking gives a smooth base without dragging out an immersion blender.
-- **Acid at the table:** Stirring 1 tbsp apple cider vinegar (or fresh lemon juice) into each bowl right before eating lifts the earthy legume base.
-- **Herb swap:** Use 4 fresh thyme sprigs in place of the 1 tbsp dried thyme if you have them.
+8.5 cups of broth plus the vegetables and legumes sits about 1.5 inches below the 2/3 max fill line on a 6-quart pot, which is right at the safe ceiling for expanding peas and lentils.
+
+No blender is needed here. Red lentils disintegrate under pressure while split peas soften, so 45 seconds of brisk whisking gives a smooth base without dragging out an immersion blender.
+
+Stirring 1 tbsp apple cider vinegar (or fresh lemon juice) into each bowl right before eating lifts the earthy legume base. You can also swap 4 fresh thyme sprigs in place of the 1 tbsp dried thyme if you have them.

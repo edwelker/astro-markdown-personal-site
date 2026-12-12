@@ -34,6 +34,8 @@ A five-minute no-cook cranberry relish using a whole unpeeled orange, fresh ging
 
 ## Notes
 
-- **Keep the peel and white pith:** The peel brings bright citrus oil, and the white pith is packed with natural pectin. With a pinch of salt and a little maple syrup, it draws juice from the chopped berries and sets into a glossy gel overnight without boiling.
-- **Optional spice:** Add 1/4 tsp ground cinnamon or freshly ground black pepper to the food processor if you want a warmer finish.
-- **Seltzer spritz:** Spoon 2 tbsp into the bottom of a tall glass, add ice, and top with seltzer for a quick tart drink.
+Keep the peel and white pith on the orange. The peel brings bright citrus oil, and the white pith is packed with natural pectin. With a pinch of salt and a little maple syrup, it draws juice from the chopped berries and sets into a glossy gel overnight without boiling.
+
+Add 1/4 tsp ground cinnamon or freshly ground black pepper to the food processor if you want a warmer finish.
+
+For a quick tart drink, spoon 2 tbsp into the bottom of a tall glass, add ice, and top with seltzer.

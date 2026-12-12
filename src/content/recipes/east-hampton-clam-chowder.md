@@ -51,6 +51,8 @@ No flour, no cornstarch, and no boiled rubbery clams. Grating a quarter of the r
 
 ## Notes
 
-- **Blooming spices:** Dropping thyme and celery seed into hot bacon fat for 15 seconds wakes up their flavor before the vegetables go in.
-- **Why wait 24 hours:** Resting overnight lets the dissolved potato starch suspend the milk fat cleanly, sweetens the onions, and gives the broth time to season the vegetables.
-- **No freezing:** This is a fridge-only batch (4-5 days). Whole milk separates and russet cubes turn spongy after freezing.
+Dropping the thyme and celery seed into hot bacon fat for 15 seconds wakes up their flavor before the vegetables go in.
+
+Resting the chowder for 24 hours makes a real difference. Overnight, the dissolved potato starch suspends the milk fat cleanly, the onions sweeten, and the broth seasons the vegetables.
+
+Keep this as a fridge-only batch (4-5 days). Whole milk separates and russet cubes turn spongy after freezing.

@@ -40,6 +40,8 @@ A 50% fresh-milled country boule at 82.5% hydration. Mixing strong Hard Red Wint
 
 ## Notes
 
-- **Why the 48-72 hour cold ferment:** Long cold fermentation lets natural grain enzymes break down phytic acid (improving mineral absorption) while building mild lactic and acetic tang that steadies post-meal blood sugar.
-- **Pre-slice, freeze, and toast:** Freezing 50g slices and toasting straight from frozen increases resistant starch (about 2.4g fiber and 109 kcal per 50g slice).
-- **Timing and storage:** Works well 2.5-3 hours before a ride and pairs cleanly with bean chili (no dairy). Store intact grain berries in airtight Gamma Seal buckets or jars, and freeze open bagged flour during humid summer months.
+Long cold fermentation (48-72 hours) lets natural grain enzymes break down phytic acid (improving mineral absorption) while building mild lactic and acetic tang that steadies post-meal blood sugar.
+
+Freezing 50g slices and toasting straight from frozen increases resistant starch (about 2.4g fiber and 109 kcal per 50g slice).
+
+This bread works well 2.5-3 hours before a ride and pairs cleanly with bean chili (no dairy). Store intact grain berries in airtight Gamma Seal buckets or jars, and freeze open bagged flour during humid summer months.

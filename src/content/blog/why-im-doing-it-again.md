@@ -7,7 +7,7 @@ tags: ["cycling", "touring"]
 draft: true
 ---
 
-Joe's warned me about scaring everybody... just trying to help people learn from my mistakes. That said, I admit I've probably kept too many surprises secret. Here's why you should actually be excited:
+Joe's warned me about scaring everybody. I'm just trying to help people learn from my mistakes, though I've probably kept too many of the best surprises quiet.
 
 This is the prettiest tour you can imagine. We go from the industrial, straight-forward GAP (a re-imagining of a working-class rail trail) with gorgeous views of rivers along the way, clean tall wide tree-lined paths, walled with flowers and blasted rock with trickles of water cascading down, all while retaining the aura of its industrial heritage.
 

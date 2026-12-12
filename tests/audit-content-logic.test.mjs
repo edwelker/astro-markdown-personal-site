@@ -74,10 +74,41 @@ describe('audit-content-logic', () => {
     ]);
   });
 
-  it('skips draft recipes and legacy pre-2024 blog lint', () => {
-    expect(
-      auditRecipeEntry({ file: 'draft.md', data: { draft: true } }).skipped,
-    ).toBe(true);
+  it('audits draft recipes and draft blogs while skipping coverPhoto warnings on drafts and pre-2024 blog lint', () => {
+    const draftRecipe = auditRecipeEntry({
+      file: 'src/content/recipes/draft.md',
+      data: {
+        title: 'Draft Recipe',
+        description: 'Desc',
+        prepTime: 'PT10M',
+        cookTime: 'PT15M',
+        totalTime: 'PT25M',
+        recipeYield: '4 servings',
+        recipeIngredient: ['1 tsp kosher salt'],
+        recipeInstructions: ['Stir well.'],
+        draft: true,
+      },
+      body: 'Draft notes.',
+    });
+    expect(draftRecipe.skipped).toBe(false);
+    expect(draftRecipe.needsLintPy).toBe(true);
+    expect(draftRecipe.warnings).toEqual([]);
+    expect(draftRecipe.errors.map((e) => e.rule)).toEqual(['kosher-salt']);
+
+    const draftBlog = auditBlogEntry({
+      file: 'src/content/blog/draft.md',
+      data: {
+        title: 'Draft Post',
+        description: 'Draft desc',
+        date: '2026-07-02T10:51:30-04:00',
+        slug: '2026/07/02/draft',
+        draft: true,
+      },
+      body: 'Bad — dash',
+    });
+    expect(draftBlog.skipped).toBe(false);
+    expect(draftBlog.needsLintPy).toBe(true);
+    expect(draftBlog.errors.map((e) => e.rule)).toEqual(['dash']);
 
     const legacyBlog = auditBlogEntry({
       file: 'src/content/blog/old.md',

@@ -41,6 +41,8 @@ Cooking rolled oats, cracked rye, and freshly ground flaxseed into a thick porri
 
 ## Notes
 
-- **Why the base dough is stiffer:** Holding the base dough at 71.4% hydration keeps the gluten strong enough to carry the wet porridge without slumping.
-- **Flaxseed storage:** Keep whole flaxseed in the freezer and grind it right before stirring into the hot porridge so the oils don't oxidize. Two slices give about 1.4g of plant omega-3 ALA at roughly 106 kcal per 50g slice.
-- **Ride timing:** Great for rest days and post-ride meals. Skip it within 2.5 hours before a ride since the high soluble fiber sits heavy on the bike.
+Holding the base dough at 71.4% hydration keeps the gluten strong enough to carry the wet porridge without slumping.
+
+Keep whole flaxseed in the freezer and grind it right before stirring into the hot porridge so the oils don't oxidize. Two slices give about 1.4g of plant omega-3 ALA at roughly 106 kcal per 50g slice.
+
+This loaf is great for rest days and post-ride meals, though I skip it within 2.5 hours before a ride since the high soluble fiber sits heavy on the bike.

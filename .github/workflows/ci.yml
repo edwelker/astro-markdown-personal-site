@@ -32,7 +32,7 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
 
-      # Audit published posts and recipes for frontmatter, salt precision, and banned punctuation
+      # Audit posts and recipes (published and drafts) for frontmatter, salt precision, and banned punctuation
       - name: Run Content Audit
         run: npm run audit:content
 

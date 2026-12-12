@@ -50,6 +50,8 @@ A zero-browning, high-potassium freezer batch for a 6-quart Instant Pot: quick-s
 
 ## Notes
 
-- **Broth sodium:** Use unsalted broth or low-sodium broth (140mg per cup or less) to keep the batch sodium in check.
-- **Nutrition (1/8 batch, about 550g bowl):** 507 kcal, 44.1g protein, 47.0g carbs (12.1g fiber, 34.9g net), 18.0g fat, 667mg sodium, 1,761mg potassium.
-- **Nutrition (1/10 batch, 16-oz pint, about 440g):** 406 kcal, 35.3g protein, 37.6g carbs (9.7g fiber, 27.9g net), 14.4g fat, 534mg sodium, 1,409mg potassium.
+Use unsalted broth or low-sodium broth (140mg per cup or less) to keep the batch sodium in check.
+
+For a 1/8 batch (about a 550g bowl): 507 kcal, 44.1g protein, 47.0g carbs (12.1g fiber, 34.9g net), 18.0g fat, 667mg sodium, and 1,761mg potassium.
+
+For a 1/10 batch (a 16-oz pint, about 440g): 406 kcal, 35.3g protein, 37.6g carbs (9.7g fiber, 27.9g net), 14.4g fat, 534mg sodium, and 1,409mg potassium.

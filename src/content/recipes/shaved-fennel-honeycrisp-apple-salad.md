@@ -45,12 +45,14 @@ Built for crisp texture and easy travel with no host-oven competition. Shaved fe
 
 ## Notes
 
-- **Make-ahead packing:** Make the dressing, toast and split the walnuts, shave the fennel and celery (with a damp paper towel), and prep the Pecorino the night before or morning of. Cut the apple right before serving, or prep it 2-4 hours ahead tossed with 1.5 tsp fresh lemon juice.
-- **Salt swap:** Use 3/4 tsp kosher salt in place of the 1/2 tsp fine iodized salt.
-- **Pre-roasted walnuts:** Skip the oven toasting step if you're using pre-roasted walnuts.
-- **Why these cuts matter (Attempt 1 to Attempt 2):**
-  - Halved the original 8-10 serving yield down to 4-5 side servings.
-  - Shaving fennel at 45 degrees with the core intact gives thin lacy crescents instead of wide flat slabs.
-  - Knife-cut 1/4-inch apple batons tangle with the fennel and don't suction-stick together like wet mandoline slices or sink like dice.
-  - Splitting the walnuts 75/25 into coarse chunks and fine rubble puts walnut crunch in every forkful.
-  - Microplaning 1/3 of the Pecorino thickens the 1.2:1 vinaigrette so it clings instead of pooling, and tearing the fennel fronds by hand keeps them bright instead of bruised.
+Make the dressing, toast and split the walnuts, shave the fennel and celery (stored with a damp paper towel), and prep the Pecorino the night before or morning of. Cut the apple right before serving, or prep it 2-4 hours ahead tossed with 1.5 tsp fresh lemon juice.
+
+If swapping salt, use 3g kosher salt (about 1 tsp Diamond Crystal or 3/4 tsp Morton) in place of the 1/2 tsp fine iodized salt. Skip the oven toasting step if you're using pre-roasted walnuts.
+
+### Why these cuts matter (Attempt 1 to Attempt 2)
+
+- Halved the original 8-10 serving yield down to 4-5 side servings.
+- Shaving fennel at 45 degrees with the core intact gives thin lacy crescents instead of wide flat slabs.
+- Knife-cut 1/4-inch apple batons tangle with the fennel and don't suction-stick together like wet mandoline slices or sink like dice.
+- Splitting the walnuts 75/25 into coarse chunks and fine rubble puts walnut crunch in every forkful.
+- Microplaning 1/3 of the Pecorino thickens the 1.2:1 vinaigrette so it clings instead of pooling, and tearing the fennel fronds by hand keeps them bright instead of bruised.
