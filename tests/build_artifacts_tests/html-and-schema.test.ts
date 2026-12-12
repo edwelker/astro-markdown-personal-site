@@ -69,7 +69,10 @@ describe('Built HTML5 and JSON-LD validation', () => {
   it('passes Adobe Structured Data Validator and cross-page graph checks', async () => {
     const schemaOrg = JSON.parse(fs.readFileSync(SCHEMA_ORG_PATH, 'utf8'));
     const validator = new Validator(schemaOrg);
-    const extractor = new WebAutoExtractor({ addLocation: true, embedSource: ['rdfa', 'microdata'] });
+    const extractor = new WebAutoExtractor({
+      addLocation: true,
+      embedSource: ['rdfa', 'microdata'],
+    });
 
     const schemaErrors: string[] = [];
     const graphErrors: string[] = [];
@@ -83,7 +86,9 @@ describe('Built HTML5 and JSON-LD validation', () => {
 
       for (const issue of issues) {
         if (issue.severity === 'ERROR') {
-          schemaErrors.push(`${rel}: ${issue.issueMessage} (${issue.fieldNames?.join(', ') || ''})`);
+          schemaErrors.push(
+            `${rel}: ${issue.issueMessage} (${issue.fieldNames?.join(', ') || ''})`
+          );
         }
       }
 
@@ -94,7 +99,10 @@ describe('Built HTML5 and JSON-LD validation', () => {
             const sameAs = Array.isArray(item.sameAs) ? [...item.sameAs].sort() : [];
             const prev = personDefs.get(item['@id']);
             if (prev) {
-              if (prev.name !== item.name || JSON.stringify(prev.sameAs) !== JSON.stringify(sameAs)) {
+              if (
+                prev.name !== item.name ||
+                JSON.stringify(prev.sameAs) !== JSON.stringify(sameAs)
+              ) {
                 graphErrors.push(`${rel}: conflicting Person definition for ${item['@id']}`);
               }
             } else {

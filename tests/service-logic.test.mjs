@@ -4,7 +4,6 @@ import { transformMusicData } from '../scripts/music-logic.mjs';
 import { transformStravaData } from '../scripts/cycling-logic.mjs';
 
 describe('ETL Logic Manifest', () => {
-
   describe('Plex Integrity', () => {
     it('1. Schema Enforcement: correctly maps Plex ratingKey and external GUIDs', () => {
       const mock = [{ ratingKey: 'plex-123', Guid: [{ id: 'tmdb://456' }], rating: 10 }];

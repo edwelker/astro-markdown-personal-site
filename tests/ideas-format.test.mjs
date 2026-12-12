@@ -28,16 +28,50 @@ function buildRealisticDigestData() {
   return {
     gsc: {
       ctrGaps: [
-        { page: '/recipes/instant_pot_chili/', clicks: 3, impressions: 183, ctr: 1.64, position: 4.2 },
+        {
+          page: '/recipes/instant_pot_chili/',
+          clicks: 3,
+          impressions: 183,
+          ctr: 1.64,
+          position: 4.2,
+        },
         { page: '/recipes/pelmeni/', clicks: 3, impressions: 120, ctr: 2.5, position: 5.5 },
         { page: '/blog/all_city_mr_pink/', clicks: 1, impressions: 64, ctr: 1.56, position: 4.8 },
         { page: '/recipes/irish-boxty/', clicks: 2, impressions: 90, ctr: 2.2, position: 5.1 },
       ],
       striking: [
-        { query: 'boxty wedges', page: '/recipes/irish-boxty/', clicks: 0, impressions: 74, ctr: 0, position: 9.5 },
-        { query: 'fresh milled boule', page: '/recipes/country-fresh-milled-boule/', clicks: 0, impressions: 42, ctr: 0, position: 14.2 },
-        { query: 'mr pink clearance', page: '/blog/all_city_mr_pink/', clicks: 0, impressions: 28, ctr: 0, position: 11.4 },
-        { query: 'extra query 4', page: '/blog/surly_ogre/', clicks: 0, impressions: 19, ctr: 0, position: 23.0 },
+        {
+          query: 'boxty wedges',
+          page: '/recipes/irish-boxty/',
+          clicks: 0,
+          impressions: 74,
+          ctr: 0,
+          position: 9.5,
+        },
+        {
+          query: 'fresh milled boule',
+          page: '/recipes/country-fresh-milled-boule/',
+          clicks: 0,
+          impressions: 42,
+          ctr: 0,
+          position: 14.2,
+        },
+        {
+          query: 'mr pink clearance',
+          page: '/blog/all_city_mr_pink/',
+          clicks: 0,
+          impressions: 28,
+          ctr: 0,
+          position: 11.4,
+        },
+        {
+          query: 'extra query 4',
+          page: '/blog/surly_ogre/',
+          clicks: 0,
+          impressions: 19,
+          ctr: 0,
+          position: 23.0,
+        },
       ],
       rising: [
         { query: 'instant pot chili', impressions: 183, delta: 45, position: 4.2 },
@@ -121,7 +155,14 @@ function buildRealisticDigestData() {
         base: ['astro cloudflare workers adapter', 'astro cloudflare workers kv'],
         angles: ['astro cloudflare workers vs pages'],
         hn: [{ title: 'Astro on Cloudflare Workers', points: 92, comments: 31 }],
-        gh: [{ title: 'SSR image optimization issue', repo: 'withastro/astro', reactions: 14, comments: 8 }],
+        gh: [
+          {
+            title: 'SSR image optimization issue',
+            repo: 'withastro/astro',
+            reactions: 14,
+            comments: 8,
+          },
+        ],
       },
       {
         query: 'fresh milled flour bread',
@@ -223,8 +264,10 @@ describe('Discord Safe Splitting & Webhook Posting', () => {
    * splitting mid-line when a message exceeds DISCORD_MAX_LENGTH.
    */
   it('splits long digests on paragraph/line boundaries without exceeding maxLength or dropping content', () => {
-    const paragraphs = Array.from({ length: 12 }, (_, i) =>
-      `**Section ${i + 1}**\n- Item A for section ${i + 1} with enough words to fill space\n- Item B for section ${i + 1} with more plain English details`
+    const paragraphs = Array.from(
+      { length: 12 },
+      (_, i) =>
+        `**Section ${i + 1}**\n- Item A for section ${i + 1} with enough words to fill space\n- Item B for section ${i + 1} with more plain English details`
     );
     const fullText = paragraphs.join('\n\n');
 
@@ -237,7 +280,10 @@ describe('Discord Safe Splitting & Webhook Posting', () => {
   });
 
   it('splits single oversized blocks on line boundaries and oversized lines on word boundaries', () => {
-    const singleBlock = Array.from({ length: 10 }, (_, i) => `- Line ${i}: some readable text`).join('\n');
+    const singleBlock = Array.from(
+      { length: 10 },
+      (_, i) => `- Line ${i}: some readable text`
+    ).join('\n');
     const chunks = splitDiscordMessages(singleBlock, 90);
     expect(chunks.length).toBeGreaterThan(1);
     for (const chunk of chunks) {

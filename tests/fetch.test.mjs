@@ -101,9 +101,9 @@ describe('Cycling Fetch Logic (Intervals.icu)', () => {
 
     it('should throw an error on failed request', async () => {
       global.fetch.mockResolvedValueOnce({ ok: false, status: 500, statusText: 'Internal Error' });
-      await expect(
-        fetchIntervalsData({ apiKey: 'key', athleteId: 'athlete' })
-      ).rejects.toThrow('Request failed: 500 Internal Error');
+      await expect(fetchIntervalsData({ apiKey: 'key', athleteId: 'athlete' })).rejects.toThrow(
+        'Request failed: 500 Internal Error'
+      );
     });
   });
 });

@@ -43,22 +43,20 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
     <aside aria-label="Post archive" data-pagefind-ignore>
       <div class="space-y-10">
         <div class="space-y-8">
-          {
-            years.map((year) => (
-              <section class="animate space-y-4">
-                <div class="border-b border-black/5 pb-2 font-semibold text-black dark:border-white/5 dark:text-white">
-                  {year}
-                </div>
-                <div>
-                  <ul class="not-prose flex flex-col gap-4">
-                    {posts[year].map((post) => (
-                      <BlogItem post={post} />
-                    ))}
-                  </ul>
-                </div>
-              </section>
-            ))
-          }
+          {years.map((year) => (
+            <section class="animate space-y-4">
+              <div class="border-b border-black/5 pb-2 font-semibold text-black dark:border-white/5 dark:text-white">
+                {year}
+              </div>
+              <div>
+                <ul class="not-prose flex flex-col gap-4">
+                  {posts[year].map((post) => (
+                    <BlogItem post={post} />
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
         </div>
       </div>
     </aside>

@@ -6,36 +6,30 @@ const { team, logoUrl } = Astro.props;
 ---
 
 <div id={team.name.toLowerCase().replace(/\s+/g, '-')} class="scroll-mt-4 space-y-4">
-  <h2
-    class="flex flex-wrap items-baseline border-b border-neutral-200 pb-2 text-xl font-bold text-black dark:border-neutral-800 dark:text-white"
-  >
+  <h2 class="flex flex-wrap items-baseline border-b border-neutral-200 pb-2 text-xl font-bold text-black dark:border-neutral-800 dark:text-white">
     <div class="mr-4 flex items-baseline">
-      {
-        logoUrl ? (
-          <img src={logoUrl} class="mr-2 h-6 w-6 self-center" alt={team.name} />
-        ) : (
-          <span class="mr-2 self-center">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
-        )
-      }
+      {logoUrl ? (
+        <img src={logoUrl} class="mr-2 h-6 w-6 self-center" alt={team.name} />
+      ) : (
+        <span class="mr-2 self-center">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
+      )}
       {team.name}
     </div>
-    {
-      team.record && (
-        <span class="flex items-baseline text-sm font-normal text-neutral-500">
-          {team.record}
-          {team.rank && (
-            <a
-              href={team.standingsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ml-2 text-xs transition-colors hover:text-blue-600 hover:underline"
-            >
-              ({team.rank})
-            </a>
-          )}
-        </span>
-      )
-    }
+    {team.record && (
+      <span class="flex items-baseline text-sm font-normal text-neutral-500">
+        {team.record}
+        {team.rank && (
+          <a
+            href={team.standingsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-2 text-xs transition-colors hover:text-blue-600 hover:underline"
+          >
+            ({team.rank})
+          </a>
+        )}
+      </span>
+    )}
   </h2>
 
   <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">

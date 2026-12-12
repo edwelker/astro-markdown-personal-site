@@ -28,13 +28,14 @@ function buildToc(headings: Heading[]) {
 ---
 
 <details open class="animate group rounded-lg border border-black/15 dark:border-white/20">
-  <summary
-    class="cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors group-open:bg-black/5 hover:bg-black/5 dark:group-open:bg-white/5 hover:dark:bg-white/5"
-    >Table of Contents</summary
-  >
+  <summary class="cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors group-open:bg-black/5 hover:bg-black/5 dark:group-open:bg-white/5 hover:dark:bg-white/5">
+    Table of Contents
+  </summary>
   <nav aria-label="Table of contents">
     <ul class="py-1">
-      {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+      {toc.map((heading) => (
+        <TableOfContentsHeading heading={heading} />
+      ))}
     </ul>
   </nav>
 </details>

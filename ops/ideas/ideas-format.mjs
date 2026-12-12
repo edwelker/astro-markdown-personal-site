@@ -98,9 +98,7 @@ function buildAnalyticsStatusSections(gsc, ga4, fmt) {
     return { sections, skipGa4Status: true };
   }
   if (sameError) {
-    sections.push(
-      makeSection(fmt, 'Google Search & Analytics', null, [`Error: ${gsc.error}`])
-    );
+    sections.push(makeSection(fmt, 'Google Search & Analytics', null, [`Error: ${gsc.error}`]));
     return { sections, skipGa4Status: true };
   }
 
@@ -123,14 +121,16 @@ function buildGscSections(gsc, fmt, limits) {
   if (!gsc || gsc.skipped || gsc.error) return [];
   const sections = [];
 
-  const quickWins = (gsc.ctrGaps || []).slice(0, limits.ctr).map(
-    (r) =>
-      `${fmt.path(r.page)} (${formatGoogleSpot(r.position)}): ${formatShownAndClicks(
-        r.impressions,
-        r.clicks,
-        { emphasizeLowClicks: true }
-      )}`
-  );
+  const quickWins = (gsc.ctrGaps || [])
+    .slice(0, limits.ctr)
+    .map(
+      (r) =>
+        `${fmt.path(r.page)} (${formatGoogleSpot(r.position)}): ${formatShownAndClicks(
+          r.impressions,
+          r.clicks,
+          { emphasizeLowClicks: true }
+        )}`
+    );
   sections.push(
     makeSection(
       fmt,
@@ -140,13 +140,15 @@ function buildGscSections(gsc, fmt, limits) {
     )
   );
 
-  const almostPage1 = (gsc.striking || []).slice(0, limits.striking).map(
-    (r) =>
-      `"${r.query}" on ${fmt.path(r.page)} (${formatGoogleSpot(r.position)}): ${formatShownAndClicks(
-        r.impressions,
-        r.clicks
-      )}`
-  );
+  const almostPage1 = (gsc.striking || [])
+    .slice(0, limits.striking)
+    .map(
+      (r) =>
+        `"${r.query}" on ${fmt.path(r.page)} (${formatGoogleSpot(r.position)}): ${formatShownAndClicks(
+          r.impressions,
+          r.clicks
+        )}`
+    );
   sections.push(
     makeSection(
       fmt,
@@ -156,13 +158,15 @@ function buildGscSections(gsc, fmt, limits) {
     )
   );
 
-  const gaining = (gsc.rising || []).slice(0, limits.rising).map(
-    (r) =>
-      `"${r.query}" (${formatGoogleSpot(r.position)}): +${r.delta} ${pluralize(
-        r.delta,
-        'appearance'
-      )} (${r.impressions} total)`
-  );
+  const gaining = (gsc.rising || [])
+    .slice(0, limits.rising)
+    .map(
+      (r) =>
+        `"${r.query}" (${formatGoogleSpot(r.position)}): +${r.delta} ${pluralize(
+          r.delta,
+          'appearance'
+        )} (${r.impressions} total)`
+    );
   sections.push(
     makeSection(
       fmt,
@@ -206,10 +210,14 @@ function buildGscSections(gsc, fmt, limits) {
 function buildGa4Section(ga4, fmt, limit, skipStatus) {
   if (!ga4) return '';
   if (ga4.skipped) {
-    return skipStatus ? '' : makeSection(fmt, 'Reader stats (last 30 days)', null, [`Skipped (${ga4.skipped}).`]);
+    return skipStatus
+      ? ''
+      : makeSection(fmt, 'Reader stats (last 30 days)', null, [`Skipped (${ga4.skipped}).`]);
   }
   if (ga4.error) {
-    return skipStatus ? '' : makeSection(fmt, 'Reader stats (last 30 days)', null, [`Error: ${ga4.error}`]);
+    return skipStatus
+      ? ''
+      : makeSection(fmt, 'Reader stats (last 30 days)', null, [`Error: ${ga4.error}`]);
   }
 
   const bullets = [];
@@ -305,7 +313,9 @@ function buildCliTopicsSection(topicResults, trendsUrl, fmt) {
     if ((t.gh || []).length > 0) {
       lines.push('    GitHub Issues (top reactions):');
       for (const i of t.gh) {
-        lines.push(`      - [${i.reactions} reactions, ${i.comments} comments] (${i.repo}) ${i.title}`);
+        lines.push(
+          `      - [${i.reactions} reactions, ${i.comments} comments] (${i.repo}) ${i.title}`
+        );
       }
     }
   }

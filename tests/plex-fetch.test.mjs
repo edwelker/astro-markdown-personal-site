@@ -460,7 +460,10 @@ describe('Plex Fetch Logic', () => {
       // Cache hit via tmdbId
       const cached = await enrichItem(
         { type: 'show', Guid: [{ id: 'tmdb://42' }] },
-        { cache: new Map([['42', { poster: 'https://cached.jpg', director: 'Showrunner' }]]), apiKey: 'k' }
+        {
+          cache: new Map([['42', { poster: 'https://cached.jpg', director: 'Showrunner' }]]),
+          apiKey: 'k',
+        }
       );
       expect(cached.poster).toBe('https://cached.jpg');
 
@@ -472,7 +475,10 @@ describe('Plex Fetch Logic', () => {
       // Sparse TMDB response for show (no poster_path, no Director in crew, no genres)
       global.fetch
         .mockResolvedValueOnce({ ok: true, json: async () => ({}) })
-        .mockResolvedValueOnce({ ok: true, json: async () => ({ crew: [{ job: 'Writer', name: 'W' }] }) });
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ crew: [{ job: 'Writer', name: 'W' }] }),
+        });
 
       const sparse = await enrichItem(
         { type: 'show', director: 'Existing Dir', Guid: [{ id: 'tmdb://101' }] },
@@ -536,7 +542,12 @@ describe('Plex Fetch Logic', () => {
                     {
                       rating: 9,
                       date: '2026-10-13T00:00:00.000Z',
-                      metadataItem: { id: 'cloud-1', title: 'Cloud New Movie', year: 2026, type: 'MOVIE' },
+                      metadataItem: {
+                        id: 'cloud-1',
+                        title: 'Cloud New Movie',
+                        year: 2026,
+                        type: 'MOVIE',
+                      },
                     },
                   ],
                 },
@@ -590,24 +601,22 @@ describe('Plex Fetch Logic', () => {
 
     it('falls back to cachePath when archivePath is missing, reuses cached metadata, enriches via TMDB, and maps PMS ratings', async () => {
       // 1. archivePath missing -> falls back to cachePath
-      fs.readFile
-        .mockRejectedValueOnce(new Error('ENOENT'))
-        .mockResolvedValueOnce(
-          JSON.stringify({
-            allRatings: [
-              {
-                id: 'cached-1',
-                title: 'Cached Classic',
-                year: 1999,
-                rating: 8,
-                type: 'movie',
-                poster: 'https://cached-poster.jpg',
-                director: 'Cached Director',
-                genres: ['drama'],
-              },
-            ],
-          })
-        );
+      fs.readFile.mockRejectedValueOnce(new Error('ENOENT')).mockResolvedValueOnce(
+        JSON.stringify({
+          allRatings: [
+            {
+              id: 'cached-1',
+              title: 'Cached Classic',
+              year: 1999,
+              rating: 8,
+              type: 'movie',
+              poster: 'https://cached-poster.jpg',
+              director: 'Cached Director',
+              genres: ['drama'],
+            },
+          ],
+        })
+      );
 
       global.fetch
         // 2. User info
@@ -627,12 +636,22 @@ describe('Plex Fetch Logic', () => {
                     {
                       rating: 10,
                       date: '2026-11-01T00:00:00.000Z',
-                      metadataItem: { id: 'cloud-cached', title: 'Cached Classic', year: 1999, type: 'MOVIE' },
+                      metadataItem: {
+                        id: 'cloud-cached',
+                        title: 'Cached Classic',
+                        year: 1999,
+                        type: 'MOVIE',
+                      },
                     },
                     {
                       rating: 8,
                       date: '2026-11-02T00:00:00.000Z',
-                      metadataItem: { id: 'cloud-tmdb', title: 'Needs Enrichment', year: 2025, type: 'MOVIE' },
+                      metadataItem: {
+                        id: 'cloud-tmdb',
+                        title: 'Needs Enrichment',
+                        year: 2025,
+                        type: 'MOVIE',
+                      },
                     },
                   ],
                 },
@@ -786,12 +805,22 @@ describe('Plex Fetch Logic', () => {
                     {
                       rating: 7,
                       date: '2026-11-03T00:00:00.000Z',
-                      metadataItem: { id: 'ep-1', title: 'Some Episode', year: 2025, type: 'EPISODE' },
+                      metadataItem: {
+                        id: 'ep-1',
+                        title: 'Some Episode',
+                        year: 2025,
+                        type: 'EPISODE',
+                      },
                     },
                     {
                       rating: 8,
                       date: '2026-11-04T00:00:00.000Z',
-                      metadataItem: { id: 'cloud-show', title: 'Sparse Show', year: 2025, type: 'SHOW' },
+                      metadataItem: {
+                        id: 'cloud-show',
+                        title: 'Sparse Show',
+                        year: 2025,
+                        type: 'SHOW',
+                      },
                     },
                     {
                       rating: 6,

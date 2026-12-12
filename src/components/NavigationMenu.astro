@@ -25,38 +25,35 @@ import { mainLinks, secondaryLinks } from '../lib/nav-links';
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          ><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"
-          ></line></svg
         >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
       </button>
     </div>
 
     <div class="flex flex-col gap-2">
-      {
-        mainLinks.map((link) => (
-          <a
-            href={link.href}
-            class="text-lg transition-colors hover:text-black/70 dark:hover:text-white/70"
-          >
-            {link.label}
-          </a>
-        ))
-      }
+      {mainLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-lg transition-colors hover:text-black/70 dark:hover:text-white/70"
+        >
+          {link.label}
+        </a>
+      ))}
     </div>
 
     <div class="border-t border-black/10 dark:border-white/10"></div>
 
     <div class="flex flex-col gap-2">
-      {
-        secondaryLinks.map((link) => (
-          <a
-            href={link.href}
-            class="text-sm text-black/60 transition-colors hover:text-black dark:text-white/60 dark:hover:text-white"
-          >
-            {link.label}
-          </a>
-        ))
-      }
+      {secondaryLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm text-black/60 transition-colors hover:text-black dark:text-white/60 dark:hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
     </div>
   </div>
 </dialog>

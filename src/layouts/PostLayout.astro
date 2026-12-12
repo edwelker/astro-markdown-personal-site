@@ -14,15 +14,13 @@ const { frontmatter } = Astro.props;
       <header>
         <h1 class="mb-4 text-3xl">{frontmatter.title}</h1>
 
-        {
-          frontmatter.coverImage && (
-            <BlogFeaturedImage
-              coverImage={frontmatter.coverImage}
-              alt={frontmatter.coverImageAlt}
-              title={frontmatter.title}
-            />
-          )
-        }
+        {frontmatter.coverImage && (
+          <BlogFeaturedImage
+            coverImage={frontmatter.coverImage}
+            alt={frontmatter.coverImageAlt}
+            title={frontmatter.title}
+          />
+        )}
       </header>
 
       <slot />

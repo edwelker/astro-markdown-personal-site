@@ -25,6 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Verify code formatting
+      - name: Check Formatting
+        run: npm run format:check
+
       # Hydrate src/data/*.json from committed cache so astro check can resolve data imports
       - name: Hydrate Data from Cache
         run: cp src/data/cache/*.json src/data/
@@ -77,3 +81,9 @@ jobs:
       # Validate generated HTML across dist/client
       - name: Run HTML Validation
         run: npm run validate:html
+
+      # Run non-snapshot Playwright e2e tests against the built preview server
+      - name: Run Build E2E Tests
+        run: npm run test:build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'

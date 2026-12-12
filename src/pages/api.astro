@@ -32,16 +32,13 @@ const endpoints = [
       </div>
 
       <header class="relative mb-12">
-        <h1
-          class="text-3xl leading-none font-black tracking-tighter text-black uppercase dark:text-white"
-        >
+        <h1 class="text-3xl leading-none font-black tracking-tighter text-black uppercase dark:text-white">
           API Endpoints
         </h1>
         <div class="mt-4 max-w-lg space-y-4 text-sm leading-relaxed text-neutral-500">
           <p>
-            Public data endpoints powering the various sections of this site. Last documented on <span
-              class="font-mono font-bold text-black dark:text-white">{lastUpdated}</span
-            >.
+            Public data endpoints powering the various sections of this site. Last documented on{' '}
+            <span class="font-mono font-bold text-black dark:text-white">{lastUpdated}</span>.
           </p>
           <p>
             This is a static site generated at build time. During the build process, custom scripts
@@ -53,31 +50,27 @@ const endpoints = [
 
       <section class="space-y-8">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {
-            endpoints.map((endpoint) => (
-              <a
-                href={endpoint.url}
-                class="group block rounded-lg border border-black/10 p-4 transition-colors hover:border-black dark:border-white/10 dark:hover:border-white"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-bold tracking-tight text-neutral-800 uppercase dark:text-neutral-200">
-                    {endpoint.name}
-                  </span>
-                  <span class="rounded bg-neutral-100 px-2 py-1 font-mono text-[10px] text-neutral-500 dark:bg-neutral-800">
-                    {endpoint.type}
-                  </span>
-                </div>
-                <p class="mt-2 truncate font-mono text-[11px] text-neutral-400">{endpoint.url}</p>
-              </a>
-            ))
-          }
+          {endpoints.map((endpoint) => (
+            <a
+              href={endpoint.url}
+              class="group block rounded-lg border border-black/10 p-4 transition-colors hover:border-black dark:border-white/10 dark:hover:border-white"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold tracking-tight text-neutral-800 uppercase dark:text-neutral-200">
+                  {endpoint.name}
+                </span>
+                <span class="rounded bg-neutral-100 px-2 py-1 font-mono text-[10px] text-neutral-500 dark:bg-neutral-800">
+                  {endpoint.type}
+                </span>
+              </div>
+              <p class="mt-2 truncate font-mono text-[11px] text-neutral-400">{endpoint.url}</p>
+            </a>
+          ))}
         </div>
       </section>
 
       <footer class="mt-20 border-t border-black/10 pt-24 pb-12 dark:border-white/10">
-        <div
-          class="flex items-center justify-between font-mono text-[10px] tracking-widest text-neutral-500 uppercase"
-        >
+        <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-neutral-500 uppercase">
           <span></span>
           <span></span>
         </div>

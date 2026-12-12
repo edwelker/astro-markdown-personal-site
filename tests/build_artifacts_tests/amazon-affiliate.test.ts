@@ -39,7 +39,9 @@ describe.skipIf(!distExists)('Built Blog Amazon Affiliate Artifacts', () => {
     for (const file of allBlogHtml) {
       const html = fs.readFileSync(file, 'utf-8');
       const relPath = path.relative(distPath, file);
-      const anchorMatches = [...html.matchAll(/<a\b[^>]*href=["']([^"']*amazon\.com[^"']*)["'][^>]*>/gi)];
+      const anchorMatches = [
+        ...html.matchAll(/<a\b[^>]*href=["']([^"']*amazon\.com[^"']*)["'][^>]*>/gi),
+      ];
       const mainHtml = extractSection(html, 'main');
       const footerHtml = extractSection(html, 'footer');
 
@@ -53,9 +55,15 @@ describe.skipIf(!distExists)('Built Blog Amazon Affiliate Artifacts', () => {
           const fullTag = match[0];
           const href = match[1];
           expect(href, `Missing tag in ${relPath}`).toContain(`tag=${SITE.AMAZON_ASSOCIATES_TAG}`);
-          expect(href, `Unexpected third-party tag in ${relPath}`).not.toContain('davidflanagancom');
-          expect(fullTag, `Missing rel="sponsored" in ${relPath}`).toMatch(/\brel=["'][^"']*\bsponsored\b/i);
-          expect(fullTag, `Missing rel="noopener" in ${relPath}`).toMatch(/\brel=["'][^"']*\bnoopener\b/i);
+          expect(href, `Unexpected third-party tag in ${relPath}`).not.toContain(
+            'davidflanagancom'
+          );
+          expect(fullTag, `Missing rel="sponsored" in ${relPath}`).toMatch(
+            /\brel=["'][^"']*\bsponsored\b/i
+          );
+          expect(fullTag, `Missing rel="noopener" in ${relPath}`).toMatch(
+            /\brel=["'][^"']*\bnoopener\b/i
+          );
         }
         expect(mainHtml, `Missing per-page disclosure in <main> of ${relPath}`).toContain(
           disclosureText
@@ -89,7 +97,9 @@ describe.skipIf(!distExists)('Built Blog Amazon Affiliate Artifacts', () => {
     );
     expect(fs.existsSync(file)).toBe(true);
     const html = fs.readFileSync(file, 'utf-8');
-    expect(html).toContain(`https://www.amazon.com/dp/0596101996?tag=${SITE.AMAZON_ASSOCIATES_TAG}`);
+    expect(html).toContain(
+      `https://www.amazon.com/dp/0596101996?tag=${SITE.AMAZON_ASSOCIATES_TAG}`
+    );
     expect(html).not.toContain('davidflanagancom');
     expect(extractSection(html, 'main')).toContain(disclosureText);
     expect(extractSection(html, 'footer')).not.toContain(disclosureText);

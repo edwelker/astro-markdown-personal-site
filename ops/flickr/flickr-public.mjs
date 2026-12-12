@@ -86,11 +86,9 @@ export function signOAuthRequest({
     .map((k) => `${rfc3986Encode(k)}=${rfc3986Encode(allParams[k])}`)
     .join('&');
 
-  const baseString = [
-    method.toUpperCase(),
-    rfc3986Encode(url),
-    rfc3986Encode(normalized),
-  ].join('&');
+  const baseString = [method.toUpperCase(), rfc3986Encode(url), rfc3986Encode(normalized)].join(
+    '&'
+  );
 
   const signingKey = `${rfc3986Encode(consumerSecret)}&${rfc3986Encode(tokenSecret)}`;
   const signature = crypto.createHmac('sha1', signingKey).update(baseString).digest('base64');
@@ -205,7 +203,9 @@ async function runAuthFlow() {
     }
 
     console.log(`\nAuthorized as ${username}.`);
-    const answer = (await rl.question('Append FLICKR_OAUTH_TOKEN and FLICKR_OAUTH_TOKEN_SECRET to .env? [y/N]: '))
+    const answer = (
+      await rl.question('Append FLICKR_OAUTH_TOKEN and FLICKR_OAUTH_TOKEN_SECRET to .env? [y/N]: ')
+    )
       .trim()
       .toLowerCase();
 
@@ -227,7 +227,12 @@ async function runAuthFlow() {
 async function updatePhotoVisibility(photoId, visibilityMode, creds, newTitle = null, tags = null) {
   if (visibilityMode !== 'keep') {
     const makePublic = visibilityMode === 'public';
-    const permsData = await callFlickrJson('flickr.photos.getPerms', { photo_id: photoId }, creds, 'GET');
+    const permsData = await callFlickrJson(
+      'flickr.photos.getPerms',
+      { photo_id: photoId },
+      creds,
+      'GET'
+    );
     const p = permsData.perms;
 
     await callFlickrJson(
@@ -246,7 +251,12 @@ async function updatePhotoVisibility(photoId, visibilityMode, creds, newTitle = 
   }
 
   if (newTitle) {
-    const infoData = await callFlickrJson('flickr.photos.getInfo', { photo_id: photoId }, creds, 'GET');
+    const infoData = await callFlickrJson(
+      'flickr.photos.getInfo',
+      { photo_id: photoId },
+      creds,
+      'GET'
+    );
     const existingDesc = infoData.photo?.description?._content ?? '';
     await callFlickrJson(
       'flickr.photos.setMeta',
@@ -274,7 +284,12 @@ async function updatePhotoVisibility(photoId, visibilityMode, creds, newTitle = 
 
   let imageUrl = null;
   if (visibilityMode === 'public') {
-    const sizesData = await callFlickrJson('flickr.photos.getSizes', { photo_id: photoId }, creds, 'GET');
+    const sizesData = await callFlickrJson(
+      'flickr.photos.getSizes',
+      { photo_id: photoId },
+      creds,
+      'GET'
+    );
     const sizes = sizesData.sizes?.size || [];
     const preferred =
       sizes.find((s) => s.label === 'Large') ||

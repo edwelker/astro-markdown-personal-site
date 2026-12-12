@@ -33,10 +33,7 @@ export function stripMarkdownCode(text) {
   for (const line of lines) {
     if (inFence) {
       const trimmed = line.trim();
-      if (
-        trimmed.length >= fenceLen &&
-        [...trimmed].every((c) => c === fenceChar)
-      ) {
+      if (trimmed.length >= fenceLen && [...trimmed].every((c) => c === fenceChar)) {
         inFence = false;
       }
       out.push('');
@@ -134,7 +131,10 @@ export function auditRecipeEntry({ file, data, body = '' }) {
   for (const field of ['prepTime', 'cookTime', 'totalTime', 'recipeYield', 'description']) {
     const val = data?.[field];
     if (typeof val !== 'string' || !val.trim()) {
-      errors.push({ rule: 'missing-frontmatter', message: `Missing required recipe field: ${field}` });
+      errors.push({
+        rule: 'missing-frontmatter',
+        message: `Missing required recipe field: ${field}`,
+      });
     }
   }
 
@@ -182,7 +182,10 @@ export function auditBlogEntry({ file, data, body = '', modernYear = 2024 }) {
   for (const field of ['title', 'slug']) {
     const val = data?.[field];
     if (typeof val !== 'string' || !val.trim()) {
-      errors.push({ rule: 'missing-frontmatter', message: `Missing required blog field: ${field}` });
+      errors.push({
+        rule: 'missing-frontmatter',
+        message: `Missing required blog field: ${field}`,
+      });
     }
   }
 
@@ -197,7 +200,10 @@ export function auditBlogEntry({ file, data, body = '', modernYear = 2024 }) {
 
   if (isModern) {
     if (typeof data?.description !== 'string' || !data.description.trim()) {
-      errors.push({ rule: 'missing-frontmatter', message: 'Missing required blog field: description' });
+      errors.push({
+        rule: 'missing-frontmatter',
+        message: 'Missing required blog field: description',
+      });
     }
     for (const field of ['title', 'description']) {
       if (typeof data?.[field] === 'string') {

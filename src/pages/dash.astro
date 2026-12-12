@@ -38,14 +38,10 @@ const links = [
       <div class="grid gap-12">
         {/* Profile README Section */}
         <section class="space-y-4">
-          <h5
-            class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5"
-          >
+          <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
             Profile README Automation
           </h5>
-          <div
-            class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]"
-          >
+          <div class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]">
             <div class="mb-4 flex items-start justify-between">
               <div>
                 <a
@@ -81,17 +77,15 @@ const links = [
                 <ul class="grid grid-cols-1 gap-2 md:grid-cols-2">
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-                    <code
-                      class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400"
-                      >/rss.xml</code
-                    >
+                    <code class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400">
+                      /rss.xml
+                    </code>
                   </li>
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-                    <code
-                      class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400"
-                      >/highlights.xml</code
-                    >
+                    <code class="rounded bg-black/5 px-1 text-[11px] text-orange-600 dark:bg-white/10 dark:text-orange-400">
+                      /highlights.xml
+                    </code>
                   </li>
                 </ul>
               </div>
@@ -100,51 +94,43 @@ const links = [
         </section>
 
         {/* Standard Categories */}
-        {
-          links.map((group) => (
-            <section class="space-y-4">
-              <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
-                {group.category}
-              </h5>
-              <ul class="not-prose flex list-none flex-col gap-2 p-0">
-                {group.items.map((item) => (
-                  <li>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="group -mx-2 block rounded-lg p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
-                    >
-                      <div class="flex items-center justify-between">
-                        <span class="font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
-                          {item.name}
-                        </span>
-                        <span class="text-xs text-neutral-400">↗</span>
-                      </div>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
-        }
+        {links.map((group) => (
+          <section class="space-y-4">
+            <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
+              {group.category}
+            </h5>
+            <ul class="not-prose flex list-none flex-col gap-2 p-0">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group -mx-2 block rounded-lg p-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="font-medium text-black decoration-1 underline-offset-2 group-hover:underline dark:text-white">
+                        {item.name}
+                      </span>
+                      <span class="text-xs text-neutral-400">↗</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         {/* Debugging Section */}
         <section class="space-y-4">
-          <h5
-            class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5"
-          >
+          <h5 class="border-b border-black/5 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-white/5">
             Debugging
           </h5>
-          <div
-            class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]"
-          >
+          <div class="rounded-xl border border-black/5 bg-black/[0.02] p-4 dark:border-white/5 dark:bg-white/[0.02]">
             <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">
               To view real-time logs from the Cloudflare Worker (SSR pages):
             </p>
-            <code
-              class="block rounded bg-black/5 p-2 font-mono text-xs select-all dark:bg-white/10"
-            >
+            <code class="block rounded bg-black/5 p-2 font-mono text-xs select-all dark:bg-white/10">
               npx wrangler pages deployment tail
             </code>
           </div>

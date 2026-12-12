@@ -21,7 +21,10 @@ describe('audit-content-logic', () => {
   });
 
   it('flags em dashes, en dashes, HTML dash entities, and ~ before numbers', () => {
-    const issues = findPunctuationIssues('Cook 12–18 min—at ~75°F &mdash; done', 'recipeInstructions[0]');
+    const issues = findPunctuationIssues(
+      'Cook 12–18 min—at ~75°F &mdash; done',
+      'recipeInstructions[0]'
+    );
     expect(issues.map((i) => i.rule)).toEqual(['dash', 'dash', 'dash', 'tilde-approx']);
   });
 
@@ -30,21 +33,21 @@ describe('audit-content-logic', () => {
       findKosherSaltIssues({
         ingredients: ['1-2 tbsp kosher salt'],
         instructions: ['Season well.'],
-      }),
+      })
     ).toHaveLength(1);
 
     expect(
       findKosherSaltIssues({
         ingredients: ['2 tsp (12g) kosher salt'],
         instructions: ['Sprinkle evenly with the kosher salt.'],
-      }),
+      })
     ).toEqual([]);
 
     expect(
       findKosherSaltIssues({
         ingredients: ['1.5 tsp Diamond Crystal kosher salt'],
         instructions: ['Add 1 tsp kosher salt at the end.'],
-      }),
+      })
     ).toHaveLength(1);
   });
 
@@ -129,9 +132,7 @@ describe('audit-content-logic', () => {
   });
 
   it('parses lint.py output grouped by normalized path', () => {
-    const parsed = parseLintPyOutput(
-      'src/content/blog/post.md:60: [contrastive-reframe] bad\n',
-    );
+    const parsed = parseLintPyOutput('src/content/blog/post.md:60: [contrastive-reframe] bad\n');
     expect(parsed.get('src/content/blog/post.md')).toEqual([
       { rule: 'lint:contrastive-reframe', message: 'line 60: bad' },
     ]);

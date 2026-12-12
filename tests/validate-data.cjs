@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-
 const plexPath = path.resolve(__dirname, '../src/data/plex.json');
 if (fs.existsSync(plexPath)) {
   const raw = fs.readFileSync(plexPath, 'utf8');

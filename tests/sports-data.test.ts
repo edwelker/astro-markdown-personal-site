@@ -99,8 +99,18 @@ describe('Sports Data Logic', () => {
               {
                 status: { type: { completed: true } },
                 competitors: [
-                  { homeAway: 'home', winner: true, score: { displayValue: '5' }, team: { id: '2', shortDisplayName: 'Red Sox' } },
-                  { homeAway: 'away', winner: false, score: { value: 2 }, team: { id: '10', displayName: 'New York Yankees' } },
+                  {
+                    homeAway: 'home',
+                    winner: true,
+                    score: { displayValue: '5' },
+                    team: { id: '2', shortDisplayName: 'Red Sox' },
+                  },
+                  {
+                    homeAway: 'away',
+                    winner: false,
+                    score: { value: 2 },
+                    team: { id: '10', displayName: 'New York Yankees' },
+                  },
                 ],
               },
             ],
@@ -113,8 +123,18 @@ describe('Sports Data Logic', () => {
               {
                 status: { type: { completed: true } },
                 competitors: [
-                  { homeAway: 'home', winner: true, score: '4', team: { id: '10', shortDisplayName: 'Yankees' } },
-                  { homeAway: 'away', winner: false, score: '1', team: { id: '2', shortDisplayName: 'Red Sox' } },
+                  {
+                    homeAway: 'home',
+                    winner: true,
+                    score: '4',
+                    team: { id: '10', shortDisplayName: 'Yankees' },
+                  },
+                  {
+                    homeAway: 'away',
+                    winner: false,
+                    score: '1',
+                    team: { id: '2', shortDisplayName: 'Red Sox' },
+                  },
                 ],
               },
             ],

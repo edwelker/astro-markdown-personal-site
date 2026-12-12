@@ -18,7 +18,14 @@ describe('SEO Feedback Loop Logic', () => {
       { page: '/a/', query: 'low imp', clicks: 0, impressions: 4, ctr: 0, position: 8 },
       { page: '/b/', query: 'boxty wedges', clicks: 0, impressions: 74, ctr: 0, position: 9.5 },
       { page: '/c/', query: 'already top', clicks: 10, impressions: 100, ctr: 10, position: 2.1 },
-      { page: '/d/', query: 'western mass gas', clicks: 0, impressions: 25, ctr: 0, position: 11.2 },
+      {
+        page: '/d/',
+        query: 'western mass gas',
+        clicks: 0,
+        impressions: 25,
+        ctr: 0,
+        position: 11.2,
+      },
     ];
     const res = findStrikingDistance(rows);
     expect(res.map((r) => r.query)).toEqual(['boxty wedges', 'western mass gas']);
@@ -26,9 +33,27 @@ describe('SEO Feedback Loop Logic', () => {
 
   it('flags period-over-period impression drops beyond threshold', () => {
     const rows = [
-      { page: '/music/', clicks_current: 1, clicks_prior: 1, impressions_current: 18, impressions_prior: 37 },
-      { page: '/stable/', clicks_current: 5, clicks_prior: 5, impressions_current: 95, impressions_prior: 100 },
-      { page: '/tiny/', clicks_current: 0, clicks_prior: 0, impressions_current: 1, impressions_prior: 5 },
+      {
+        page: '/music/',
+        clicks_current: 1,
+        clicks_prior: 1,
+        impressions_current: 18,
+        impressions_prior: 37,
+      },
+      {
+        page: '/stable/',
+        clicks_current: 5,
+        clicks_prior: 5,
+        impressions_current: 95,
+        impressions_prior: 100,
+      },
+      {
+        page: '/tiny/',
+        clicks_current: 0,
+        clicks_prior: 0,
+        impressions_current: 1,
+        impressions_prior: 5,
+      },
     ];
     const res = findPeriodRegressions(rows);
     expect(res).toEqual([
@@ -43,9 +68,27 @@ describe('SEO Feedback Loop Logic', () => {
 
   it('flags period-over-period click drops even when impressions stay steady', () => {
     const rows = [
-      { page: '/recipes/pelmeni/', clicks_current: 4, clicks_prior: 10, impressions_current: 100, impressions_prior: 100 },
-      { page: '/recipes/boxty/', clicks_current: 9, clicks_prior: 10, impressions_current: 100, impressions_prior: 100 },
-      { page: '/low-clicks/', clicks_current: 0, clicks_prior: 2, impressions_current: 15, impressions_prior: 15 },
+      {
+        page: '/recipes/pelmeni/',
+        clicks_current: 4,
+        clicks_prior: 10,
+        impressions_current: 100,
+        impressions_prior: 100,
+      },
+      {
+        page: '/recipes/boxty/',
+        clicks_current: 9,
+        clicks_prior: 10,
+        impressions_current: 100,
+        impressions_prior: 100,
+      },
+      {
+        page: '/low-clicks/',
+        clicks_current: 0,
+        clicks_prior: 2,
+        impressions_current: 15,
+        impressions_prior: 15,
+      },
     ];
     const res = findPeriodRegressions(rows);
     expect(res).toEqual([
@@ -76,11 +119,41 @@ describe('SEO Feedback Loop Logic', () => {
   it('selects published content updated between 28 and 60 days ago', () => {
     const now = new Date('2026-12-05T12:00:00Z');
     const entries = [
-      { type: 'recipe', title: 'Too recent', urlPath: '/recipes/a/', updatedDate: '2026-12-01', draft: false },
-      { type: 'recipe', title: 'Eligible 35d', urlPath: '/recipes/b/', updatedDate: '2026-10-31', draft: false },
-      { type: 'blog', title: 'Eligible 55d', urlPath: '/blog/c/', updatedDate: '2026-10-11', draft: false },
-      { type: 'blog', title: 'Too old 70d', urlPath: '/blog/d/', updatedDate: '2026-09-26', draft: false },
-      { type: 'recipe', title: 'Draft', urlPath: '/recipes/e/', updatedDate: '2026-10-25', draft: true },
+      {
+        type: 'recipe',
+        title: 'Too recent',
+        urlPath: '/recipes/a/',
+        updatedDate: '2026-12-01',
+        draft: false,
+      },
+      {
+        type: 'recipe',
+        title: 'Eligible 35d',
+        urlPath: '/recipes/b/',
+        updatedDate: '2026-10-31',
+        draft: false,
+      },
+      {
+        type: 'blog',
+        title: 'Eligible 55d',
+        urlPath: '/blog/c/',
+        updatedDate: '2026-10-11',
+        draft: false,
+      },
+      {
+        type: 'blog',
+        title: 'Too old 70d',
+        urlPath: '/blog/d/',
+        updatedDate: '2026-09-26',
+        draft: false,
+      },
+      {
+        type: 'recipe',
+        title: 'Draft',
+        urlPath: '/recipes/e/',
+        updatedDate: '2026-10-25',
+        draft: true,
+      },
     ];
 
     const res = selectEligibleRefreshedContent(entries, { now });
@@ -98,7 +171,7 @@ describe('SEO Feedback Loop Logic', () => {
 
     const summary = summarizeRefreshDelta(
       { impressions: 100, clicks: 2, ctr: 0.02, position: 12.34 },
-      { impressions: 160, clicks: 8, ctr: 0.05, position: 7.12 },
+      { impressions: 160, clicks: 8, ctr: 0.05, position: 7.12 }
     );
     expect(summary).toEqual({
       impressions_pre: 100,

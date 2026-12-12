@@ -38,8 +38,20 @@ describe('MusicStats Utilities', () => {
   describe('summarizeWeekHistory', () => {
     it('computes totals, trend, bar widths, and preserves ETL dayName', () => {
       const result = summarizeWeekHistory([
-        { dayName: 'Tue', date: '2026-11-24', hours: '2.5', lastHours: '4.0', topArtist: 'Anna Clyne' },
-        { dayName: 'Wed', date: '2026-11-25', hours: '4.5', lastHours: '3.0', topArtist: 'Emma Ruth Rundle' },
+        {
+          dayName: 'Tue',
+          date: '2026-11-24',
+          hours: '2.5',
+          lastHours: '4.0',
+          topArtist: 'Anna Clyne',
+        },
+        {
+          dayName: 'Wed',
+          date: '2026-11-25',
+          hours: '4.5',
+          lastHours: '3.0',
+          topArtist: 'Emma Ruth Rundle',
+        },
       ]);
 
       expect(result.totalThisWeek).toBe('7.0');

@@ -66,35 +66,33 @@ const schema = {
       </header>
 
       <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {
-          decadeMovies.map((item) => (
-            <div class="group space-y-3">
-              <a
-                href={item.href}
-                target="_blank"
-                class="relative block aspect-[2/3] overflow-hidden rounded-lg border border-black/5 bg-neutral-900 transition-transform hover:scale-[1.02] dark:border-white/5"
-              >
-                <img
-                  src={item.poster}
-                  alt={item.title}
-                  class="absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
-                />
-                <div class="absolute right-2 bottom-2 rounded border border-white/10 bg-black/80 px-2 py-1 backdrop-blur-md">
-                  <span class="text-[10px] font-bold text-white">
-                    {item.rating} <span class="font-normal text-orange-500">★</span>
-                  </span>
-                </div>
-              </a>
-              <div class="px-0.5">
-                <p class="text-xs leading-tight font-bold text-neutral-800 uppercase dark:text-neutral-200">
-                  {item.title}
-                </p>
-                <p class="mt-1 font-mono text-[10px] text-neutral-500">{item.year}</p>
+        {decadeMovies.map((item) => (
+          <div class="group space-y-3">
+            <a
+              href={item.href}
+              target="_blank"
+              class="relative block aspect-[2/3] overflow-hidden rounded-lg border border-black/5 bg-neutral-900 transition-transform hover:scale-[1.02] dark:border-white/5"
+            >
+              <img
+                src={item.poster}
+                alt={item.title}
+                class="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute right-2 bottom-2 rounded border border-white/10 bg-black/80 px-2 py-1 backdrop-blur-md">
+                <span class="text-[10px] font-bold text-white">
+                  {item.rating} <span class="font-normal text-orange-500">★</span>
+                </span>
               </div>
+            </a>
+            <div class="px-0.5">
+              <p class="text-xs leading-tight font-bold text-neutral-800 uppercase dark:text-neutral-200">
+                {item.title}
+              </p>
+              <p class="mt-1 font-mono text-[10px] text-neutral-500">{item.year}</p>
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </div>
   </Container>

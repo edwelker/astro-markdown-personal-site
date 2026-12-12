@@ -168,9 +168,7 @@ export async function calculateDistances({
     } catch (e) {
       console.error('Matrix calculation failed:', e);
       const msg = e instanceof Error ? e.message : String(e);
-      uiCallbacks.alert(
-        `Failed to calculate driving times: ${msg}. Check console for details.`
-      );
+      uiCallbacks.alert(`Failed to calculate driving times: ${msg}. Check console for details.`);
       uiCallbacks.setStatus('', false);
       uiCallbacks.setButtonState('Calculate Driving Times', false);
       // Don't return here, just break the loop. We still want to return what we have.

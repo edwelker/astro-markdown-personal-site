@@ -25,24 +25,22 @@ const maxVol = Math.max(...sparkline.map((s) => s.volume), 1);
     </div>
   </div>
   <div class="flex h-20 items-end gap-2 pt-4">
-    {
-      sparkline.map((s) => (
-        <a
-          href={`/media/${s.decade}/`}
-          class="group relative flex h-full flex-1 flex-col items-center justify-end"
+    {sparkline.map((s) => (
+      <a
+        href={`/media/${s.decade}/`}
+        class="group relative flex h-full flex-1 flex-col items-center justify-end"
+      >
+        <div
+          class="w-full rounded-t-sm bg-orange-600/10 transition-colors group-hover:bg-orange-600/40"
+          style={`height: ${(s.volume / maxVol) * 100}%`}
         >
           <div
-            class="w-full rounded-t-sm bg-orange-600/10 transition-colors group-hover:bg-orange-600/40"
-            style={`height: ${(s.volume / maxVol) * 100}%`}
-          >
-            <div
-              class="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-white bg-orange-600 shadow-sm dark:border-black"
-              style={`bottom: ${((parseFloat(s.score) - 5) / 5) * 100}%`}
-            />
-          </div>
-          <span class="mt-2 font-mono text-[9px] text-neutral-500">{s.decade}s</span>
-        </a>
-      ))
-    }
+            class="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-white bg-orange-600 shadow-sm dark:border-black"
+            style={`bottom: ${((parseFloat(s.score) - 5) / 5) * 100}%`}
+          />
+        </div>
+        <span class="mt-2 font-mono text-[9px] text-neutral-500">{s.decade}s</span>
+      </a>
+    ))}
   </div>
 </section>

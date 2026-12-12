@@ -6,29 +6,27 @@ const { recentItems = [], olderItems = [] } = Astro.props;
 
 <div class="space-y-4">
   <ul class="space-y-4">
-    {recentItems.map((item: any) => <SportsNewsArticle item={item} />)}
+    {recentItems.map((item: any) => (
+      <SportsNewsArticle item={item} />
+    ))}
   </ul>
 
-  {
-    olderItems.length > 0 && (
-      <div>
-        <button class="toggle-older-news text-xs font-bold text-neutral-500 transition-colors hover:text-blue-600 focus:outline-none">
-          Show {olderItems.length} older articles...
-        </button>
-        <ul class="mt-4 hidden space-y-4">
-          {olderItems.map((item: any) => (
-            <SportsNewsArticle item={item} />
-          ))}
-        </ul>
-      </div>
-    )
-  }
+  {olderItems.length > 0 && (
+    <div>
+      <button class="toggle-older-news text-xs font-bold text-neutral-500 transition-colors hover:text-blue-600 focus:outline-none">
+        Show {olderItems.length} older articles...
+      </button>
+      <ul class="mt-4 hidden space-y-4">
+        {olderItems.map((item: any) => (
+          <SportsNewsArticle item={item} />
+        ))}
+      </ul>
+    </div>
+  )}
 
-  {
-    recentItems.length === 0 && olderItems.length === 0 && (
-      <li class="list-none text-sm text-neutral-500 italic">No recent news.</li>
-    )
-  }
+  {recentItems.length === 0 && olderItems.length === 0 && (
+    <li class="list-none text-sm text-neutral-500 italic">No recent news.</li>
+  )}
 </div>
 
 <script>

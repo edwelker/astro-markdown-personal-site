@@ -1,7 +1,10 @@
 dist/
 .astro/
+coverage/
 node_modules/
 public/
+src/data/
+ops/ga4/state/
 package-lock.json
 pnpm-lock.yaml
 yarn.lock

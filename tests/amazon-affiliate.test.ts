@@ -153,7 +153,9 @@ describe('createAmazonAffiliatePlugin', () => {
     plugin.element.visit(stringRelNode, ctx);
     plugin.element.visit(nonAmazonNode, ctx);
 
-    expect(amazonNode.properties.href).toBe('https://www.amazon.com/dp/0596101996?tag=eddwelsblo-20');
+    expect(amazonNode.properties.href).toBe(
+      'https://www.amazon.com/dp/0596101996?tag=eddwelsblo-20'
+    );
     expect(amazonNode.properties.rel).toBe('noopener sponsored');
 
     expect(stringRelNode.properties.href).toBe(

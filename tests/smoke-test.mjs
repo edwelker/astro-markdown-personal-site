@@ -20,9 +20,7 @@ if (process.env.WORKERS_CI === '1' || process.env.CF_PAGES === '1') {
 }
 
 const LIVE_URL = process.env.SMOKE_BASE_URL?.replace(/\/$/, '') || '';
-const DIST_DIR = path.resolve(
-  fs.existsSync(path.resolve('dist/client')) ? 'dist/client' : 'dist'
-);
+const DIST_DIR = path.resolve(fs.existsSync(path.resolve('dist/client')) ? 'dist/client' : 'dist');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -147,7 +145,9 @@ try {
     const giscusCount = await page.locator('iframe.giscus-frame, .giscus').count();
     assert.equal(giscusCount, 0, `Unexpected Giscus embed on ${routePath}`);
   }
-  pass(`All ${ROUTES_TO_CHECK.length} representative routes load cleanly (200, 0 JS errors, 0 broken assets)`);
+  pass(
+    `All ${ROUTES_TO_CHECK.length} representative routes load cleanly (200, 0 JS errors, 0 broken assets)`
+  );
 
   // 2. Pagefind modal: hidden on load (no bleed-through), opens, searches, closes on Esc
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
@@ -156,7 +156,11 @@ try {
   const backdrop = page.locator('#backdrop');
   const searchInput = page.locator('#search input').first();
   assert.equal(await backdrop.isVisible(), false, 'Search backdrop must be hidden on initial load');
-  assert.equal(await searchInput.isVisible(), false, 'Search input must not bleed through on initial load');
+  assert.equal(
+    await searchInput.isVisible(),
+    false,
+    'Search input must not bleed through on initial load'
+  );
 
   await page.locator('#magnifying-glass').click();
   await backdrop.waitFor({ state: 'visible', timeout: 3000 });

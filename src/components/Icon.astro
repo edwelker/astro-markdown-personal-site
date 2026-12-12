@@ -49,17 +49,15 @@ const ICONS = {
 const iconData = ICONS[name as keyof typeof ICONS];
 ---
 
-{
-  iconData ? (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={iconData.viewBox}
-      class={className}
-      stroke-linejoin="round"
-    >
-      <path d={iconData.path} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" />
-    </svg>
-  ) : (
-    <span class="font-bold">{name?.[0]}</span>
-  )
-}
+{iconData ? (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={iconData.viewBox}
+    class={className}
+    stroke-linejoin="round"
+  >
+    <path d={iconData.path} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" />
+  </svg>
+) : (
+  <span class="font-bold">{name?.[0]}</span>
+)}

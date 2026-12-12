@@ -144,7 +144,9 @@ const futureIdeas = [
           </span>
         </div>
         <p class="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Originally, <code class="text-xs">ActivitySparkline.astro</code> only looked at blog posts and recipes, which left most of the 30-day bar chart empty between publishing days. Here is what it looks like wired up to all seven live data streams already built into the site.
+          Originally, <code class="text-xs">ActivitySparkline.astro</code> only looked at blog posts
+          and recipes, which left most of the 30-day bar chart empty between publishing days. Here
+          is what it looks like wired up to all seven live data streams already built into the site.
         </p>
       </div>
 
@@ -161,37 +163,39 @@ const futureIdeas = [
           </h2>
         </div>
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          Every stream below comes straight from data files or content collections already fetched at build time. No extra network calls or third-party services were added.
+          Every stream below comes straight from data files or content collections already fetched
+          at build time. No extra network calls or third-party services were added.
         </p>
 
         <div class="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
-          {
-            includedSources.map((src) => {
-              const meta = sourceMetaMap.get(src.id)!;
-              const count = feed.sourceCounts[src.id];
-              return (
-                <div class="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4">
-                  <div class="flex items-center gap-2 sm:col-span-4">
-                    <span class={`h-2.5 w-2.5 shrink-0 rounded-full ${meta.dotClass}`} aria-hidden="true" />
-                    <span class="text-sm font-medium text-black dark:text-white">{src.name}</span>
-                  </div>
-                  <div class="sm:col-span-2">
-                    <span class="font-mono text-xs text-neutral-600 dark:text-neutral-300">
-                      {count} {count === 1 ? 'item' : 'items'}
-                    </span>
-                  </div>
-                  <div class="space-y-1 sm:col-span-6">
-                    <div class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                      {src.origin}
-                    </div>
-                    <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                      {src.note}
-                    </p>
-                  </div>
+          {includedSources.map((src) => {
+            const meta = sourceMetaMap.get(src.id)!;
+            const count = feed.sourceCounts[src.id];
+            return (
+              <div class="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                <div class="flex items-center gap-2 sm:col-span-4">
+                  <span
+                    class={`h-2.5 w-2.5 shrink-0 rounded-full ${meta.dotClass}`}
+                    aria-hidden="true"
+                  />
+                  <span class="text-sm font-medium text-black dark:text-white">{src.name}</span>
                 </div>
-              );
-            })
-          }
+                <div class="sm:col-span-2">
+                  <span class="font-mono text-xs text-neutral-600 dark:text-neutral-300">
+                    {count} {count === 1 ? 'item' : 'items'}
+                  </span>
+                </div>
+                <div class="space-y-1 sm:col-span-6">
+                  <div class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                    {src.origin}
+                  </div>
+                  <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {src.note}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -203,20 +207,19 @@ const futureIdeas = [
           </h2>
         </div>
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          If this turns into a permanent widget on <code class="text-xs">/</code> or <code class="text-xs">/dash/</code>, these are the natural next upgrades.
+          If this turns into a permanent widget on <code class="text-xs">/</code> or{' '}
+          <code class="text-xs">/dash/</code>, these are the natural next upgrades.
         </p>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {
-            futureIdeas.map((idea) => (
-              <div class="space-y-1.5 rounded-lg border border-black/10 p-4 dark:border-white/10">
-                <h3 class="text-sm font-semibold text-black dark:text-white">{idea.title}</h3>
-                <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                  {idea.body}
-                </p>
-              </div>
-            ))
-          }
+          {futureIdeas.map((idea) => (
+            <div class="space-y-1.5 rounded-lg border border-black/10 p-4 dark:border-white/10">
+              <h3 class="text-sm font-semibold text-black dark:text-white">{idea.title}</h3>
+              <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                {idea.body}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

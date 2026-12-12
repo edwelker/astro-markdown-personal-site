@@ -32,21 +32,23 @@ const buildTimestamp = `${estTime} (${utcTime})`;
     <div class="flex flex-col items-center gap-8">
       {/* Social Icons */}
       <div class="flex flex-wrap justify-center gap-6">
-        {
-          SOCIALS.map((social) => (
-            <a
-              href={social.HREF}
-              target="_blank"
-              rel="me noopener noreferrer"
-              aria-label={social.NAME}
-              data-track-profile={social.HREF.startsWith('http') ? social.NAME.toLowerCase().replace(/\./g, '') : undefined}
-              data-track-location={social.HREF.startsWith('http') ? 'footer' : undefined}
-              class="text-black/40 transition-colors hover:text-black dark:text-white/40 dark:hover:text-white"
-            >
-              <Icon name={social.NAME} class="h-5 w-5 fill-current" />
-            </a>
-          ))
-        }
+        {SOCIALS.map((social) => (
+          <a
+            href={social.HREF}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={social.NAME}
+            data-track-profile={
+              social.HREF.startsWith('http')
+                ? social.NAME.toLowerCase().replace(/\./g, '')
+                : undefined
+            }
+            data-track-location={social.HREF.startsWith('http') ? 'footer' : undefined}
+            class="text-black/40 transition-colors hover:text-black dark:text-white/40 dark:hover:text-white"
+          >
+            <Icon name={social.NAME} class="h-5 w-5 fill-current" />
+          </a>
+        ))}
       </div>
 
       {/* Site Links */}
@@ -55,9 +57,7 @@ const buildTimestamp = `${estTime} (${utcTime})`;
       {/* Technical Metadata & API Links */}
       <div class="flex flex-col items-center gap-4">
         <div class="flex flex-col items-center gap-1">
-          <div
-            class="font-mono text-[10px] tracking-[0.2em] text-black/40 uppercase dark:text-white/40"
-          >
+          <div class="font-mono text-[10px] tracking-[0.2em] text-black/40 uppercase dark:text-white/40">
             Generated via GitHub Actions • {buildTimestamp}
           </div>
           <a
@@ -70,9 +70,7 @@ const buildTimestamp = `${estTime} (${utcTime})`;
       </div>
 
       {/* Copyright */}
-      <div
-        class="pt-2 text-center text-[11px] tracking-widest text-black/30 uppercase dark:text-white/30"
-      >
+      <div class="pt-2 text-center text-[11px] tracking-widest text-black/30 uppercase dark:text-white/30">
         &copy; {now.getFullYear()} Edward Welker - {SITE.TITLE}
       </div>
     </div>

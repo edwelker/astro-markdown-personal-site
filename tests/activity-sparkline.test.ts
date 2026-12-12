@@ -195,7 +195,12 @@ describe('activity-sparkline', () => {
     );
 
     const ride = fallbackFeed.items.find((i) => i.source === 'cycling');
-    expect(ride).toMatchObject({ title: 'Bike ride', detail: undefined, href: '/dash/', external: false });
+    expect(ride).toMatchObject({
+      title: 'Bike ride',
+      detail: undefined,
+      href: '/dash/',
+      external: false,
+    });
 
     const rating = fallbackFeed.items.find((i) => i.source === 'media');
     expect(rating).toMatchObject({ title: 'Unscored Movie', detail: 'Movie', href: '/media/' });

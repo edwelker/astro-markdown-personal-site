@@ -386,9 +386,7 @@ describe('Music Logic: transformMusicData', () => {
     const mockInfo = { user: { playcount: '100' } };
     const mockRecent = {
       recenttracks: {
-        track: [
-          { date: { uts: lateEveningTs }, artist: { '#text': 'Evening Band' } },
-        ],
+        track: [{ date: { uts: lateEveningTs }, artist: { '#text': 'Evening Band' } }],
       },
     };
     const emptyList = {};
@@ -428,9 +426,21 @@ describe('Music Logic: transformMusicData', () => {
           { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
           { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
           { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': '' } },
-          { date: { uts: noonTs }, artist: { '#text': 'Artist B' }, album: { '#text': 'Album One' } },
-          { date: { uts: noonTs }, artist: { '#text': 'Artist B' }, album: { '#text': 'Album One' } },
-          { date: { uts: noonTs }, artist: { '#text': 'Artist A' }, album: { '#text': 'Album Two' } },
+          {
+            date: { uts: noonTs },
+            artist: { '#text': 'Artist B' },
+            album: { '#text': 'Album One' },
+          },
+          {
+            date: { uts: noonTs },
+            artist: { '#text': 'Artist B' },
+            album: { '#text': 'Album One' },
+          },
+          {
+            date: { uts: noonTs },
+            artist: { '#text': 'Artist A' },
+            album: { '#text': 'Album Two' },
+          },
         ],
       },
     };

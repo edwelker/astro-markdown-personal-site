@@ -249,46 +249,40 @@ async function fetchGscMomentum(token) {
       'Content-Type': 'application/json',
     };
 
-    const [
-      recentQueries,
-      priorQueries,
-      last90QueryPages,
-      recentPages28,
-      priorPages28,
-      refreshes,
-    ] = await Promise.all([
-      queryGsc(gscUrl, headers, {
-        startDate: fmtDate(d28),
-        endDate: fmtDate(now),
-        dimensions: ['query'],
-        rowLimit: 50,
-      }),
-      queryGsc(gscUrl, headers, {
-        startDate: fmtDate(d56),
-        endDate: fmtDate(d28),
-        dimensions: ['query'],
-        rowLimit: 50,
-      }),
-      queryGsc(gscUrl, headers, {
-        startDate: fmtDate(d90),
-        endDate: fmtDate(now),
-        dimensions: ['query', 'page'],
-        rowLimit: 250,
-      }),
-      queryGsc(gscUrl, headers, {
-        startDate: fmtDate(d28),
-        endDate: fmtDate(now),
-        dimensions: ['page'],
-        rowLimit: 250,
-      }),
-      queryGsc(gscUrl, headers, {
-        startDate: fmtDate(d56),
-        endDate: fmtDate(d28),
-        dimensions: ['page'],
-        rowLimit: 250,
-      }),
-      fetchRefreshChecks(gscUrl, headers),
-    ]);
+    const [recentQueries, priorQueries, last90QueryPages, recentPages28, priorPages28, refreshes] =
+      await Promise.all([
+        queryGsc(gscUrl, headers, {
+          startDate: fmtDate(d28),
+          endDate: fmtDate(now),
+          dimensions: ['query'],
+          rowLimit: 50,
+        }),
+        queryGsc(gscUrl, headers, {
+          startDate: fmtDate(d56),
+          endDate: fmtDate(d28),
+          dimensions: ['query'],
+          rowLimit: 50,
+        }),
+        queryGsc(gscUrl, headers, {
+          startDate: fmtDate(d90),
+          endDate: fmtDate(now),
+          dimensions: ['query', 'page'],
+          rowLimit: 250,
+        }),
+        queryGsc(gscUrl, headers, {
+          startDate: fmtDate(d28),
+          endDate: fmtDate(now),
+          dimensions: ['page'],
+          rowLimit: 250,
+        }),
+        queryGsc(gscUrl, headers, {
+          startDate: fmtDate(d56),
+          endDate: fmtDate(d28),
+          dimensions: ['page'],
+          rowLimit: 250,
+        }),
+        fetchRefreshChecks(gscUrl, headers),
+      ]);
 
     const priorQueryMap = new Map(priorQueries.map((r) => [r.keys[0], r.impressions]));
     const rising = recentQueries
@@ -389,70 +383,76 @@ async function runGa4Report(token, body) {
   });
 }
 
-const TRACKED_CUSTOM_EVENTS = ['profile_click', 'recipe_tool_used', 'gas_tool_used', 'page_not_found'];
+const TRACKED_CUSTOM_EVENTS = [
+  'profile_click',
+  'recipe_tool_used',
+  'gas_tool_used',
+  'page_not_found',
+];
 
 async function fetchGa4Insights(token) {
   try {
-    const [topPagesReport, recipeDevicesReport, referrersReport, customEventsReport] = await Promise.all([
-      runGa4Report(token, {
-        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
-        dimensions: [{ name: 'pagePath' }],
-        metrics: [
-          { name: 'screenPageViews' },
-          { name: 'userEngagementDuration' },
-          { name: 'sessions' },
-        ],
-        dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
-        orderBys: [{ metric: { metricName: 'userEngagementDuration' }, desc: true }],
-        limit: 15,
-      }),
-      runGa4Report(token, {
-        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
-        dimensions: [{ name: 'deviceCategory' }],
-        metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }],
-        dimensionFilter: {
-          andGroup: {
-            expressions: [
-              EXCLUDE_TRAFFICHEAP_FILTER,
-              {
-                filter: {
-                  fieldName: 'pagePath',
-                  stringFilter: { matchType: 'BEGINS_WITH', value: '/recipes/' },
+    const [topPagesReport, recipeDevicesReport, referrersReport, customEventsReport] =
+      await Promise.all([
+        runGa4Report(token, {
+          dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+          dimensions: [{ name: 'pagePath' }],
+          metrics: [
+            { name: 'screenPageViews' },
+            { name: 'userEngagementDuration' },
+            { name: 'sessions' },
+          ],
+          dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
+          orderBys: [{ metric: { metricName: 'userEngagementDuration' }, desc: true }],
+          limit: 15,
+        }),
+        runGa4Report(token, {
+          dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+          dimensions: [{ name: 'deviceCategory' }],
+          metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }],
+          dimensionFilter: {
+            andGroup: {
+              expressions: [
+                EXCLUDE_TRAFFICHEAP_FILTER,
+                {
+                  filter: {
+                    fieldName: 'pagePath',
+                    stringFilter: { matchType: 'BEGINS_WITH', value: '/recipes/' },
+                  },
                 },
-              },
-            ],
+              ],
+            },
           },
-        },
-        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
-      }),
-      runGa4Report(token, {
-        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
-        dimensions: [{ name: 'sessionSource' }],
-        metrics: [{ name: 'sessions' }, { name: 'userEngagementDuration' }],
-        dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
-        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
-        limit: 8,
-      }),
-      runGa4Report(token, {
-        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
-        dimensions: [{ name: 'eventName' }],
-        metrics: [{ name: 'eventCount' }],
-        dimensionFilter: {
-          andGroup: {
-            expressions: [
-              EXCLUDE_TRAFFICHEAP_FILTER,
-              {
-                filter: {
-                  fieldName: 'eventName',
-                  inListFilter: { values: TRACKED_CUSTOM_EVENTS },
+          orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        }),
+        runGa4Report(token, {
+          dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+          dimensions: [{ name: 'sessionSource' }],
+          metrics: [{ name: 'sessions' }, { name: 'userEngagementDuration' }],
+          dimensionFilter: EXCLUDE_TRAFFICHEAP_FILTER,
+          orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+          limit: 8,
+        }),
+        runGa4Report(token, {
+          dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+          dimensions: [{ name: 'eventName' }],
+          metrics: [{ name: 'eventCount' }],
+          dimensionFilter: {
+            andGroup: {
+              expressions: [
+                EXCLUDE_TRAFFICHEAP_FILTER,
+                {
+                  filter: {
+                    fieldName: 'eventName',
+                    inListFilter: { values: TRACKED_CUSTOM_EVENTS },
+                  },
                 },
-              },
-            ],
+              ],
+            },
           },
-        },
-        orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
-      }),
-    ]);
+          orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
+        }),
+      ]);
 
     const rows = (topPagesReport.rows || [])
       .map((r) => {
@@ -554,7 +554,9 @@ async function fetchHackerNews(query) {
 }
 
 async function fetchGitHubIssues(query) {
-  if (!/(astro|cloudflare|worker|python|django|vim|git|node|css|playwright|linux|mac)/i.test(query)) {
+  if (
+    !/(astro|cloudflare|worker|python|django|vim|git|node|css|playwright|linux|mac)/i.test(query)
+  ) {
     return [];
   }
   try {
@@ -607,9 +609,7 @@ const [gsc, ga4, scoredDrafts, topicResults] = await Promise.all([
         fetchHackerNews(query),
         fetchGitHubIssues(query),
       ]);
-      const angles = [...new Set([...vsAngles, ...howToAngles])].filter(
-        (s) => !base.includes(s)
-      );
+      const angles = [...new Set([...vsAngles, ...howToAngles])].filter((s) => !base.includes(s));
       return { query, base, angles, hn, gh };
     })
   ),

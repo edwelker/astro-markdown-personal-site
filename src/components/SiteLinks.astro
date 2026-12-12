@@ -7,30 +7,26 @@ import { mainLinks, secondaryLinks } from '../lib/nav-links';
     aria-label="Footer primary"
     class="flex flex-wrap justify-center gap-x-6 text-sm font-medium text-black/60 dark:text-white/60"
   >
-    {
-      mainLinks.map((link) => (
-        <a
-          href={link.href}
-          class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
-        >
-          {link.label}
-        </a>
-      ))
-    }
+    {mainLinks.map((link) => (
+      <a
+        href={link.href}
+        class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
+      >
+        {link.label}
+      </a>
+    ))}
   </nav>
   <nav
     aria-label="Footer secondary"
     class="flex flex-wrap justify-center gap-x-6 text-sm font-medium text-black/60 dark:text-white/60"
   >
-    {
-      secondaryLinks.map((link) => (
-        <a
-          href={link.href}
-          class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
-        >
-          {link.label}
-        </a>
-      ))
-    }
+    {secondaryLinks.map((link) => (
+      <a
+        href={link.href}
+        class="transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white"
+      >
+        {link.label}
+      </a>
+    ))}
   </nav>
 </div>

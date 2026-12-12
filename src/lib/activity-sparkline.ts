@@ -167,7 +167,20 @@ const MONTH_ABBR: Record<string, number> = {
   dec: 12,
 };
 
-const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SHORT_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
@@ -296,7 +309,8 @@ export function buildActivityFeed(
   for (const [idx, ride] of (sources.rides ?? []).entries()) {
     const dateKey = parseShortMonthDay(ride.date, referenceDateKey);
     if (!dateKey || !dayKeySet.has(dateKey)) continue;
-    const distance = ride.distance !== undefined && ride.distance !== '' ? `${ride.distance} mi` : '';
+    const distance =
+      ride.distance !== undefined && ride.distance !== '' ? `${ride.distance} mi` : '';
     const elevation =
       ride.elevation !== undefined && ride.elevation !== '' ? `${ride.elevation} ft` : '';
     const detail = [distance, elevation].filter(Boolean).join(' · ') || undefined;
@@ -341,7 +355,9 @@ export function buildActivityFeed(
     photosByDay.set(dateKey, list);
   }
   for (const [dateKey, dayPhotos] of photosByDay.entries()) {
-    const titled = dayPhotos.find((p) => p.title && p.title.trim() && p.title.trim() !== 'Untitled');
+    const titled = dayPhotos.find(
+      (p) => p.title && p.title.trim() && p.title.trim() !== 'Untitled'
+    );
     const lead = titled ?? dayPhotos[0];
     const count = dayPhotos.length;
     const title = titled
@@ -370,7 +386,8 @@ export function buildActivityFeed(
   for (const day of sources.musicHistory ?? []) {
     const dateKey = parseToDateKey(day.date, timeZone);
     const hoursNum = Number(day.hours);
-    if (!dateKey || !dayKeySet.has(dateKey) || !Number.isFinite(hoursNum) || hoursNum <= 0) continue;
+    if (!dateKey || !dayKeySet.has(dateKey) || !Number.isFinite(hoursNum) || hoursNum <= 0)
+      continue;
     const artist = day.topArtist?.trim();
     const title = artist ? `Top artist: ${artist}` : 'Music listening';
     events.push({

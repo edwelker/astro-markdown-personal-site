@@ -31,14 +31,19 @@ function getMarkdownFiles(dir: string): string[] {
 
 function isShallowRepo(): boolean {
   try {
-    return execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true';
+    return (
+      execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() ===
+      'true'
+    );
   } catch {
     return true;
   }
 }
 
 function getDirtyFiles(): Set<string> {
-  const output = execFileSync('git', ['status', '--porcelain', '--', ...CONTENT_DIRS], { encoding: 'utf8' });
+  const output = execFileSync('git', ['status', '--porcelain', '--', ...CONTENT_DIRS], {
+    encoding: 'utf8',
+  });
   const dirty = new Set<string>();
   for (const line of output.split('\n')) {
     if (!line.trim()) continue;
@@ -53,7 +58,7 @@ function getCommitDatesSinceBaseline(): Map<string, Date> {
   const output = execFileSync(
     'git',
     ['log', `--since=${BASELINE_ISO}`, '--name-only', '--format=COMMIT:%cI', '--', ...CONTENT_DIRS],
-    { encoding: 'utf8' },
+    { encoding: 'utf8' }
   );
   const latestByFile = new Map<string, Date>();
   let currentCommitDate: Date | null = null;
@@ -108,7 +113,7 @@ describe('Content Date Modified Integrity', () => {
 
     expect(
       stale,
-      `Published content modified without bumping updatedDate:\n- ${stale.join('\n- ')}`,
+      `Published content modified without bumping updatedDate:\n- ${stale.join('\n- ')}`
     ).toEqual([]);
   });
 });

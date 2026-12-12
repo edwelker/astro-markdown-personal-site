@@ -54,14 +54,14 @@ describe('Blog Hero / Cover Image Rules', () => {
     expect(
       isSameImage(
         'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
-        'https://live.staticflickr.com/65535/54643091613_fdd12269b4_c.jpg',
-      ),
+        'https://live.staticflickr.com/65535/54643091613_fdd12269b4_c.jpg'
+      )
     ).toBe(true);
     expect(
       isSameImage(
         'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
-        'https://live.staticflickr.com/65535/54643079414_0d98929fc7_b.jpg',
-      ),
+        'https://live.staticflickr.com/65535/54643079414_0d98929fc7_b.jpg'
+      )
     ).toBe(false);
   });
 
@@ -82,23 +82,23 @@ describe('Blog Hero / Cover Image Rules', () => {
 
     expect(
       data.heroImage,
-      `${file} uses legacy "heroImage" frontmatter; use "coverImage" instead.`,
+      `${file} uses legacy "heroImage" frontmatter; use "coverImage" instead.`
     ).toBeUndefined();
 
     if (data.coverImage) {
       expect(
         String(data.coverImage).trim(),
-        `${file} uses placeholder "TODO" for coverImage; comment it out until a real image is ready.`,
+        `${file} uses placeholder "TODO" for coverImage; comment it out until a real image is ready.`
       ).not.toMatch(/^TODO$/i);
 
       expect(
         typeof data.coverImageAlt === 'string' ? data.coverImageAlt.trim() : '',
-        `${file} defines coverImage without a descriptive coverImageAlt.`,
+        `${file} defines coverImage without a descriptive coverImageAlt.`
       ).toMatch(/.{6,}/);
 
       expect(
         String(data.coverImageAlt).trim(),
-        `${file} coverImageAlt should describe the photo instead of using the generic "Cover image for ..." fallback.`,
+        `${file} coverImageAlt should describe the photo instead of using the generic "Cover image for ..." fallback.`
       ).not.toMatch(/^Cover image for /i);
 
       if (typeof data.coverImage === 'string') {
@@ -106,13 +106,13 @@ describe('Blog Hero / Cover Image Rules', () => {
         const duplicates = bodyImages.filter((url) => isSameImage(data.coverImage, url));
         expect(
           duplicates,
-          `${file} duplicates its coverImage (${data.coverImage}) inside the post body; BlogPostItem.astro already renders coverImage at the top.`,
+          `${file} duplicates its coverImage (${data.coverImage}) inside the post body; BlogPostItem.astro already renders coverImage at the top.`
         ).toEqual([]);
       }
     } else {
       expect(
         data.coverImageAlt,
-        `${file} defines coverImageAlt without a coverImage.`,
+        `${file} defines coverImageAlt without a coverImage.`
       ).toBeUndefined();
     }
   });

@@ -28,55 +28,51 @@ function formatTime(pt: string | undefined) {
   href={`/recipes/${recipe.id}/`}
   class="group block space-y-3 text-black no-underline dark:text-white"
 >
-  <div
-    class="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
-  >
-    {
-      recipe.data.coverPhoto ? (
-        recipe.data.coverPhoto.startsWith('https://live.staticflickr.com/') ? (
-          <Image
-            src={recipe.data.coverPhoto}
-            inferSize
-            alt={recipe.data.title}
-            class="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <img
-            src={recipe.data.coverPhoto}
-            alt={recipe.data.title}
-            class="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        )
+  <div class="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900">
+    {recipe.data.coverPhoto ? (
+      recipe.data.coverPhoto.startsWith('https://live.staticflickr.com/') ? (
+        <Image
+          src={recipe.data.coverPhoto}
+          inferSize
+          alt={recipe.data.title}
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
-        <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-50 text-neutral-400 dark:bg-neutral-800">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="opacity-40"
-          >
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-            <path d="M7 2v20" />
-            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.1 2 2 2h3Zm0 0v7" />
-          </svg>
-          {recipe.data.recipeCategory && (
-            <span class="font-mono text-xs tracking-widest uppercase opacity-60">
-              {recipe.data.recipeCategory}
-            </span>
-          )}
-        </div>
+        <img
+          src={recipe.data.coverPhoto}
+          alt={recipe.data.title}
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
       )
-    }
+    ) : (
+      <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-50 text-neutral-400 dark:bg-neutral-800">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="opacity-40"
+        >
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+          <path d="M7 2v20" />
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.1 2 2 2h3Zm0 0v7" />
+        </svg>
+        {recipe.data.recipeCategory && (
+          <span class="font-mono text-xs tracking-widest uppercase opacity-60">
+            {recipe.data.recipeCategory}
+          </span>
+        )}
+      </div>
+    )}
   </div>
 
   <div class="origin-top-left space-y-1 transition-transform duration-300 group-hover:scale-[1.02]">
@@ -86,22 +82,18 @@ function formatTime(pt: string | undefined) {
       {recipe.data.title}
     </h2>
 
-    {
-      showMetadata && (
-        <div class="flex flex-wrap gap-3 font-mono text-xs tracking-wide text-neutral-500 uppercase">
-          {recipe.data.totalTime && <span>{formatTime(recipe.data.totalTime)}</span>}
-          {recipe.data.totalTime && recipe.data.recipeYield && <span>&bull;</span>}
-          {recipe.data.recipeYield && <span>{recipe.data.recipeYield}</span>}
-        </div>
-      )
-    }
+    {showMetadata && (
+      <div class="flex flex-wrap gap-3 font-mono text-xs tracking-wide text-neutral-500 uppercase">
+        {recipe.data.totalTime && <span>{formatTime(recipe.data.totalTime)}</span>}
+        {recipe.data.totalTime && recipe.data.recipeYield && <span>&bull;</span>}
+        {recipe.data.recipeYield && <span>{recipe.data.recipeYield}</span>}
+      </div>
+    )}
 
-    {
-      showDescription && recipe.data.description && (
-        <p class="line-clamp-2 pt-1 text-sm text-neutral-600 dark:text-neutral-400">
-          {recipe.data.description}
-        </p>
-      )
-    }
+    {showDescription && recipe.data.description && (
+      <p class="line-clamp-2 pt-1 text-sm text-neutral-600 dark:text-neutral-400">
+        {recipe.data.description}
+      </p>
+    )}
   </div>
 </a>

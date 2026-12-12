@@ -10,32 +10,29 @@ const recentlyRated = (plexData?.allRatings || []).slice(0, 8);
       href="/media/"
       class="group font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
     >
-      Full media stats{' '}<span class="inline-block transition-transform group-hover:translate-x-0.5"
-        >→</span
-      >
+      Full media stats{' '}
+      <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
     </a>
   </div>
   <div class="grid grid-cols-4 gap-2 sm:grid-cols-8">
-    {
-      recentlyRated.map((item) => (
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group relative aspect-[2/3] overflow-hidden rounded-md border border-black/10 bg-neutral-100 shadow-sm transition-transform hover:scale-105 dark:border-white/10 dark:bg-neutral-900"
-        >
-          <img
-            src={item.poster}
-            alt={item.title}
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 m-0 block h-full w-full object-cover p-0"
-          />
-          <div class="absolute right-1 bottom-1 z-10 flex items-center gap-0.5 rounded border border-white/10 bg-black/70 px-1 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-            {item.rating} <span class="font-normal text-orange-500">★</span>
-          </div>
-        </a>
-      ))
-    }
+    {recentlyRated.map((item) => (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative aspect-[2/3] overflow-hidden rounded-md border border-black/10 bg-neutral-100 shadow-sm transition-transform hover:scale-105 dark:border-white/10 dark:bg-neutral-900"
+      >
+        <img
+          src={item.poster}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 m-0 block h-full w-full object-cover p-0"
+        />
+        <div class="absolute right-1 bottom-1 z-10 flex items-center gap-0.5 rounded border border-white/10 bg-black/70 px-1 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
+          {item.rating} <span class="font-normal text-orange-500">★</span>
+        </div>
+      </a>
+    ))}
   </div>
 </section>

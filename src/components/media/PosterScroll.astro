@@ -55,37 +55,33 @@ const style = styles[variant];
     <h2 class={`text-xs font-mono uppercase tracking-[0.3em] font-bold ${titleColorClass}`}>
       {title}
     </h2>
-    {
-      viewAllLink && (
-        <a
-          href={viewAllLink}
-          target="_blank"
-          class="font-mono text-[9px] font-bold text-neutral-400 uppercase hover:text-orange-600"
-        >
-          {viewAllText}
-        </a>
-      )
-    }
+    {viewAllLink && (
+      <a
+        href={viewAllLink}
+        target="_blank"
+        class="font-mono text-[9px] font-bold text-neutral-400 uppercase hover:text-orange-600"
+      >
+        {viewAllText}
+      </a>
+    )}
   </div>
   <div class="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-4">
-    {
-      items.map((item) => (
-        <div class={`${style.container} snap-start`}>
-          <a
-            href={item.href}
-            target="_blank"
-            class={`relative block aspect-[2/3] w-full overflow-hidden rounded-lg border bg-neutral-900 ${style.border} transition-transform ${style.hover}`}
-          >
-            <img
-              src={item.poster}
-              alt={item.title}
-              class="absolute inset-0 block h-full w-full object-cover"
-              loading="lazy"
-            />
-          </a>
-          <p class={`truncate leading-tight font-bold uppercase ${style.text}`}>{item.title}</p>
-        </div>
-      ))
-    }
+    {items.map((item) => (
+      <div class={`${style.container} snap-start`}>
+        <a
+          href={item.href}
+          target="_blank"
+          class={`relative block aspect-[2/3] w-full overflow-hidden rounded-lg border bg-neutral-900 ${style.border} transition-transform ${style.hover}`}
+        >
+          <img
+            src={item.poster}
+            alt={item.title}
+            class="absolute inset-0 block h-full w-full object-cover"
+            loading="lazy"
+          />
+        </a>
+        <p class={`truncate leading-tight font-bold uppercase ${style.text}`}>{item.title}</p>
+      </div>
+    ))}
   </div>
 </section>

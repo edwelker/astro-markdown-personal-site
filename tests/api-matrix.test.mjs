@@ -117,7 +117,10 @@ describe('API Matrix Endpoint', () => {
       });
 
       const allowedCases = [
-        { headers: { origin: 'https://www.eddiewelker.com' }, url: 'https://eddiewelker.com/api/matrix' },
+        {
+          headers: { origin: 'https://www.eddiewelker.com' },
+          url: 'https://eddiewelker.com/api/matrix',
+        },
         {
           headers: { origin: 'https://preview-123.website.pages.dev' },
           url: 'https://preview-123.website.pages.dev/api/matrix',
@@ -281,14 +284,17 @@ describe('API Matrix Endpoint', () => {
       const response = await POST({ request, locals: PROD_LOCALS });
 
       expect(response.status).toBe(200);
-      expect(fetch).toHaveBeenCalledWith('https://api.heigit.org/openrouteservice/v2/matrix/driving-car', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'test-key-locals',
-        },
-        body: JSON.stringify(VALID_BODY),
-      });
+      expect(fetch).toHaveBeenCalledWith(
+        'https://api.heigit.org/openrouteservice/v2/matrix/driving-car',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'test-key-locals',
+          },
+          body: JSON.stringify(VALID_BODY),
+        }
+      );
     });
   });
 
@@ -330,14 +336,17 @@ describe('API Matrix Endpoint', () => {
       const request = createRequest(mockBody);
       const response = await POST({ request, locals: PROD_LOCALS });
 
-      expect(fetch).toHaveBeenCalledWith('https://api.heigit.org/openrouteservice/v2/matrix/driving-car', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'test-key-locals',
-        },
-        body: JSON.stringify(mockBody),
-      });
+      expect(fetch).toHaveBeenCalledWith(
+        'https://api.heigit.org/openrouteservice/v2/matrix/driving-car',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'test-key-locals',
+          },
+          body: JSON.stringify(mockBody),
+        }
+      );
 
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual(mockResponseData);

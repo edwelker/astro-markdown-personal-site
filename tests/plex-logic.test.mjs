@@ -119,7 +119,14 @@ describe('Plex Logic: mergeAppendOnly (Sovereign Invariant)', () => {
       { id: 1, title: 'Preserved Historical Film', year: 1950, rating: 10, type: 'movie' },
     ];
     const incoming = [
-      { id: 2, title: 'Brand New Watch', year: 2026, rating: 8, type: 'movie', date: '2026-10-13T00:00:00.000Z' },
+      {
+        id: 2,
+        title: 'Brand New Watch',
+        year: 2026,
+        rating: 8,
+        type: 'movie',
+        date: '2026-10-13T00:00:00.000Z',
+      },
     ];
 
     const result = mergeAppendOnly(archive, incoming);
@@ -197,7 +204,9 @@ describe('Plex Logic: mergeAppendOnly (Sovereign Invariant)', () => {
     expect(result[0].rating).toBe(9);
     expect(result[0].date).toBe('2026-10-13T12:00:00.000Z');
     expect(result[0].director).toBe('Ingmar Bergman');
-    expect(result[0].poster).toBe('https://image.tmdb.org/t/p/w500/iyTD2QnySNMPUPE3IedZQipSWfz.jpg');
+    expect(result[0].poster).toBe(
+      'https://image.tmdb.org/t/p/w500/iyTD2QnySNMPUPE3IedZQipSWfz.jpg'
+    );
   });
 
   it('handles non-array archive, trakt href replacement, tmdb updates, and non-overwriting matches', () => {
@@ -266,7 +275,14 @@ describe('Plex Logic: mergeAppendOnly (Sovereign Invariant)', () => {
       { id: 'old2', title: 'Old 2', year: 1985, rating: 7, type: 'movie' },
     ];
     const incoming = [
-      { id: 'new1', title: 'New 1', year: 2026, rating: 9, type: 'movie', date: '2026-10-13T00:00:00.000Z' },
+      {
+        id: 'new1',
+        title: 'New 1',
+        year: 2026,
+        rating: 9,
+        type: 'movie',
+        date: '2026-10-13T00:00:00.000Z',
+      },
     ];
 
     const result = mergeAppendOnly(archive, incoming);

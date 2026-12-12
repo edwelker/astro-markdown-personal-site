@@ -11,7 +11,7 @@ const DAY_MS = 86_400_000;
  */
 export function findStrikingDistance(
   rows,
-  { minImpressions = 10, minPos = 4, maxPos = 25, maxCtrPct = 2 } = {},
+  { minImpressions = 10, minPos = 4, maxPos = 25, maxCtrPct = 2 } = {}
 ) {
   return rows
     .filter(
@@ -19,7 +19,7 @@ export function findStrikingDistance(
         r.impressions >= minImpressions &&
         r.position >= minPos &&
         r.position <= maxPos &&
-        r.ctr <= maxCtrPct,
+        r.ctr <= maxCtrPct
     )
     .sort((a, b) => b.impressions - a.impressions || a.position - b.position);
 }
@@ -31,7 +31,7 @@ export function findStrikingDistance(
  */
 export function findPeriodRegressions(
   rows,
-  { minPriorImpressions = 20, minPriorClicks = 5, dropPctThreshold = -20 } = {},
+  { minPriorImpressions = 20, minPriorClicks = 5, dropPctThreshold = -20 } = {}
 ) {
   const regressions = [];
   for (const r of rows) {
@@ -56,7 +56,9 @@ export function findPeriodRegressions(
       impressions_pct_change:
         r.impressions_prior > 0
           ? Number(
-              (((r.impressions_current - r.impressions_prior) / r.impressions_prior) * 100).toFixed(1),
+              (((r.impressions_current - r.impressions_prior) / r.impressions_prior) * 100).toFixed(
+                1
+              )
             )
           : 0,
     };
@@ -82,17 +84,9 @@ export function findPeriodRegressions(
  * @param {Array<{ page: string, clicks: number, impressions: number, ctr: number, position: number }>} rows
  * @param {{ minImpressions?: number, maxPos?: number, maxCtrPct?: number }} [opts]
  */
-export function findCtrGaps(
-  rows,
-  { minImpressions = 20, maxPos = 6, maxCtrPct = 5 } = {},
-) {
+export function findCtrGaps(rows, { minImpressions = 20, maxPos = 6, maxCtrPct = 5 } = {}) {
   return rows
-    .filter(
-      (r) =>
-        r.impressions >= minImpressions &&
-        r.position <= maxPos &&
-        r.ctr < maxCtrPct,
-    )
+    .filter((r) => r.impressions >= minImpressions && r.position <= maxPos && r.ctr < maxCtrPct)
     .sort((a, b) => b.impressions - a.impressions || a.position - b.position);
 }
 
@@ -103,7 +97,7 @@ export function findCtrGaps(
  */
 export function selectEligibleRefreshedContent(
   entries,
-  { now = new Date(), minDays = 28, maxDays = 60 } = {},
+  { now = new Date(), minDays = 28, maxDays = 60 } = {}
 ) {
   const nowMs = now.getTime();
   const eligible = [];
@@ -154,8 +148,8 @@ export function summarizeRefreshDelta(preRow, postRow) {
   const impPost = postRow?.impressions ?? 0;
   const clicksPre = preRow?.clicks ?? 0;
   const clicksPost = postRow?.clicks ?? 0;
-  const ctrPre = Number((((preRow?.ctr ?? 0) * 100)).toFixed(2));
-  const ctrPost = Number((((postRow?.ctr ?? 0) * 100)).toFixed(2));
+  const ctrPre = Number(((preRow?.ctr ?? 0) * 100).toFixed(2));
+  const ctrPost = Number(((postRow?.ctr ?? 0) * 100).toFixed(2));
   const posPre = preRow?.position ? Number(preRow.position.toFixed(1)) : null;
   const posPost = postRow?.position ? Number(postRow.position.toFixed(1)) : null;
 
@@ -209,8 +203,5 @@ export function excludeGasPages(rows) {
  * @returns {T[]}
  */
 export function prioritizeContentPages(rows) {
-  return [
-    ...rows.filter((r) => !isGasPage(r.page)),
-    ...rows.filter((r) => isGasPage(r.page)),
-  ];
+  return [...rows.filter((r) => !isGasPage(r.page)), ...rows.filter((r) => isGasPage(r.page))];
 }

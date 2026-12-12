@@ -471,7 +471,8 @@ describe('analytics client helpers', () => {
       }
       closest(selector: string) {
         if (selector === 'a') return this.anchorParent;
-        if (selector.includes('data-track-section')) return this.attrs['data-track-location'] ? this : null;
+        if (selector.includes('data-track-section'))
+          return this.attrs['data-track-location'] ? this : null;
         return { tagName: 'HEADER' };
       }
     }

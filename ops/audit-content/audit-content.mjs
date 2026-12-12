@@ -9,11 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import matter from 'gray-matter';
-import {
-  auditBlogEntry,
-  auditRecipeEntry,
-  parseLintPyOutput,
-} from './audit-content-logic.mjs';
+import { auditBlogEntry, auditRecipeEntry, parseLintPyOutput } from './audit-content-logic.mjs';
 
 function resolveLintPyPath() {
   const home = os.homedir();
@@ -111,7 +107,9 @@ function main() {
   let totalErrors = 0;
   let totalWarnings = 0;
 
-  for (const [file, result] of [...resultsByFile.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [file, result] of [...resultsByFile.entries()].sort((a, b) =>
+    a[0].localeCompare(b[0])
+  )) {
     if (result.errors.length === 0 && result.warnings.length === 0) continue;
     console.log(`\n${file}`);
     for (const err of result.errors) {
@@ -125,7 +123,7 @@ function main() {
   }
 
   console.log(
-    `\nContent audit complete: ${checkedCount} files checked (published + drafts), ${totalErrors} error(s), ${totalWarnings} warning(s).`,
+    `\nContent audit complete: ${checkedCount} files checked (published + drafts), ${totalErrors} error(s), ${totalWarnings} warning(s).`
   );
 
   if (lintResult.error || totalErrors > 0) {

@@ -5,13 +5,13 @@
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
     { "pattern": "eddiewelker.com", "custom_domain": true },
-    { "pattern": "www.eddiewelker.com", "custom_domain": true }
+    { "pattern": "www.eddiewelker.com", "custom_domain": true },
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": "./dist/client"
+    "directory": "./dist/client",
   },
   "observability": {
-    "enabled": true
-  }
+    "enabled": true,
+  },
 }

@@ -15,12 +15,18 @@ const {
   username = 'edwelker',
 } = (plexData || {}) as any;
 
-const { tens, nines, eights, midQuality, lowQuality, recentlyRated } = filterRatings(allRatings as RatingItem[]);
+const { tens, nines, eights, midQuality, lowQuality, recentlyRated } = filterRatings(
+  allRatings as RatingItem[]
+);
 const { topDirectorName, topDirectorId, directorSpotlight } = getDirectorSpotlight(
   allRatings as RatingItem[],
   directors as [string, DirectorInfo][]
 );
-const { topGenres, topDirectors } = mapTopLists(genres as [string, number][], directors as [string, DirectorInfo][], username);
+const { topGenres, topDirectors } = mapTopLists(
+  genres as [string, number][],
+  directors as [string, DirectorInfo][],
+  username
+);
 ---
 
 <div class="space-y-16">
@@ -35,22 +41,20 @@ const { topGenres, topDirectors } = mapTopLists(genres as [string, number][], di
     />
   </div>
 
-  {
-    topDirectorName && (
-      <div class="animate">
-        <PosterScroll
-          title={`Director Spotlight: ${topDirectorName}`}
-          items={directorSpotlight.slice(0, 10)}
-          viewAllLink={
-            topDirectorId ? `https://www.themoviedb.org/person/${topDirectorId}` : undefined
-          }
-          viewAllText="Credits ↗"
-          variant="lg"
-          titleColorClass="text-orange-600"
-        />
-      </div>
-    )
-  }
+  {topDirectorName && (
+    <div class="animate">
+      <PosterScroll
+        title={`Director Spotlight: ${topDirectorName}`}
+        items={directorSpotlight.slice(0, 10)}
+        viewAllLink={
+          topDirectorId ? `https://www.themoviedb.org/person/${topDirectorId}` : undefined
+        }
+        viewAllText="Credits ↗"
+        variant="lg"
+        titleColorClass="text-orange-600"
+      />
+    </div>
+  )}
 
   <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
     <PosterScroll
@@ -59,11 +63,7 @@ const { topGenres, topDirectors } = mapTopLists(genres as [string, number][], di
       variant="md"
       titleColorClass="text-orange-500"
     />
-    <PosterScroll
-      title="The 8/10 Tier"
-      items={eights.slice(0, 15)}
-      variant="md"
-    />
+    <PosterScroll title="The 8/10 Tier" items={eights.slice(0, 15)} variant="md" />
   </div>
 
   <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -72,16 +72,8 @@ const { topGenres, topDirectors } = mapTopLists(genres as [string, number][], di
   </div>
 
   <div class="animate grid grid-cols-1 gap-12 md:grid-cols-2">
-    <PosterScroll
-      title="6.0 - 7.9 range"
-      items={midQuality.slice(0, 15)}
-      variant="sm"
-    />
-    <PosterScroll
-      title="5.0 and below"
-      items={lowQuality.slice(0, 15)}
-      variant="sm"
-    />
+    <PosterScroll title="6.0 - 7.9 range" items={midQuality.slice(0, 15)} variant="sm" />
+    <PosterScroll title="5.0 and below" items={lowQuality.slice(0, 15)} variant="sm" />
   </div>
 
   <RecentlyRated items={recentlyRated} />

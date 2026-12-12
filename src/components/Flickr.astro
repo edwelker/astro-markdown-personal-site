@@ -74,76 +74,73 @@ const getRelativeTime = (dateStr: string) => {
 };
 ---
 
-{
-  hasPhotos ? (
-    <section class="animate" data-testid="flickr-section">
-      <div class="mb-4 flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10">
-        <h3 class="text-lg font-semibold text-black dark:text-white">Recent Photos</h3>
-        <a
-          href="https://www.flickr.com/photos/ed_welker/"
-          class="group font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-        >
-          Flickr{' '}
-          <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
-        </a>
-      </div>
+{hasPhotos ? (
+  <section class="animate" data-testid="flickr-section">
+    <div class="mb-4 flex items-baseline justify-between border-b border-black/10 pb-4 dark:border-white/10">
+      <h3 class="text-lg font-semibold text-black dark:text-white">Recent Photos</h3>
+      <a
+        href="https://www.flickr.com/photos/ed_welker/"
+        class="group font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+      >
+        Flickr <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+    </div>
 
-      <div class="grid auto-rows-[120px] grid-cols-2 gap-2 md:auto-rows-[140px] md:grid-cols-4">
-        {photosToShow.map((photo, i) => {
-          const isTopHero = i === 0;
-          const isBottomHero = i === 9;
-          let spanClass = 'col-span-1 row-span-1';
-          if (isTopHero) spanClass = 'col-span-2 row-span-2';
-          if (isBottomHero) spanClass = 'col-span-2 row-span-2 md:col-start-3 md:row-start-3';
+    <div class="grid auto-rows-[120px] grid-cols-2 gap-2 md:auto-rows-[140px] md:grid-cols-4">
+      {photosToShow.map((photo, i) => {
+        const isTopHero = i === 0;
+        const isBottomHero = i === 9;
+        let spanClass = 'col-span-1 row-span-1';
+        if (isTopHero) spanClass = 'col-span-2 row-span-2';
+        if (isBottomHero) spanClass = 'col-span-2 row-span-2 md:col-start-3 md:row-start-3';
 
-          return (
-            <div
-              class={`${spanClass} group relative overflow-hidden border border-black/5 bg-neutral-100 dark:border-white/5 dark:bg-neutral-900`}
+        return (
+          <div
+            class={`${spanClass} group relative overflow-hidden border border-black/5 bg-neutral-100 dark:border-white/5 dark:bg-neutral-900`}
+          >
+            <a
+              href={`https://www.flickr.com/photos/ed_welker/${photo.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block h-full w-full"
             >
-              <a
-                href={`https://www.flickr.com/photos/ed_welker/${photo.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block h-full w-full"
-              >
-                {photo.src.startsWith('https://live.staticflickr.com/') ? (
-                  <Image
-                    src={photo.src}
-                    inferSize
-                    alt={
-                      photo.title && photo.title !== 'Untitled'
-                        ? photo.title
-                        : `Photo by Eddie Welker (${getRelativeTime(photo.date)})`
-                    }
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
-                  />
-                ) : (
-                  <img
-                    src={photo.src}
-                    alt={
-                      photo.title && photo.title !== 'Untitled'
-                        ? photo.title
-                        : `Photo by Eddie Welker (${getRelativeTime(photo.date)})`
-                    }
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
-                  />
-                )}
-                <div class="absolute top-2 right-2 rounded bg-black/60 px-2 py-1 opacity-0 shadow-sm backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
-                  <span class="block font-mono text-[10px] font-bold tracking-wider text-white/90 uppercase">
-                    {getRelativeTime(photo.date)}
-                  </span>
-                </div>
-              </a>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  ) : (
-    <div data-flickr-empty style="display: none;" />
-  )
-}
+              {photo.src.startsWith('https://live.staticflickr.com/') ? (
+                <Image
+                  src={photo.src}
+                  inferSize
+                  alt={
+                    photo.title && photo.title !== 'Untitled'
+                      ? photo.title
+                      : `Photo by Eddie Welker (${getRelativeTime(photo.date)})`
+                  }
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
+                />
+              ) : (
+                <img
+                  src={photo.src}
+                  alt={
+                    photo.title && photo.title !== 'Untitled'
+                      ? photo.title
+                      : `Photo by Eddie Welker (${getRelativeTime(photo.date)})`
+                  }
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
+                />
+              )}
+              <div class="absolute top-2 right-2 rounded bg-black/60 px-2 py-1 opacity-0 shadow-sm backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                <span class="block font-mono text-[10px] font-bold tracking-wider text-white/90 uppercase">
+                  {getRelativeTime(photo.date)}
+                </span>
+              </div>
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+) : (
+  <div data-flickr-empty style="display: none;" />
+)}

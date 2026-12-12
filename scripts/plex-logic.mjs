@@ -19,7 +19,9 @@ export function normalizeTitle(s) {
 }
 
 export function isShowType(type) {
-  return String(type || '').toLowerCase().includes('show');
+  return String(type || '')
+    .toLowerCase()
+    .includes('show');
 }
 
 export function resolveMediaHref({ href = '', isShow = false, tmdbId = null, imdbId = '' }) {

@@ -16,7 +16,11 @@ const draftPosts = (await getCollection('blog'))
 const totalDrafts = draftRecipes.length + draftPosts.length;
 ---
 
-<Layout title="Drafts (Unlisted)" description="Unlisted works in progress and draft recipes/posts." noindex={true}>
+<Layout
+  title="Drafts (Unlisted)"
+  description="Unlisted works in progress and draft recipes/posts."
+  noindex={true}
+>
   <Container>
     <div class="space-y-10" data-pagefind-ignore>
       <div class="space-y-3">
@@ -27,16 +31,15 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
           </span>
         </div>
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          This section is unlisted and excluded from navigation, search indexing, and RSS feeds. Use these links to test and review recipes and posts before publishing.
+          This section is unlisted and excluded from navigation, search indexing, and RSS feeds. Use
+          these links to test and review recipes and posts before publishing.
         </p>
       </div>
 
       <!-- Prototype Pages -->
       <section class="space-y-4">
         <div class="flex items-center justify-between border-b border-black/10 pb-2 dark:border-white/10">
-          <h2 class="text-xl font-semibold text-black dark:text-white">
-            Prototype Pages (1)
-          </h2>
+          <h2 class="text-xl font-semibold text-black dark:text-white">Prototype Pages (1)</h2>
         </div>
         <ul class="not-prose flex flex-col gap-3">
           <li>
@@ -49,10 +52,13 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
                   Activity Sparkline Prototype
                 </div>
                 <p class="text-xs text-neutral-500 dark:text-neutral-400">
-                  30-day activity sparkline wired to all 7 live site streams, plus notes on what is included now and what could come next.
+                  30-day activity sparkline wired to all 7 live site streams, plus notes on what is
+                  included now and what could come next.
                 </p>
               </div>
-              <span class="font-mono text-xs text-neutral-400 transition-transform group-hover:translate-x-0.5">→</span>
+              <span class="font-mono text-xs text-neutral-400 transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
             </a>
           </li>
         </ul>
