@@ -77,18 +77,20 @@ describe('Gas Fetch Logic', () => {
   });
 
   describe('transformGasData', () => {
-    it('should transform raw map of CSV strings to objects', () => {
+    it('should transform raw map of CSV strings to objects with a lastUpdated timestamp', () => {
       const rawData = {
         md: 'Station,Price\nShell,3.50',
         ny: 'Station,Price\nExxon,3.60',
       };
+      const fixedNow = new Date('2026-12-12T19:30:00.000Z');
 
-      const result = transformGasData(rawData);
+      const result = transformGasData(rawData, fixedNow);
 
       expect(result.md).toHaveLength(1);
       expect(result.md[0]).toEqual({ Station: 'Shell', Price: '3.50' });
       expect(result.ny).toHaveLength(1);
       expect(result.ny[0]).toEqual({ Station: 'Exxon', Price: '3.60' });
+      expect(result.lastUpdated).toBe('2026-12-12T19:30:00.000Z');
     });
 
     it('should sort stations deterministically without losing any rows', () => {

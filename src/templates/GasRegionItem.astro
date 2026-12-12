@@ -4,6 +4,11 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 import gasData from '../data/gas.json';
 import { sortByNetPrice } from '../lib/gas-sort';
 import { normalizeGasData } from '../lib/gas-data-normalization';
+import {
+  buildGasMetaDescription,
+  getCheapestStation,
+  resolveGasUpdatedTimestamp,
+} from '../lib/gas-summary';
 import { formatPrice } from '../lib/utils';
 import { safeJsonForScript } from '../lib/schema';
 
@@ -28,10 +33,13 @@ export function getStaticPaths() {
 const { region } = Astro.params;
 const { name, data: rawData } = Astro.props;
 
-const title = `Cheapest Gas Prices in ${name}`;
-const description = `Current gas prices in ${name}, sorted by net price after station discounts with live driving times. Updated multiple times a day.`;
-
 const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
+const cheapest = getCheapestStation(data);
+const rawLastUpdated = (gasData as { lastUpdated?: unknown }).lastUpdated;
+const updated = resolveGasUpdatedTimestamp(rawLastUpdated);
+
+const title = `Cheapest Gas Prices in ${name}`;
+const description = buildGasMetaDescription(name, cheapest);
 ---
 
 <Layout title={title} description={description}>
@@ -42,6 +50,23 @@ const data = normalizeGasData(rawData, region).sort(sortByNetPrice as any);
           <BackToPrevious href="/gas/">Back to gas</BackToPrevious>
         </div>
         <h1 class="text-2xl font-semibold">{name} Gas Prices</h1>
+        <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          {cheapest && (
+            <span>
+              Cheapest right now:{' '}
+              <strong class="font-semibold text-black dark:text-white">{cheapest.price}</strong> at{' '}
+              {cheapest.locationLabel}
+            </span>
+          )}
+          {cheapest && (
+            <span class="mx-1.5 text-neutral-400 dark:text-neutral-500" aria-hidden="true">
+              &middot;
+            </span>
+          )}
+          <span class="text-neutral-500 dark:text-neutral-400">
+            Last updated <time datetime={updated.iso}>{updated.label}</time>
+          </span>
+        </p>
       </div>
 
       <div class="mx-auto mb-4 flex max-w-screen-md flex-col gap-3 sm:flex-row">

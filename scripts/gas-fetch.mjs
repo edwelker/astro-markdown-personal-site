@@ -73,11 +73,12 @@ export function sortStationsDeterministically(stations) {
   });
 }
 
-export function transformGasData(rawData) {
+export function transformGasData(rawData, now = new Date()) {
   const result = {};
   for (const [region, csv] of Object.entries(rawData)) {
     result[region] = sortStationsDeterministically(parseCSV(csv));
   }
+  result.lastUpdated = now.toISOString();
   return result;
 }
 

@@ -22,7 +22,7 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   1. Set `draft: false`, update `date`, and commit.
   2. Add a link at the bottom of [wordpress-to-hugo-to-astro.md](src/content/blog/wordpress-to-hugo-to-astro/wordpress-to-hugo-to-astro.md) pointing to the new post.
 
-- [ ] Add a 1-line "Cheapest right now: $X.XX at [Station]" summary and `Last updated` timestamp at the top of each `/gas/` region page ([GasRegionItem.astro](src/templates/GasRegionItem.astro)). Over Nov 12 to Dec 12, the 4 region pages had 2,020 combined impressions at avg positions 8 to 10, but only 7 clicks (0.35% CTR).
+- [x] Add a 1-line "Cheapest right now: $X.XX at [Station]" summary and `Last updated` timestamp at the top of each `/gas/` region page ([GasRegionItem.astro](src/templates/GasRegionItem.astro)). Over Nov 12 to Dec 12, the 4 region pages had 2,020 combined impressions at avg positions 8 to 10, but only 7 clicks (0.35% CTR).
 
 ## Things to check on a phone and in analytics
 
