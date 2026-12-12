@@ -1,5 +1,18 @@
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+    patch:
+      default:
+        target: 80%
+
 ignore:
   - 'public/**/*'
   - 'ops/**/*'
   - 'tests/**/*'
   - '**/*.d.ts'
+  - 'src/middleware.ts'
+  - 'src/content.config.ts'
+  - 'src/pages/open-graph/[...route].ts'

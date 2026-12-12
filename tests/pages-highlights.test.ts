@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { GET } from '../src/pages/highlights.xml';
+import { GET as GET_JSON } from '../src/pages/data/highlights.json';
 import { highlights } from '../src/data/highlights';
 
 // Mock @astrojs/rss to return the config object instead of a Response
@@ -26,5 +27,14 @@ describe('Highlights RSS Feed', () => {
     const context = {};
     const response = await GET(context);
     expect(response.site).toBe('https://eddiewelker.com');
+  });
+});
+
+describe('Highlights JSON endpoint', () => {
+  it('returns highlights as JSON', async () => {
+    const response = await GET_JSON();
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('application/json');
+    expect(await response.json()).toEqual(highlights);
   });
 });

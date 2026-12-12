@@ -23,10 +23,24 @@ export default defineConfig({
       exclude: [
         '**/*.d.ts', // Ignore type declaration files
         '**/*.json', // Explicitly ignore JSON files
+        'src/middleware.ts', // Thin Astro middleware glue; logic is unit-tested in src/lib/sports/edge-cache.ts
+        'src/content.config.ts', // Astro content collection schema wiring
+        'src/pages/open-graph/[...route].ts', // Thin OG route glue; logic is unit-tested in src/lib/og.ts
         'tests/artifacts.test.ts',
         'tests/sitemap-integrity.test.ts',
         'tests/mocks/**',
       ],
+      thresholds: {
+        lines: 90,
+        statements: 90,
+        functions: 90,
+        branches: 80,
+        perFile: {
+          lines: 80,
+          statements: 80,
+          functions: 80,
+        },
+      },
     },
   },
 });

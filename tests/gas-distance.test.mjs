@@ -170,4 +170,47 @@ describe('Gas Distance - calculateDistances', () => {
     );
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it('skips fetching and updates table immediately when all stations are already known', async () => {
+    const known = {
+      '1 Main St': { duration: 120, distance: 1.5 },
+      '2 Broad St': { duration: 240, distance: 3.0 },
+    };
+
+    const result = await calculateDistances({
+      initialData: mockStations,
+      distances: known,
+      userCoords: { lat: 40, lon: -75 },
+      uiCallbacks: mockUiCallbacks,
+    });
+
+    expect(fetch).not.toHaveBeenCalled();
+    expect(mockUiCallbacks.updateTable).toHaveBeenCalledTimes(1);
+    expect(result.newDistances).toBe(known);
+  });
+
+  it('logs a warning and skips station when ORS returns null duration', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    fetch.mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          durations: [[120, null]],
+          distances: [[1.5, null]],
+        }),
+    });
+
+    const distancesObj = {};
+    await calculateDistances({
+      initialData: mockStations,
+      distances: distancesObj,
+      userCoords: { lat: 40, lon: -75 },
+      uiCallbacks: mockUiCallbacks,
+    });
+
+    expect(distancesObj['1 Main St']).toEqual({ duration: 120, distance: 1.5 });
+    expect(distancesObj['2 Broad St']).toBeUndefined();
+    expect(warnSpy).toHaveBeenCalled();
+    warnSpy.mockRestore();
+  });
 });

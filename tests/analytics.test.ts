@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  bindClickTracking,
   classifyLinkClick,
   classifyProfileLink,
   extractLinkText,
@@ -320,6 +321,15 @@ describe('analytics client helpers', () => {
 
     expect(classifyProfileLink('https://github.com/edwelker', {}, '/blog/')).toBeNull();
     expect(classifyProfileLink('https://astro.build', {}, '/about/')).toBeNull();
+    expect(classifyProfileLink(null, {}, '/about/')).toBeNull();
+    expect(classifyProfileLink('http://[invalid', {}, '/about/')).toBeNull();
+    expect(
+      classifyProfileLink('https://github.com/edwelker', { trackProfile: 'github' }, '/blog/')
+    ).toEqual({
+      profile_platform: 'github',
+      click_location: 'site',
+      link_url: 'https://github.com/edwelker',
+    });
   });
 
   it('classifyLinkClick tracks internal, outbound, and mailto links and ignores no-op hrefs', () => {
@@ -386,6 +396,7 @@ describe('analytics client helpers', () => {
     expect(classifyLinkClick('', {})).toBeNull();
     expect(classifyLinkClick('#', {})).toBeNull();
     expect(classifyLinkClick('javascript:void(0)', {})).toBeNull();
+    expect(classifyLinkClick('/recipes/', { currentUrl: 'not-a-valid-url' })).toBeNull();
   });
 
   it('classifyLinkClick truncates link_url and link_text to GA4 100-char limit', () => {
@@ -435,6 +446,85 @@ describe('analytics client helpers', () => {
     expect(extractLinkText(makeAnchor(null, '   ', 'Sunset over Patapsco'))).toBe(
       'Sunset over Patapsco'
     );
+    expect(extractLinkText(makeAnchor(null, null, null))).toBe('');
+  });
+
+  it('bindClickTracking attaches once and dispatches link_click and profile_click events', () => {
+    class FakeElement {
+      attrs: Record<string, string>;
+      textContent: string;
+      anchorParent: FakeElement | null;
+      constructor(
+        attrs: Record<string, string> = {},
+        textContent = '',
+        anchorParent: FakeElement | null = null
+      ) {
+        this.attrs = attrs;
+        this.textContent = textContent;
+        this.anchorParent = anchorParent;
+      }
+      getAttribute(name: string) {
+        return this.attrs[name] ?? null;
+      }
+      querySelector() {
+        return null;
+      }
+      closest(selector: string) {
+        if (selector === 'a') return this.anchorParent;
+        if (selector.includes('data-track-section')) return this.attrs['data-track-location'] ? this : null;
+        return { tagName: 'HEADER' };
+      }
+    }
+
+    const listeners: Array<(event: { target: unknown }) => void> = [];
+    const gtag = vi.fn();
+    vi.stubGlobal('Element', FakeElement);
+    vi.stubGlobal('document', {
+      addEventListener: (_type: string, fn: (event: { target: unknown }) => void) => {
+        listeners.push(fn);
+      },
+    });
+    vi.stubGlobal('window', {
+      gtag,
+      location: { href: 'https://eddiewelker.com/about/', pathname: '/about/' },
+    });
+
+    bindClickTracking();
+    bindClickTracking();
+    expect(listeners).toHaveLength(1);
+
+    const onClick = listeners[0];
+    // Ignores non-Element and elements outside an anchor
+    onClick({ target: {} });
+    onClick({ target: new FakeElement({}, 'plain div', null) });
+    expect(gtag).not.toHaveBeenCalled();
+
+    // Emits both link_click and profile_click for tagged profile anchor
+    const anchor = new FakeElement(
+      {
+        href: 'https://github.com/edwelker',
+        'data-track-profile': 'github',
+        'data-track-location': 'header',
+      },
+      'GitHub'
+    );
+    anchor.anchorParent = anchor;
+    onClick({ target: anchor });
+
+    expect(gtag).toHaveBeenCalledWith(
+      'event',
+      'link_click',
+      expect.objectContaining({
+        link_url: 'https://github.com/edwelker',
+        click_location: 'header',
+        is_outbound: true,
+      })
+    );
+    expect(gtag).toHaveBeenCalledWith('event', 'profile_click', {
+      profile_platform: 'github',
+      click_location: 'header',
+      link_url: 'https://github.com/edwelker',
+    });
   });
 
   it('wires UI interaction tracking for search, code copy, sports tabs, and recipe print', () => {

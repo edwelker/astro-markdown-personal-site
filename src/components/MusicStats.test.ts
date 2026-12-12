@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { truncateString } from '../lib/utils';
-import { formatSignedHours, summarizeWeekHistory } from '../lib/music-stats';
+import { fallbackDayName, formatSignedHours, summarizeWeekHistory } from '../lib/music-stats';
 
 describe('MusicStats Utilities', () => {
   describe('truncateString', () => {
@@ -47,6 +47,20 @@ describe('MusicStats Utilities', () => {
       expect(result.trend).toEqual({ text: '0.0h', sign: 'neutral' });
       expect(result.rows[1].widthPct).toBe(100);
       expect(result.rows[0].dayName).toBe('Tue');
+    });
+
+    it('falls back to UTC weekday name and handles missing/invalid numeric hours', () => {
+      expect(fallbackDayName('')).toBe('');
+      expect(fallbackDayName('2026-11-24')).toBe('Tue');
+
+      const result = summarizeWeekHistory([
+        { date: '2026-11-24', hours: 'bad', lastHours: '', topArtist: null },
+      ]);
+
+      expect(result.totalThisWeek).toBe('0.0');
+      expect(result.totalLastWeek).toBe('0.0');
+      expect(result.rows[0].dayName).toBe('Tue');
+      expect(result.rows[0].widthPct).toBe(0);
     });
   });
 });

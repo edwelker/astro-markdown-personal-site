@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getSportsPageData } from '../src/lib/sports/index';
-import { getTeamData } from '../src/lib/sports/team_records_and_data';
-import { fetchHoopsRumorsNews } from '../src/lib/sports/rss_news_logic';
+import { getTeamData, fetchAllTeamData } from '../src/lib/sports/team_records_and_data';
+import { fetchHoopsRumorsNews, sanitizeExternalUrl } from '../src/lib/sports/rss_news_logic';
 import * as rssNewsLogic from '../src/lib/sports/rss_news_logic';
 
 // Mock the constants
@@ -86,6 +86,104 @@ describe('Sports Data Logic', () => {
       const data = await getTeamData('Celtics', {});
       expect(data.schedule).toEqual([]);
     });
+
+    it('parses recent completed MLB games, boxscore fallback links, and team standings', async () => {
+      const yesterday = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+      const twoDaysOld = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+      const mockSchedule = {
+        events: [
+          {
+            id: 'g1',
+            date: yesterday,
+            competitions: [
+              {
+                status: { type: { completed: true } },
+                competitors: [
+                  { homeAway: 'home', winner: true, score: { displayValue: '5' }, team: { id: '2', shortDisplayName: 'Red Sox' } },
+                  { homeAway: 'away', winner: false, score: { value: 2 }, team: { id: '10', displayName: 'New York Yankees' } },
+                ],
+              },
+            ],
+            links: [{ rel: ['boxscore'], href: 'https://www.espn.com/mlb/boxscore/_/gameId/g1' }],
+          },
+          {
+            id: 'g2',
+            date: twoDaysOld,
+            competitions: [
+              {
+                status: { type: { completed: true } },
+                competitors: [
+                  { homeAway: 'home', winner: true, score: '4', team: { id: '10', shortDisplayName: 'Yankees' } },
+                  { homeAway: 'away', winner: false, score: '1', team: { id: '2', shortDisplayName: 'Red Sox' } },
+                ],
+              },
+            ],
+          },
+        ],
+      };
+
+      (fetch as any).mockImplementation(async (url: string) => {
+        if (url.includes('/standings')) {
+          return {
+            ok: true,
+            json: async () => ({
+              children: [
+                {
+                  standings: {
+                    entries: [
+                      {
+                        team: { id: '10' },
+                        stats: [{ name: 'overall', displayValue: '60-40' }],
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+          };
+        }
+        if (url.includes('/schedule')) {
+          return { ok: true, json: async () => mockSchedule };
+        }
+        return { ok: false };
+      });
+
+      const all = await fetchAllTeamData([{ name: 'Red Sox', league: 'MLB' }]);
+      const sox = all['Red Sox'];
+      expect(sox.scheduleLink).toBe('https://www.mlb.com/redsox/schedule');
+      expect(sox.schedule).toHaveLength(2);
+      expect(sox.schedule[0]).toMatchObject({
+        text: '@ Yankees',
+        completed: true,
+        isWin: false,
+        score: '1-4',
+        boxScoreLink: 'https://www.espn.com/mlb/boxscore/_/gameId/g2',
+      });
+      expect(sox.schedule[1]).toMatchObject({
+        text: 'vs. New York Yankees',
+        completed: true,
+        isWin: true,
+        score: '5-2',
+        boxScoreLink: 'https://www.espn.com/mlb/boxscore/_/gameId/g1',
+      });
+
+      expect(await fetchAllTeamData(null as any)).toEqual({});
+    });
+  });
+
+  describe('sanitizeExternalUrl', () => {
+    it('allows only http and https URLs and rejects unsafe schemes', () => {
+      expect(sanitizeExternalUrl('https://www.mlbtraderumors.com/2026/12/test.html')).toBe(
+        'https://www.mlbtraderumors.com/2026/12/test.html'
+      );
+      expect(sanitizeExternalUrl('http://example.com/a?x=1&amp;y=2')).toBe(
+        'http://example.com/a?x=1&y=2'
+      );
+      expect(sanitizeExternalUrl('javascript:alert(1)')).toBeNull();
+      expect(sanitizeExternalUrl('data:text/html,<script>alert(1)</script>')).toBeNull();
+      expect(sanitizeExternalUrl('/relative/path')).toBeNull();
+      expect(sanitizeExternalUrl('')).toBeNull();
+    });
   });
 
   describe('fetchHoopsRumorsNews', () => {
@@ -116,6 +214,30 @@ describe('Sports Data Logic', () => {
       (fetch as any).mockRejectedValue(new Error('Fail'));
       const news = await fetchHoopsRumorsNews('slug', 'Team');
       expect(news).toEqual([]);
+    });
+
+    it('drops RSS items with unsafe link schemes', async () => {
+      (fetch as any).mockResolvedValue({
+        ok: true,
+        text: async () => `
+          <rss><channel>
+            <item>
+              <title>Bad Link</title>
+              <link>javascript:alert(1)</link>
+              <pubDate>${new Date().toUTCString()}</pubDate>
+            </item>
+            <item>
+              <title>Safe Link</title>
+              <link>https://www.hoopsrumors.com/safe</link>
+              <pubDate>${new Date().toUTCString()}</pubDate>
+            </item>
+          </channel></rss>
+        `,
+      });
+
+      const news = await fetchHoopsRumorsNews('slug', 'Team');
+      expect(news).toHaveLength(1);
+      expect(news[0].url).toBe('https://www.hoopsrumors.com/safe');
     });
   });
 
@@ -184,7 +306,7 @@ describe('Sports Data Logic', () => {
 
     it('handles partial failures', async () => {
       (rssNewsLogic.getMyTeamsNews as any).mockRejectedValue(new Error('Fail'));
-      (rssNewsLogic.getAllLeagueNews as any).mockResolvedValue([]);
+      (rssNewsLogic.getAllLeagueNews as any).mockRejectedValue(new Error('League Fail'));
 
       // Mock fetch to fail
       (fetch as any).mockRejectedValue(new Error('Fetch Fail'));
@@ -194,6 +316,41 @@ describe('Sports Data Logic', () => {
       // Should still return structure, just empty
       expect(result.teamData).toEqual([]);
       expect(result.allLeagueNews).toEqual([]);
+    });
+
+    it('splits recent items (max 5) from older items and filters invalid dates', async () => {
+      const now = Date.now();
+      const recentItems = Array.from({ length: 6 }, (_, i) => ({
+        source: 'Red Sox',
+        title: `Recent ${i}`,
+        date: new Date(now - i * 3600 * 1000),
+        url: `https://example.com/r${i}`,
+      }));
+      const oldItem = {
+        source: 'Red Sox',
+        title: 'Old Item',
+        date: new Date(now - 14 * 86400 * 1000),
+        url: 'https://example.com/old',
+      };
+      const badDateItem = {
+        source: 'Red Sox',
+        title: 'Bad Date',
+        date: 'not-a-date',
+        url: 'https://example.com/bad',
+      };
+
+      (rssNewsLogic.getMyTeamsNews as any).mockResolvedValue([
+        ...recentItems,
+        oldItem,
+        badDateItem,
+      ]);
+      (rssNewsLogic.getAllLeagueNews as any).mockResolvedValue([]);
+      (fetch as any).mockResolvedValue({ ok: false });
+
+      const result = await getSportsPageData();
+      const sox = result.teamData.find((t: any) => t.name === 'Red Sox');
+      expect(sox.recentItems).toHaveLength(5);
+      expect(sox.olderItems).toHaveLength(2);
     });
 
     it('handles timeout', async () => {

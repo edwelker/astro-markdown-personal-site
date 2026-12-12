@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import {
+  cn,
   formatDate,
+  formatPrice,
   readingTime,
   formatRelativeTime,
   decodeHtmlEntities,
@@ -8,6 +10,20 @@ import {
 } from '../src/lib/utils';
 
 describe('Utils Library', () => {
+  describe('cn', () => {
+    it('merges conditional tailwind class names', () => {
+      expect(cn('px-2 py-1', false && 'hidden', 'px-4')).toBe('py-1 px-4');
+    });
+  });
+
+  describe('formatPrice', () => {
+    it('formats valid numbers and falls back to N/A', () => {
+      expect(formatPrice(3.5)).toBe('$3.50');
+      expect(formatPrice('2.999')).toBe('$3.00');
+      expect(formatPrice('not-a-price')).toBe('N/A');
+    });
+  });
+
   describe('formatDate', () => {
     it('should format a date correctly in EST', () => {
       const testDate = new Date('2008-09-18T21:17:12-05:00');
@@ -60,6 +76,12 @@ describe('Utils Library', () => {
       const twoDaysAgo = new Date();
       twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
       expect(formatRelativeTime(twoDaysAgo)).toBe('2 days ago');
+    });
+
+    it('should return "In the future" for future dates', () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      expect(formatRelativeTime(tomorrow)).toBe('In the future');
     });
 
     it('should handle invalid date input', () => {
