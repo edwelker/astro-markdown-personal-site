@@ -39,10 +39,9 @@ jobs:
       - name: Run Content Audit
         run: npm run audit:content
 
-      # Run Knip. If it fails, we log it but don't stop the build.
+      # Run Knip to catch unused files, exports, and dependencies
       - name: Run Knip (Unused Code Check)
         run: npm run knip
-        continue-on-error: true
 
       # Run Tests with coverage for Codecov
       - name: Run Tests
@@ -74,3 +73,7 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
           TZ: 'America/New_York'
+
+      # Validate generated HTML across dist/client
+      - name: Run HTML Validation
+        run: npm run validate:html
