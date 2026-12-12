@@ -1,15 +1,15 @@
 ---
 title: "Pressure Cooker Pulled Pork"
-description: "Make tender, shredded pork shoulder in the pressure cooker. Features a homemade dry rub and a rich sauce reduced from the cooking liquid. Perfect for meal prep."
+description: "Tender shredded pork shoulder in a pressure cooker or Instant Pot. Uses an 8 lb Boston butt, a homemade dry rub, and a reduced pan sauce for easy meal prep."
 date: 2020-09-07T16:32:00
-updatedDate: 2026-12-05T13:50:00-05:00
+updatedDate: 2026-12-12T14:25:00-05:00
 prepTime: "PT20M"
 cookTime: "PT1H55M"
 totalTime: "PT2H15M"
 recipeYield: "12 servings"
 recipeCategory: "Main Dish"
 recipeCuisine: "American"
-keywords: ["pulled pork", "pressure cooker", "pork shoulder", "boston butt", "meal prep"]
+keywords: ["pulled pork", "pressure cooker", "instant pot", "pork shoulder", "boston butt", "meal prep"]
 coverPhoto: "https://live.staticflickr.com/7504/28597270213_6267af0b89_c.jpg"
 nutrition:
   calories: "600 calories"
@@ -44,3 +44,17 @@ recipeInstructions:
   - "Pour the reduced sauce over the pork and allow it to absorb. Serve."
 draft: false
 ---
+
+### How long to pressure cook pork shoulder (high pressure)
+
+Cut the 8-pound Boston butt into large chunks before you season it. Smaller pieces fit in a pressure cooker or Instant Pot, give the dry rub more surface area, and cook evenly in 90 minutes on high pressure instead of taking all day in a slow cooker. For a smaller 4-pound pork shoulder, cut the spices and liquid in half.
+
+### Why reduce the cooking liquid
+
+A pressure cooker traps moisture, so the pork won't build a smoky crust. Skimming the fat and simmering the liquid down by half turns it into a rich sauce that soaks back into the shredded meat. Stir in the apple cider vinegar at the end to brighten it up. Pile it onto buns for pulled pork sandwiches, or pack it up for meal prep.
+
+### Liquid and salt notes
+
+* Cooking liquid: Broth, water, or a light beer all work. Skip hoppy beers and dark porters, which turn bitter when reduced.
+* Salt: This recipe uses Diamond Crystal kosher salt. Use half as much if you have Morton kosher salt or fine table salt.
+

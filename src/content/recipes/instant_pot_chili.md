@@ -1,15 +1,15 @@
 ---
-title: "Instant Pot Turkey Chili with Quick-Soak Dried Beans"
-description: "Easy Instant Pot turkey chili made from dried pinto beans with no overnight soak. Thickened with masa harina and sweet corn, and on the table in 90 minutes."
+title: "Instant Pot Turkey Chili with Dried Beans (No Overnight Soak)"
+description: "Instant Pot turkey chili made from dried pinto beans with no overnight soak. Thickened with masa harina and sweet corn, ready in 90 minutes."
 date: 2025-11-01T21:39:00
-updatedDate: 2026-12-05T13:50:00-05:00
+updatedDate: 2026-12-12T14:25:00-05:00
 prepTime: "PT15M"
 cookTime: "PT1H15M"
 totalTime: "PT90M"
 recipeYield: "6 servings"
 recipeCategory: "Main Dish"
 recipeCuisine: "American"
-keywords: ["chili", "instant pot", "pinto beans", "turkey", "masa harina"]
+keywords: ["chili", "turkey chili", "instant pot", "dried beans", "dry beans", "no soak", "pinto beans", "turkey", "masa harina"]
 coverPhoto: "https://live.staticflickr.com/65535/54959162585_e3e7e32263_c.jpg"
 nutrition:
   calories: "400 calories"
@@ -35,13 +35,28 @@ recipeIngredient:
   - "1 small can of corn (or frozen - I love the texture)"
   - "1/4 cup masa harina (or crushed corn tortillas)"
 recipeInstructions:
-  - "Note: Most ingredients and spices are optional and can be adjusted to taste."
-  - "Quick soak beans: add rinsed dried beans to instant pot with water 1 inch above beans. pressure cook on high for 5 minutes, followed by a natural release. drain and rinse beans; wipe out the pot."
-  - "Select sauté mode. add oil and ground turkey. brown for 3 minutes while breaking up meat."
-  - "Add onions and sauté for 2 minutes. stir in bell peppers and garlic."
-  - "Add chili powder, oregano, cumin, cocoa, salt, pepper, and cayenne. stir for 1 minute until fragrant."
-  - "Stir in water, tomatoes, and the quick-soaked beans. scrape the bottom of the pot to prevent burning."
-  - "Close lid and pressure cook on high for 20 minutes. allow a natural release for 15 minutes before venting."
-  - "Open lid and select sauté mode. stir in masa harina and simmer for 5 minutes until thickened. let rest 5 minutes before serving."
+  - "Quick-soak the beans: Add rinsed dried beans to the Instant Pot with water 1 inch above the beans. Pressure cook on high for 5 minutes, followed by a natural release. Drain and rinse the beans, then wipe out the pot."
+  - "Select sauté mode. Add oil and ground turkey. Brown for 3 minutes while breaking up the meat."
+  - "Add onions and sauté for 2 minutes. Stir in bell peppers and garlic."
+  - "Add chili powder, oregano, cumin, cocoa, salt, pepper, and cayenne. Stir for 1 minute until fragrant."
+  - "Stir in water, tomatoes, and the quick-soaked beans. Scrape the bottom of the pot to prevent burning."
+  - "Close the lid and pressure cook on high for 20 minutes. Allow a natural release for 15 minutes before venting."
+  - "Open the lid and select sauté mode. Stir in the corn and masa harina and simmer for 5 minutes until thickened. Let rest 5 minutes before serving."
 draft: false
 ---
+
+### How to make Instant Pot chili with dried beans (no overnight soak)
+
+I use dried beans here because they are so much cheaper than canned beans, and they hold a better texture in chili. You don't need to soak them overnight either. Pressure cooking the dry beans in plain water for 5 minutes softens them before they hit the tomatoes. Acid in tomatoes slows dried beans down, so this quick soak keeps them from turning out crunchy.
+
+### Why thicken chili with masa harina
+
+An Instant Pot traps steam, so the liquid won't cook down on its own. Stirring in masa harina on sauté mode thickens the broth in 5 minutes and adds a light toasted corn flavor. Crushed corn tortilla chips work if you don't have masa harina. Adding the corn right at the end keeps it crisp and sweet.
+
+### Swaps: ground beef, vegetarian, or canned beans
+
+Most ingredients and spices here are flexible. Adjust them to taste.
+
+* Beans: Pinto beans are my default, but dried black beans or kidney beans work the same way. If you use pre-cooked or canned beans, skip the quick soak and shorten the main cook time.
+* Meat: Swap in ground beef or ground chicken for the turkey, or skip the meat and use extra beans for a vegetarian chili.
+
