@@ -5,7 +5,8 @@ import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import PostNavigation from '@components/PostNavigation.astro';
-import { formatIsoDuration } from '@lib/recipe';
+import { formatIsoDuration, groupRecipeSections, indexRecipeGroups } from '@lib/recipe';
+import { createHeadingSlugger } from '@lib/markdown-plugins.mjs';
 import { getOgImagePath } from '@lib/og';
 import { getAuthorSchema } from '@lib/schema';
 
@@ -41,7 +42,7 @@ export async function getStaticPaths() {
 }
 
 const { recipe, prevPost, nextPost } = Astro.props;
-const { Content } = await render(recipe);
+const { Content, headings } = await render(recipe);
 const data = recipe.data;
 const isDraft = data.draft === true;
 const ogImage = !isDraft ? getOgImagePath('recipes', recipe.id) : data.coverPhoto;
@@ -49,33 +50,17 @@ const ogImage = !isDraft ? getOgImagePath('recipes', recipe.id) : data.coverPhot
 const prevHref = prevPost ? `/recipes/${prevPost.id}/` : undefined;
 const nextHref = nextPost ? `/recipes/${nextPost.id}/` : undefined;
 
-function groupSections(lines: string[]) {
-  const groups: { header: string | null; items: string[] }[] = [];
-  for (const line of lines) {
-    const m = line.match(/^===\s*(.+?)\s*===$/);
-    if (m) {
-      groups.push({ header: m[1], items: [] });
-    } else if (groups.length > 0) {
-      groups[groups.length - 1].items.push(line);
-    } else {
-      groups.push({ header: null, items: [line] });
-    }
-  }
-  return groups;
+const sectionSlugger = createHeadingSlugger();
+sectionSlugger.markUsed('ingredients');
+sectionSlugger.markUsed('instructions');
+for (const heading of headings) {
+  sectionSlugger.markUsed(heading.slug);
 }
 
-function indexGroups(groups: { header: string | null; items: string[] }[]) {
-  let index = 0;
-  return groups.map((g) => ({
-    header: g.header,
-    items: g.items.map((text) => ({ text, index: index++ })),
-  }));
-}
-
-const ingredientGroups = groupSections(data.recipeIngredient);
-const indexedIngredientGroups = indexGroups(ingredientGroups);
-const instructionGroups = groupSections(data.recipeInstructions);
-const indexedInstructionGroups = indexGroups(instructionGroups);
+const ingredientGroups = groupRecipeSections(data.recipeIngredient);
+const indexedIngredientGroups = indexRecipeGroups(ingredientGroups, sectionSlugger);
+const instructionGroups = groupRecipeSections(data.recipeInstructions);
+const indexedInstructionGroups = indexRecipeGroups(instructionGroups, sectionSlugger);
 const hasInstructionSections = instructionGroups.some((g) => g.header !== null);
 
 const prepLabel = formatIsoDuration(data.prepTime);
@@ -251,7 +236,10 @@ const ldJson = {
 
       <section id="ingredients" class="scroll-mt-24">
         <div class="not-prose mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-2xl font-bold text-black dark:text-white">Ingredients</h2>
+          <h2 class="text-2xl font-bold text-black dark:text-white">
+            Ingredients
+            <a class="heading-anchor" href="#ingredients" aria-label="Link to Ingredients"></a>
+          </h2>
           <div
             class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60"
             role="group"
@@ -274,8 +262,18 @@ const ldJson = {
           {indexedIngredientGroups.map((g) => (
             <div class="mb-4">
               {g.header && (
-                <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                <h3
+                  id={g.slug ?? undefined}
+                  class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100"
+                >
                   {g.header}
+                  {g.slug && (
+                    <a
+                      class="heading-anchor"
+                      href={`#${g.slug}`}
+                      aria-label={`Link to ${g.header}`}
+                    ></a>
+                  )}
                 </h3>
               )}
               <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
@@ -304,13 +302,26 @@ const ldJson = {
       </section>
 
       <section id="instructions" class="scroll-mt-24">
-        <h2 class="mt-10 mb-4 text-2xl font-bold">Instructions</h2>
+        <h2 class="mt-10 mb-4 text-2xl font-bold">
+          Instructions
+          <a class="heading-anchor" href="#instructions" aria-label="Link to Instructions"></a>
+        </h2>
         <div class="not-prose">
           {indexedInstructionGroups.map((g) => (
             <div class="mb-5">
               {g.header && (
-                <h3 class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                <h3
+                  id={g.slug ?? undefined}
+                  class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100"
+                >
                   {g.header}
+                  {g.slug && (
+                    <a
+                      class="heading-anchor"
+                      href={`#${g.slug}`}
+                      aria-label={`Link to ${g.header}`}
+                    ></a>
+                  )}
                 </h3>
               )}
               <ol class="my-2 list-none space-y-3 pl-0">

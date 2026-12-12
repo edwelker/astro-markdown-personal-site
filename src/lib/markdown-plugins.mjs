@@ -5,6 +5,8 @@ const DEFAULT_ANCHOR_LEVELS = ['h2', 'h3', 'h4', 'h5', 'h6'];
 
 /**
  * Normalize heading text into a GitHub/Astro-compatible URL slug.
+ * @param {string} text
+ * @returns {string}
  */
 export function slugifyHeading(text) {
   if (typeof text !== 'string') return '';
@@ -16,8 +18,10 @@ export function slugifyHeading(text) {
 
 /**
  * Create a per-document slugger that disambiguates duplicate headings with -1, -2, ...
+ * @returns {{ slug: (text: string) => string; markUsed: (id: string) => string }}
  */
 export function createHeadingSlugger() {
+  /** @type {Record<string, number>} */
   const counts = Object.create(null);
   return {
     slug(text) {

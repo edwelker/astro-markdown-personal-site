@@ -29,7 +29,9 @@ const METRIC_UNIT_RE = /^(?:kg|mg|mL|ml|g)$/i;
 const SINGLE_QTY_SRC = String.raw`(?:\d+\s+[1-9]\d*\/[1-9]\d*|\d+\s*[½⅓⅔¼¾⅛⅜⅝⅞]|[½⅓⅔¼¾⅛⅜⅝⅞]|[1-9]\d*\/[1-9]\d*|\d+(?:\.\d+)?)`;
 const RANGE_QTY_SRC = String.raw`(${SINGLE_QTY_SRC})(?:\s*(-|to)\s*(${SINGLE_QTY_SRC}))?`;
 const LEADING_QTY_RE = new RegExp(
-  String.raw`^((?:(?:approx\.?|about)\s+)?)` + RANGE_QTY_SRC + String.raw`(?=(\s*)(kg|mg|mL|ml|g)?(?:\b|[\s,)/]|$))`,
+  String.raw`^((?:(?:approx\.?|about)\s+)?)` +
+    RANGE_QTY_SRC +
+    String.raw`(?=(\s*)(kg|mg|mL|ml|g)?(?:\b|[\s,)/]|$))`,
   'i'
 );
 const UNIT_LIST =
@@ -44,9 +46,7 @@ const UNIT_QTY_RE = new RegExp(
  */
 export function formatIsoDuration(iso?: string): string {
   if (!iso || typeof iso !== 'string') return '';
-  const match = iso
-    .trim()
-    .match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i);
+  const match = iso.trim().match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i);
   if (!match) return '';
 
   const days = Number(match[1] || 0);
@@ -192,16 +192,59 @@ export function scaleIngredientLine(line: string, factor: number): string {
   }
 
   const head = masked.slice(0, leadLength);
-  const tail = masked.slice(leadLength).replace(
-    UNIT_QTY_RE,
-    (full, pre, startRaw, sep, endRaw, space, unit) => {
+  const tail = masked
+    .slice(leadLength)
+    .replace(UNIT_QTY_RE, (full, pre, startRaw, sep, endRaw, space, unit) => {
       const isMetric = METRIC_UNIT_RE.test(unit);
       const scaled = formatScaledRange(startRaw, sep, endRaw, factor, isMetric);
       if (scaled === null) return full;
       return `${pre}${scaled}${space}${unit}`;
-    }
-  );
+    });
 
   const restored = (head + tail).replace(/\uE000(\d+)\uE001/g, (_, idx) => preserved[Number(idx)]);
   return `${prefix}${restored}`;
+}
+
+export interface RecipeSectionGroup {
+  header: string | null;
+  items: string[];
+}
+
+export interface IndexedRecipeSectionGroup {
+  header: string | null;
+  slug: string | null;
+  items: Array<{ text: string; index: number }>;
+}
+
+/**
+ * Split recipe ingredient or instruction lines on `=== Section ===` dividers.
+ */
+export function groupRecipeSections(lines: string[]): RecipeSectionGroup[] {
+  const groups: RecipeSectionGroup[] = [];
+  for (const line of lines) {
+    const match = line.match(/^===\s*(.+?)\s*===$/);
+    if (match) {
+      groups.push({ header: match[1], items: [] });
+    } else if (groups.length > 0) {
+      groups[groups.length - 1].items.push(line);
+    } else {
+      groups.push({ header: null, items: [line] });
+    }
+  }
+  return groups;
+}
+
+/**
+ * Assign flat item indices and unique heading slugs to grouped recipe sections.
+ */
+export function indexRecipeGroups(
+  groups: RecipeSectionGroup[],
+  slugger?: { slug: (text: string) => string }
+): IndexedRecipeSectionGroup[] {
+  let index = 0;
+  return groups.map((group) => ({
+    header: group.header,
+    slug: group.header && slugger ? slugger.slug(group.header) || null : null,
+    items: group.items.map((text) => ({ text, index: index++ })),
+  }));
 }
