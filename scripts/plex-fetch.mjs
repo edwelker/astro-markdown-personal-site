@@ -39,13 +39,34 @@
 
 import fs from 'node:fs/promises';
 import { runETL, mapConcurrent } from './lib-etl.mjs';
-import { extractGuids, mergeAppendOnly, transformAndAggregatePlexData } from './plex-logic.mjs';
+import {
+  extractGuids,
+  isShowType,
+  mergeAppendOnly,
+  normalizeGenres,
+  normalizeTitle,
+  resolveMediaHref,
+  timestampToIso,
+  transformAndAggregatePlexData,
+} from './plex-logic.mjs';
 import { validateEnv } from './lib-credentials.mjs';
 import { fetchOrThrow, runIfMain } from './lib-utils.mjs';
 
 const CONCURRENCY_LIMIT = 5;
+const DEFAULT_CLIENT_ID = 'edwelker-site-fetcher';
 
-export async function fetchPlexUserUuid({ plexToken, clientIdentifier = 'edwelker-site-fetcher' }) {
+function toList(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+async function readArchiveJson(filePath) {
+  const raw = await fs.readFile(filePath, 'utf-8');
+  const parsed = JSON.parse(raw);
+  return Array.isArray(parsed) ? parsed : parsed.allRatings || [];
+}
+
+export async function fetchPlexUserUuid({ plexToken, clientIdentifier = DEFAULT_CLIENT_ID }) {
   const res = await fetchOrThrow('https://plex.tv/api/v2/user', {
     headers: {
       Accept: 'application/json',
@@ -63,7 +84,7 @@ export async function fetchPlexUserUuid({ plexToken, clientIdentifier = 'edwelke
 export async function fetchPlexCloudRatings({
   plexToken,
   userUuid,
-  clientIdentifier = 'edwelker-site-fetcher',
+  clientIdentifier = DEFAULT_CLIENT_ID,
 }) {
   const query = `query GetRatings($userId: ID!, $after: String) {
     user(id: $userId) {
@@ -78,7 +99,7 @@ export async function fetchPlexCloudRatings({
     }
   }`;
 
-  let allNodes = [];
+  const allNodes = [];
   let after = null;
   let hasNext = true;
 
@@ -108,7 +129,7 @@ export async function fetchPlexCloudRatings({
 export async function fetchCloudItemMetadata({
   id,
   plexToken,
-  clientIdentifier = 'edwelker-site-fetcher',
+  clientIdentifier = DEFAULT_CLIENT_ID,
 }) {
   try {
     const res = await fetchOrThrow(
@@ -128,10 +149,7 @@ export async function fetchCloudItemMetadata({
   }
 }
 
-export async function discoverPlexServerUri({
-  plexToken,
-  clientIdentifier = 'edwelker-site-fetcher',
-}) {
+export async function discoverPlexServerUri({ plexToken, clientIdentifier = DEFAULT_CLIENT_ID }) {
   const url = 'https://plex.tv/api/v2/resources?includeHttps=1&includeRelay=1';
   const res = await fetchOrThrow(url, {
     headers: {
@@ -176,9 +194,7 @@ export async function fetchPlexLibrarySections({ plexUrl, plexToken }) {
   });
 
   const data = await res.json();
-  const directories = data.MediaContainer?.Directory || [];
-  const list = Array.isArray(directories) ? directories : [directories];
-  return list.filter(
+  return toList(data.MediaContainer?.Directory).filter(
     (d) => d && (d.type === 'movie' || d.type === 'show') && d.agent !== 'tv.plex.agents.none'
   );
 }
@@ -195,9 +211,7 @@ export async function fetchPlexRatedItems({ plexUrl, plexToken, sectionKey }) {
   );
 
   const data = await res.json();
-  const metadata = data.MediaContainer?.Metadata || [];
-  const list = Array.isArray(metadata) ? metadata : [metadata];
-  return list.filter(
+  return toList(data.MediaContainer?.Metadata).filter(
     (item) => item && item.userRating !== undefined && Number(item.userRating) > 0
   );
 }
@@ -244,7 +258,7 @@ export async function enrichItem(item, { cache, apiKey }) {
   const type = item.type === 'show' ? 'tv' : 'movie';
   let poster = null;
   let director = item.Director?.[0]?.tag || item.director || 'Unknown';
-  let genres = (item.Genre || []).map((g) => (typeof g === 'string' ? g : g.tag)).filter(Boolean);
+  let genres = normalizeGenres(item);
 
   if (tmdbId && apiKey) {
     try {
@@ -267,6 +281,17 @@ export async function enrichItem(item, { cache, apiKey }) {
   return { ...item, poster, director, genres };
 }
 
+async function loadExistingArchive(archivePath, cachePath) {
+  for (const candidate of [archivePath, cachePath]) {
+    try {
+      return await readArchiveJson(candidate);
+    } catch {
+      // Try next fallback path
+    }
+  }
+  return [];
+}
+
 export async function fetchAndEnrichPlexData({
   plexServerUrl,
   plexToken,
@@ -274,29 +299,13 @@ export async function fetchAndEnrichPlexData({
   archivePath = 'src/data/cache/historical-ratings.json',
   cachePath = 'src/data/cache/plex.json',
 }) {
-  let existingArchive = [];
-  try {
-    const raw = await fs.readFile(archivePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    existingArchive = Array.isArray(parsed) ? parsed : parsed.allRatings || [];
-  } catch {
-    try {
-      const raw = await fs.readFile(cachePath, 'utf-8');
-      const parsed = JSON.parse(raw);
-      existingArchive = Array.isArray(parsed) ? parsed : parsed.allRatings || [];
-    } catch {
-      existingArchive = [];
-    }
-  }
+  const existingArchive = await loadExistingArchive(archivePath, cachePath);
 
   const cacheMap = new Map();
   existingArchive.forEach((i) => {
     if (i.imdbId) cacheMap.set(i.imdbId.toLowerCase(), i);
     if (i.title && i.year) {
-      const norm = String(i.title)
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, '');
-      cacheMap.set(`${norm}|${i.year}`, i);
+      cacheMap.set(`${normalizeTitle(i.title)}|${i.year}`, i);
     }
   });
 
@@ -305,7 +314,7 @@ export async function fetchAndEnrichPlexData({
   console.log(`... Fetching cloud ratings for user ${username} (${userUuid})...`);
   const cloudNodes = await fetchPlexCloudRatings({ plexToken, userUuid });
   const eligibleCloudNodes = cloudNodes.filter((node) => {
-    const rawType = (node?.metadataItem?.type || '').toLowerCase();
+    const rawType = String(node.metadataItem?.type || '').toLowerCase();
     return !rawType || rawType === 'movie' || rawType === 'show';
   });
   console.log(
@@ -313,31 +322,28 @@ export async function fetchAndEnrichPlexData({
   );
 
   const enrichedCloud = await mapConcurrent(eligibleCloudNodes, CONCURRENCY_LIMIT, async (node) => {
-    const m = node.metadataItem;
-    const norm = String(m?.title || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '');
-    const titleKey = `${norm}|${m?.year}`;
+    const m = node.metadataItem || {};
+    const titleKey = `${normalizeTitle(m.title)}|${m.year}`;
     const cached = cacheMap.get(titleKey);
 
     if (cached && cached.poster && cached.director && cached.director !== 'Unknown') {
       return {
         ...cached,
-        id: m?.id || cached.id,
-        title: m?.title || cached.title,
-        year: m?.year || cached.year,
+        id: m.id || cached.id,
+        title: m.title || cached.title,
+        year: m.year || cached.year,
         rating: node.rating,
         date: node.date,
       };
     }
 
-    const meta = await fetchCloudItemMetadata({ id: m?.id, plexToken });
-    const { imdbId, tmdbId } = extractGuids(meta || {});
-    const isShow = (m?.type || '').toLowerCase().includes('show');
+    const meta = (await fetchCloudItemMetadata({ id: m.id, plexToken })) || {};
+    const { imdbId, tmdbId } = extractGuids(meta);
+    const isShow = isShowType(m.type);
 
-    let poster = meta?.thumb || '';
-    let director = meta?.Director?.[0]?.tag || 'Unknown';
-    let genres = (meta?.Genre || []).map((g) => g.tag).filter(Boolean);
+    let poster = meta.thumb || '';
+    let director = meta.Director?.[0]?.tag || 'Unknown';
+    let genres = normalizeGenres(meta);
 
     if (tmdbId && tmdbApiKey && (!poster || director === 'Unknown')) {
       const enriched = await enrichItem(
@@ -349,19 +355,15 @@ export async function fetchAndEnrichPlexData({
       if (enriched.genres && enriched.genres.length > 0) genres = enriched.genres;
     }
 
-    let href = '';
-    if (tmdbId) href = `https://www.themoviedb.org/${isShow ? 'tv' : 'movie'}/${tmdbId}`;
-    else if (imdbId) href = `https://www.imdb.com/title/${imdbId}/`;
-
     return {
-      id: m?.id,
+      id: m.id,
       imdbId: imdbId || '',
       tmdbId: tmdbId ? Number(tmdbId) : null,
-      title: m?.title || '',
-      year: m?.year || 0,
+      title: m.title || '',
+      year: m.year || 0,
       rating: node.rating,
       type: isShow ? 'show' : 'movie',
-      href,
+      href: resolveMediaHref({ isShow, tmdbId, imdbId }),
       poster,
       director,
       genres,
@@ -373,12 +375,6 @@ export async function fetchAndEnrichPlexData({
   const pmsFormatted = pmsRaw.map((p) => {
     const { imdbId, tmdbId } = extractGuids(p);
     const isShow = p.type === 'show';
-    let href = '';
-    if (tmdbId) href = `https://www.themoviedb.org/${isShow ? 'tv' : 'movie'}/${tmdbId}`;
-    else if (imdbId) href = `https://www.imdb.com/title/${imdbId}/`;
-
-    const sec = Number(p.lastRatedAt || 0);
-    const date = sec ? new Date(sec < 1e11 ? sec * 1000 : sec).toISOString() : undefined;
 
     return {
       id: p.ratingKey || p.id,
@@ -388,11 +384,11 @@ export async function fetchAndEnrichPlexData({
       year: p.year || 0,
       rating: Math.round(Number(p.userRating || 0)),
       type: isShow ? 'show' : 'movie',
-      href,
+      href: resolveMediaHref({ isShow, tmdbId, imdbId }),
       poster: p.thumb && p.thumb.startsWith('http') ? p.thumb : '',
       director: p.Director?.[0]?.tag || 'Unknown',
-      genres: (p.Genre || []).map((g) => (typeof g === 'string' ? g : g.tag)).filter(Boolean),
-      date,
+      genres: normalizeGenres(p),
+      date: timestampToIso(p.lastRatedAt),
     };
   });
 

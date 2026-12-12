@@ -11,6 +11,7 @@ describe('activity-sparkline', () => {
   it('formats date keys and parses ISO, Flickr, Date, and invalid inputs', () => {
     expect(toDateKey(new Date('2026-12-12T17:00:00Z'))).toBe('2026-12-12');
     expect(formatDateKey('2026-12-09')).toBe('Dec 9');
+    expect(formatDateKey('2026-13-05')).toBe('13 5');
     expect(formatDateKey('not-a-date')).toBe('not-a-date');
 
     expect(parseToDateKey('2026-11-24')).toBe('2026-11-24');
@@ -27,6 +28,7 @@ describe('activity-sparkline', () => {
     expect(parseShortMonthDay('Dec 29', '2027-01-05')).toBe('2026-12-29');
     expect(parseShortMonthDay('Jan 3', '2027-01-05')).toBe('2027-01-03');
     expect(parseShortMonthDay('Bad 99', '2026-12-12')).toBeNull();
+    expect(parseShortMonthDay('not-a-short-date', '2026-12-12')).toBeNull();
     expect(parseShortMonthDay('', '2026-12-12')).toBeNull();
   });
 
@@ -153,11 +155,58 @@ describe('activity-sparkline', () => {
     expect(dec11?.items.map((i) => i.source)).toEqual(['cycling', 'media']);
   });
 
-  it('handles empty sources cleanly', () => {
-    const feed = buildActivityFeed({}, { referenceDate: new Date('2026-12-12T17:00:00Z') });
-    expect(feed.items).toEqual([]);
-    expect(feed.activeDays).toBe(0);
-    expect(feed.maxDayCount).toBe(1);
-    expect(feed.days).toHaveLength(30);
+  it('handles empty sources and optional field fallbacks cleanly', () => {
+    const defaultFeed = buildActivityFeed({});
+    expect(defaultFeed.items).toEqual([]);
+    expect(defaultFeed.activeDays).toBe(0);
+    expect(defaultFeed.maxDayCount).toBe(1);
+    expect(defaultFeed.days).toHaveLength(30);
+
+    const fallbackFeed = buildActivityFeed(
+      {
+        rides: [{ date: 'Dec 11' }],
+        ratings: [
+          { title: '', date: '2026-12-11' },
+          { title: 'Unscored Movie', date: '2026-12-10' },
+        ],
+        photos: [
+          { title: 'Old Photo', date: '2025-01-01 10:00:00' },
+          { title: 'No ID Photo', date: '2026-12-09 10:00:00' },
+        ],
+        musicHistory: [{ date: '2026-12-08', hours: '1.5' }],
+        blogPosts: [
+          {
+            id: 'old-post',
+            title: 'Old Post',
+            date: new Date('2025-01-01T15:00:00Z'),
+            href: '/blog/old/',
+          },
+        ],
+        recipes: [
+          {
+            id: 'old-recipe',
+            title: 'Old Recipe',
+            date: new Date('2025-01-01T15:00:00Z'),
+            href: '/recipes/old/',
+          },
+        ],
+      },
+      { referenceDate: new Date('2026-12-12T17:00:00Z'), windowDays: 10 }
+    );
+
+    const ride = fallbackFeed.items.find((i) => i.source === 'cycling');
+    expect(ride).toMatchObject({ title: 'Bike ride', detail: undefined, href: '/dash/', external: false });
+
+    const rating = fallbackFeed.items.find((i) => i.source === 'media');
+    expect(rating).toMatchObject({ title: 'Unscored Movie', detail: 'Movie', href: '/media/' });
+
+    const photo = fallbackFeed.items.find((i) => i.source === 'photos');
+    expect(photo).toMatchObject({
+      title: 'No ID Photo',
+      href: 'https://www.flickr.com/photos/ed_welker/',
+    });
+
+    const music = fallbackFeed.items.find((i) => i.source === 'music');
+    expect(music?.title).toBe('Music listening');
   });
 });

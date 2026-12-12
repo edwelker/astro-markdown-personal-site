@@ -96,7 +96,7 @@ describe('Plex Fetch Logic', () => {
       expect(global.fetch).toHaveBeenCalledTimes(2);
     });
 
-    it('returns empty array if user or ratingsV2 is missing', async () => {
+    it('returns empty array if user or ratingsV2 is missing or nodes are omitted', async () => {
       global.fetch.mockResolvedValueOnce({
         ok: true,
         json: async () => ({ data: { user: null } }),
@@ -104,6 +104,14 @@ describe('Plex Fetch Logic', () => {
 
       const nodes = await fetchPlexCloudRatings({ plexToken: 'tok', userUuid: 'uuid1' });
       expect(nodes).toEqual([]);
+
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ data: { user: { ratingsV2: {} } } }),
+      });
+
+      const emptyNodes = await fetchPlexCloudRatings({ plexToken: 'tok', userUuid: 'uuid1' });
+      expect(emptyNodes).toEqual([]);
     });
   });
 
@@ -123,7 +131,13 @@ describe('Plex Fetch Logic', () => {
       expect(meta?.thumb).toBe('https://thumb.jpg');
     });
 
-    it('returns null on network error', async () => {
+    it('returns null when metadata array is empty or on network error', async () => {
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ MediaContainer: {} }),
+      });
+      expect(await fetchCloudItemMetadata({ id: 'meta-empty', plexToken: 'tok' })).toBeNull();
+
       global.fetch.mockRejectedValueOnce(new Error('Network failure'));
       const meta = await fetchCloudItemMetadata({ id: 'meta-fail', plexToken: 'tok' });
       expect(meta).toBeNull();
@@ -188,6 +202,24 @@ describe('Plex Fetch Logic', () => {
       );
     });
 
+    it('throws error when resources payload is not an array or server has no connections field', async () => {
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ invalid: true }),
+      });
+      await expect(discoverPlexServerUri({ plexToken: 't' })).rejects.toThrow(
+        'No Plex Media Server found'
+      );
+
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => [{ name: 'NoConnServer', provides: 'server' }],
+      });
+      await expect(discoverPlexServerUri({ plexToken: 't' })).rejects.toThrow(
+        'No valid connection URI found'
+      );
+    });
+
     it('throws error when server has no valid connections', async () => {
       global.fetch.mockResolvedValueOnce({
         ok: true,
@@ -223,6 +255,16 @@ describe('Plex Fetch Logic', () => {
       expect(sections).toHaveLength(2);
       expect(sections[0].key).toBe('1');
       expect(sections[1].key).toBe('2');
+    });
+
+    it('returns empty array when Directory or Metadata is missing', async () => {
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ MediaContainer: {} }),
+      });
+      expect(
+        await fetchPlexLibrarySections({ plexUrl: 'http://localhost:32400', plexToken: 'tok' })
+      ).toEqual([]);
     });
 
     it('handles single object Directory instead of array', async () => {
@@ -412,6 +454,31 @@ describe('Plex Fetch Logic', () => {
       expect(result.poster).toBe('https://image.tmdb.org/t/p/w500/fight_club.jpg');
       expect(result.director).toBe('David Fincher');
       expect(result.genres).toEqual(['drama', 'thriller']);
+    });
+
+    it('handles missing apiKey, show type, tmdb cache hits, and sparse TMDB responses', async () => {
+      // Cache hit via tmdbId
+      const cached = await enrichItem(
+        { type: 'show', Guid: [{ id: 'tmdb://42' }] },
+        { cache: new Map([['42', { poster: 'https://cached.jpg', director: 'Showrunner' }]]), apiKey: 'k' }
+      );
+      expect(cached.poster).toBe('https://cached.jpg');
+
+      // No apiKey skips TMDB
+      const noKey = await enrichItem({ type: 'show', title: 'No Key Show' }, { cache: new Map() });
+      expect(noKey).toMatchObject({ poster: null, director: 'Unknown', genres: [] });
+      expect(global.fetch).not.toHaveBeenCalled();
+
+      // Sparse TMDB response for show (no poster_path, no Director in crew, no genres)
+      global.fetch
+        .mockResolvedValueOnce({ ok: true, json: async () => ({}) })
+        .mockResolvedValueOnce({ ok: true, json: async () => ({ crew: [{ job: 'Writer', name: 'W' }] }) });
+
+      const sparse = await enrichItem(
+        { type: 'show', director: 'Existing Dir', Guid: [{ id: 'tmdb://101' }] },
+        { cache: new Map(), apiKey: 'test-key' }
+      );
+      expect(sparse).toMatchObject({ poster: null, director: 'Existing Dir', genres: [] });
     });
 
     it('gracefully falls back to Plex director/genres if TMDB fails', async () => {
@@ -688,6 +755,120 @@ describe('Plex Fetch Logic', () => {
       });
     });
 
+    it('filters non-movie/show cloud nodes, handles sparse cloud/PMS metadata, and supports imdb-only cloud items', async () => {
+      fs.readFile.mockResolvedValueOnce(
+        JSON.stringify({
+          allRatings: [
+            {
+              id: 'cached-id',
+              imdbId: 'tt0000001',
+              title: 'Cached No Year',
+              poster: 'https://p.jpg',
+              director: 'Dir',
+            },
+          ],
+        })
+      );
+
+      global.fetch
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ uuid: 'uuid-40', username: 'edwelker' }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            data: {
+              user: {
+                ratingsV2: {
+                  pageInfo: { hasNextPage: false },
+                  nodes: [
+                    {
+                      rating: 7,
+                      date: '2026-11-03T00:00:00.000Z',
+                      metadataItem: { id: 'ep-1', title: 'Some Episode', year: 2025, type: 'EPISODE' },
+                    },
+                    {
+                      rating: 8,
+                      date: '2026-11-04T00:00:00.000Z',
+                      metadataItem: { id: 'cloud-show', title: 'Sparse Show', year: 2025, type: 'SHOW' },
+                    },
+                    {
+                      rating: 6,
+                      date: '2026-11-05T00:00:00.000Z',
+                      metadataItem: { id: 'cloud-empty', type: '' },
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+        })
+        // Cloud metadata for Sparse Show (has tmdbId, TMDB returns empty)
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: {
+              Metadata: [{ Guid: [{ id: 'tmdb://321' }] }],
+            },
+          }),
+        })
+        // Cloud metadata for cloud-empty (null metadata)
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ MediaContainer: {} }),
+        })
+        // TMDB details + credits for Sparse Show (empty)
+        .mockResolvedValueOnce({ ok: true, json: async () => ({}) })
+        .mockResolvedValueOnce({ ok: true, json: async () => ({}) })
+        // PMS sections
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ MediaContainer: { Directory: [{ key: '1', type: 'movie' }] } }),
+        })
+        // PMS rated item with relative thumb, id instead of ratingKey, no year/Director/lastRatedAt
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({
+            MediaContainer: {
+              Metadata: [
+                {
+                  id: 'pms-fallback-id',
+                  type: 'movie',
+                  title: 'Sparse PMS Film',
+                  userRating: 7,
+                  thumb: '/library/metadata/1/thumb',
+                },
+              ],
+            },
+          }),
+        });
+
+      fs.writeFile.mockResolvedValueOnce(undefined);
+
+      const result = await fetchAndEnrichPlexData({
+        plexServerUrl: 'http://localhost:32400',
+        plexToken: 'tok',
+        tmdbApiKey: 'tmdb-key',
+        archivePath: 'archive.json',
+      });
+
+      expect(result.find((r) => r.title === 'Some Episode')).toBeUndefined();
+      expect(result.find((r) => r.title === 'Sparse Show')).toMatchObject({
+        type: 'show',
+        tmdbId: 321,
+        href: 'https://www.themoviedb.org/tv/321',
+        director: 'Unknown',
+      });
+      expect(result.find((r) => r.title === 'Sparse PMS Film')).toMatchObject({
+        id: 'pms-fallback-id',
+        year: 0,
+        poster: '',
+        director: 'Unknown',
+        date: undefined,
+      });
+    });
+
     it('starts with an empty archive when both archivePath and cachePath are unreadable', async () => {
       fs.readFile
         .mockRejectedValueOnce(new Error('ENOENT archive'))
@@ -771,7 +952,8 @@ describe('Plex Fetch Logic', () => {
           json: async () => ({ MediaContainer: { Directory: [] } }),
         });
 
-      process.env.PLEX_SERVER_URL = 'http://127.0.0.1:32400';
+      delete process.env.PLEX_SERVER_URL;
+      process.env.PLEX_URL = 'http://127.0.0.1:32400';
       await run();
 
       expect(capturedOptions).toBeDefined();
@@ -779,7 +961,7 @@ describe('Plex Fetch Logic', () => {
       expect(rawData).toEqual([]);
       const transformed = capturedOptions.transform([]);
       expect(transformed.allRatings).toEqual([]);
-      delete process.env.PLEX_SERVER_URL;
+      delete process.env.PLEX_URL;
     });
   });
 });

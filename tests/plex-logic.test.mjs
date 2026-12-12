@@ -4,6 +4,7 @@ import {
   normalizeTitle,
   findMatchingItem,
   getItemTimestamp,
+  timestampToIso,
   mergeAppendOnly,
   transformPlexData,
   transformAndAggregatePlexData,
@@ -69,6 +70,18 @@ describe('Plex Logic: findMatchingItem', () => {
     expect(match?.title).toBe('Indie Film');
   });
 
+  it('matches by persistent id and skips catalog entries missing ids or years', () => {
+    const sparseCatalog = [
+      { title: 'No IDs' },
+      { id: 'plex-42', title: 'Matched By ID', year: 2022, type: 'movie' },
+    ];
+    expect(findMatchingItem({ id: 'plex-42', title: 'Different' }, sparseCatalog)?.title).toBe(
+      'Matched By ID'
+    );
+    expect(findMatchingItem({ id: 'missing-id', title: '' }, sparseCatalog)).toBeNull();
+    expect(findMatchingItem({ title: 'No Match', year: 0 }, sparseCatalog)).toBeNull();
+  });
+
   it('returns null for unmatched items or invalid input', () => {
     expect(findMatchingItem({ title: 'Nonexistent', year: 1999 }, catalog)).toBeNull();
     expect(findMatchingItem(null, catalog)).toBeNull();
@@ -82,10 +95,16 @@ describe('Plex Logic: getItemTimestamp', () => {
     expect(t).toBe(new Date('2026-10-13T00:30:00.000Z').getTime());
   });
 
-  it('parses unix timestamp in seconds for lastRatedAt', () => {
+  it('parses unix timestamp in seconds and milliseconds for lastRatedAt and lastViewedAt', () => {
     const sec = 1766369509;
-    const t = getItemTimestamp({ lastRatedAt: sec });
-    expect(t).toBe(sec * 1000);
+    const ms = 1766369509000;
+    expect(getItemTimestamp({ lastRatedAt: sec })).toBe(sec * 1000);
+    expect(getItemTimestamp({ lastRatedAt: ms })).toBe(ms);
+    expect(getItemTimestamp({ lastViewedAt: sec })).toBe(sec * 1000);
+    expect(getItemTimestamp({ lastViewedAt: ms })).toBe(ms);
+    expect(timestampToIso(sec)).toBe(new Date(ms).toISOString());
+    expect(timestampToIso(ms)).toBe(new Date(ms).toISOString());
+    expect(timestampToIso(0)).toBeUndefined();
   });
 
   it('falls back to 0 for missing or invalid dates', () => {
@@ -179,6 +198,66 @@ describe('Plex Logic: mergeAppendOnly (Sovereign Invariant)', () => {
     expect(result[0].date).toBe('2026-10-13T12:00:00.000Z');
     expect(result[0].director).toBe('Ingmar Bergman');
     expect(result[0].poster).toBe('https://image.tmdb.org/t/p/w500/iyTD2QnySNMPUPE3IedZQipSWfz.jpg');
+  });
+
+  it('handles non-array archive, trakt href replacement, tmdb updates, and non-overwriting matches', () => {
+    const fromNonArray = mergeAppendOnly(null, [
+      {
+        id: 'show-1',
+        title: 'Fresh Show',
+        type: 'show',
+        originallyAvailableAt: '2021-06-01',
+        userRating: 8,
+        tmdbId: 555,
+        lastRatedAt: 1700000000,
+      },
+    ]);
+    expect(fromNonArray).toHaveLength(1);
+    expect(fromNonArray[0]).toMatchObject({
+      year: 2021,
+      type: 'show',
+      href: 'https://www.themoviedb.org/tv/555',
+      date: new Date(1700000000 * 1000).toISOString(),
+    });
+
+    const merged = mergeAppendOnly(
+      [
+        {
+          id: 'trakt-1',
+          imdbId: 'tt1111111',
+          title: 'Legacy Trakt Movie',
+          year: 2015,
+          rating: 7,
+          type: 'movie',
+          href: 'https://trakt.tv/movies/legacy',
+          date: '2026-10-13T12:00:00.000Z',
+        },
+      ],
+      [
+        {
+          imdbId: 'tt1111111',
+          tmdbId: 999,
+          rating: 0,
+          type: 'movie',
+          lastRatedAt: 1700000000,
+        },
+      ]
+    );
+    expect(merged[0]).toMatchObject({
+      title: 'Legacy Trakt Movie',
+      year: 2015,
+      rating: 7,
+      tmdbId: 999,
+      href: 'https://www.themoviedb.org/movie/999',
+      date: '2026-10-13T12:00:00.000Z',
+    });
+
+    // Updating an undated archive item via numeric timestamp (no date string)
+    const datedFromEpoch = mergeAppendOnly(
+      [{ id: 'ep-1', title: 'Epoch Film', year: 2010, rating: 7, type: 'movie' }],
+      [{ id: 'ep-1', lastRatedAt: 1700000000 }]
+    );
+    expect(datedFromEpoch[0].date).toBe(new Date(1700000000 * 1000).toISOString());
   });
 
   it('sorts newest items first and stably preserves historical items without dates', () => {
@@ -341,11 +420,16 @@ describe('Plex Logic: transformAndAggregatePlexData', () => {
         type: 'movie',
         director: 'Director B',
       },
+      {
+        ratingKey: '5',
+        title: 'Undated Unrated',
+        type: 'movie',
+      },
     ];
 
     const result = transformAndAggregatePlexData(mock, { username: 'eddie' });
     expect(result.username).toBe('eddie');
-    expect(result.allRatings).toHaveLength(4);
+    expect(result.allRatings).toHaveLength(5);
 
     expect(result.directors).toEqual([
       ['Director A', 2],

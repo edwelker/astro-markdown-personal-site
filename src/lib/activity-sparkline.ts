@@ -196,10 +196,8 @@ export function toDateKey(date: Date, timeZone = 'America/New_York'): string {
     day: '2-digit',
   }).formatToParts(date);
 
-  const year = parts.find((p) => p.type === 'year')?.value ?? '1970';
-  const month = parts.find((p) => p.type === 'month')?.value ?? '01';
-  const day = parts.find((p) => p.type === 'day')?.value ?? '01';
-  return `${year}-${month}-${day}`;
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}`;
 }
 
 /**
@@ -320,7 +318,7 @@ export function buildActivityFeed(
     if (!dateKey || !dayKeySet.has(dateKey) || !rating.title) continue;
     const kind = rating.type === 'show' ? 'TV' : 'Movie';
     const score = typeof rating.rating === 'number' ? `${rating.rating}/10` : '';
-    const detail = [score, kind].filter(Boolean).join(' · ') || undefined;
+    const detail = [score, kind].filter(Boolean).join(' · ');
     events.push({
       id: `media-${rating.id ?? idx}`,
       source: 'media',
@@ -455,8 +453,7 @@ export function buildActivityFeed(
 
   const sourceCounts = emptySourceCounts();
   for (const event of events) {
-    const bucket = bucketByKey.get(event.dateKey);
-    if (!bucket) continue;
+    const bucket = bucketByKey.get(event.dateKey)!;
     bucket.total++;
     bucket.bySource[event.source]++;
     bucket.items.push(event);
