@@ -208,7 +208,7 @@ def _render_tracked_experiments_section(
     else:
         rows = "".join(_render_experiment_row(exp) for exp in experiments)
         body = (
-            '<p class="muted" style="margin:0 0 10px">Symmetric Google Search before vs. after windows from ops/ideas/tracked-refreshes.json (grows day by day up to 28d).</p>'
+            '<p class="muted" style="margin:0 0 10px">Symmetric Google Search before vs. after windows from published updatedDate frontmatter and ops/ideas/tracked-refreshes.json (grows day by day up to 28d).</p>'
             "<table><thead><tr><th>Page &amp; Change</th><th>Window</th>"
             "<th class='num'>Impressions</th><th class='num'>Clicks</th>"
             "<th class='num'>CTR</th><th class='num'>Avg Spot</th></tr></thead>"

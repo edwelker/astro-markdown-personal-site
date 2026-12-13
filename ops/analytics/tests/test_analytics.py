@@ -12,6 +12,8 @@ from fetch import (
     SPAM_REFERRER_SOURCES,
     build_base_dimension_filter,
     compute_experiment_windows,
+    discover_tracked_experiments,
+    fetch_tracked_experiments,
     friendly_source_label,
     load_tracked_experiments,
     merge_page_rows,
@@ -19,6 +21,7 @@ from fetch import (
     normalize_url_path,
     parse_cloudflare_groups,
     parse_excluded_cities,
+    scan_content_refreshes,
     should_use_cache,
     write_cache_snapshot,
 )
@@ -355,8 +358,181 @@ def test_render_tracked_experiments_card_shows_pending_and_early_deltas() -> Non
         }
     )
     assert "Tracked Search Changes (Before vs. After)" in html
+    assert "published updatedDate frontmatter and ops/ideas/tracked-refreshes.json" in html
     assert "Waiting (0/28d)" in html
     assert "301" in html
     assert "6d / 28d" in html
     assert "+50%" in html
     assert "#8.5 &rarr; #4.2" in html
+
+
+def test_scan_content_refreshes_reads_published_frontmatter_and_skips_drafts(tmp_path: Path) -> None:
+    """Guards against: dropping custom blog slugs, unescaped titles, or including drafts without updatedDate."""
+    blog_dir = tmp_path / "blog"
+    nested_blog = blog_dir / "python-book"
+    recipes_dir = tmp_path / "recipes"
+    nested_blog.mkdir(parents=True)
+    recipes_dir.mkdir(parents=True)
+
+    (nested_blog / "python-book.md").write_text(
+        '---\n'
+        'title: "Review of \\"Expert Python Programming\\""\n'
+        'slug: "2009/01/25/review-of-expert-python-programming"\n'
+        'updatedDate: \'2026-12-05T10:25:00-05:00\'\n'
+        'draft: false\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
+    (blog_dir / "draft-post.md").write_text(
+        '---\ntitle: "Draft"\nupdatedDate: 2026-12-10\ndraft: true\n---\n',
+        encoding="utf-8",
+    )
+    (blog_dir / "no-update.md").write_text(
+        '---\ntitle: "Original"\ndate: 2026-01-01\ndraft: false\n---\n',
+        encoding="utf-8",
+    )
+    (recipes_dir / "irish-boxty.md").write_text(
+        '---\ntitle: \'Traditional Irish Boxty\'\nupdatedDate: 2026-12-05T10:25:00-05:00\n---\n',
+        encoding="utf-8",
+    )
+
+    entries = scan_content_refreshes(tmp_path)
+    assert entries == [
+        {
+            "type": "recipe",
+            "title": "Traditional Irish Boxty",
+            "url_path": "/recipes/irish-boxty/",
+            "updated_date": "2026-12-05",
+            "note": "",
+            "baseline": None,
+        },
+        {
+            "type": "blog",
+            "title": 'Review of "Expert Python Programming"',
+            "url_path": "/blog/2009/01/25/review-of-expert-python-programming/",
+            "updated_date": "2026-12-05",
+            "note": "",
+            "baseline": None,
+        },
+    ]
+
+
+def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path: Path) -> None:
+    """Guards against: losing tracked-refreshes notes/baselines on date ties or shadowing newer Markdown edits."""
+    recipes_dir = tmp_path / "content" / "recipes"
+    recipes_dir.mkdir(parents=True)
+    (recipes_dir / "chili.md").write_text(
+        '---\ntitle: "Chili"\nupdatedDate: 2026-12-12\n---\n',
+        encoding="utf-8",
+    )
+    (recipes_dir / "bread.md").write_text(
+        '---\ntitle: "Bread Newer"\nupdatedDate: 2026-12-11\n---\n',
+        encoding="utf-8",
+    )
+    (recipes_dir / "soup.md").write_text(
+        '---\ntitle: "Black Bean Soup"\nupdatedDate: 2026-12-05\n---\n',
+        encoding="utf-8",
+    )
+
+    tracked_file = tmp_path / "tracked.json"
+    tracked_file.write_text(
+        json.dumps(
+            [
+                {
+                    "type": "recipe",
+                    "title": "Instant Pot Chili",
+                    "urlPath": "/recipes/chili/",
+                    "updatedDate": "2026-12-12",
+                    "note": "Retitled for dried beans",
+                    "baseline": {"clicks": 1, "impressions": 59, "ctr": 1.69, "position": 8.5},
+                },
+                {
+                    "type": "recipe",
+                    "title": "Bread Older",
+                    "urlPath": "/recipes/bread/",
+                    "updatedDate": "2026-12-05",
+                    "note": "Old note",
+                },
+                {
+                    "type": "page",
+                    "title": "Local Gas Prices",
+                    "urlPath": "/gas/",
+                    "updatedDate": "2026-11-27",
+                    "note": "Shortened title",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    merged = discover_tracked_experiments(
+        tracked_path=tracked_file, content_dir=tmp_path / "content"
+    )
+    by_path = {entry["url_path"]: entry for entry in merged}
+    assert set(by_path) == {"/recipes/chili/", "/recipes/bread/", "/recipes/soup/", "/gas/"}
+    assert by_path["/recipes/chili/"]["note"] == "Retitled for dried beans"
+    assert by_path["/recipes/chili/"]["baseline"]["impressions"] == 59
+    assert by_path["/recipes/bread/"]["updated_date"] == "2026-12-11"
+    assert by_path["/recipes/bread/"]["note"] == ""
+    assert by_path["/recipes/soup/"]["updated_date"] == "2026-12-05"
+    assert by_path["/gas/"]["note"] == "Shortened title"
+
+
+def test_fetch_tracked_experiments_batches_gsc_queries_by_window(monkeypatch) -> None:
+    """Guards against: issuing duplicate GSC HTTP requests for experiments sharing the same update date."""
+    calls: list[tuple[str, str]] = []
+
+    class FakeResponse:
+        def __init__(self, rows: list[dict]) -> None:
+            self._rows = rows
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {"rows": self._rows}
+
+    class FakeSession:
+        def __init__(self, _creds) -> None:
+            pass
+
+        def post(self, _url: str, json: dict, timeout: int) -> FakeResponse:
+            calls.append((json["startDate"], json["endDate"]))
+            if json["startDate"] == "2026-11-29":
+                return FakeResponse(
+                    [
+                        {
+                            "keys": ["https://eddiewelker.com/recipes/a/"],
+                            "clicks": 1,
+                            "impressions": 20,
+                            "ctr": 0.05,
+                            "position": 9.4,
+                        }
+                    ]
+                )
+            return FakeResponse(
+                [
+                    {
+                        "keys": ["https://eddiewelker.com/recipes/a/"],
+                        "clicks": 3,
+                        "impressions": 40,
+                        "ctr": 0.075,
+                        "position": 5.2,
+                    }
+                ]
+            )
+
+    import fetch as fetch_mod
+
+    monkeypatch.setattr(fetch_mod, "AuthorizedSession", FakeSession)
+    experiments = [
+        {"title": "A", "url_path": "/recipes/a/", "updated_date": "2026-12-05", "note": "", "baseline": None},
+        {"title": "B", "url_path": "/recipes/b/", "updated_date": "2026-12-05", "note": "", "baseline": None},
+    ]
+    results, err = fetch_tracked_experiments(credentials=None, experiments=experiments, today=date(2026, 12, 12))
+    assert err is None
+    assert calls == [("2026-11-29", "2026-12-04"), ("2026-12-06", "2026-12-11")]
+    assert results[0]["pre"]["impressions"] == 20
+    assert results[0]["post"]["impressions"] == 40
+    assert results[1]["pre"]["impressions"] == 0
+    assert results[1]["post"]["position"] is None
