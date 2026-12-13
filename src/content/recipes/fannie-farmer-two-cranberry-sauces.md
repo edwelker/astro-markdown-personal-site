@@ -2,7 +2,7 @@
 title: "My Fannie Farmer Cranberry Sauce & Raw Relish Variants"
 description: "My homemade variations on two Fannie Farmer classics: a 10-minute boiled ginger-cardamom cranberry sauce and a raw chili-citrus cranberry relish."
 date: 2026-11-25T20:04:00-05:00
-updatedDate: 2026-12-12T18:55:00-05:00
+updatedDate: 2026-12-06T10:56:00-05:00
 prepTime: "PT10M"
 cookTime: "PT10M"
 totalTime: "PT20M"

@@ -515,6 +515,11 @@
     text-align: start;
   }
 
+  :where(article) :where(tbody td, tfoot td):not(:where(.not-prose, .not-prose *)),
+  .prose :where(tbody td, tfoot td):not(:where(.not-prose, .not-prose *)) {
+    padding: 0.571429em;
+  }
+
   :where(article)
     :where(thead th:first-child, tbody td:first-child, tfoot td:first-child):not(
       :where(.not-prose, .not-prose *)
@@ -535,11 +540,6 @@
       :where(.not-prose, .not-prose *)
     ) {
     padding-inline-end: 0;
-  }
-
-  :where(article) :where(tbody td, tfoot td):not(:where(.not-prose, .not-prose *)),
-  .prose :where(tbody td, tfoot td):not(:where(.not-prose, .not-prose *)) {
-    padding: 0.571429em;
   }
 
   :where(article) :where(figure):not(:where(.not-prose, .not-prose *)),
@@ -610,6 +610,33 @@
 
   .prose--sm :where(hr + *, h2 + *, h3 + *, h4 + *):not(:where(.not-prose, .not-prose *)) {
     margin-top: 0;
+  }
+
+  .prose--sm :where(table):not(:where(.not-prose, .not-prose *)) {
+    font-size: 0.857143em;
+    line-height: 1.5;
+  }
+
+  .prose--sm :where(thead th):not(:where(.not-prose, .not-prose *)) {
+    padding: 0 1em 0.666667em;
+  }
+
+  .prose--sm :where(tbody td, tfoot td):not(:where(.not-prose, .not-prose *)) {
+    padding: 0.666667em 1em;
+  }
+
+  .prose--sm
+    :where(thead th:first-child, tbody td:first-child, tfoot td:first-child):not(
+      :where(.not-prose, .not-prose *)
+    ) {
+    padding-inline-start: 0;
+  }
+
+  .prose--sm
+    :where(thead th:last-child, tbody td:last-child, tfoot td:last-child):not(
+      :where(.not-prose, .not-prose *)
+    ) {
+    padding-inline-end: 0;
   }
 
   .prose > :where(:first-child):not(:where(.not-prose, .not-prose *)) {

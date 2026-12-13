@@ -2,7 +2,7 @@
 title: "Fannie Farmer's Cranberry Orange Bread"
 description: "Bake this classic Fannie Farmer Cranberry Orange Bread with a delicious twist: double the cranberries! A moist, citrusy quick bread perfect for the holidays."
 date: 2025-12-27
-updatedDate: '2026-12-12T18:55:00-05:00'
+updatedDate: '2026-12-06T10:56:00-05:00'
 coverPhoto: "https://live.staticflickr.com/65535/55005022633_2f7b02a6a5_c.jpg"
 prepTime: "PT15M"
 cookTime: "PT1H"

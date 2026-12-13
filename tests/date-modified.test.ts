@@ -3,13 +3,23 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { hasContentChange, isUpdatedDateBumped } from '../src/lib/content-diff';
 
 // Enforce from this baseline forward so legacy migration/bulk-meta commits
 // don't retroactively require updatedDate on untouched historical posts.
 const BASELINE_ISO = '2026-12-04T12:15:00-05:00';
 const BASELINE_MS = Date.parse(BASELINE_ISO);
+// Enforce "no updatedDate bump on HTML/CSS-only edits" from this baseline forward.
+const NO_SPURIOUS_BUMP_BASELINE_ISO = '2026-12-12T19:00:00-05:00';
+const NO_SPURIOUS_BUMP_BASELINE_MS = Date.parse(NO_SPURIOUS_BUMP_BASELINE_ISO);
 const CONTENT_DIRS = ['src/content/blog', 'src/content/recipes'];
 const DAY_FORMAT = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
+
+interface CommitEntry {
+  hash: string;
+  date: Date;
+  files: string[];
+}
 
 function toDay(date: Date): string {
   return DAY_FORMAT.format(date);
@@ -40,80 +50,174 @@ function isShallowRepo(): boolean {
   }
 }
 
-function getDirtyFiles(): Set<string> {
+function gitShow(spec: string): string | null {
+  try {
+    return execFileSync('git', ['show', spec], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+}
+
+function getDirtyFiles(): Map<string, string> {
   const output = execFileSync('git', ['status', '--porcelain', '--', ...CONTENT_DIRS], {
     encoding: 'utf8',
   });
-  const dirty = new Set<string>();
+  const dirty = new Map<string, string>();
   for (const line of output.split('\n')) {
     if (!line.trim()) continue;
     // Porcelain format: XY <path> (or XY <old> -> <new> for renames)
     const filePart = line.slice(3).split(' -> ').pop()?.trim();
-    if (filePart) dirty.add(path.resolve(filePart));
+    if (filePart) dirty.set(path.resolve(filePart), filePart);
   }
   return dirty;
 }
 
-function getCommitDatesSinceBaseline(): Map<string, Date> {
+function getCommitsSinceBaseline(): CommitEntry[] {
   const output = execFileSync(
     'git',
-    ['log', `--since=${BASELINE_ISO}`, '--name-only', '--format=COMMIT:%cI', '--', ...CONTENT_DIRS],
+    [
+      'log',
+      `--since=${BASELINE_ISO}`,
+      '--name-only',
+      '--format=COMMIT:%H|%cI',
+      '--',
+      ...CONTENT_DIRS,
+    ],
     { encoding: 'utf8' }
   );
-  const latestByFile = new Map<string, Date>();
-  let currentCommitDate: Date | null = null;
+
+  const commits: CommitEntry[] = [];
+  let current: CommitEntry | null = null;
 
   for (const rawLine of output.split('\n')) {
     const line = rawLine.trim();
     if (!line) continue;
     if (line.startsWith('COMMIT:')) {
-      currentCommitDate = new Date(line.slice('COMMIT:'.length));
+      const [hash, iso] = line.slice('COMMIT:'.length).split('|');
+      const date = new Date(iso);
+      current = date.getTime() > BASELINE_MS ? { hash, date, files: [] } : null;
+      if (current) commits.push(current);
       continue;
     }
-    if (!currentCommitDate || currentCommitDate.getTime() <= BASELINE_MS) continue;
-    const absPath = path.resolve(line);
-    if (!latestByFile.has(absPath)) {
-      latestByFile.set(absPath, currentCommitDate);
+    if (current && (line.endsWith('.md') || line.endsWith('.mdx'))) {
+      current.files.push(line);
     }
   }
-  return latestByFile;
+  return commits;
 }
 
 describe('Content Date Modified Integrity', () => {
-  it('ensures published posts and recipes have updatedDate >= last modification date', () => {
+  it('ensures published posts and recipes have updatedDate >= last content modification date', () => {
     if (isShallowRepo()) {
       return;
     }
 
     const dirtyFiles = getDirtyFiles();
-    const commitDates = getCommitDatesSinceBaseline();
-    const stale: string[] = [];
+    const publishedAbsPaths = new Set<string>();
+    const publishedFiles: Array<{
+      relPath: string;
+      absPath: string;
+      data: Record<string, unknown>;
+    }> = [];
 
     for (const dir of CONTENT_DIRS) {
       for (const relPath of getMarkdownFiles(dir)) {
         const { data } = matter(fs.readFileSync(relPath, 'utf8'));
         if (data.draft === true) continue;
-
         const absPath = path.resolve(relPath);
-        const lastMod = dirtyFiles.has(absPath)
-          ? fs.statSync(absPath).mtime
-          : commitDates.get(absPath);
+        publishedAbsPaths.add(absPath);
+        publishedFiles.push({ relPath, absPath, data });
+      }
+    }
 
-        if (!lastMod || lastMod.getTime() <= BASELINE_MS) continue;
+    const latestContentModByFile = new Map<string, Date>();
 
-        const effective = new Date(data.updatedDate ?? data.date);
-        const effectiveDay = toDay(effective);
-        const lastModDay = toDay(lastMod);
+    for (const commit of getCommitsSinceBaseline()) {
+      for (const relPath of commit.files) {
+        const absPath = path.resolve(relPath);
+        if (!publishedAbsPaths.has(absPath) || latestContentModByFile.has(absPath)) continue;
 
-        if (effectiveDay < lastModDay) {
-          stale.push(`${relPath} (frontmatter: ${effectiveDay}, modified: ${lastModDay})`);
+        const afterRaw = gitShow(`${commit.hash}:${relPath}`);
+        const beforeRaw = gitShow(`${commit.hash}^:${relPath}`);
+        if (afterRaw === null) continue;
+        // Brand-new file creation uses `date`; only subsequent content edits require bumping `updatedDate`.
+        if (beforeRaw === null) continue;
+
+        if (hasContentChange(beforeRaw, afterRaw)) {
+          latestContentModByFile.set(absPath, commit.date);
         }
+      }
+    }
+
+    const stale: string[] = [];
+
+    for (const { relPath, absPath, data } of publishedFiles) {
+      let lastMod = latestContentModByFile.get(absPath);
+
+      if (dirtyFiles.has(absPath)) {
+        const headRaw = gitShow(`HEAD:${relPath}`);
+        const workingRaw = fs.readFileSync(relPath, 'utf8');
+        if (headRaw !== null && hasContentChange(headRaw, workingRaw)) {
+          lastMod = fs.statSync(absPath).mtime;
+        }
+      }
+
+      if (!lastMod || lastMod.getTime() <= BASELINE_MS) continue;
+
+      const effective = new Date(String(data.updatedDate ?? data.date));
+      const effectiveDay = toDay(effective);
+      const lastModDay = toDay(lastMod);
+
+      if (effectiveDay < lastModDay) {
+        stale.push(`${relPath} (frontmatter: ${effectiveDay}, content modified: ${lastModDay})`);
       }
     }
 
     expect(
       stale,
       `Published content modified without bumping updatedDate:\n- ${stale.join('\n- ')}`
+    ).toEqual([]);
+  });
+
+  it('prevents bumping updatedDate on HTML/CSS-only edits of published posts and recipes', () => {
+    if (isShallowRepo()) {
+      return;
+    }
+
+    const spurious: string[] = [];
+
+    for (const commit of getCommitsSinceBaseline()) {
+      if (commit.date.getTime() <= NO_SPURIOUS_BUMP_BASELINE_MS) continue;
+      for (const relPath of commit.files) {
+        const afterRaw = gitShow(`${commit.hash}:${relPath}`);
+        const beforeRaw = gitShow(`${commit.hash}^:${relPath}`);
+        if (afterRaw === null || beforeRaw === null) continue;
+        if (matter(afterRaw).data.draft === true) continue;
+
+        if (!hasContentChange(beforeRaw, afterRaw) && isUpdatedDateBumped(beforeRaw, afterRaw)) {
+          spurious.push(`${relPath} in commit ${commit.hash.slice(0, 7)}`);
+        }
+      }
+    }
+
+    for (const [absPath, relPath] of getDirtyFiles()) {
+      if (!fs.existsSync(absPath)) continue;
+      const headRaw = gitShow(`HEAD:${relPath}`);
+      if (headRaw === null) continue;
+      const workingRaw = fs.readFileSync(absPath, 'utf8');
+      if (matter(workingRaw).data.draft === true) continue;
+
+      if (!hasContentChange(headRaw, workingRaw) && isUpdatedDateBumped(headRaw, workingRaw)) {
+        spurious.push(`${relPath} (uncommitted working-tree edit)`);
+      }
+    }
+
+    expect(
+      spurious,
+      `updatedDate was bumped for HTML/CSS-only edits (updatedDate is for content updates only):\n- ${spurious.join('\n- ')}`
     ).toEqual([]);
   });
 });
