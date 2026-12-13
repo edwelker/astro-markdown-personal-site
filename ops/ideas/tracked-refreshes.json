@@ -98,6 +98,132 @@
     }
   },
   {
+    "type": "blog",
+    "title": "Bikes: Bassi Rachel",
+    "urlPath": "/blog/2026/11/28/bassi_rachel/",
+    "updatedDate": "2026-12-10",
+    "note": "Reworded $10 to ten bucks in specs table to avoid Google product price snippet",
+    "baseline": {
+      "window": "2026-11-12..2026-12-09",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 9.2
+    }
+  },
+  {
+    "type": "blog",
+    "title": "Recursive XSLT Templates: How to Split and Tokenize Strings in XSLT 1.0",
+    "urlPath": "/blog/2008/12/28/recursive-xslt-templates/",
+    "updatedDate": "2026-12-06",
+    "note": "Retitled for XSLT 1.0 string splitting/tokenizing, added XSLT 2.0/3.0 note, fixed code blocks, and cross-linked XSLT series",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 0,
+      "impressions": 155,
+      "ctr": 0,
+      "position": 30.1
+    }
+  },
+  {
+    "type": "blog",
+    "title": "XSLT copy and copy-of: Shallow vs. Deep Copying XML",
+    "urlPath": "/blog/2008/12/27/xslt-copy-copy-of/",
+    "updatedDate": "2026-12-06",
+    "note": "Retitled for shallow vs. deep XML copying, fixed broken pre code blocks, and cross-linked XSLT series",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 1,
+      "impressions": 138,
+      "ctr": 0.72,
+      "position": 19.7
+    }
+  },
+  {
+    "type": "blog",
+    "title": "5 Favorite XSLT Books",
+    "urlPath": "/blog/2009/01/08/top-5-xslt-books/",
+    "updatedDate": "2026-12-06",
+    "note": "Retitled to 5 Favorite XSLT Books and cross-linked XSLT series",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 1,
+      "impressions": 53,
+      "ctr": 1.89,
+      "position": 32.0
+    }
+  },
+  {
+    "type": "blog",
+    "title": "Advantages of push-style XSLT over pull-style",
+    "urlPath": "/blog/2008/11/25/push-style-xslt-vs-pull-style/",
+    "updatedDate": "2026-12-06",
+    "note": "Fixed broken pre XML code blocks and cross-linked XSLT series",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 43.5
+    }
+  },
+  {
+    "type": "blog",
+    "title": "XSLT Class",
+    "urlPath": "/blog/2007/10/23/xslt-class/",
+    "updatedDate": "2026-12-06",
+    "note": "Added cross-links to later XSLT Toolbox posts",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 73.5
+    }
+  },
+  {
+    "type": "blog",
+    "title": "Class over",
+    "urlPath": "/blog/2007/10/18/class-over/",
+    "updatedDate": "2026-12-06",
+    "note": "Added cross-links to follow-up XSLT Toolbox posts",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10.0
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "My Fannie Farmer Cranberry Sauce & Raw Relish Variants",
+    "urlPath": "/recipes/fannie-farmer-two-cranberry-sauces/",
+    "updatedDate": "2026-12-06",
+    "note": "Converted variation notes to headings and cross-linked Cranberry Orange Bread",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 2,
+      "impressions": 13,
+      "ctr": 15.38,
+      "position": 3.0
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "Onion-dill rice",
+    "urlPath": "/recipes/onion-dill-rice/",
+    "updatedDate": "2026-12-06",
+    "note": "Added coverPhoto for Recipe JSON-LD and recipe cards",
+    "baseline": {
+      "window": "2026-11-08..2026-12-05",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 23.8
+    }
+  },
+  {
     "type": "recipe",
     "title": "Frozen Pelmeni",
     "urlPath": "/recipes/frozen_pelmeni/",
@@ -113,6 +239,34 @@
   },
   {
     "type": "recipe",
+    "title": "Overnight No-Knead Dutch Oven Bread",
+    "urlPath": "/recipes/no-knead-dutch-oven-bread/",
+    "updatedDate": "2026-12-05",
+    "note": "Retitled to Overnight No-Knead Dutch Oven Bread and tightened meta description with rise time and 7-quart Dutch oven",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 1,
+      "impressions": 83,
+      "ctr": 1.2,
+      "position": 4.0
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "Haluski Kapusta (Polish Cabbage and Noodles)",
+    "urlPath": "/recipes/haluski_kapusta/",
+    "updatedDate": "2026-12-05",
+    "note": "Added prepTime and cookTime Recipe JSON-LD fields",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 0,
+      "impressions": 47,
+      "ctr": 0,
+      "position": 19.3
+    }
+  },
+  {
+    "type": "recipe",
     "title": "Irish Boxty",
     "urlPath": "/recipes/irish-boxty/",
     "updatedDate": "2026-12-05",
@@ -123,6 +277,118 @@
       "impressions": 42,
       "ctr": 0,
       "position": 16.0
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "My Szechuan Noodles",
+    "urlPath": "/recipes/szechuan-noodles/",
+    "updatedDate": "2026-12-05",
+    "note": "Added explicit ingredient measurements for chili oil, Lao Gan Ma, chili flakes, sugar, five spice, and noodles",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 27.8
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "Pressure Cooker Black Bean Soup (adapted from Bittman/Sass)",
+    "urlPath": "/recipes/black_bean_soup/",
+    "updatedDate": "2026-12-05",
+    "note": "Added prepTime and cookTime Recipe JSON-LD fields and fixed adapted-from link",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 1,
+      "impressions": 24,
+      "ctr": 4.17,
+      "position": 14.0
+    }
+  },
+  {
+    "type": "blog",
+    "title": "Review of \"Expert Python Programming\"",
+    "urlPath": "/blog/2009/01/25/review-of-expert-python-programming/",
+    "updatedDate": "2026-12-05",
+    "note": "Rewrote meta description around packaging, tooling, and workflow",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 12.6
+    }
+  },
+  {
+    "type": "recipe",
+    "title": "Cast Iron Irish Soda Bread",
+    "urlPath": "/recipes/irish-soda-bread/",
+    "updatedDate": "2026-12-05",
+    "note": "Clarified Diamond Crystal vs. Morton kosher salt amount",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 13.9
+    }
+  },
+  {
+    "type": "blog",
+    "title": "St. Patricks Day Corned beef and cabbage & Irish soda bread",
+    "urlPath": "/blog/2014/03/16/st-patricks-day-corned-beef-and-cabbage-irish-soda-bread/",
+    "updatedDate": "2026-12-05",
+    "note": "Added internal link to Cast Iron Irish Soda Bread recipe",
+    "baseline": {
+      "window": "2026-11-07..2026-12-04",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 22.9
+    }
+  },
+  {
+    "type": "page",
+    "title": "Local Gas Prices",
+    "urlPath": "/gas/",
+    "updatedDate": "2026-11-27",
+    "note": "Shortened title to Local Gas Prices and expanded meta description (Ahrefs audit)",
+    "baseline": {
+      "window": "2026-10-30..2026-11-26",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 21.6
+    }
+  },
+  {
+    "type": "page",
+    "title": "Sports Feed",
+    "urlPath": "/sports/",
+    "updatedDate": "2026-11-27",
+    "note": "Expanded meta description for MLB and NBA news, scores, standings, and trade rumors (Ahrefs audit)",
+    "baseline": {
+      "window": "2026-10-30..2026-11-26",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    }
+  },
+  {
+    "type": "page",
+    "title": "API Endpoints",
+    "urlPath": "/api/",
+    "updatedDate": "2026-11-27",
+    "note": "Expanded meta description listing public JSON and RSS feeds (Ahrefs audit)",
+    "baseline": {
+      "window": "2026-10-30..2026-11-26",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9.0
     }
   }
 ]

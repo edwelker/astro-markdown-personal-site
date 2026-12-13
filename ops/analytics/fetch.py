@@ -49,8 +49,13 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
-CACHE_SCHEMA_VERSION = 4
+CACHE_SCHEMA_VERSION = 5
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+CONTENT_DIR = Path(__file__).resolve().parents[2] / "src" / "content"
+CONTENT_COLLECTIONS = (
+    ("blog", "blog", "/blog"),
+    ("recipes", "recipe", "/recipes"),
+)
 TRACKED_REFRESHES_PATH = Path(__file__).resolve().parents[1] / "ideas" / "tracked-refreshes.json"
 SITE_ORIGIN = "https://eddiewelker.com"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
@@ -535,6 +540,121 @@ def _normalize_experiment_path(raw_path: Any) -> str:
     return trimmed
 
 
+def _extract_iso_date(raw_value: Any) -> str | None:
+    candidate = str(raw_value or "").strip()[:10]
+    if not candidate:
+        return None
+    try:
+        date.fromisoformat(candidate)
+    except ValueError:
+        return None
+    return candidate
+
+
+def _unquote_yaml_scalar(value: str) -> str:
+    stripped = value.strip()
+    if len(stripped) >= 2 and stripped[0] == '"' and stripped[-1] == '"':
+        try:
+            decoded = json.loads(stripped)
+            if isinstance(decoded, str):
+                return decoded
+        except json.JSONDecodeError:
+            pass
+        return stripped[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if len(stripped) >= 2 and stripped[0] == "'" and stripped[-1] == "'":
+        return stripped[1:-1].replace("''", "'")
+    return stripped
+
+
+def _parse_frontmatter(text: str) -> dict[str, str]:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    fields: dict[str, str] = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return fields
+        match = re.match(r"^([A-Za-z][A-Za-z0-9_]*)\s*:\s*(.*)$", line)
+        if match:
+            fields[match.group(1)] = _unquote_yaml_scalar(match.group(2))
+    return {}
+
+
+def _parse_content_file(
+    md_path: Path, root: Path, item_type: str, url_prefix: str
+) -> dict[str, Any] | None:
+    fields = _parse_frontmatter(md_path.read_text(encoding="utf-8"))
+    if fields.get("draft", "").lower() == "true":
+        return None
+    updated_date = _extract_iso_date(fields.get("updatedDate"))
+    if not updated_date:
+        return None
+    rel_slug = re.sub(r"\.(md|mdx)$", "", md_path.relative_to(root).as_posix(), flags=re.I)
+    slug = fields.get("slug", "").strip() or rel_slug
+    url_path = _normalize_experiment_path(f"{url_prefix}/{slug}")
+    if not url_path:
+        return None
+    return {
+        "type": item_type,
+        "title": fields.get("title") or slug,
+        "url_path": url_path,
+        "updated_date": updated_date,
+        "note": "",
+        "baseline": None,
+    }
+
+
+def scan_content_refreshes(content_dir: Path = CONTENT_DIR) -> list[dict[str, Any]]:
+    """Scan published blog and recipe Markdown files for updatedDate frontmatter."""
+    entries: list[dict[str, Any]] = []
+    for subdir, item_type, url_prefix in CONTENT_COLLECTIONS:
+        root = content_dir / subdir
+        if not root.exists():
+            continue
+        for md_path in sorted(root.rglob("*")):
+            if md_path.is_file() and md_path.suffix.lower() in {".md", ".mdx"}:
+                entry = _parse_content_file(md_path, root, item_type, url_prefix)
+                if entry:
+                    entries.append(entry)
+    entries.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)
+    return entries
+
+
+def _upsert_experiment(
+    by_path: dict[str, dict[str, Any]],
+    entry: dict[str, Any],
+    *,
+    replace_on_tie: bool,
+) -> None:
+    url_path = _normalize_experiment_path(entry.get("url_path"))
+    updated_date = _extract_iso_date(entry.get("updated_date"))
+    if not url_path or not updated_date:
+        return
+    existing = by_path.get(url_path)
+    is_newer = not existing or (
+        updated_date >= existing["updated_date"]
+        if replace_on_tie
+        else updated_date > existing["updated_date"]
+    )
+    if is_newer:
+        by_path[url_path] = {**entry, "url_path": url_path, "updated_date": updated_date}
+
+
+def merge_tracked_experiments(
+    scanned: list[dict[str, Any]], tracked: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Merge Markdown updatedDate entries with tracked-refreshes.json, preserving metadata on ties."""
+    by_path: dict[str, dict[str, Any]] = {}
+    for entry in scanned:
+        _upsert_experiment(by_path, entry, replace_on_tie=False)
+    for entry in tracked:
+        _upsert_experiment(by_path, entry, replace_on_tie=True)
+
+    merged = list(by_path.values())
+    merged.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)
+    return merged
+
+
 def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[str, Any]]:
     """Load tracked search/content experiments from ops/ideas/tracked-refreshes.json."""
     if not path.exists():
@@ -551,12 +671,8 @@ def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[s
         if not isinstance(item, dict):
             continue
         url_path = _normalize_experiment_path(item.get("urlPath"))
-        raw_date = str(item.get("updatedDate") or "").strip()[:10]
+        raw_date = _extract_iso_date(item.get("updatedDate"))
         if not url_path or not raw_date:
-            continue
-        try:
-            date.fromisoformat(raw_date)
-        except ValueError:
             continue
         entries.append(
             {
@@ -570,6 +686,17 @@ def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[s
         )
     entries.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)
     return entries
+
+
+def discover_tracked_experiments(
+    tracked_path: Path = TRACKED_REFRESHES_PATH,
+    content_dir: Path = CONTENT_DIR,
+) -> list[dict[str, Any]]:
+    """Combine published Markdown updatedDate frontmatter with tracked-refreshes.json."""
+    return merge_tracked_experiments(
+        scan_content_refreshes(content_dir),
+        load_tracked_experiments(tracked_path),
+    )
 
 
 def compute_experiment_windows(
@@ -615,37 +742,31 @@ def _summarize_gsc_page_row(row: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def _query_gsc_page_window(
+def _query_gsc_pages_in_window(
     session: AuthorizedSession,
     gsc_url: str,
-    full_page_url: str,
     start_date: str,
     end_date: str,
-) -> dict[str, Any]:
+    row_limit: int = 1000,
+) -> dict[str, dict[str, Any]]:
     resp = session.post(
         gsc_url,
         json={
             "startDate": start_date,
             "endDate": end_date,
             "dataState": "all",
-            "dimensionFilterGroups": [
-                {
-                    "filters": [
-                        {
-                            "dimension": "page",
-                            "operator": "equals",
-                            "expression": full_page_url,
-                        }
-                    ]
-                }
-            ],
-            "rowLimit": 1,
+            "dimensions": ["page"],
+            "rowLimit": row_limit,
         },
         timeout=20,
     )
     resp.raise_for_status()
     rows = resp.json().get("rows") or []
-    return _summarize_gsc_page_row(rows[0] if rows else None)
+    return {
+        row["keys"][0]: _summarize_gsc_page_row(row)
+        for row in rows
+        if row.get("keys")
+    }
 
 
 def fetch_tracked_experiments(
@@ -654,7 +775,7 @@ def fetch_tracked_experiments(
     today: date | None = None,
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Fetch symmetric before/after GSC metrics for each tracked search experiment."""
-    entries = load_tracked_experiments() if experiments is None else experiments
+    entries = discover_tracked_experiments() if experiments is None else experiments
     if not entries:
         return [], None
 
@@ -662,6 +783,8 @@ def fetch_tracked_experiments(
         session = AuthorizedSession(credentials)
         encoded_site = quote(GSC_SITE_URL, safe="")
         gsc_url = f"https://www.googleapis.com/webmasters/v3/sites/{encoded_site}/searchAnalytics/query"
+        window_cache: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
+        empty_metrics = _summarize_gsc_page_row(None)
         results: list[dict[str, Any]] = []
 
         for entry in entries:
@@ -671,12 +794,18 @@ def fetch_tracked_experiments(
                 post_metrics = None
             else:
                 full_url = f"{SITE_ORIGIN}{entry['url_path']}"
-                pre_metrics = _query_gsc_page_window(
-                    session, gsc_url, full_url, windows["pre_start"], windows["pre_end"]
-                )
-                post_metrics = _query_gsc_page_window(
-                    session, gsc_url, full_url, windows["post_start"], windows["post_end"]
-                )
+                pre_key = (windows["pre_start"], windows["pre_end"])
+                post_key = (windows["post_start"], windows["post_end"])
+                if pre_key not in window_cache:
+                    window_cache[pre_key] = _query_gsc_pages_in_window(
+                        session, gsc_url, pre_key[0], pre_key[1]
+                    )
+                if post_key not in window_cache:
+                    window_cache[post_key] = _query_gsc_pages_in_window(
+                        session, gsc_url, post_key[0], post_key[1]
+                    )
+                pre_metrics = window_cache[pre_key].get(full_url, empty_metrics)
+                post_metrics = window_cache[post_key].get(full_url, empty_metrics)
 
             results.append(
                 {
