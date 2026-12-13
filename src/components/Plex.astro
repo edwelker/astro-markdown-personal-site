@@ -6,6 +6,7 @@ import PosterScroll from './media/PosterScroll.astro';
 import TopLists from './media/TopLists.astro';
 import RecentlyRated from './media/RecentlyRated.astro';
 import { filterRatings, getDirectorSpotlight, mapTopLists } from '../lib/media-logic';
+import '@styles/components/media-page.css';
 
 const {
   allRatings = [] as RatingItem[],
@@ -29,7 +30,7 @@ const { topGenres, topDirectors } = mapTopLists(
 );
 ---
 
-<div class="plex-sections">
+<div class="stack stack--3xl">
   <HistoryGraph sparkline={sparkline} />
 
   <div class="animate">

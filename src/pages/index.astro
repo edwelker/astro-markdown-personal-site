@@ -13,6 +13,7 @@ import HighlightSchema from '@components/HighlightSchema.astro';
 import HighlightsList from '@components/HighlightsList.astro';
 import TeaserBlogList from '@components/TeaserBlogList.astro';
 import RecipesList from '@components/RecipesList.astro';
+import '@styles/components/home.css';
 
 const blog = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -32,7 +33,7 @@ const recentHighlights = (await getAllHighlights()).slice(0, SITE.NUM_HIGHLIGHTS
   <Container>
     <div data-pagefind-ignore>
       <h1 class="home-title">Eddie Welker</h1>
-      <div class="home-sections">
+      <div class="home-sections stack--section">
         <section data-track-section="intro">
           <article class="home-intro">
             <p>

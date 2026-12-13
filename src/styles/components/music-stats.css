@@ -1,44 +1,8 @@
 @layer components {
   /* MusicStats homepage widget */
+  /* Explicit rule (not .stack--xl) so child .music-summary.stack doesn't inherit 2rem */
   :where(.music-stats > :not(:last-child)) {
     margin-bottom: 2rem;
-  }
-
-  .music-stats__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 1rem;
-  }
-
-  .music-stats__title {
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-    font-weight: 600;
-    color: var(--ink-strong);
-  }
-
-  .music-stats__link {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-secondary);
-    transition: color 150ms var(--ease-default);
-  }
-
-  .music-stats__link:hover {
-    color: var(--ink-strong);
-  }
-
-  .music-stats__link:hover .arrow-shift {
-    transform: translateX(0.125rem);
-  }
-
-  :where(.music-summary > :not(:last-child)) {
-    margin-bottom: 1rem;
   }
 
   .music-summary__headline {
@@ -63,34 +27,18 @@
   }
 
   .music-delta--positive {
-    color: var(--emerald-600);
-  }
-
-  html.dark .music-delta--positive {
-    color: var(--emerald-400);
+    color: var(--ink-positive);
   }
 
   .music-delta--negative {
-    color: var(--rose-600);
-  }
-
-  html.dark .music-delta--negative {
-    color: var(--rose-400);
+    color: var(--ink-negative);
   }
 
   .music-delta--neutral {
-    color: var(--neutral-500);
-  }
-
-  html.dark .music-delta--neutral {
-    color: var(--neutral-400);
+    color: var(--ink-muted);
   }
 
   /* Daily bullet chart */
-  :where(.music-daily > :not(:last-child)) {
-    margin-bottom: 0.25rem;
-  }
-
   .music-daily__head {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -146,11 +94,7 @@
     height: 0.5rem;
     width: 0.625rem;
     border-radius: 2px;
-    background-color: var(--neutral-300);
-  }
-
-  html.dark .music-daily__swatch-prev {
-    background-color: var(--neutral-700);
+    background-color: var(--bg-track);
   }
 
   .music-daily__right-head {
@@ -164,10 +108,6 @@
       gap: 0.75rem;
       padding-left: 2rem;
     }
-  }
-
-  :where(.music-daily__rows > :not(:last-child)) {
-    margin-bottom: 0.25rem;
   }
 
   .music-daily__row {
@@ -227,12 +167,8 @@
     bottom: 0.25rem;
     left: 0;
     border-radius: 2px;
-    background-color: var(--neutral-300);
+    background-color: var(--bg-track);
     transition: all 150ms var(--ease-default);
-  }
-
-  html.dark .music-daily__bar-prev {
-    background-color: var(--neutral-700);
   }
 
   .music-daily__bar-this {
@@ -254,11 +190,7 @@
   }
 
   .music-daily__hours {
-    color: var(--neutral-700);
-  }
-
-  html.dark .music-daily__hours {
-    color: var(--neutral-300);
+    color: var(--ink-body-neutral);
   }
 
   .music-daily__delta {
@@ -286,11 +218,7 @@
 
   .music-daily__artist {
     min-width: 0;
-    color: var(--neutral-700);
-  }
-
-  html.dark .music-daily__artist {
-    color: var(--neutral-300);
+    color: var(--ink-body-neutral);
   }
 
   .music-daily__album {
@@ -348,10 +276,6 @@
     min-width: 0;
   }
 
-  :where(.music-period > :not(:last-child)) {
-    margin-bottom: 1.25rem;
-  }
-
   @media (min-width: 48rem) {
     .music-period--first {
       padding-right: 2rem;
@@ -370,10 +294,6 @@
     color: var(--ink-secondary);
   }
 
-  :where(.music-period__sections > :not(:last-child)) {
-    margin-bottom: 1.25rem;
-  }
-
   :where(.music-period__group > :not(:last-child)) {
     margin-bottom: 0.625rem;
   }
@@ -381,10 +301,6 @@
   .music-period__artists-group {
     border-top: 1px solid var(--border-subtle);
     padding-top: 1rem;
-  }
-
-  :where(.music-period__artists-group > :not(:last-child)) {
-    margin-bottom: 0.5rem;
   }
 
   .music-period__subtitle {
@@ -414,22 +330,11 @@
     overflow: hidden;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
-    background-color: var(--neutral-100);
+    background-color: var(--bg-page);
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   }
 
-  html.dark .music-album-item__cover {
-    background-color: var(--neutral-900);
-  }
-
-  .music-album-item__img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    transition: transform 300ms var(--ease-default);
-  }
-
-  .music-album-item:hover .music-album-item__img {
+  .music-album-item:hover .cover-zoom {
     transform: scale(1.05);
   }
 
@@ -449,22 +354,14 @@
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-full);
-    border: 2px solid var(--neutral-300);
-  }
-
-  html.dark .music-disc {
-    border-color: var(--neutral-600);
+    border: 2px solid var(--border-divider);
   }
 
   .music-disc__hole {
     height: 33.333333%;
     width: 33.333333%;
     border-radius: var(--radius-full);
-    background-color: var(--neutral-300);
-  }
-
-  html.dark .music-disc__hole {
-    background-color: var(--neutral-600);
+    background-color: var(--border-divider);
   }
 
   .music-album-item__info {
@@ -503,10 +400,6 @@
     color: var(--neutral-400);
   }
 
-  :where(.music-artist-list > :not(:last-child)) {
-    margin-bottom: 0.25rem;
-  }
-
   .music-artist-item {
     display: flex;
     align-items: center;
@@ -543,219 +436,6 @@
   }
 
   .music-artist-item__plays {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    color: var(--neutral-400);
-  }
-
-  /* Shared sub-heading for AlbumGrid & MusicList on /music/ */
-  .music-section-heading {
-    margin-bottom: 0.75rem;
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--neutral-500);
-  }
-
-  /* AlbumGrid */
-  :where(.album-grid-section > :not(:last-child)) {
-    margin-bottom: 1rem;
-  }
-
-  .album-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
-    row-gap: 2.5rem;
-  }
-
-  @media (min-width: 40rem) {
-    .album-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  }
-
-  .album-card {
-    position: relative;
-    display: block;
-    text-decoration: none;
-  }
-
-  :where(.album-card > :not(:last-child)) {
-    margin-bottom: 0.75rem;
-  }
-
-  .album-card--featured {
-    grid-column: span 2 / span 2;
-    grid-row: span 1 / span 1;
-  }
-
-  @media (min-width: 40rem) {
-    .album-card--featured {
-      grid-row: span 2 / span 2;
-    }
-  }
-
-  .album-card__media {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--neutral-200);
-    background-color: var(--neutral-50);
-    box-shadow:
-      0 1px 3px 0 rgb(0 0 0 / 0.1),
-      0 1px 2px -1px rgb(0 0 0 / 0.1);
-  }
-
-  html.dark .album-card__media {
-    border-color: var(--neutral-800);
-    background-color: var(--neutral-900);
-  }
-
-  .album-card__img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    transition: transform 500ms var(--ease-default);
-  }
-
-  .album-card:hover .album-card__img {
-    transform: scale(1.05);
-  }
-
-  .album-card__placeholder {
-    display: flex;
-    height: 100%;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    text-align: center;
-  }
-
-  .album-card__meta {
-    min-width: 0;
-    padding-inline: 0.125rem;
-  }
-
-  :where(.album-card__meta > :not(:last-child)) {
-    margin-bottom: 0.125rem;
-  }
-
-  .album-card__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .album-card__title {
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 600;
-    color: var(--ink-strong);
-    transition: color 150ms var(--ease-default);
-  }
-
-  .album-card:hover .album-card__title {
-    color: var(--neutral-600);
-  }
-
-  html.dark .album-card:hover .album-card__title {
-    color: var(--neutral-300);
-  }
-
-  .album-card--featured .album-card__title {
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 700;
-  }
-
-  .album-card__plays {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--neutral-400);
-  }
-
-  .album-card--featured .album-card__plays {
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-
-  .album-card__artist {
-    font-size: 11px;
-    line-height: 1.25;
-    color: var(--neutral-500);
-  }
-
-  .album-card--featured .album-card__artist {
-    font-size: var(--text-xs);
-  }
-
-  /* MusicList */
-  :where(.music-rank-list > :not(:last-child)) {
-    margin-bottom: 0.25rem;
-  }
-
-  .music-rank-item {
-    display: flex;
-    break-inside: avoid;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--neutral-100);
-    padding-bottom: 0.25rem;
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-  }
-
-  html.dark .music-rank-item {
-    border-color: color-mix(in oklab, var(--neutral-800) 50%, transparent);
-  }
-
-  .music-rank-item:last-child {
-    border-bottom-width: 0;
-  }
-
-  .music-rank-item__left {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .music-rank-item__num {
-    width: 1rem;
-    flex-shrink: 0;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    color: var(--neutral-300);
-  }
-
-  .music-rank-item__name {
-    color: var(--ink-secondary);
-    transition: color 150ms var(--ease-default);
-  }
-
-  .music-rank-item:hover .music-rank-item__name {
-    color: var(--ink-strong);
-  }
-
-  .music-rank-item__artist {
-    margin-left: 0.25rem;
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    color: var(--neutral-400);
-  }
-
-  .music-rank-item__plays {
-    margin-left: 0.5rem;
     flex-shrink: 0;
     font-family: var(--font-mono);
     font-size: var(--text-xs);

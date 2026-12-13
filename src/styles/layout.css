@@ -5,130 +5,73 @@
     padding-inline: 0.75rem;
   }
 
-  .container--md {
-    max-width: 48rem;
+  /* Block vertical stacks (preserves natural margin collapsing; direct-child rules avoid nested inheritance) */
+  :where(.stack > :not(:last-child)) {
+    margin-bottom: 1rem;
   }
 
-  .container--2xl {
-    max-width: 42rem;
+  :where(.stack--2xs > :not(:last-child)) {
+    margin-bottom: 0.25rem;
   }
 
-  .container--wide {
-    max-width: 64rem;
+  :where(.stack--xs > :not(:last-child)) {
+    margin-bottom: 0.5rem;
   }
 
-  /* Vertical stacks */
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  :where(.stack--sm > :not(:last-child)) {
+    margin-bottom: 0.75rem;
   }
 
-  .stack--xs {
-    gap: 0.25rem;
+  :where(.stack--md > :not(:last-child)) {
+    margin-bottom: 1.25rem;
   }
 
-  .stack--sm {
-    gap: 0.5rem;
+  :where(.stack--lg > :not(:last-child)) {
+    margin-bottom: 1.5rem;
   }
 
-  .stack--md {
-    gap: 1rem;
+  :where(.stack--xl > :not(:last-child)) {
+    margin-bottom: 2rem;
   }
 
-  .stack--lg {
-    gap: 1.5rem;
+  :where(.stack--2xl > :not(:last-child)) {
+    margin-bottom: 2.5rem;
   }
 
-  .stack--xl {
-    gap: 2.5rem;
+  :where(.stack--section > :not(:last-child)) {
+    margin-bottom: 3rem;
   }
 
-  .stack--2xl {
-    gap: 4rem;
+  :where(.stack--3xl > :not(:last-child)) {
+    margin-bottom: 4rem;
   }
 
-  .stack--section {
-    gap: 3rem;
-  }
-
-  /* Horizontal clusters */
-  .cluster {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .cluster--xs {
-    gap: 0.25rem;
-  }
-
-  .cluster--md {
-    gap: 1rem;
-  }
-
-  .cluster--between {
-    justify-content: space-between;
-  }
-
-  .cluster--nowrap {
-    flex-wrap: nowrap;
-  }
-
-  /* 50/50 split & vertical center spine (DESIGN.md) */
-  .split {
+  /* Responsive 2-column grids */
+  .split-2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
-  .split--spine {
-    gap: 2rem 0;
-  }
-
   @media (min-width: 48rem) {
-    .split {
+    .split-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .split--spine > :first-child {
-      padding-right: 2rem;
-    }
-
-    .split--spine > :last-child {
-      padding-left: 2rem;
-    }
   }
 
-  /* Responsive grids */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .grid-3 {
+  .grid-2-sm {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
   @media (min-width: 40rem) {
-    .grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .grid-2-sm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  @media (min-width: 40rem) {
-    .grid-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .page-back {
+    margin-bottom: 2rem;
   }
 }

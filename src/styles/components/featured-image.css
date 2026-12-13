@@ -1,0 +1,14 @@
+@layer components {
+  .featured-image {
+    margin-block: 1.5rem;
+  }
+
+  .featured-image__img {
+    height: auto;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+}

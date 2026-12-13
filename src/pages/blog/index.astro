@@ -5,6 +5,7 @@ import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import BlogItem from '@components/BlogItem.astro';
 import { BLOG } from '@consts';
+import '@styles/components/blog-pages.css';
 
 const data = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -27,21 +28,21 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
 <Layout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <Container>
     <div class="animate">
-      <div class="blog-index__back">
+      <div class="page-back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
       <div class="blog-index__head">
         <h1 class="blog-index__title">Blog</h1>
-        <a href="/rss.xml" class="blog-rss-link">
-          RSS <span class="blog-rss-link__arrow">→</span>
+        <a href="/rss.xml" class="mono-link mono-link--wide">
+          RSS <span class="arrow-shift">→</span>
         </a>
       </div>
     </div>
     <aside aria-label="Post archive" data-pagefind-ignore>
-      <div class="blog-archive">
-        <div class="blog-years">
+      <div class="stack stack--2xl">
+        <div class="stack stack--xl">
           {years.map((year) => (
-            <section class="animate blog-year">
+            <section class="animate stack">
               <div class="blog-year__heading">{year}</div>
               <div>
                 <ul class="not-prose blog-year__list">

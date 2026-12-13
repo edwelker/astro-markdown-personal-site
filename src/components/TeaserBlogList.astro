@@ -2,14 +2,15 @@
 // This component is used on the homepage to show a teaser list of recent blog posts.
 import Link from '@components/Link.astro';
 import BlogItem from '@components/BlogItem.astro';
+import '@styles/components/blog.css';
 
 const { posts } = Astro.props;
 ---
 
-<section class="animate blog-teaser" data-testid="posts-section">
-  <div class="blog-teaser__head">
-    <h3 class="blog-teaser__title">Blog</h3>
-    <Link href="/blog/" class="blog-teaser__link">
+<section class="animate stack stack--lg" data-testid="posts-section">
+  <div class="widget-head">
+    <h3 class="widget-head__title">Blog</h3>
+    <Link href="/blog/" class="mono-link">
       Archives <span class="arrow-shift">→</span>
     </Link>
   </div>

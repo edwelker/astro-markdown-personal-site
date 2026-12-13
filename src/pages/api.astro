@@ -1,4 +1,5 @@
 ---
+import '@styles/components/api.css';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
@@ -33,7 +34,7 @@ const endpoints = [
 
       <header class="api-header">
         <h1 class="api-header__title">API Endpoints</h1>
-        <div class="api-header__intro">
+        <div class="api-header__intro stack">
           <p>
             Public data endpoints powering the various sections of this site. Last documented on{' '}
             <span class="api-header__date">{lastUpdated}</span>.
@@ -46,8 +47,8 @@ const endpoints = [
         </div>
       </header>
 
-      <section class="api-section">
-        <div class="api-grid">
+      <section class="stack stack--xl">
+        <div class="split-2 api-grid">
           {endpoints.map((endpoint) => (
             <a href={endpoint.url} class="api-card">
               <div class="api-card__head">

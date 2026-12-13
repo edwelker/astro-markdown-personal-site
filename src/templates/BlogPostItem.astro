@@ -13,6 +13,7 @@ import { extractSeoDescription, getOgImagePath } from '@lib/og';
 import BlogFeaturedImage from '@components/BlogFeaturedImage.astro';
 import { SITE } from '@consts';
 import { hasAmazonLink } from '@lib/amazon-affiliate.mjs';
+import '@styles/components/blog-pages.css';
 
 type Post = CollectionEntry<'blog'>;
 type Props = { post: Post; prevPost?: Post; nextPost?: Post };
@@ -61,12 +62,12 @@ const nextHref = nextPost ? getPostHref(nextPost) : undefined;
   <Container>
     <article class="prose post-article" {...(isDraft ? { 'data-pagefind-ignore': true } : {})}>
       {isDraft && (
-        <aside aria-label="Draft notice" class="not-prose post-draft-banner print-hidden">
-          <span class="post-draft-banner__label">
+        <aside aria-label="Draft notice" class="not-prose draft-banner print-hidden">
+          <span class="draft-banner__label">
             <span>⚠️</span>
             <span>Draft Post — Work in progress, unlisted preview</span>
           </span>
-          <a href="/drafts/" class="post-draft-banner__link">
+          <a href="/drafts/" class="draft-banner__link">
             View all drafts &rarr;
           </a>
         </aside>

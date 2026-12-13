@@ -1,5 +1,6 @@
 ---
 import cyclingDataRaw from '../data/cycling.json';
+import '@styles/components/cycling.css';
 interface RecentRide {
   name: string;
   date: string;
@@ -40,10 +41,10 @@ const formatDistance = (val: string | number | undefined) => {
 };
 ---
 
-<div class="cycling">
-  <div class="cycling__head">
-    <h3 class="cycling__title">Cycling</h3>
-    <a href="https://www.strava.com/athletes/43444098" class="cycling__link">
+<div class="cycling stack stack--xl">
+  <div class="widget-head">
+    <h3 class="widget-head__title">Cycling</h3>
+    <a href="https://www.strava.com/athletes/43444098" class="mono-link text-right">
       {year?.count || 0} rides in {currentYear}
       <span class="arrow-shift">→</span>
     </a>
@@ -70,8 +71,8 @@ const formatDistance = (val: string | number | undefined) => {
     </div>
   )}
 
-  <div class="cycling__grid">
-    <div class="cycling__totals">
+  <div class="split-2 cycling__grid">
+    <div class="stack stack--lg">
       <div>
         <h4 class="cycling__subhead">Year to Date</h4>
         <div class="cycling-stat">

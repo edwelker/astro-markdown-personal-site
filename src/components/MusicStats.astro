@@ -7,6 +7,7 @@ import {
   type DeltaSign,
   type MusicItem,
 } from '../lib/music-stats';
+import '@styles/components/music-stats.css';
 
 const data = musicData || {};
 const history = (data.history || []) as DayStat[];
@@ -45,15 +46,15 @@ const deltaTone: Record<DeltaSign, string> = {
 ---
 
 <div class="music-stats">
-  <div class="music-stats__head">
-    <h3 class="music-stats__title">Recent Music</h3>
-    <a href="/music/" class="music-stats__link">
+  <div class="widget-head">
+    <h3 class="widget-head__title">Recent Music</h3>
+    <a href="/music/" class="mono-link">
       Full music stats <span class="arrow-shift">→</span>
     </a>
   </div>
 
   <!-- Weekly Summary + Daily Bullet Chart -->
-  <div class="music-summary">
+  <div class="stack">
     <div class="music-summary__headline">
       <span class="stat__value">
         {totalThisWeek}
@@ -65,7 +66,7 @@ const deltaTone: Record<DeltaSign, string> = {
       </span>
     </div>
 
-    <div class="music-daily">
+    <div class="stack stack--2xs">
       {/* Column Headers — aligned to the 50/50 center spine */}
       <div class="music-daily__head">
         <div class="music-daily__left-head">
@@ -89,7 +90,7 @@ const deltaTone: Record<DeltaSign, string> = {
       </div>
 
       {/* Daily Rows — aligned to the 50/50 center spine */}
-      <div class="music-daily__rows">
+      <div class="music-daily__rows stack stack--2xs">
         {rows.map((row) => {
           const fallbackAlbum = row.topArtist ? weekAlbumByArtist.get(row.topArtist) : undefined;
           const dailyAlbumName = row.topAlbum ?? fallbackAlbum?.name ?? null;
@@ -159,9 +160,11 @@ const deltaTone: Record<DeltaSign, string> = {
   <!-- Side-by-Side Last 7 Days / Last 3 Months -->
   <div class="music-periods">
     {periods.map((period, idx) => (
-      <div class={`music-period ${idx === 0 ? 'music-period--first' : 'music-period--second'}`}>
+      <div
+        class={`music-period stack stack--md ${idx === 0 ? 'music-period--first' : 'music-period--second'}`}
+      >
         <h4 class="music-period__title">{period.label}</h4>
-        <div class="music-period__sections">
+        <div class="stack stack--md">
           <div class="music-period__group">
             <h5 class="music-period__subtitle">Top Albums</h5>
             <ul class="music-album-list data-list">
@@ -181,7 +184,7 @@ const deltaTone: Record<DeltaSign, string> = {
                           alt={truncateString(alb.name, 150)}
                           loading="lazy"
                           decoding="async"
-                          class="music-album-item__img"
+                          class="cover-zoom"
                         />
                       ) : (
                         <div class="music-disc-wrap">
@@ -205,9 +208,9 @@ const deltaTone: Record<DeltaSign, string> = {
               ))}
             </ul>
           </div>
-          <div class="music-period__artists-group">
+          <div class="music-period__artists-group stack stack--xs">
             <h5 class="music-period__subtitle">Top Artists</h5>
-            <ul class="music-artist-list data-list">
+            <ul class="stack stack--2xs data-list">
               {period.artists.map((art, i) => (
                 <li class="music-artist-item">
                   <div class="music-artist-item__left">

@@ -84,6 +84,23 @@ describe('Build Assets Integrity', () => {
           `Missing JS asset: ${cleanPath} referenced in ${relativePath}`
         ).toBe(true);
       }
+
+      // Guard CSS cascade layer order: any page with inlined @layer components
+      // must declare the full @layer order before it so reset.css never wins.
+      const firstComponentLayer = content.indexOf('@layer components');
+      if (firstComponentLayer !== -1) {
+        const layerOrder = content.indexOf(
+          '@layer reset, tokens, base, typography, layout, objects, components, utilities, print;'
+        );
+        expect(
+          layerOrder,
+          `${relativePath} uses @layer components without an inline @layer order declaration`
+        ).toBeGreaterThan(-1);
+        expect(
+          layerOrder,
+          `${relativePath} declares @layer order after @layer components`
+        ).toBeLessThan(firstComponentLayer);
+      }
     });
   });
 });

@@ -1,4 +1,5 @@
 ---
+import '@styles/components/drafts.css';
 import { getCollection } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
@@ -22,8 +23,8 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
   noindex={true}
 >
   <Container>
-    <div class="drafts-page" data-pagefind-ignore>
-      <div class="drafts-header">
+    <div class="stack stack--2xl" data-pagefind-ignore>
+      <div class="stack stack--sm">
         <div class="drafts-header__title-row">
           <h1 class="drafts-title">Drafts &amp; WIP</h1>
           <span class="draft-badge">Unlisted ({totalDrafts})</span>
@@ -35,7 +36,7 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
       </div>
 
       <!-- Prototype Pages -->
-      <section class="drafts-section">
+      <section class="stack">
         <div class="drafts-section__head">
           <h2 class="drafts-section__title">Prototype Pages (1)</h2>
         </div>
@@ -56,13 +57,13 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
       </section>
 
       <!-- Draft Recipes -->
-      <section class="drafts-section">
+      <section class="stack">
         <div class="drafts-section__head">
           <h2 class="drafts-section__title">Draft Recipes ({draftRecipes.length})</h2>
         </div>
 
         {draftRecipes.length > 0 ? (
-          <div class="drafts-recipes-grid">
+          <div class="grid-2-sm drafts-recipes-grid">
             {draftRecipes.map((recipe) => (
               <RecipeCard recipe={recipe} underlineOnHover={true} />
             ))}
@@ -73,7 +74,7 @@ const totalDrafts = draftRecipes.length + draftPosts.length;
       </section>
 
       <!-- Draft Blog Posts -->
-      <section class="drafts-section">
+      <section class="stack">
         <div class="drafts-section__head">
           <h2 class="drafts-section__title">Draft Blog Posts ({draftPosts.length})</h2>
         </div>

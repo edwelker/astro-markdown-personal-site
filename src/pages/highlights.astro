@@ -16,10 +16,10 @@ const enrichedHighlights = await enrichHighlightsWithImages(highlights);
   <HighlightSchema items={enrichedHighlights} slot="head" />
   <Container>
     <div class="animate">
-      <div class="highlights-back">
+      <div class="page-back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
-      <h1 class="highlights-title">{HIGHLIGHTS.TITLE}</h1>
+      <h1 class="page-header page-title">{HIGHLIGHTS.TITLE}</h1>
       <div class="not-prose">
         <HighlightsList items={enrichedHighlights} showHeader={false} />
       </div>

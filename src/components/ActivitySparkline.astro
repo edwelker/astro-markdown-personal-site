@@ -1,4 +1,5 @@
 ---
+import '@styles/components/activity-sparkline.css';
 import {
   ACTIVITY_SOURCES,
   type ActivityFeed,
@@ -28,7 +29,7 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
 
 <section
   id={componentId}
-  class="animate activity-sparkline"
+  class="animate stack stack--md"
   data-activity-sparkline
   data-initial-limit={initialLimit}
 >
@@ -130,7 +131,7 @@ function buildDayTitle(day: ActivityFeed['days'][number]): string {
 
   <!-- Activity List -->
   {feed.items.length > 0 ? (
-    <div class="activity-list-wrap">
+    <div class="stack stack--sm">
       <ul class="not-prose activity-list" data-activity-list>
         {feed.items.map((item, idx) => {
           const meta = sourceMap.get(item.source)!;

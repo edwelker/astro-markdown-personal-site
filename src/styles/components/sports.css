@@ -67,10 +67,6 @@
     font-weight: 700;
   }
 
-  :where(.sports-tabs-container > :not(:last-child)) {
-    margin-bottom: 1.5rem;
-  }
-
   .sports-tabs {
     display: flex;
     gap: 1.5rem;
@@ -102,14 +98,6 @@
     border-bottom-color: var(--blue-500);
     font-weight: 700;
     color: var(--ink-strong);
-  }
-
-  :where(.sports-panel > :not(:last-child)) {
-    margin-bottom: 2rem;
-  }
-
-  :where(.sports-panel--teams > :not(:last-child)) {
-    margin-bottom: 3rem;
   }
 
   .sports-jump-links {
@@ -144,10 +132,6 @@
     font-style: italic;
   }
 
-  :where(.sports-feed > :not(:last-child)) {
-    margin-bottom: 1.5rem;
-  }
-
   .sports-about__list {
     list-style-type: disc;
     padding-left: 1.25rem;
@@ -163,12 +147,8 @@
     font-size: var(--text-sm);
     line-height: 1.25;
     font-weight: 500;
-    color: var(--neutral-900);
+    color: var(--ink-heading);
     transition: color 150ms var(--ease-default);
-  }
-
-  html.dark .sports-news-link__title {
-    color: var(--neutral-100);
   }
 
   .sports-news-link:hover .sports-news-link__title {
@@ -195,11 +175,7 @@
   }
 
   .sports-news-meta__sep {
-    color: var(--neutral-300);
-  }
-
-  html.dark .sports-news-meta__sep {
-    color: var(--neutral-700);
+    color: var(--bg-track);
   }
 
   .sports-news-meta__source {
@@ -209,10 +185,6 @@
   /* TeamCard */
   .team-card {
     scroll-margin-top: 1rem;
-  }
-
-  :where(.team-card > :not(:last-child)) {
-    margin-bottom: 1rem;
   }
 
   .team-card__heading {
@@ -289,11 +261,6 @@
   }
 
   /* NewsList */
-  :where(.news-list > :not(:last-child)),
-  :where(.news-list__items > :not(:last-child)) {
-    margin-bottom: 1rem;
-  }
-
   .news-list__older {
     margin-top: 1rem;
   }
@@ -352,10 +319,6 @@
     color: var(--blue-500);
   }
 
-  :where(.schedule-list__items > :not(:last-child)) {
-    margin-bottom: 1rem;
-  }
-
   .schedule-list__matchup {
     display: flex;
     align-items: center;
@@ -363,11 +326,7 @@
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
     font-weight: 500;
-    color: var(--neutral-900);
-  }
-
-  html.dark .schedule-list__matchup {
-    color: var(--neutral-100);
+    color: var(--ink-heading);
   }
 
   .schedule-list__opp-record {

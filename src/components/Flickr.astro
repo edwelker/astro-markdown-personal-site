@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import data from '../data/flickr-photos.json';
+import '@styles/components/flickr.css';
 const allPhotos = data || [];
 const photosToShow = allPhotos.slice(0, 10);
 const hasPhotos = photosToShow.length > 0;
@@ -76,9 +77,9 @@ const getRelativeTime = (dateStr: string) => {
 
 {hasPhotos ? (
   <section class="animate" data-testid="flickr-section">
-    <div class="flickr__head">
-      <h3 class="flickr__title">Recent Photos</h3>
-      <a href="https://www.flickr.com/photos/ed_welker/" class="flickr__link">
+    <div class="widget-head widget-head--spaced">
+      <h3 class="widget-head__title">Recent Photos</h3>
+      <a href="https://www.flickr.com/photos/ed_welker/" class="mono-link">
         Flickr <span class="arrow-shift">→</span>
       </a>
     </div>

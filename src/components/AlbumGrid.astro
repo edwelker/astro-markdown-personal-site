@@ -1,4 +1,6 @@
 ---
+import '@styles/components/music-page.css';
+
 interface Props {
   items: any[];
   limit: number;
@@ -7,7 +9,7 @@ interface Props {
 const { items = [], limit } = Astro.props;
 ---
 
-<div class="album-grid-section">
+<div class="stack">
   <h3 class="music-section-heading">Top Albums</h3>
 
   <div class="album-grid">
@@ -15,7 +17,7 @@ const { items = [], limit } = Astro.props;
       <a
         href={album.url}
         target="_blank"
-        class={`album-card no-underline ${i === 0 ? 'album-card--featured' : ''}`}
+        class={`album-card stack stack--sm no-underline ${i === 0 ? 'album-card--featured' : ''}`}
         title={`${album.name} by ${album.artist}`}
       >
         <div class="album-card__media">

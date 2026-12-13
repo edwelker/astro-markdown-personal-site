@@ -1,13 +1,14 @@
 ---
 import Link from '@components/Link.astro';
+import '@styles/components/recipes-teaser.css';
 
 const { recipes } = Astro.props;
 ---
 
-<section class="animate recipes-section" data-testid="recipes-section">
-  <div class="recipes-section__head">
-    <h3 class="recipes-section__title">Recipes</h3>
-    <Link href="/recipes/" class="recipes-section__link">
+<section class="animate stack stack--lg" data-testid="recipes-section">
+  <div class="widget-head">
+    <h3 class="widget-head__title">Recipes</h3>
+    <Link href="/recipes/" class="mono-link">
       See All Recipes <span class="arrow-shift">→</span>
     </Link>
   </div>

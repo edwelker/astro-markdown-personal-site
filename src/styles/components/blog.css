@@ -1,41 +1,5 @@
 @layer components {
   /* Homepage Blog teaser section */
-  :where(.blog-teaser > :not(:last-child)) {
-    margin-bottom: 1.5rem;
-  }
-
-  .blog-teaser__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 1rem;
-  }
-
-  .blog-teaser__title {
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-    font-weight: 600;
-    color: var(--ink-strong);
-  }
-
-  .blog-teaser__link {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-secondary);
-    transition: color 150ms var(--ease-default);
-  }
-
-  .blog-teaser__link:hover {
-    color: var(--ink-strong);
-  }
-
-  .blog-teaser__link:hover .arrow-shift {
-    transform: translateX(0.125rem);
-  }
-
   .blog-teaser__list {
     display: flex;
     flex-direction: column;
@@ -85,21 +49,10 @@
     flex-shrink: 0;
     overflow: hidden;
     border-radius: var(--radius-md);
-    background-color: var(--neutral-100);
+    background-color: var(--bg-chip);
   }
 
-  html.dark .blog-item__thumb {
-    background-color: var(--neutral-800);
-  }
-
-  .blog-item__img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    transition: transform 300ms var(--ease-default);
-  }
-
-  .blog-item:hover .blog-item__img {
+  .blog-item:hover .cover-zoom {
     transform: scale(1.05);
   }
 }

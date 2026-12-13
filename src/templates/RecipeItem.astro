@@ -9,6 +9,7 @@ import { formatIsoDuration, groupRecipeSections, indexRecipeGroups } from '@lib/
 import { createHeadingSlugger } from '@lib/markdown-plugins.mjs';
 import { getOgImagePath } from '@lib/og';
 import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
+import '@styles/components/recipe-item.css';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
@@ -120,12 +121,12 @@ const ldJson = {
       {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
     >
       {isDraft && (
-        <aside aria-label="Draft notice" class="not-prose recipe-draft-banner print-hidden">
-          <span class="recipe-draft-banner__label">
+        <aside aria-label="Draft notice" class="not-prose draft-banner print-hidden">
+          <span class="draft-banner__label">
             <span>⚠️</span>
             <span>Draft Recipe - Work in progress, unlisted preview</span>
           </span>
-          <a href="/drafts/" class="recipe-draft-banner__link">
+          <a href="/drafts/" class="draft-banner__link">
             View all drafts &rarr;
           </a>
         </aside>
@@ -329,7 +330,7 @@ const ldJson = {
                   )}
                 </h3>
               )}
-              <ol class="recipe-steps-list">
+              <ol class="recipe-steps-list stack stack--sm">
                 {g.items.map((instruction, localIdx) => (
                   <li class="recipe-step-item">
                     <button

@@ -1,4 +1,6 @@
 ---
+import '@styles/components/music-page.css';
+
 interface Props {
   title: string;
   items: any[];
@@ -11,7 +13,7 @@ const { title, items = [], limit, showArtist = false } = Astro.props;
 
 <div>
   <h3 class="music-section-heading">{title}</h3>
-  <ul class="music-rank-list">
+  <ul class="stack stack--2xs">
     {items.slice(0, limit).map((item: any, i: number) => (
       <li class="music-rank-item">
         <div class="music-rank-item__left truncate">

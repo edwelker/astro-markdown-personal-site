@@ -5,7 +5,7 @@ import ScheduleList from './ScheduleList.astro';
 const { team, logoUrl } = Astro.props;
 ---
 
-<div id={team.name.toLowerCase().replace(/\s+/g, '-')} class="team-card">
+<div id={team.name.toLowerCase().replace(/\s+/g, '-')} class="team-card stack">
   <h2 class="team-card__heading">
     <div class="team-card__identity">
       {logoUrl ? (

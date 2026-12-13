@@ -1,9 +1,5 @@
 @layer components {
   /* Gas index (/gas/) */
-  .gas-index__back {
-    margin-bottom: 2rem;
-  }
-
   .gas-index__title {
     margin-bottom: 1.5rem;
     font-size: var(--text-2xl);
@@ -85,7 +81,7 @@
   .gas-filter {
     flex-grow: 1;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--neutral-200);
+    border: 1px solid var(--border-hairline);
     background-color: transparent;
     padding: 0.5rem 1rem;
   }
@@ -95,21 +91,17 @@
     box-shadow: 0 0 0 2px var(--neutral-500);
   }
 
-  html.dark .gas-filter {
-    border-color: var(--neutral-700);
-  }
-
   .gas-distance-btn {
     cursor: pointer;
     border-radius: var(--radius-lg);
-    border: 1px solid color-mix(in oklab, var(--black) 15%, transparent);
+    border: 1px solid var(--border-default);
     background-color: color-mix(in oklab, var(--white) 80%, transparent);
     padding: 0.5rem 1rem;
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
     font-weight: 500;
     white-space: nowrap;
-    color: var(--neutral-800);
+    color: var(--ink-primary);
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     transition:
       color 150ms var(--ease-default),
@@ -122,9 +114,7 @@
   }
 
   html.dark .gas-distance-btn {
-    border-color: color-mix(in oklab, var(--white) 20%, transparent);
     background-color: var(--neutral-800);
-    color: var(--neutral-200);
   }
 
   html.dark .gas-distance-btn:hover {
@@ -162,13 +152,12 @@
 
   .gas-table__head {
     background-color: var(--neutral-50);
-    color: var(--neutral-500);
+    color: var(--ink-muted);
     text-transform: uppercase;
   }
 
   html.dark .gas-table__head {
     background-color: var(--neutral-800);
-    color: var(--neutral-400);
   }
 
   .gas-th {
@@ -204,15 +193,11 @@
   }
 
   .gas-row {
-    border-bottom: 1px solid var(--neutral-200);
+    border-bottom: 1px solid var(--border-hairline);
   }
 
   .gas-row:hover {
     background-color: var(--neutral-50);
-  }
-
-  html.dark .gas-row {
-    border-bottom-color: var(--neutral-700);
   }
 
   html.dark .gas-row:hover {

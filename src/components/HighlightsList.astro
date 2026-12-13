@@ -1,21 +1,22 @@
 ---
 import Link from '@components/Link.astro';
 import { getHighlightIcon, enrichHighlightsWithImages } from '../data/highlights';
+import '@styles/components/highlights.css';
 
 const { items, showHeader = true } = Astro.props;
 const enrichedItems = await enrichHighlightsWithImages(items);
 ---
 
-<section class="animate highlights" data-testid="highlights-section">
+<section class="animate stack" data-testid="highlights-section">
   {showHeader && (
-    <div class="highlights__head">
-      <h3 class="highlights__title">Highlights</h3>
-      <Link href="/highlights/" class="highlights__link">
+    <div class="widget-head widget-head--tight">
+      <h3 class="widget-head__title">Highlights</h3>
+      <Link href="/highlights/" class="mono-link">
         See All <span class="arrow-shift">→</span>
       </Link>
     </div>
   )}
-  <div class="highlights-grid">
+  <div class="grid-2-sm highlights-grid">
     {enrichedItems.map((item, index) => {
       const icon = item.type ? getHighlightIcon(item.type) : null;
       const hasImage = !!item.image;

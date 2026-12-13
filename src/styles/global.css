@@ -8,27 +8,12 @@
 @import './layout.css';
 @import './objects.css';
 
-/* Component stylesheets (@layer components) */
+/* Global shell stylesheets (@layer components) */
 @import './components/header.css';
 @import './components/footer.css';
 @import './components/nav-menu.css';
 @import './components/search-modal.css';
 @import './components/shared.css';
-@import './components/cycling.css';
-@import './components/music.css';
-@import './components/music-page.css';
-@import './components/flickr.css';
-@import './components/highlights.css';
-@import './components/recipes.css';
-@import './components/recipe-item.css';
-@import './components/blog.css';
-@import './components/blog-pages.css';
-@import './components/media.css';
-@import './components/sports.css';
-@import './components/gas.css';
-@import './components/uses.css';
-@import './components/activity-sparkline.css';
-@import './components/secondary-pages.css';
 
 /* Utilities & print */
 @import './utilities.css';

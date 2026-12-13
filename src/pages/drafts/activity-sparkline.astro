@@ -1,4 +1,6 @@
 ---
+import '@styles/components/drafts.css';
+import '@styles/components/activity-sparkline.css';
 import { getCollection } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
@@ -124,9 +126,9 @@ const futureIdeas = [
   noindex={true}
 >
   <Container>
-    <div class="sparkline-proto" data-pagefind-ignore>
+    <div class="stack stack--section" data-pagefind-ignore>
       <!-- Top Header -->
-      <div class="sparkline-proto__header">
+      <div class="stack stack--sm">
         <a href="/drafts/" class="sparkline-proto__back">
           ← Back to Drafts
         </a>
@@ -148,7 +150,7 @@ const futureIdeas = [
       </div>
 
       <!-- Section 1: What is included right now -->
-      <section class="sparkline-proto__section">
+      <section class="stack">
         <div class="sparkline-proto__section-head">
           <h2 class="sparkline-proto__section-title">What is included right now</h2>
         </div>
@@ -174,7 +176,7 @@ const futureIdeas = [
                     {count} {count === 1 ? 'item' : 'items'}
                   </span>
                 </div>
-                <div class="sparkline-source__detail-col">
+                <div class="sparkline-source__detail-col stack stack--2xs">
                   <div class="sparkline-source__origin">{src.origin}</div>
                   <p class="sparkline-source__note">{src.note}</p>
                 </div>
@@ -185,7 +187,7 @@ const futureIdeas = [
       </section>
 
       <!-- Section 2: What could be included later -->
-      <section class="sparkline-proto__section">
+      <section class="stack">
         <div class="sparkline-proto__section-head">
           <h2 class="sparkline-proto__section-title">What could be included later</h2>
         </div>
@@ -194,7 +196,7 @@ const futureIdeas = [
           <code class="sparkline-proto__code">/dash/</code>, these are the natural next upgrades.
         </p>
 
-        <div class="sparkline-ideas">
+        <div class="grid-2-sm">
           {futureIdeas.map((idea) => (
             <div class="sparkline-idea">
               <h3 class="sparkline-idea__title">{idea.title}</h3>

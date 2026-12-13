@@ -26,11 +26,7 @@
   }
 
   .site-header__social:hover {
-    color: color-mix(in oklab, var(--black) 70%, transparent);
-  }
-
-  html.dark .site-header__social:hover {
-    color: color-mix(in oklab, var(--white) 70%, transparent);
+    color: var(--ink-hover-dim);
   }
 
   .site-header__social-icon {

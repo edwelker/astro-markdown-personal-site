@@ -8,11 +8,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<section class="animate recent-watches">
+<section class="animate recent-watches stack">
   <h2 class="media-heading">Recent Watches</h2>
   <div class="recent-watches__grid">
     {items.map((item) => (
-      <div class="media-card">
+      <div class="media-card stack stack--sm">
         <a href={item.href} target="_blank" class="media-card__poster">
           <img src={item.poster} alt={item.title} class="media-card__img" loading="lazy" />
           <div class="media-card__badge">

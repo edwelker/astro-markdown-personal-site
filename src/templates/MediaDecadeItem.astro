@@ -4,6 +4,7 @@ import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import { safeJsonForScript } from '@lib/schema';
 import plexData from '../data/plex.json';
+import '@styles/components/media-page.css';
 
 export async function getStaticPaths() {
   const { sparkline } = plexData;
@@ -52,7 +53,7 @@ const schema = {
   <script type="application/ld+json" set:html={safeJsonForScript(schema)} />
   <Container>
     <div class="animate">
-      <div class="media-page__back">
+      <div class="page-back">
         <BackToPrevious href="/media/">Back to media</BackToPrevious>
       </div>
 
@@ -63,7 +64,7 @@ const schema = {
 
       <div class="media-decade-grid">
         {decadeMovies.map((item) => (
-          <div class="media-card media-card--compact">
+          <div class="media-card media-card--compact stack stack--sm">
             <a href={item.href} target="_blank" class="media-card__poster">
               <img src={item.poster} alt={item.title} class="media-card__img" loading="lazy" />
               <div class="media-card__badge">

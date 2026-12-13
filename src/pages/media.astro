@@ -5,6 +5,7 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 import Plex from '@components/Plex.astro';
 import { safeJsonForScript } from '@lib/schema';
 import plexData from '../data/plex.json';
+import '@styles/components/media-page.css';
 
 const title = 'Movies & TV';
 const description =
@@ -39,7 +40,7 @@ const schema = {
   <script type="application/ld+json" set:html={safeJsonForScript(schema)} />
   <Container>
     <div class="animate">
-      <div class="media-page__back">
+      <div class="page-back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
 

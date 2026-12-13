@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 ---
 
-<section class={`poster-scroll poster-scroll--${variant}`}>
+<section class={`poster-scroll poster-scroll--${variant} stack`}>
   <div class="poster-scroll__head">
     <h2 class={`media-heading ${titleColorClass}`.trim()}>{title}</h2>
     {viewAllLink && (

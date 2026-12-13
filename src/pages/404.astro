@@ -26,3 +26,21 @@ import { SITE } from '@consts';
     });
   });
 </script>
+
+<style>
+  @layer components {
+    .not-found {
+      margin-top: 4rem;
+      display: grid;
+      place-items: center;
+      gap: 0.75rem;
+    }
+
+    .not-found__title {
+      font-size: var(--text-2xl);
+      line-height: var(--leading-2xl);
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+  }
+</style>

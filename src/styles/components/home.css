@@ -1,0 +1,44 @@
+@layer components {
+  /* Homepage hero & section spacing */
+  .home-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    font-weight: 800;
+    color: var(--ink-strong);
+  }
+
+  .home-sections {
+    margin-top: 0.75rem;
+  }
+
+  .home-intro {
+    color: var(--ink-body-neutral);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .home-intro p {
+    margin-block: 1.25em;
+  }
+
+  .home-intro a {
+    font-weight: 500;
+  }
+
+  .home-more-link {
+    margin-left: 0.75rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    white-space: nowrap;
+    color: var(--ink-soft);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .home-more-link:hover {
+    color: var(--ink-strong);
+  }
+
+  .home-more-link:hover .arrow-shift {
+    transform: translateX(0.125rem);
+  }
+}

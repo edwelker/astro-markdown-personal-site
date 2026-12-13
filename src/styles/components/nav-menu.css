@@ -61,11 +61,7 @@
   }
 
   .nav-dialog__link:hover {
-    color: color-mix(in oklab, var(--black) 70%, transparent);
-  }
-
-  html.dark .nav-dialog__link:hover {
-    color: color-mix(in oklab, var(--white) 70%, transparent);
+    color: var(--ink-hover-dim);
   }
 
   .nav-dialog__divider {

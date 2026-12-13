@@ -4,8 +4,8 @@ import SportsNewsArticle from './SportsNewsArticle.astro';
 const { recentItems = [], olderItems = [] } = Astro.props;
 ---
 
-<div class="news-list">
-  <ul class="news-list__items">
+<div class="stack">
+  <ul class="stack">
     {recentItems.map((item: any) => (
       <SportsNewsArticle item={item} />
     ))}
@@ -14,7 +14,7 @@ const { recentItems = [], olderItems = [] } = Astro.props;
   {olderItems.length > 0 && (
     <div>
       <button class="toggle-older-news">Show {olderItems.length} older articles...</button>
-      <ul class="news-list__items news-list__older is-hidden">
+      <ul class="stack news-list__older is-hidden">
         {olderItems.map((item: any) => (
           <SportsNewsArticle item={item} />
         ))}

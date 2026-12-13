@@ -3,6 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import BackToPrevious from '@components/BackToPrevious.astro';
 import Link from '@components/Link.astro';
+import '@styles/components/gas.css';
 
 const title = 'Local Gas Prices';
 const description =
@@ -12,7 +13,7 @@ const description =
 <Layout title={title} description={description}>
   <Container>
     <div class="animate">
-      <div class="gas-index__back">
+      <div class="page-back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
       <h1 class="gas-index__title">Local Gas Prices</h1>

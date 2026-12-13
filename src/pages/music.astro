@@ -5,6 +5,7 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 import MusicList from '@components/MusicList.astro';
 import AlbumGrid from '@components/AlbumGrid.astro';
 import musicData from '../data/music.json';
+import '@styles/components/music-page.css';
 
 const {
   user = { scrobbles: 0 },
@@ -21,7 +22,7 @@ const {
 >
   <Container>
     <div class="animate">
-      <div class="music-page__back">
+      <div class="page-back">
         <BackToPrevious href="/">Back to home</BackToPrevious>
       </div>
 
@@ -43,9 +44,9 @@ const {
       </header>
 
       <div class="music-page__periods">
-        <section class="music-page__period">
+        <section class="stack stack--xl">
           <h2 class="music-page__period-heading">Last 7 Days</h2>
-          <div class="music-page__period-body">
+          <div class="stack stack--section">
             <AlbumGrid items={week.albums} limit={7} />
             <div class="music-page__period-lists">
               <MusicList title="Top Songs" items={week.tracks} limit={5} showArtist />
@@ -54,9 +55,9 @@ const {
           </div>
         </section>
 
-        <section class="music-page__period">
+        <section class="stack stack--xl">
           <h2 class="music-page__period-heading">Last 3 Months</h2>
-          <div class="music-page__period-body">
+          <div class="stack stack--section">
             <AlbumGrid items={month.albums} limit={7} />
             <div class="music-page__period-lists">
               <MusicList title="Top Songs" items={month.tracks} limit={5} showArtist />
@@ -65,9 +66,9 @@ const {
           </div>
         </section>
 
-        <section class="music-page__period">
+        <section class="stack stack--xl">
           <h2 class="music-page__period-heading">Last 12 Months</h2>
-          <div class="music-page__period-body">
+          <div class="stack stack--section">
             <AlbumGrid items={year.albums} limit={12} />
             <div class="music-page__period-lists">
               <MusicList title="Top Songs" items={year.tracks} limit={10} showArtist />
@@ -76,9 +77,9 @@ const {
           </div>
         </section>
 
-        <section class="music-page__period">
+        <section class="stack stack--xl">
           <h2 class="music-page__period-heading">All Time</h2>
-          <div class="music-page__period-body">
+          <div class="stack stack--section">
             <AlbumGrid items={allTime.albums} limit={12} />
             <div class="music-page__period-lists">
               <MusicList title="Top Songs" items={allTime.tracks} limit={10} showArtist />

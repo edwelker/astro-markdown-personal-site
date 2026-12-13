@@ -4,6 +4,7 @@ import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import { RECIPES } from '@consts';
 import RecipeCard from '@components/RecipeCard.astro';
+import '@styles/components/recipe-card.css';
 
 const recipes = (await getCollection('recipes'))
   .filter((recipe) => !recipe.data.draft)
@@ -12,12 +13,12 @@ const recipes = (await getCollection('recipes'))
 
 <Layout title={RECIPES.TITLE} description={RECIPES.DESCRIPTION}>
   <Container>
-    <div class="animate recipes-page">
-      <div class="recipes-page__header">
+    <div class="animate stack stack--xl">
+      <div class="stack">
         <div class="recipes-page__title-row">
           <h1 class="recipes-page__title">Recipes</h1>
-          <a href="/rss.xml" class="recipes-rss-link">
-            RSS <span class="recipes-rss-link__arrow">→</span>
+          <a href="/rss.xml" class="mono-link mono-link--wide">
+            RSS <span class="arrow-shift">→</span>
           </a>
         </div>
         <p class="recipes-page__desc">{RECIPES.DESCRIPTION}</p>

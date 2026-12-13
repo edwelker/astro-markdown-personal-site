@@ -1,6 +1,7 @@
 ---
 import Link from '@components/Link.astro';
 import { getPostHref } from '@lib/blog';
+import '@styles/components/blog.css';
 
 const { post } = Astro.props;
 
@@ -78,7 +79,7 @@ const coverImage = await getPostImage(post);
       </div>
       {coverImage && (
         <div class="blog-item__thumb">
-          <img src={coverImage} alt={post.data.title} class="blog-item__img" />
+          <img src={coverImage} alt={post.data.title} class="cover-zoom" />
         </div>
       )}
     </div>

@@ -1,12 +1,13 @@
 ---
 import plexData from '../data/plex.json';
+import '@styles/components/media-teaser.css';
 const recentlyRated = (plexData?.allRatings || []).slice(0, 8);
 ---
 
-<section class="animate media-teaser" data-testid="media-section">
-  <div class="media-teaser__head">
-    <h3 class="media-teaser__title">Recent Movies & TV</h3>
-    <a href="/media/" class="media-teaser__more">
+<section class="animate stack" data-testid="media-section">
+  <div class="widget-head widget-head--center">
+    <h3 class="widget-head__title">Recent Movies & TV</h3>
+    <a href="/media/" class="mono-link">
       Full media stats <span class="arrow-shift">→</span>
     </a>
   </div>
