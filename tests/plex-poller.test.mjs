@@ -22,10 +22,9 @@ describe('Plex Ratings Poller Worker (plex_poller.js)', () => {
         return new Response(JSON.stringify({ uuid: 'user-uuid-123' }), { status: 200 });
       }
       if (url === 'https://community.plex.tv/api') {
-        return new Response(
-          JSON.stringify({ data: { user: { ratingsV2: { nodes } } } }),
-          { status: 200 }
-        );
+        return new Response(JSON.stringify({ data: { user: { ratingsV2: { nodes } } } }), {
+          status: 200,
+        });
       }
       return new Response('OK', { status: 200 });
     });
@@ -150,7 +149,9 @@ describe('Plex Ratings Poller Worker (plex_poller.js)', () => {
     expect(fetchSpy).toHaveBeenCalledWith(
       mockEnv.DISCORD_WEBHOOK_URL,
       expect.objectContaining({
-        body: expect.stringMatching(/2 New Plex Ratings.*The End of Oak Street.*The Hawk - Season 1/s),
+        body: expect.stringMatching(
+          /2 New Plex Ratings.*The End of Oak Street.*The Hawk - Season 1/s
+        ),
       })
     );
   });
