@@ -64,14 +64,14 @@ const RATINGS_QUERY = `query GetRatings($userId: ID!) {
   }
 }`;
 
-export function formatStars(ratingOutOfTen) {
+function formatStars(ratingOutOfTen) {
   if (ratingOutOfTen == null) return '';
   const stars = Math.round(Number(ratingOutOfTen) / 2);
   const clamped = Math.max(0, Math.min(5, stars));
   return '★'.repeat(clamped) + '☆'.repeat(5 - clamped);
 }
 
-export function formatRatingItem(node) {
+function formatRatingItem(node) {
   const item = node.metadataItem || {};
   const type = (item.type || 'media').toLowerCase();
   let typeLabel = 'Media';
@@ -106,7 +106,7 @@ export function formatRatingItem(node) {
   return { emoji, typeLabel, titleString, ratingText };
 }
 
-export function buildDiscordPayload(newNodes) {
+function buildDiscordPayload(newNodes) {
   const formatted = newNodes.map(formatRatingItem);
 
   if (formatted.length === 1) {

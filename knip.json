@@ -17,7 +17,7 @@
     "tests/**/*.{js,mjs,cjs,ts}",
     "src/types/**/*.ts"
   ],
-  "ignore": ["public/**"],
+  "ignore": ["public/**", "venv/**"],
   "ignoreDependencies": ["path-browserify", "@astrojs/markdown-satteri", "cloudflare"],
   "ignoreBinaries": ["lychee"]
 }
