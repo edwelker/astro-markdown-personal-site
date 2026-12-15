@@ -52,7 +52,7 @@ export interface ActivityFeed {
 }
 
 interface CyclingRideInput {
-  id?: string;
+  id?: string | number;
   name?: string;
   date?: string;
   distance?: string | number;

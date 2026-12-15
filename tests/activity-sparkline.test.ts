@@ -37,12 +37,12 @@ describe('activity-sparkline', () => {
       {
         rides: [
           {
-            id: 'r1',
+            id: 21336788296,
             name: 'Howard County Road Cycling',
             date: 'Dec 11',
             distance: '11.6',
             elevation: '1,060',
-            url: 'https://intervals.icu/activities/1',
+            url: 'https://www.strava.com/activities/21336788296',
           },
           {
             id: 'old-ride',
