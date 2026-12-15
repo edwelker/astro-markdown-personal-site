@@ -142,6 +142,9 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(data).toHaveProperty('year');
       expect(data).toHaveProperty('recent');
       expect(Array.isArray(data.recent)).toBe(true);
+      for (const ride of data.recent) {
+        expect(ride.url).toMatch(/^https:\/\/www\.strava\.com\//);
+      }
     });
 
     it('should have valid flickr-photos.json', () => {

@@ -71,7 +71,7 @@ describe('Cycling Fetch Logic (Intervals.icu)', () => {
       });
     });
 
-    it('should handle activities without strava_id by falling back to intervals link', async () => {
+    it('should handle activities without strava_id by falling back to strava profile link', async () => {
       global.fetch.mockResolvedValueOnce({
         ok: true,
         json: async () => [
@@ -92,7 +92,7 @@ describe('Cycling Fetch Logic (Intervals.icu)', () => {
       expect(activities).toHaveLength(1);
       expect(activities[0]).toEqual({
         id: 'i12345',
-        url: 'https://intervals.icu/activities/12345',
+        url: 'https://www.strava.com/athletes/43444098',
         name: 'Garmin Activity',
         type: 'Ride',
         sport_type: 'Ride',

@@ -34,6 +34,16 @@ const filteredRides = (recent || [])
   })
   .slice(0, 5);
 
+const STRAVA_PROFILE_URL = 'https://www.strava.com/athletes/43444098';
+
+const getRideUrl = (ride: RecentRide) => {
+  if (ride.url?.startsWith('https://www.strava.com/')) return ride.url;
+  if (typeof ride.id === 'number' || /^\d+$/.test(String(ride.id))) {
+    return `https://www.strava.com/activities/${ride.id}`;
+  }
+  return STRAVA_PROFILE_URL;
+};
+
 const formatDistance = (val: string | number | undefined) => {
   if (val === undefined || val === null) return '0';
   const s = val.toString();
@@ -44,7 +54,7 @@ const formatDistance = (val: string | number | undefined) => {
 <div class="cycling stack stack--xl">
   <div class="widget-head">
     <h3 class="widget-head__title">Cycling</h3>
-    <a href="https://www.strava.com/athletes/43444098" class="mono-link text-right">
+    <a href={STRAVA_PROFILE_URL} class="mono-link text-right">
       {year?.count || 0} rides in {currentYear}
       <span class="arrow-shift">→</span>
     </a>
@@ -105,7 +115,7 @@ const formatDistance = (val: string | number | undefined) => {
           {filteredRides.map((r: RecentRide) => (
             <li class="cycling-ride">
               <a
-                href={r.url || `https://www.strava.com/activities/${r.id}`}
+                href={getRideUrl(r)}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="cycling-ride__link no-underline"

@@ -3,6 +3,8 @@ import { transformStravaData } from './cycling-logic.mjs';
 import { validateEnv } from './lib-credentials.mjs';
 import { fetchOrThrow, runIfMain } from './lib-utils.mjs';
 
+const STRAVA_PROFILE_URL = 'https://www.strava.com/athletes/43444098';
+
 export async function fetchIntervalsData({ apiKey, athleteId }) {
   const now = new Date();
   // Fetch 15 months of history to ensure we have context for the start of the year
@@ -27,10 +29,7 @@ export async function fetchIntervalsData({ apiKey, athleteId }) {
   // Map Intervals.icu activities to Strava schema expected by transformStravaData
   return list.map((act) => {
     const stravaId = act.strava_id ? parseInt(act.strava_id, 10) : null;
-    const cleanId = String(act.id).replace('i', '');
-    const url = stravaId
-      ? `https://www.strava.com/activities/${stravaId}`
-      : `https://intervals.icu/activities/${cleanId}`;
+    const url = stravaId ? `https://www.strava.com/activities/${stravaId}` : STRAVA_PROFILE_URL;
 
     return {
       id: stravaId || act.id,
