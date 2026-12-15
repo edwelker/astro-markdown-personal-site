@@ -73,12 +73,12 @@ test.describe('Media Section & Plex Integration', () => {
       const recentSection = page.locator('section:has-text("Recent Watches")');
       await expect(recentSection).toBeVisible();
 
-      const cards = recentSection.locator('.group:has(img)');
+      const cards = recentSection.locator('.media-card:has(img)');
       const count = await cards.count();
       expect(count).toBeGreaterThanOrEqual(5);
 
       // Verify top recent watch is one of the latest remote watches
-      const firstTitle = await cards.first().locator('p.font-bold').innerText();
+      const firstTitle = await cards.first().locator('p.media-card__title').innerText();
       expect(firstTitle).toBeTruthy();
 
       // Check image src on recent watches

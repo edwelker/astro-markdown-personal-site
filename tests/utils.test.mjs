@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import {
-  cn,
   formatDate,
   formatPrice,
   readingTime,
@@ -10,12 +9,6 @@ import {
 } from '../src/lib/utils';
 
 describe('Utils Library', () => {
-  describe('cn', () => {
-    it('merges conditional tailwind class names', () => {
-      expect(cn('px-2 py-1', false && 'hidden', 'px-4')).toBe('py-1 px-4');
-    });
-  });
-
   describe('formatPrice', () => {
     it('formats valid numbers and falls back to N/A', () => {
       expect(formatPrice(3.5)).toBe('$3.50');

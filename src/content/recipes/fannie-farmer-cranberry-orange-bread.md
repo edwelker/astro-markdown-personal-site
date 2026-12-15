@@ -41,8 +41,8 @@ recipeInstructions:
 draft: false
 ---
 
-<aside aria-label="Related recipe" class="not-prose my-6 rounded-lg border border-amber-300/80 bg-amber-50/70 px-4 py-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100">
-  <span class="font-semibold">Extra cranberries?</span> Also from the same cookbook: <a href="/recipes/fannie-farmer-two-cranberry-sauces/" class="font-medium underline decoration-amber-700/50 underline-offset-2 hover:text-amber-800 dark:decoration-amber-400/50 dark:hover:text-white">My Fannie Farmer Cranberry Sauce &amp; Raw Relish Variants &rarr;</a>
+<aside aria-label="Related recipe" class="not-prose recipe-related">
+  <span>Extra cranberries?</span> Also from the same cookbook: <a href="/recipes/fannie-farmer-two-cranberry-sauces/">My Fannie Farmer Cranberry Sauce &amp; Raw Relish Variants &rarr;</a>
 </aside>
 
 ## Notes

@@ -1,24 +1,22 @@
 ---
 import Link from '@components/Link.astro';
 import { getHighlightIcon, enrichHighlightsWithImages } from '../data/highlights';
+import '@styles/components/highlights.css';
 
 const { items, showHeader = true } = Astro.props;
 const enrichedItems = await enrichHighlightsWithImages(items);
 ---
 
-<section class="animate space-y-4" data-testid="highlights-section">
+<section class="animate stack" data-testid="highlights-section">
   {showHeader && (
-    <div class="flex items-baseline justify-between border-b border-black/10 pb-3 dark:border-white/10">
-      <h3 class="text-lg font-semibold text-black dark:text-white">Highlights</h3>
-      <Link
-        href="/highlights/"
-        class="group font-mono text-[11px] tracking-[0.1em] text-neutral-600 uppercase transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-      >
-        See All <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+    <div class="widget-head widget-head--tight">
+      <h3 class="widget-head__title">Highlights</h3>
+      <Link href="/highlights/" class="mono-link">
+        See All <span class="arrow-shift">→</span>
       </Link>
     </div>
   )}
-  <div class="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2">
+  <div class="grid-2-sm highlights-grid">
     {enrichedItems.map((item, index) => {
       const icon = item.type ? getHighlightIcon(item.type) : null;
       const hasImage = !!item.image;
@@ -26,10 +24,10 @@ const enrichedItems = await enrichHighlightsWithImages(items);
 
       return (
         <div
-          class={`group relative flex flex-col justify-between rounded-xl p-4 transition-all hover:scale-[1.01] ${index === 0 ? 'sm:col-span-2' : ''} ${hasImage ? 'overflow-hidden bg-neutral-900' : 'border border-black/5 bg-neutral-50 hover:border-black/10 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/20'} ${isCode ? 'overflow-hidden' : ''}`}
+          class={`highlight-card ${index === 0 ? 'highlight-card--featured' : ''} ${hasImage ? 'highlight-card--image' : 'highlight-card--plain'} ${isCode ? 'highlight-card--code' : ''}`}
         >
           {isCode && !hasImage && (
-            <div class="pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 rotate-12 text-black/5 dark:text-white/5">
+            <div class="highlight-card__watermark">
               <svg
                 viewBox="0 0 98 96"
                 xmlns="http://www.w3.org/2000/svg"
@@ -51,54 +49,33 @@ const enrichedItems = await enrichHighlightsWithImages(items);
                 src={item.image}
                 alt={item.title}
                 referrerpolicy="no-referrer"
-                class="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                class="highlight-card__bg"
               />
-              <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-black/85" />
+              <div class="highlight-card__scrim" />
             </>
           )}
 
-          <div
-            class={`relative z-10 flex flex-col gap-2 ${hasImage ? 'text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.75)]' : ''}`}
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-2">
-                {icon && (
-                  <span
-                    class={`mt-0.5 shrink-0 ${hasImage ? 'text-white/80' : 'text-neutral-400 dark:text-neutral-500'}`}
-                    set:html={icon}
-                  />
-                )}
+          <div class="highlight-card__body">
+            <div class="highlight-card__top">
+              <div class="highlight-card__title-row">
+                {icon && <span class="highlight-card__icon" set:html={icon} />}
                 <Link
                   href={item.url}
                   external={item.url.startsWith('http')}
+                  underline={false}
                   aria-label={item.title}
-                  class={`text-base leading-tight font-bold no-underline after:absolute after:inset-0 hover:no-underline ${hasImage ? 'text-white hover:text-white' : 'text-black dark:text-white'}`}
+                  class="highlight-card__title-link no-underline"
                 >
                   {item.title}
                 </Link>
               </div>
-              {item.url.startsWith('http') && (
-                <span
-                  class={`mt-0.5 shrink-0 text-xs ${hasImage ? 'text-white/70' : 'text-neutral-400'}`}
-                >
-                  ↗
-                </span>
-              )}
+              {item.url.startsWith('http') && <span class="highlight-card__ext">↗</span>}
             </div>
-            <p
-              class={`text-sm leading-snug ${hasImage ? 'text-white/80' : 'text-neutral-600 dark:text-neutral-400'}`}
-            >
-              {item.description}
-            </p>
+            <p class="highlight-card__desc">{item.description}</p>
           </div>
           {item.thought && (
-            <div
-              class={`relative z-10 mt-3 border-t pt-3 text-xs ${hasImage ? 'border-white/20 text-white/70' : 'border-black/5 text-neutral-500 dark:border-white/5'}`}
-            >
-              <span
-                class={`italic [&_a]:underline ${hasImage ? '[&_a]:decoration-white/50 [&_a:hover]:text-white' : '[&_a]:decoration-neutral-400 dark:[&_a]:decoration-neutral-600 [&_a:hover]:text-black dark:[&_a:hover]:text-white'}`}
-                set:html={item.thought}
-              />
+            <div class="highlight-card__thought">
+              <span class="highlight-card__thought-text" set:html={item.thought} />
             </div>
           )}
         </div>

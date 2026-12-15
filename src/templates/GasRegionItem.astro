@@ -11,6 +11,7 @@ import {
 } from '../lib/gas-summary';
 import { formatPrice } from '../lib/utils';
 import { safeJsonForScript } from '../lib/schema';
+import '@styles/components/gas.css';
 
 export function getStaticPaths() {
   return [
@@ -43,89 +44,66 @@ const description = buildGasMetaDescription(name, cheapest);
 ---
 
 <Layout title={title} description={description}>
-  <div class="w-full px-2 py-8 sm:px-4" data-gas-page data-gas-region={region}>
+  <div class="gas-page" data-gas-page data-gas-region={region}>
     <div class="animate">
-      <div class="mx-auto mb-6 max-w-screen-md">
-        <div class="mb-6">
+      <div class="gas-header">
+        <div class="gas-header__back">
           <BackToPrevious href="/gas/">Back to gas</BackToPrevious>
         </div>
-        <h1 class="text-2xl font-semibold">{name} Gas Prices</h1>
-        <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+        <h1 class="gas-header__title">{name} Gas Prices</h1>
+        <p class="gas-header__summary">
           {cheapest && (
             <span>
-              Cheapest right now:{' '}
-              <strong class="font-semibold text-black dark:text-white">{cheapest.price}</strong> at{' '}
+              Cheapest right now: <strong class="gas-header__cheapest">{cheapest.price}</strong> at{' '}
               {cheapest.locationLabel}
             </span>
           )}
           {cheapest && (
-            <span class="mx-1.5 text-neutral-400 dark:text-neutral-500" aria-hidden="true">
+            <span class="gas-header__sep" aria-hidden="true">
               &middot;
             </span>
           )}
-          <span class="text-neutral-500 dark:text-neutral-400">
+          <span class="gas-header__updated">
             Last updated <time datetime={updated.iso}>{updated.label}</time>
           </span>
         </p>
       </div>
 
-      <div class="mx-auto mb-4 flex max-w-screen-md flex-col gap-3 sm:flex-row">
+      <div class="gas-controls">
         <input
           type="text"
           id="gas-filter"
           placeholder="Filter by Station, City or Zip..."
-          class="flex-grow rounded-lg border border-neutral-200 bg-transparent px-4 py-2 focus:ring-2 focus:ring-neutral-500 focus:outline-none dark:border-neutral-700"
+          class="gas-filter"
         />
-        <button
-          type="button"
-          id="sort-distance"
-          class="cursor-pointer rounded-lg border border-black/15 bg-white/80 px-4 py-2 text-sm font-medium whitespace-nowrap text-neutral-800 shadow-xs transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
-        >
+        <button type="button" id="sort-distance" class="gas-distance-btn">
           Calculate Driving Times
         </button>
       </div>
 
-      <div
-        id="distance-status"
-        style="display: none;"
-        class="mx-auto mb-4 max-w-screen-md text-center text-xs text-neutral-500 italic"
-      >
+      <div id="distance-status" style="display: none;" class="gas-status">
         Calculating driving times...
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="bg-neutral-50 text-neutral-500 uppercase dark:bg-neutral-800 dark:text-neutral-400">
+      <div class="gas-table-wrap">
+        <table class="gas-table">
+          <thead class="gas-table__head">
             <tr>
               <th
-                class="w-full cursor-pointer px-2 py-3 select-none hover:text-black dark:hover:text-white"
+                class="gas-th gas-th--sortable gas-th--station"
                 data-sort="Station"
                 data-label="Station / Location"
               >
                 Station / Location &#x2195;&#xFE0E;
               </th>
-              <th
-                class="cursor-pointer px-2 py-3 text-right whitespace-nowrap select-none hover:text-black dark:hover:text-white"
-                data-sort="Base"
-                data-label="Price"
-              >
+              <th class="gas-th gas-th--sortable gas-th--num" data-sort="Base" data-label="Price">
                 Price &#x2195;&#xFE0E;
               </th>
-              <th class="hidden px-2 py-3 text-right whitespace-nowrap select-none sm:table-cell">
-                Discount
-              </th>
-              <th
-                class="cursor-pointer px-2 py-3 text-right whitespace-nowrap select-none hover:text-black dark:hover:text-white"
-                data-sort="Net"
-                data-label="Net"
-              >
+              <th class="gas-th gas-th--num gas-col-discount">Discount</th>
+              <th class="gas-th gas-th--sortable gas-th--num" data-sort="Net" data-label="Net">
                 Net ↑
               </th>
-              <th
-                class="cursor-pointer px-2 py-3 text-right whitespace-nowrap select-none hover:text-black dark:hover:text-white"
-                data-sort="Time"
-                data-label="Time"
-              >
+              <th class="gas-th gas-th--sortable gas-th--num" data-sort="Time" data-label="Time">
                 Time &#x2195;&#xFE0E;
               </th>
             </tr>
@@ -143,42 +121,32 @@ const description = buildGasMetaDescription(name, cheapest);
               const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${row.Address}, ${row.City} ${row.Zip}`)}`;
 
               return (
-                <tr
-                  class="border-b border-neutral-200 hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800/50"
-                  data-lat={row.lat}
-                  data-lng={row.lng}
-                >
-                  <td class="px-2 py-3 font-medium">
+                <tr class="gas-row" data-lat={row.lat} data-lng={row.lng}>
+                  <td class="gas-cell gas-cell--station">
                     <a
                       href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-gas-station={row.Station || ''}
-                      class="block hover:underline"
+                      class="gas-station-link"
                     >
                       <strong>{row.Station || ''}</strong>:{' '}
-                      <span class="text-[10px] text-neutral-600 sm:text-xs dark:text-neutral-400">
-                        {displayLocation}
-                      </span>
+                      <span class="gas-station-location">{displayLocation}</span>
                     </a>
                   </td>
-                  <td class="px-2 py-3 text-right whitespace-nowrap">{formatPrice(row.Base)}</td>
-                  <td class="hidden px-2 py-3 text-right whitespace-nowrap sm:table-cell">
-                    {row.Discount}
-                  </td>
-                  <td class="px-2 py-3 text-right font-bold whitespace-nowrap">
-                    {formatPrice(row.Net)}
-                  </td>
-                  <td class="px-2 py-3 text-right whitespace-nowrap text-neutral-400 italic">—</td>
+                  <td class="gas-cell gas-cell--num">{formatPrice(row.Base)}</td>
+                  <td class="gas-cell gas-cell--num gas-col-discount">{row.Discount}</td>
+                  <td class="gas-cell gas-cell--num gas-cell--net">{formatPrice(row.Net)}</td>
+                  <td class="gas-cell gas-cell--num gas-cell--time-empty">—</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p class="mt-4 text-center text-xs text-neutral-400">
+      <p class="gas-attribution">
         Data sourced from{' '}
-        <a href="https://github.com/edwelker/find_cheap_local_gas" class="underline">
+        <a href="https://github.com/edwelker/find_cheap_local_gas" class="gas-attribution__link">
           edwelker/find_cheap_local_gas
         </a>
         .
@@ -229,50 +197,49 @@ const description = buildGasMetaDescription(name, cheapest);
       const distInfo = row.Address ? currentDistances[row.Address] : undefined;
 
       const tr = document.createElement('tr');
-      tr.className =
-        'border-b border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800/50';
+      tr.className = 'gas-row';
       tr.dataset.lat = row.lat;
       tr.dataset.lng = row.lng;
 
       const stationTd = document.createElement('td');
-      stationTd.className = 'px-2 py-3 font-medium';
+      stationTd.className = 'gas-cell gas-cell--station';
       const link = document.createElement('a');
       link.href = mapsUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.dataset.gasStation = row.Station || '';
-      link.className = 'hover:underline block';
+      link.className = 'gas-station-link';
       const strong = document.createElement('strong');
       strong.textContent = row.Station || '';
       const locSpan = document.createElement('span');
-      locSpan.className = 'text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400';
+      locSpan.className = 'gas-station-location';
       locSpan.textContent = displayLocation;
       link.append(strong, ': ', locSpan);
       stationTd.appendChild(link);
 
       const baseTd = document.createElement('td');
-      baseTd.className = 'px-2 py-3 text-right whitespace-nowrap';
+      baseTd.className = 'gas-cell gas-cell--num';
       baseTd.textContent = formatPrice(row.Base);
 
       const discountTd = document.createElement('td');
-      discountTd.className = 'hidden sm:table-cell px-2 py-3 text-right whitespace-nowrap';
+      discountTd.className = 'gas-cell gas-cell--num gas-col-discount';
       discountTd.textContent = row.Discount || '';
 
       const netTd = document.createElement('td');
-      netTd.className = 'px-2 py-3 text-right whitespace-nowrap font-bold';
+      netTd.className = 'gas-cell gas-cell--num gas-cell--net';
       netTd.textContent = formatPrice(row.Net);
 
       const timeTd = document.createElement('td');
       if (distInfo && distInfo.duration) {
         const mins = Math.round(distInfo.duration / 60);
         const miles = distInfo.distance ? distInfo.distance.toFixed(1) : '?';
-        timeTd.className = 'px-2 py-3 text-right whitespace-nowrap';
+        timeTd.className = 'gas-cell gas-cell--num';
         const milesSpan = document.createElement('span');
-        milesSpan.className = 'text-[10px] sm:text-xs text-neutral-500';
+        milesSpan.className = 'gas-distance-miles';
         milesSpan.textContent = `(${miles}mi)`;
         timeTd.append(`${mins}m `, milesSpan);
       } else {
-        timeTd.className = 'px-2 py-3 text-right whitespace-nowrap text-neutral-400 italic';
+        timeTd.className = 'gas-cell gas-cell--num gas-cell--time-empty';
         timeTd.textContent = '—';
       }
 

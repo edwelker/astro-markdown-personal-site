@@ -9,6 +9,7 @@ import { formatIsoDuration, groupRecipeSections, indexRecipeGroups } from '@lib/
 import { createHeadingSlugger } from '@lib/markdown-plugins.mjs';
 import { getOgImagePath } from '@lib/og';
 import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
+import '@styles/components/recipe-item.css';
 
 type Recipe = CollectionEntry<'recipes'>;
 type Props = { recipe: Recipe; prevPost?: Recipe; nextPost?: Recipe };
@@ -114,30 +115,24 @@ const ldJson = {
   <script slot="head" type="application/ld+json" set:html={safeJsonForScript(ldJson)} />
   <Container>
     <article
-      class="prose dark:prose-invert mx-auto py-8"
+      class="prose recipe-article"
       data-recipe-page
       data-recipe-slug={recipe.id}
       {...(isDraft ? { 'data-pagefind-ignore': true } : {})}
     >
       {isDraft && (
-        <aside
-          aria-label="Draft notice"
-          class="not-prose mb-8 flex flex-col gap-2 rounded-lg border border-amber-300/80 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200 print:hidden"
-        >
-          <span class="flex items-center gap-2 font-medium">
+        <aside aria-label="Draft notice" class="not-prose draft-banner print-hidden">
+          <span class="draft-banner__label">
             <span>⚠️</span>
             <span>Draft Recipe - Work in progress, unlisted preview</span>
           </span>
-          <a
-            href="/drafts/"
-            class="font-medium underline hover:text-amber-700 dark:hover:text-amber-100"
-          >
+          <a href="/drafts/" class="draft-banner__link">
             View all drafts &rarr;
           </a>
         </aside>
       )}
-      <h1 class="mb-3 text-3xl font-bold">{data.title}</h1>
-      <div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 print:hidden">
+      <h1 class="recipe-title">{data.title}</h1>
+      <div class="not-prose recipe-dates print-hidden">
         <span>
           {new Date(data.date).toLocaleDateString('en-US', {
             year: 'numeric',
@@ -161,54 +156,39 @@ const ldJson = {
       </div>
 
       {metadataPills.length > 0 && (
-        <div
-          data-recipe-meta
-          class="not-prose mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-y border-black/10 py-2.5 text-sm text-neutral-700 dark:border-white/10 dark:text-neutral-300"
-        >
+        <div data-recipe-meta class="not-prose recipe-meta">
           {metadataPills.map((pill, idx) => (
             <>
               {idx > 0 && (
-                <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-600">
+                <span aria-hidden="true" class="recipe-meta__sep">
                   &middot;
                 </span>
               )}
               <span>
-                <span class="text-neutral-500 dark:text-neutral-400">{pill.label}:</span>{' '}
-                <span class="font-medium text-neutral-900 tabular-nums dark:text-neutral-100">
-                  {pill.value}
-                </span>
+                <span class="recipe-meta__label">{pill.label}:</span>{' '}
+                <span class="recipe-meta__value">{pill.value}</span>
               </span>
             </>
           ))}
         </div>
       )}
 
-      <div class="not-prose mb-6 flex flex-wrap items-center gap-2 print:hidden">
-        <a
-          href="#ingredients"
-          class="recipe-jump-button inline-flex min-h-[40px] items-center rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-900 no-underline transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-100 dark:hover:bg-white/10"
-        >
+      <div class="not-prose recipe-toolbar print-hidden">
+        <a href="#ingredients" class="recipe-jump-button">
           Ingredients &darr;
         </a>
-        <a
-          href="#instructions"
-          class="recipe-jump-button inline-flex min-h-[40px] items-center rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-900 no-underline transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-100 dark:hover:bg-white/10"
-        >
+        <a href="#instructions" class="recipe-jump-button">
           Steps &darr;
         </a>
         <button
           type="button"
           id="wake-lock-btn"
           aria-pressed="false"
-          class="hidden min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200 dark:hover:bg-white/10"
+          class="recipe-tool-btn is-hidden"
         >
           Keep screen awake
         </button>
-        <button
-          type="button"
-          id="recipe-print-btn"
-          class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-black/15 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200 dark:hover:bg-white/10"
-        >
+        <button type="button" id="recipe-print-btn" class="recipe-tool-btn">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="15"
@@ -227,11 +207,7 @@ const ldJson = {
           </svg>
           <span>Print</span>
         </button>
-        <button
-          type="button"
-          id="recipe-reset-btn"
-          class="hidden min-h-[40px] cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-neutral-600 underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-        >
+        <button type="button" id="recipe-reset-btn" class="recipe-reset-btn is-hidden">
           Reset
         </button>
       </div>
@@ -245,7 +221,7 @@ const ldJson = {
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="mb-4 h-auto w-full rounded-lg sm:max-h-[420px] sm:object-cover print:hidden"
+            class="recipe-cover print-hidden"
           />
         ) : (
           <img
@@ -253,20 +229,20 @@ const ldJson = {
             alt={data.title}
             loading="eager"
             decoding="async"
-            class="mb-4 w-full rounded-lg sm:max-h-[420px] sm:object-cover print:hidden"
+            class="recipe-cover print-hidden"
           />
         ))}
 
       {data.description && (
-        <p data-recipe-description class="mt-0 mb-6 text-neutral-700 dark:text-neutral-300">
+        <p data-recipe-description class="recipe-description">
           {data.description}
         </p>
       )}
 
-      <section id="ingredients" class="scroll-mt-24">
-        <div class="not-prose mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <h2 class="text-2xl font-bold text-black dark:text-white">
+      <section id="ingredients" class="recipe-section">
+        <div class="not-prose recipe-section__head">
+          <div class="recipe-section__title-wrap">
+            <h2 class="recipe-section__title">
               Ingredients
               <a class="heading-anchor" href="#ingredients" aria-label="Link to Ingredients"></a>
             </h2>
@@ -277,7 +253,7 @@ const ldJson = {
             ></span>
           </div>
           <div
-            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60 print:hidden"
+            class="recipe-scale-group print-hidden"
             role="group"
             aria-label="Scale ingredient quantities"
           >
@@ -286,7 +262,7 @@ const ldJson = {
                 type="button"
                 data-scale-btn={String(factor)}
                 aria-pressed={factor === 1 ? 'true' : 'false'}
-                class="min-h-[36px] min-w-[44px] cursor-pointer rounded-md px-2.5 text-sm font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+                class="recipe-scale-btn"
               >
                 {factor}x
               </button>
@@ -296,12 +272,9 @@ const ldJson = {
 
         <div class="not-prose">
           {indexedIngredientGroups.map((g) => (
-            <div class="mb-4">
+            <div class="recipe-group">
               {g.header && (
-                <h3
-                  id={g.slug ?? undefined}
-                  class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100"
-                >
+                <h3 id={g.slug ?? undefined} class="recipe-group__title">
                   {g.header}
                   {g.slug && (
                     <a
@@ -312,19 +285,19 @@ const ldJson = {
                   )}
                 </h3>
               )}
-              <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+              <ul class="recipe-ingredients-list">
                 {g.items.map((item) => (
-                  <li class="my-0 py-0">
-                    <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none sm:text-base dark:text-neutral-200">
+                  <li class="recipe-ingredient-item">
+                    <label class="recipe-ingredient-label">
                       <input
                         type="checkbox"
                         data-ingredient-checkbox={String(item.index)}
-                        class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                        class="recipe-ingredient-checkbox"
                       />
                       <span
                         data-ingredient-text
                         data-original={item.text}
-                        class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                        class="recipe-ingredient-text"
                       >
                         {item.text}
                       </span>
@@ -337,19 +310,16 @@ const ldJson = {
         </div>
       </section>
 
-      <section id="instructions" class="scroll-mt-24">
-        <h2 class="mt-10 mb-4 text-2xl font-bold">
+      <section id="instructions" class="recipe-section">
+        <h2 class="recipe-instructions__title">
           Instructions
           <a class="heading-anchor" href="#instructions" aria-label="Link to Instructions"></a>
         </h2>
         <div class="not-prose">
           {indexedInstructionGroups.map((g) => (
-            <div class="mb-5">
+            <div class="recipe-instruction-group">
               {g.header && (
-                <h3
-                  id={g.slug ?? undefined}
-                  class="mt-5 mb-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100"
-                >
+                <h3 id={g.slug ?? undefined} class="recipe-group__title">
                   {g.header}
                   {g.slug && (
                     <a
@@ -360,26 +330,20 @@ const ldJson = {
                   )}
                 </h3>
               )}
-              <ol class="my-2 list-none space-y-3 pl-0">
+              <ol class="recipe-steps-list stack stack--sm">
                 {g.items.map((instruction, localIdx) => (
-                  <li class="my-0">
+                  <li class="recipe-step-item">
                     <button
                       type="button"
                       data-step-btn
                       data-step-idx={String(instruction.index)}
                       aria-pressed="false"
-                      class="group flex min-h-[44px] w-full cursor-pointer items-start gap-3.5 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-black/[0.03] aria-pressed:bg-black/[0.02] dark:hover:bg-white/[0.04] dark:aria-pressed:bg-white/[0.03]"
+                      class="recipe-step-btn"
                     >
-                      <span
-                        data-step-badge
-                        class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-black/15 text-sm font-semibold text-neutral-700 tabular-nums transition-colors group-aria-pressed:border-transparent group-aria-pressed:bg-neutral-200 group-aria-pressed:text-neutral-500 dark:border-white/20 dark:text-neutral-300 dark:group-aria-pressed:bg-neutral-800 dark:group-aria-pressed:text-neutral-500"
-                      >
+                      <span data-step-badge class="recipe-step-badge">
                         {localIdx + 1}
                       </span>
-                      <span
-                        data-step-text
-                        class="text-[17px] leading-relaxed text-neutral-800 transition-opacity group-aria-pressed:line-through group-aria-pressed:opacity-45 sm:text-base dark:text-neutral-200"
-                      >
+                      <span data-step-text class="recipe-step-text">
                         {instruction.text}
                       </span>
                     </button>
@@ -395,13 +359,13 @@ const ldJson = {
       <p class="not-prose recipe-print-source">
         Recipe from Eddie Welker &middot; {recipeDisplayUrl}
       </p>
-      <div class="mt-14 print:hidden">
+      <div class="recipe-nav print-hidden">
         <PostNavigation
           prevPost={prevPost ? { ...prevPost, href: prevHref } : undefined}
           nextPost={nextPost ? { ...nextPost, href: nextHref } : undefined}
         />
       </div>
-      <div class="mt-8 print:hidden">
+      <div class="recipe-back print-hidden">
         <BackToPrevious href={isDraft ? '/drafts/' : '/recipes/'}>
           {isDraft ? 'Back to drafts' : 'Back to recipes'}
         </BackToPrevious>
@@ -414,10 +378,10 @@ const ldJson = {
     id="mobile-ingredients-fab"
     aria-haspopup="dialog"
     aria-controls="mobile-ingredients-drawer"
-    class="fixed right-4 bottom-5 z-40 hidden cursor-pointer items-center gap-2 rounded-full border border-black/15 bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform active:scale-95 sm:hidden dark:border-white/20 dark:bg-neutral-100 dark:text-neutral-900 print:hidden"
+    class="recipe-fab is-hidden print-hidden"
   >
     <span>Ingredients</span>
-    <span id="mobile-fab-scale" class="hidden text-xs opacity-75 tabular-nums"></span>
+    <span id="mobile-fab-scale" class="recipe-fab__scale is-hidden"></span>
   </button>
 
   <div
@@ -425,20 +389,17 @@ const ldJson = {
     role="dialog"
     aria-modal="true"
     aria-labelledby="drawer-ingredients-title"
-    class="fixed inset-0 z-50 hidden sm:hidden print:hidden"
+    class="recipe-drawer is-hidden print-hidden"
   >
-    <div data-drawer-backdrop class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
-    <div class="fixed inset-x-0 bottom-0 z-10 max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-black/10 bg-neutral-100 p-5 shadow-2xl dark:border-white/15 dark:bg-neutral-900">
-      <div class="mb-4 flex items-center justify-between gap-2">
-        <h2
-          id="drawer-ingredients-title"
-          class="text-lg font-bold text-neutral-900 dark:text-neutral-100"
-        >
+    <div data-drawer-backdrop class="recipe-drawer__backdrop"></div>
+    <div class="recipe-drawer__panel">
+      <div class="recipe-drawer__header">
+        <h2 id="drawer-ingredients-title" class="recipe-drawer__title">
           Ingredients
         </h2>
-        <div class="flex items-center gap-2">
+        <div class="recipe-drawer__controls">
           <div
-            class="inline-flex rounded-lg border border-black/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-neutral-800/60"
+            class="recipe-scale-group"
             role="group"
             aria-label="Scale drawer ingredient quantities"
           >
@@ -447,7 +408,7 @@ const ldJson = {
                 type="button"
                 data-scale-btn={String(factor)}
                 aria-pressed={factor === 1 ? 'true' : 'false'}
-                class="min-h-[36px] min-w-[40px] cursor-pointer rounded-md px-2 text-xs font-medium text-neutral-700 tabular-nums transition-colors aria-pressed:bg-neutral-900 aria-pressed:text-white dark:text-neutral-300 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+                class="recipe-scale-btn recipe-scale-btn--compact"
               >
                 {factor}x
               </button>
@@ -457,7 +418,7 @@ const ldJson = {
             type="button"
             id="drawer-close-btn"
             aria-label="Close ingredients drawer"
-            class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-black/15 bg-white/70 px-3 text-lg font-medium text-neutral-800 dark:border-white/15 dark:bg-neutral-800/60 dark:text-neutral-200"
+            class="recipe-drawer__close"
           >
             &times;
           </button>
@@ -465,25 +426,21 @@ const ldJson = {
       </div>
 
       {indexedIngredientGroups.map((g) => (
-        <div class="mb-4">
-          {g.header && (
-            <h3 class="mt-4 mb-1.5 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-              {g.header}
-            </h3>
-          )}
-          <ul class="my-1 list-none divide-y divide-black/10 pl-0 dark:divide-white/10">
+        <div class="recipe-group">
+          {g.header && <h3 class="recipe-group__title recipe-group__title--drawer">{g.header}</h3>}
+          <ul class="recipe-ingredients-list">
             {g.items.map((item) => (
-              <li class="my-0 py-0">
-                <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 text-[17px] leading-snug text-neutral-800 select-none dark:text-neutral-200">
+              <li class="recipe-ingredient-item">
+                <label class="recipe-ingredient-label">
                   <input
                     type="checkbox"
                     data-ingredient-checkbox={String(item.index)}
-                    class="peer mt-1 size-5 shrink-0 cursor-pointer rounded border-neutral-400 accent-neutral-800 dark:border-neutral-600 dark:accent-neutral-200"
+                    class="recipe-ingredient-checkbox"
                   />
                   <span
                     data-ingredient-text
                     data-original={item.text}
-                    class="tabular-nums transition-opacity peer-checked:line-through peer-checked:opacity-50"
+                    class="recipe-ingredient-text"
                   >
                     {item.text}
                   </span>
@@ -576,8 +533,7 @@ const ldJson = {
     const syncResetVisibility = () => {
       if (!resetBtn) return;
       const hasChecks = checkedIngredients.size > 0 || completedSteps.size > 0;
-      resetBtn.classList.toggle('hidden', !hasChecks);
-      resetBtn.classList.toggle('inline-flex', hasChecks);
+      resetBtn.classList.toggle('is-hidden', !hasChecks);
     };
 
     const checkboxes = Array.from(
@@ -623,10 +579,10 @@ const ldJson = {
       if (mobileFabScale) {
         if (factor === 1) {
           mobileFabScale.textContent = '';
-          mobileFabScale.classList.add('hidden');
+          mobileFabScale.classList.add('is-hidden');
         } else {
           mobileFabScale.textContent = `${factor}x`;
-          mobileFabScale.classList.remove('hidden');
+          mobileFabScale.classList.remove('is-hidden');
         }
       }
       if (printScaleBadge) {
@@ -741,12 +697,7 @@ const ldJson = {
       if (!wakeBtn) return;
       wakeBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       wakeBtn.textContent = active ? 'Screen awake' : 'Keep screen awake';
-      wakeBtn.classList.toggle('border-emerald-600/40', active);
-      wakeBtn.classList.toggle('bg-emerald-50', active);
-      wakeBtn.classList.toggle('text-emerald-900', active);
-      wakeBtn.classList.toggle('dark:border-emerald-400/40', active);
-      wakeBtn.classList.toggle('dark:bg-emerald-950/50', active);
-      wakeBtn.classList.toggle('dark:text-emerald-200', active);
+      wakeBtn.classList.toggle('is-active', active);
     };
 
     const requestWakeLock = async () => {
@@ -770,8 +721,7 @@ const ldJson = {
     };
 
     if (wakeBtn && 'wakeLock' in navigator) {
-      wakeBtn.classList.remove('hidden');
-      wakeBtn.classList.add('inline-flex');
+      wakeBtn.classList.remove('is-hidden');
 
       wakeBtn.addEventListener(
         'click',
@@ -821,17 +771,16 @@ const ldJson = {
 
     const updateFabVisibility = () => {
       if (!fab || !ingredientsSection || !instructionsSection || !drawer) return;
-      const drawerOpen = !drawer.classList.contains('hidden');
+      const drawerOpen = !drawer.classList.contains('is-hidden');
       const ingRect = ingredientsSection.getBoundingClientRect();
       const instRect = instructionsSection.getBoundingClientRect();
       const shouldShow = !drawerOpen && ingRect.bottom < 72 && instRect.bottom > 120;
-      fab.classList.toggle('hidden', !shouldShow);
-      fab.classList.toggle('inline-flex', shouldShow);
+      fab.classList.toggle('is-hidden', !shouldShow);
     };
 
     const openDrawer = () => {
       if (!drawer) return;
-      drawer.classList.remove('hidden');
+      drawer.classList.remove('is-hidden');
       document.body.classList.add('overflow-hidden');
       updateFabVisibility();
       drawerClose?.focus();
@@ -843,8 +792,8 @@ const ldJson = {
     };
 
     const closeDrawer = () => {
-      if (!drawer || drawer.classList.contains('hidden')) return;
-      drawer.classList.add('hidden');
+      if (!drawer || drawer.classList.contains('is-hidden')) return;
+      drawer.classList.add('is-hidden');
       document.body.classList.remove('overflow-hidden');
       updateFabVisibility();
     };

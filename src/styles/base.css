@@ -1,0 +1,116 @@
+@layer base {
+  html {
+    overflow-y: scroll;
+    color-scheme: light;
+    scroll-padding-top: 100px;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-page);
+    color: var(--ink-body);
+  }
+
+  body > header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 50;
+    padding-block: 1.5rem;
+    background-color: var(--bg-header);
+    backdrop-filter: blur(4px) saturate(200%);
+  }
+
+  main {
+    flex: 1;
+    padding-block: 8rem;
+  }
+
+  footer {
+    padding-block: 1.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  main a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: currentColor;
+  }
+
+  main a[class*='btn'],
+  main a[class*='button'] {
+    text-decoration: none;
+  }
+
+  /* Scroll-in reveal animation */
+  .animate {
+    translate: 0 -0.75rem;
+    opacity: 0;
+    transition: all 300ms var(--ease-out);
+  }
+
+  .animate.show {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  html #back-to-top {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  html.scrolled #back-to-top {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Shiki copy button (pre container rules live in typography.css after prose pre) */
+  .copy-code {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-content: center;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-page);
+    text-align: center;
+    cursor: pointer;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-in-out);
+  }
+
+  .copy-code:hover {
+    background-color: var(--bg-copy-hover);
+    transition-property: color, background-color, border-color;
+  }
+
+  .copy-code:active {
+    scale: 0.9;
+    transition-property: transform, scale;
+  }
+
+  .recipe-print-scale-badge,
+  .recipe-print-source {
+    display: none;
+  }
+}

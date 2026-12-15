@@ -46,15 +46,13 @@ function getSourceDomain(url: string) {
     href={decodeHtmlEntities(item.url)}
     target="_blank"
     rel="noopener noreferrer"
-    class="group block w-full"
+    class="sports-news-link"
   >
-    <h3 class="text-sm leading-tight font-medium text-neutral-900 transition-colors group-hover:text-blue-600 dark:text-neutral-100 dark:group-hover:text-blue-400">
-      {decodeHtmlEntities(item.title)}
-    </h3>
+    <h3 class="sports-news-link__title">{decodeHtmlEntities(item.title)}</h3>
   </a>
-  <div class="mt-1 flex items-center gap-3 font-mono text-xs text-neutral-500">
+  <div class="sports-news-meta">
     <span>{formatRelativeTime(item.date)}</span>
-    <span class="text-neutral-300 dark:text-neutral-700">•</span>
-    <span class="text-neutral-400">{getSourceDomain(decodeHtmlEntities(item.url))}</span>
+    <span class="sports-news-meta__sep">•</span>
+    <span class="sports-news-meta__source">{getSourceDomain(decodeHtmlEntities(item.url))}</span>
   </div>
 </li>

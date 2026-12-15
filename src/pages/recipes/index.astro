@@ -4,6 +4,7 @@ import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import { RECIPES } from '@consts';
 import RecipeCard from '@components/RecipeCard.astro';
+import '@styles/components/recipe-card.css';
 
 const recipes = (await getCollection('recipes'))
   .filter((recipe) => !recipe.data.draft)
@@ -12,21 +13,18 @@ const recipes = (await getCollection('recipes'))
 
 <Layout title={RECIPES.TITLE} description={RECIPES.DESCRIPTION}>
   <Container>
-    <div class="animate space-y-8">
-      <div class="space-y-4">
-        <div class="flex items-baseline justify-between">
-          <h1 class="text-3xl font-semibold text-black dark:text-white">Recipes</h1>
-          <a
-            href="/rss.xml"
-            class="group font-mono text-[11px] tracking-[0.15em] text-neutral-600 uppercase no-underline transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
-          >
-            RSS <span class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+    <div class="animate stack stack--xl">
+      <div class="stack">
+        <div class="recipes-page__title-row">
+          <h1 class="recipes-page__title">Recipes</h1>
+          <a href="/rss.xml" class="mono-link mono-link--wide">
+            RSS <span class="arrow-shift">→</span>
           </a>
         </div>
-        <p class="text-neutral-500">{RECIPES.DESCRIPTION}</p>
+        <p class="recipes-page__desc">{RECIPES.DESCRIPTION}</p>
       </div>
 
-      <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+      <div class="recipes-grid">
         {recipes.map((recipe) => (
           <RecipeCard recipe={recipe} underlineOnHover={true} />
         ))}

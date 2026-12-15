@@ -14,6 +14,11 @@ interface Props {
 const { title, description, image, imageAlt, noindex } = Astro.props;
 ---
 
+{/* 0. Lock CSS cascade layer order before any Astro-injected page styles */}
+<style is:inline>
+  @layer reset, tokens, base, typography, layout, objects, components, utilities, print;
+</style>
+
 {/* 1. New SEO Component (Handles Title, Meta, OG, Twitter, Canonical) */}
 <SEOMetadata
   title={title}
@@ -72,13 +77,11 @@ const { title, description, image, imageAlt, noindex } = Astro.props;
     const systemThemeButton = document.getElementById('system-theme-button');
 
     function removeActiveButtonTheme(button) {
-      button?.classList.remove('bg-black/5');
-      button?.classList.remove('dark:bg-white/5');
+      button?.classList.remove('is-theme-active');
     }
 
     function addActiveButtonTheme(button) {
-      button?.classList.add('bg-black/5');
-      button?.classList.add('dark:bg-white/5');
+      button?.classList.add('is-theme-active');
     }
 
     removeActiveButtonTheme(lightThemeButton);

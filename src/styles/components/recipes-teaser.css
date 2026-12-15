@@ -1,0 +1,87 @@
+@layer components {
+  /* Homepage Recipes teaser section */
+  .recipes-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .recipes-teaser-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .recipe-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-chip);
+    text-decoration: none;
+  }
+
+  .recipe-tile__img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-default);
+  }
+
+  .recipe-tile:hover .recipe-tile__img {
+    transform: scale(1.05);
+  }
+
+  .recipe-tile__fallback {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom right, var(--neutral-200), var(--neutral-300));
+    transition: transform 500ms var(--ease-default);
+  }
+
+  html.dark .recipe-tile__fallback {
+    background-image: linear-gradient(to bottom right, var(--neutral-700), var(--neutral-800));
+  }
+
+  .recipe-tile:hover .recipe-tile__fallback {
+    transform: scale(1.05);
+  }
+
+  .recipe-tile__scrim {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--black) 80%, transparent),
+      color-mix(in oklab, var(--black) 20%, transparent),
+      transparent
+    );
+  }
+
+  .recipe-tile__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .recipe-tile__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--white);
+    text-decoration-color: color-mix(in oklab, var(--white) 50%, transparent);
+    text-underline-offset: 2px;
+  }
+
+  .recipe-tile:hover .recipe-tile__title {
+    text-decoration-line: underline;
+  }
+}

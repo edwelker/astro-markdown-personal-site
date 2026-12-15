@@ -29,7 +29,7 @@ test.describe('Content Integrity', () => {
 
   test('Highlights full count verification', async ({ page }) => {
     await page.goto('/highlights');
-    const highlights = page.locator('[data-testid="highlights-section"] .grid > div');
+    const highlights = page.locator('[data-testid="highlights-section"] .highlights-grid > div');
     await expect(highlights).toHaveCount(6);
   });
 

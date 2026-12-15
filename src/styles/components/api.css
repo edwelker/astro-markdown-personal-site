@@ -1,0 +1,107 @@
+@layer components {
+  /* API Endpoints (/api/) */
+  .api-back {
+    position: relative;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+
+  .api-header {
+    position: relative;
+    margin-bottom: 3rem;
+  }
+
+  .api-header__title {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: var(--ink-strong);
+    text-transform: uppercase;
+  }
+
+  .api-header__intro {
+    margin-top: 1rem;
+    max-width: 32rem;
+    font-size: var(--text-sm);
+    line-height: 1.625;
+    color: var(--neutral-500);
+  }
+
+  .api-header__date {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .api-grid {
+    gap: 1rem;
+  }
+
+  .api-card {
+    display: block;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    padding: 1rem;
+    transition:
+      color 150ms var(--ease-default),
+      background-color 150ms var(--ease-default),
+      border-color 150ms var(--ease-default);
+  }
+
+  .api-card:hover {
+    border-color: var(--ink-strong);
+  }
+
+  .api-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .api-card__name {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    text-transform: uppercase;
+  }
+
+  .api-card__type {
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-chip);
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--neutral-500);
+  }
+
+  .api-card__url {
+    margin-top: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neutral-400);
+  }
+
+  .api-footer {
+    margin-top: 5rem;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+
+  .api-footer__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--neutral-500);
+    text-transform: uppercase;
+  }
+}

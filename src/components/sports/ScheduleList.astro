@@ -34,15 +34,15 @@ function formatPastGameDate(date: string | number | Date) {
 }
 ---
 
-<div class="text-right">
-  <div class="mb-4 flex items-center justify-end gap-2">
-    <h3 class="text-base font-bold text-black dark:text-white">Schedule</h3>
+<div class="schedule-list">
+  <div class="schedule-list__head">
+    <h3 class="schedule-list__title">Schedule</h3>
     {scheduleLink && (
       <a
         href={scheduleLink}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-neutral-400 transition-colors hover:text-blue-500"
+        class="schedule-list__calendar-link"
         title="View Full Schedule"
       >
         <svg
@@ -64,31 +64,31 @@ function formatPastGameDate(date: string | number | Date) {
       </a>
     )}
   </div>
-  <ul class="space-y-4">
+  <ul class="stack">
     {schedule.map((game: any) => (
       <li>
-        <div class="flex items-center justify-end text-sm font-medium text-neutral-900 dark:text-neutral-100">
+        <div class="schedule-list__matchup">
           {game.text}
           {!game.completed && game.opponentRecord && (
             <a
               href={game.standingsLink}
               target="_blank"
               rel="noopener noreferrer"
-              class="ml-1.5 text-[10px] font-normal text-neutral-400 transition-colors hover:text-blue-600 hover:underline"
+              class="schedule-list__opp-record"
             >
               ({game.opponentRecord})
             </a>
           )}
         </div>
-        <div class="mt-1 font-mono text-xs text-neutral-500">
+        <div class="schedule-list__meta">
           {game.completed ? (
             <>
-              <span class="mr-1.5 text-neutral-400">{formatPastGameDate(game.date)}</span>
+              <span class="schedule-list__past-date">{formatPastGameDate(game.date)}</span>
               <a
                 href={game.boxScoreLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                class={`font-bold hover:underline ${game.isWin ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                class={`schedule-list__score ${game.isWin ? 'schedule-list__score--win' : 'schedule-list__score--loss'}`}
               >
                 {game.isWin ? 'W' : 'L'} {game.score}
               </a>
@@ -98,15 +98,13 @@ function formatPastGameDate(date: string | number | Date) {
               <time datetime={new Date(game.date).toISOString()} class="game-time">
                 {formatGameDate(game.date)}
               </time>
-              {game.tv && <span class="text-neutral-400"> • {game.tv}</span>}
+              {game.tv && <span class="schedule-list__tv"> • {game.tv}</span>}
             </>
           )}
         </div>
       </li>
     ))}
-    {schedule.length === 0 && (
-      <li class="text-sm text-neutral-500 italic">No upcoming games found.</li>
-    )}
+    {schedule.length === 0 && <li class="schedule-list__empty">No upcoming games found.</li>}
   </ul>
 </div>
 

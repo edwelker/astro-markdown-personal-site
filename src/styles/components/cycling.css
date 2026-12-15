@@ -1,0 +1,123 @@
+@layer components {
+  /* Cycling stats widget */
+  .cycling-chart__bars {
+    display: flex;
+    height: 2.5rem;
+    width: 100%;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .cycling-chart__bar {
+    flex: 1 1 0%;
+    border-top-left-radius: 1px;
+    border-top-right-radius: 1px;
+    background-color: var(--bg-bar);
+    transition: all 300ms var(--ease-default);
+  }
+
+  .cycling-chart:hover .cycling-chart__bar {
+    opacity: 0.4;
+  }
+
+  .cycling-chart .cycling-chart__bar:hover {
+    background-color: var(--orange-500);
+    opacity: 1;
+  }
+
+  .cycling-chart__axis {
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .cycling__grid {
+    gap: 3rem;
+  }
+
+  .cycling__subhead {
+    margin-bottom: 0.75rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .cycling__subhead--rides {
+    margin-bottom: 1rem;
+  }
+
+  .cycling-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cycling-stat__sub {
+    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--neutral-500);
+  }
+
+  html.dark .cycling-stat__elev {
+    color: var(--neutral-300);
+  }
+
+  /* Explicit rule (not bare .stack) so it doesn't inherit --stack-gap: 2rem from .cycling.stack--xl */
+  :where(.cycling-rides > :not(:last-child)) {
+    margin-bottom: 1rem;
+  }
+
+  .cycling-ride__link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .cycling-ride__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .cycling-ride__name {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--ink-primary);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .cycling-ride:hover .cycling-ride__name {
+    color: var(--orange-500);
+  }
+
+  .cycling-ride__date {
+    margin-left: 1rem;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  .cycling-ride__meta {
+    margin-top: 0.125rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neutral-500);
+  }
+
+  .cycling-rides__empty {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-style: italic;
+    color: var(--neutral-400);
+  }
+}

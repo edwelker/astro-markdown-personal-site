@@ -1,0 +1,186 @@
+@layer objects {
+  /* Links (shared Link.astro object; kept before .mono-link so .mono-link overrides color/transition) */
+  .link {
+    display: inline-block;
+    color: currentColor;
+    text-decoration-color: var(--decoration-link);
+    transition:
+      color 300ms var(--ease-in-out),
+      text-decoration-color 300ms var(--ease-in-out);
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    color: var(--ink-strong);
+    text-decoration-color: var(--decoration-link-hover);
+  }
+
+  .link--underline {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Homepage & widget section header bar */
+  .widget-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+  }
+
+  .widget-head--center {
+    align-items: center;
+  }
+
+  .widget-head--tight {
+    padding-bottom: 0.75rem;
+  }
+
+  .widget-head--spaced {
+    margin-bottom: 1rem;
+  }
+
+  .widget-head__title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  /* Monospace uppercase action / RSS link */
+  .mono-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .mono-link:hover {
+    color: var(--ink-strong);
+  }
+
+  .mono-link--wide {
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+
+  .arrow-shift {
+    display: inline-block;
+    transition: transform 150ms var(--ease-default);
+  }
+
+  .mono-link:hover .arrow-shift,
+  .group:hover .arrow-shift {
+    transform: translateX(0.125rem);
+  }
+
+  /* Draft notice banner (BlogPostItem & RecipeItem) */
+  .draft-banner {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in oklab, var(--amber-300) 80%, transparent);
+    background-color: var(--amber-50);
+    padding: 1rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--amber-900);
+  }
+
+  @media (min-width: 40rem) {
+    .draft-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  html.dark .draft-banner {
+    border-color: color-mix(in oklab, var(--amber-700) 60%, transparent);
+    background-color: color-mix(in oklab, var(--amber-950) 40%, transparent);
+    color: var(--amber-200);
+  }
+
+  .draft-banner__label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .draft-banner__link {
+    font-weight: 500;
+    text-decoration-line: underline;
+  }
+
+  .draft-banner__link:hover {
+    color: var(--amber-700);
+  }
+
+  html.dark .draft-banner__link:hover {
+    color: var(--amber-100);
+  }
+
+  /* Headline stat typography (DESIGN.md: omit tabular-nums on text-3xl Inter) */
+  .stat__value {
+    font-family: var(--font-mono);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    color: var(--ink-strong);
+  }
+
+  .stat__unit {
+    margin-left: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--neutral-400);
+  }
+
+  /* Cover & poster corner badge pill (DESIGN.md) */
+  .badge-corner {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in oklab, var(--white) 10%, transparent);
+    background-color: color-mix(in oklab, var(--black) 70%, transparent);
+    padding: 0.125rem 0.25rem;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--white);
+    backdrop-filter: blur(12px);
+  }
+
+  .badge-corner__star {
+    font-weight: 400;
+    color: var(--orange-500);
+  }
+
+  /* Full-bleed cover image with hover zoom */
+  .cover-zoom {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms var(--ease-default);
+  }
+
+  /* Clean data-list rows (DESIGN.md) */
+  .data-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .data-list a {
+    text-decoration: none;
+  }
+}

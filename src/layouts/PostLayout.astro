@@ -10,9 +10,9 @@ const { frontmatter } = Astro.props;
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
   <Container>
-    <article class="prose prose-neutral dark:prose-invert max-w-none space-y-4">
+    <article class="prose prose--neutral prose--wide article-spaced">
       <header>
-        <h1 class="mb-4 text-3xl">{frontmatter.title}</h1>
+        <h1 class="post-layout-title">{frontmatter.title}</h1>
 
         {frontmatter.coverImage && (
           <BlogFeaturedImage

@@ -5,25 +5,25 @@ import ScheduleList from './ScheduleList.astro';
 const { team, logoUrl } = Astro.props;
 ---
 
-<div id={team.name.toLowerCase().replace(/\s+/g, '-')} class="scroll-mt-4 space-y-4">
-  <h2 class="flex flex-wrap items-baseline border-b border-neutral-200 pb-2 text-xl font-bold text-black dark:border-neutral-800 dark:text-white">
-    <div class="mr-4 flex items-baseline">
+<div id={team.name.toLowerCase().replace(/\s+/g, '-')} class="team-card stack">
+  <h2 class="team-card__heading">
+    <div class="team-card__identity">
       {logoUrl ? (
-        <img src={logoUrl} class="mr-2 h-6 w-6 self-center" alt={team.name} />
+        <img src={logoUrl} class="team-card__logo" alt={team.name} />
       ) : (
-        <span class="mr-2 self-center">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
+        <span class="team-card__emoji">{team.league === 'MLB' ? '⚾' : '🏀'}</span>
       )}
       {team.name}
     </div>
     {team.record && (
-      <span class="flex items-baseline text-sm font-normal text-neutral-500">
+      <span class="team-card__record">
         {team.record}
         {team.rank && (
           <a
             href={team.standingsLink}
             target="_blank"
             rel="noopener noreferrer"
-            class="ml-2 text-xs transition-colors hover:text-blue-600 hover:underline"
+            class="team-card__rank"
           >
             ({team.rank})
           </a>
@@ -32,12 +32,12 @@ const { team, logoUrl } = Astro.props;
     )}
   </h2>
 
-  <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+  <div class="team-card__columns">
     <!-- Left Column: News -->
     <NewsList recentItems={team.recentItems} olderItems={team.olderItems} />
 
     <!-- Right Column: Next Games -->
-    <div class="text-left lg:text-right">
+    <div class="team-card__schedule-col">
       <ScheduleList schedule={team.schedule} scheduleLink={team.scheduleLink} />
     </div>
   </div>

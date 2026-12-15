@@ -10,61 +10,16 @@ export type ActivitySource =
 interface ActivitySourceMeta {
   id: ActivitySource;
   label: string;
-  dotClass: string;
-  barClass: string;
-  badgeClass: string;
 }
 
 export const ACTIVITY_SOURCES: readonly ActivitySourceMeta[] = [
-  {
-    id: 'cycling',
-    label: 'Cycling',
-    dotClass: 'bg-emerald-500',
-    barClass: 'bg-emerald-500 dark:bg-emerald-400',
-    badgeClass: 'text-emerald-700 dark:text-emerald-400',
-  },
-  {
-    id: 'media',
-    label: 'Media',
-    dotClass: 'bg-amber-500',
-    barClass: 'bg-amber-500 dark:bg-amber-400',
-    badgeClass: 'text-amber-700 dark:text-amber-400',
-  },
-  {
-    id: 'photos',
-    label: 'Photos',
-    dotClass: 'bg-sky-500',
-    barClass: 'bg-sky-500 dark:bg-sky-400',
-    badgeClass: 'text-sky-700 dark:text-sky-400',
-  },
-  {
-    id: 'music',
-    label: 'Music',
-    dotClass: 'bg-violet-500',
-    barClass: 'bg-violet-500 dark:bg-violet-400',
-    badgeClass: 'text-violet-700 dark:text-violet-400',
-  },
-  {
-    id: 'blog',
-    label: 'Blog',
-    dotClass: 'bg-rose-500',
-    barClass: 'bg-rose-500 dark:bg-rose-400',
-    badgeClass: 'text-rose-700 dark:text-rose-400',
-  },
-  {
-    id: 'recipes',
-    label: 'Recipes',
-    dotClass: 'bg-orange-500',
-    barClass: 'bg-orange-500 dark:bg-orange-400',
-    badgeClass: 'text-orange-700 dark:text-orange-400',
-  },
-  {
-    id: 'highlights',
-    label: 'Highlights',
-    dotClass: 'bg-neutral-500',
-    barClass: 'bg-neutral-500 dark:bg-neutral-400',
-    badgeClass: 'text-neutral-600 dark:text-neutral-400',
-  },
+  { id: 'cycling', label: 'Cycling' },
+  { id: 'media', label: 'Media' },
+  { id: 'photos', label: 'Photos' },
+  { id: 'music', label: 'Music' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'recipes', label: 'Recipes' },
+  { id: 'highlights', label: 'Highlights' },
 ] as const;
 
 export interface ActivityEvent {

@@ -1,0 +1,77 @@
+@layer layout {
+  .container {
+    margin-inline: auto;
+    max-width: 40rem;
+    padding-inline: 0.75rem;
+  }
+
+  /* Block vertical stacks (preserves natural margin collapsing; direct-child rules avoid nested inheritance) */
+  :where(.stack > :not(:last-child)) {
+    margin-bottom: 1rem;
+  }
+
+  :where(.stack--2xs > :not(:last-child)) {
+    margin-bottom: 0.25rem;
+  }
+
+  :where(.stack--xs > :not(:last-child)) {
+    margin-bottom: 0.5rem;
+  }
+
+  :where(.stack--sm > :not(:last-child)) {
+    margin-bottom: 0.75rem;
+  }
+
+  :where(.stack--md > :not(:last-child)) {
+    margin-bottom: 1.25rem;
+  }
+
+  :where(.stack--lg > :not(:last-child)) {
+    margin-bottom: 1.5rem;
+  }
+
+  :where(.stack--xl > :not(:last-child)) {
+    margin-bottom: 2rem;
+  }
+
+  :where(.stack--2xl > :not(:last-child)) {
+    margin-bottom: 2.5rem;
+  }
+
+  :where(.stack--section > :not(:last-child)) {
+    margin-bottom: 3rem;
+  }
+
+  :where(.stack--3xl > :not(:last-child)) {
+    margin-bottom: 4rem;
+  }
+
+  /* Responsive 2-column grids */
+  .split-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .split-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .grid-2-sm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .grid-2-sm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .page-back {
+    margin-bottom: 2rem;
+  }
+}

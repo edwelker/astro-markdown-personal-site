@@ -1,0 +1,42 @@
+@layer components {
+  /* Homepage MediaTeaser */
+  .media-teaser__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .media-teaser__grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  .media-teaser__card {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-page);
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition: transform 150ms var(--ease-default);
+  }
+
+  .media-teaser__card:hover {
+    transform: scale(1.05);
+  }
+
+  .media-teaser__img {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+  }
+}

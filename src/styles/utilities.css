@@ -1,0 +1,35 @@
+@layer utilities {
+  .is-hidden {
+    display: none;
+  }
+
+  .is-flex {
+    display: flex;
+  }
+
+  .no-underline {
+    text-decoration: none;
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .overflow-hidden {
+    overflow: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+}

@@ -223,7 +223,23 @@ try {
   );
   pass('GA4 non-prod guard and ?notrack=1 / ?notrack=0 opt-out verified');
 
-  // 6. Live Worker endpoint checks (only when SMOKE_BASE_URL is provided)
+  // 6. Mobile viewport overflow guard on /music/
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseUrl}/music/`, { waitUntil: 'networkidle' });
+  const musicOverflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  assert(
+    musicOverflow.scrollWidth <= musicOverflow.innerWidth,
+    `/music/ overflows horizontally on mobile: scrollWidth=${musicOverflow.scrollWidth} > innerWidth=${musicOverflow.innerWidth}`
+  );
+  await page.setViewportSize({ width: 1280, height: 900 });
+  pass(
+    `Mobile /music/ fits 390px viewport cleanly (${musicOverflow.scrollWidth}px <= ${musicOverflow.innerWidth}px)`
+  );
+
+  // 7. Live Worker endpoint checks (only when SMOKE_BASE_URL is provided)
   if (LIVE_URL) {
     const sportsRes = await fetch(`${LIVE_URL}/sports/`);
     assert.equal(sportsRes.status, 200, `/sports/ returned ${sportsRes.status}`);

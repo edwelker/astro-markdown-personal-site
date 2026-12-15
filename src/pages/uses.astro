@@ -10,9 +10,9 @@ const description =
 <Layout title={title} description={description}>
   <Container>
     <div class="animate">
-      <h1 class="mb-2 text-2xl font-semibold">Uses</h1>
-      <p class="mb-6 text-xs text-neutral-500 dark:text-neutral-400">Last updated: December 2026</p>
-      <div class="prose prose-neutral dark:prose-invert">
+      <h1 class="uses-title">Uses</h1>
+      <p class="uses-updated">Last updated: December 2026</p>
+      <div class="prose prose--neutral">
         <p>
           Inspired by <a href="https://uses.tech">uses.tech</a>, here is a list of the hardware,
           software, and gear I use.
@@ -726,8 +726,25 @@ const description =
 </Layout>
 
 <style>
-  @reference "tailwindcss";
-  .uses_desc {
-    @apply text-xs text-neutral-500 dark:text-neutral-400;
+  @layer components {
+    .uses-title {
+      margin-bottom: 0.5rem;
+      font-size: var(--text-2xl);
+      line-height: var(--leading-2xl);
+      font-weight: 600;
+    }
+
+    .uses-updated {
+      margin-bottom: 1.5rem;
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      color: var(--ink-muted);
+    }
+
+    .uses_desc {
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      color: var(--ink-muted);
+    }
   }
 </style>

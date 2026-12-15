@@ -1,0 +1,445 @@
+@layer components {
+  /* MusicStats homepage widget */
+  /* Explicit rule (not .stack--xl) so child .music-summary.stack doesn't inherit 2rem */
+  :where(.music-stats > :not(:last-child)) {
+    margin-bottom: 2rem;
+  }
+
+  .music-summary__headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+  }
+
+  .music-summary__caption {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--ink-muted);
+  }
+
+  .music-summary__delta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: 500;
+  }
+
+  .music-delta--positive {
+    color: var(--ink-positive);
+  }
+
+  .music-delta--negative {
+    color: var(--ink-negative);
+  }
+
+  .music-delta--neutral {
+    color: var(--ink-muted);
+  }
+
+  /* Daily bullet chart */
+  .music-daily__head {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    padding-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__head {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .music-daily__left-head {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__left-head {
+      padding-right: 2rem;
+    }
+  }
+
+  .music-daily__legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .music-daily__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .music-daily__swatch-this {
+    display: inline-block;
+    height: 3px;
+    width: 0.625rem;
+    border-radius: var(--radius-full);
+    background-color: var(--ink-strong);
+  }
+
+  .music-daily__swatch-prev {
+    display: inline-block;
+    height: 0.5rem;
+    width: 0.625rem;
+    border-radius: 2px;
+    background-color: var(--bg-track);
+  }
+
+  .music-daily__right-head {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__right-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 0.75rem;
+      padding-left: 2rem;
+    }
+  }
+
+  .music-daily__row {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: center;
+    row-gap: 0.125rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    transition: opacity 200ms var(--ease-default);
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .music-daily__rows:hover .music-daily__row {
+    opacity: 0.45;
+  }
+
+  .music-daily__rows .music-daily__row:hover {
+    opacity: 1;
+  }
+
+  .music-daily__left {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__left {
+      padding-right: 2rem;
+    }
+  }
+
+  .music-daily__day {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .music-daily__track {
+    position: relative;
+    height: 1.5rem;
+    width: 100%;
+  }
+
+  .music-daily__bar-prev {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0;
+    border-radius: 2px;
+    background-color: var(--bg-track);
+    transition: all 150ms var(--ease-default);
+  }
+
+  .music-daily__bar-this {
+    position: absolute;
+    top: 0.625rem;
+    bottom: 0.625rem;
+    left: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--ink-strong);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition: all 150ms var(--ease-default);
+  }
+
+  .music-daily__nums {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .music-daily__hours {
+    color: var(--ink-body-neutral);
+  }
+
+  .music-daily__delta {
+    margin-left: 0.375rem;
+    font-size: 10px;
+  }
+
+  .music-daily__right {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: center;
+    column-gap: 0.75rem;
+    padding-left: 3rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__right {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      padding-left: 2rem;
+    }
+  }
+
+  .music-daily__artist {
+    min-width: 0;
+    color: var(--ink-body-neutral);
+  }
+
+  .music-daily__album {
+    display: none;
+    min-width: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .music-daily__album {
+      display: block;
+    }
+  }
+
+  .music-daily__link {
+    text-decoration-line: none;
+    transition: color 150ms var(--ease-default);
+  }
+
+  .music-daily__link:hover {
+    color: var(--ink-strong);
+    text-decoration-line: underline;
+  }
+
+  .music-daily__empty {
+    color: var(--neutral-400);
+  }
+
+  html.dark .music-daily__empty {
+    color: var(--neutral-600);
+  }
+
+  /* Side-by-side Last 7 Days / Last 3 Months */
+  .music-periods {
+    display: grid;
+    gap: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .music-periods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    :where(.music-periods > :not(:last-child)) {
+      border-right: 1px solid var(--border-subtle);
+    }
+  }
+
+  .music-period {
+    min-width: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .music-period--first {
+      padding-right: 2rem;
+    }
+
+    .music-period--second {
+      padding-left: 2rem;
+    }
+  }
+
+  .music-period__title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  :where(.music-period__group > :not(:last-child)) {
+    margin-bottom: 0.625rem;
+  }
+
+  .music-period__artists-group {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1rem;
+  }
+
+  .music-period__subtitle {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  :where(.music-album-list > :not(:last-child)) {
+    margin-bottom: 0.625rem;
+  }
+
+  .music-album-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .music-album-item__cover {
+    position: relative;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-page);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .music-album-item:hover .cover-zoom {
+    transform: scale(1.05);
+  }
+
+  .music-disc-wrap {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 0.375rem;
+  }
+
+  .music-disc {
+    display: flex;
+    height: 50%;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--border-divider);
+  }
+
+  .music-disc__hole {
+    height: 33.333333%;
+    width: 33.333333%;
+    border-radius: var(--radius-full);
+    background-color: var(--border-divider);
+  }
+
+  .music-album-item__info {
+    min-width: 0;
+    flex: 1 1 0%;
+  }
+
+  .music-album-item__title {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: 500;
+    color: var(--neutral-700);
+    transition: color 150ms var(--ease-default);
+  }
+
+  html.dark .music-album-item__title {
+    color: var(--neutral-200);
+  }
+
+  .music-album-item:hover .music-album-item__title {
+    color: var(--ink-strong);
+    text-decoration-line: underline;
+  }
+
+  .music-album-item__artist {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--ink-muted);
+  }
+
+  .music-album-item__plays {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--neutral-400);
+  }
+
+  .music-artist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .music-artist-item__left {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .music-artist-item__rank {
+    width: 0.75rem;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-subtle);
+  }
+
+  .music-artist-item__link {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--ink-secondary);
+    text-decoration-line: none;
+    transition: color 150ms var(--ease-default);
+  }
+
+  .music-artist-item:hover .music-artist-item__link {
+    color: var(--ink-strong);
+    text-decoration-line: underline;
+  }
+
+  .music-artist-item__plays {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--neutral-400);
+  }
+}

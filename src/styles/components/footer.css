@@ -1,0 +1,80 @@
+@layer components {
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border-faint);
+    padding-block: 3rem;
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .site-footer__social-link {
+    color: var(--ink-faint);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .site-footer__social-link:hover {
+    color: var(--ink-strong);
+  }
+
+  .site-footer__social-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+  }
+
+  .site-footer__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-footer__meta-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .site-footer__build {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .site-footer__api-link {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--ink-accent) 60%, transparent);
+    transition: color 150ms var(--ease-default);
+  }
+
+  .site-footer__api-link:hover {
+    color: var(--ink-accent);
+  }
+
+  .site-footer__copyright {
+    padding-top: 0.5rem;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+  }
+}

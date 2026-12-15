@@ -11,11 +11,11 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
 
 <header transition:persist>
   <Container>
-    <div class="flex flex-wrap justify-between gap-y-2">
+    <div class="site-header__bar">
       <Link href="/" underline={false}>
-        <div class="font-semibold">{SITE.TITLE}</div>
+        <div class="site-header__brand">{SITE.TITLE}</div>
       </Link>
-      <nav aria-label="Primary" class="flex items-center justify-end gap-1 text-sm">
+      <nav aria-label="Primary" class="site-header__nav">
         <Link href="/about/">About</Link>
         <span>{`/`}</span>
 
@@ -27,21 +27,16 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
             aria-label={social.NAME}
             data-track-profile={social.NAME.toLowerCase()}
             data-track-location="header"
-            class="flex items-center transition-colors hover:text-black/70 dark:hover:text-white/70"
+            class="site-header__social"
           >
-            <Icon name={social.NAME} class="h-3.5 w-3.5 fill-current" />
+            <Icon name={social.NAME} class="site-header__social-icon" />
           </a>
         ))}
 
         <span>{`/`}</span>
 
-        <button
-          type="button"
-          id="magnifying-glass"
-          aria-label="Search"
-          class="flex items-center rounded-sm border border-black/15 bg-neutral-100 px-2 py-1 text-xs transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:bg-neutral-900 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
-        >
-          <Icon name="Search" class="h-4 w-4" />
+        <button type="button" id="magnifying-glass" aria-label="Search" class="site-header__btn">
+          <Icon name="Search" class="site-header__search-icon" />
           &nbsp;Search
         </button>
 
@@ -49,7 +44,7 @@ const HEADER_SOCIALS = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Instagram']
           type="button"
           id="menu-btn"
           aria-label="Menu"
-          class="ml-1 flex items-center rounded-sm border border-black/15 bg-neutral-100 px-2 py-1 text-xs transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:bg-neutral-900 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
+          class="site-header__btn site-header__btn--menu"
         >
           Menu
         </button>

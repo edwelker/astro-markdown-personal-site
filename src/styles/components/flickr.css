@@ -1,0 +1,91 @@
+@layer components {
+  .flickr-grid {
+    display: grid;
+    grid-auto-rows: 120px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .flickr-grid {
+      grid-auto-rows: 140px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .flickr-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-faint);
+    background-color: var(--bg-page);
+  }
+
+  .flickr-card--single {
+    grid-column: span 1 / span 1;
+    grid-row: span 1 / span 1;
+  }
+
+  .flickr-card--hero-top {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+  }
+
+  .flickr-card--hero-bottom {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+  }
+
+  @media (min-width: 48rem) {
+    .flickr-card--hero-bottom {
+      grid-column-start: 3;
+      grid-row-start: 3;
+    }
+  }
+
+  .flickr-card__link {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  .flickr-card__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: all 700ms var(--ease-default);
+  }
+
+  .flickr-card:hover .flickr-card__img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+
+  .flickr-card__badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in oklab, var(--black) 60%, transparent);
+    padding: 0.25rem 0.5rem;
+    opacity: 0;
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+    backdrop-filter: blur(12px);
+    transition: opacity 300ms var(--ease-default);
+  }
+
+  .flickr-card:hover .flickr-card__badge {
+    opacity: 1;
+  }
+
+  .flickr-card__date {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--white) 90%, transparent);
+  }
+}

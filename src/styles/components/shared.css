@@ -1,0 +1,62 @@
+@layer components {
+  /* Theme toggle active state (toggled in Head.astro) */
+  .is-theme-active {
+    background-color: var(--bg-hover);
+  }
+
+  /* PageLayout & PostLayout helpers */
+  .page-header {
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .page-title {
+    margin-bottom: 1.5rem;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+
+  .post-layout-title {
+    margin-bottom: 1rem;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+
+  /* PageLayout article h2 spacing */
+  .page-article h2 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* SiteLinks */
+  .site-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.75rem;
+  }
+
+  .site-links__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .site-links__link {
+    transition: color 300ms var(--ease-in-out);
+  }
+
+  .site-links__link:hover {
+    color: var(--ink-strong);
+  }
+
+  /* Icon */
+  .icon-fallback {
+    font-weight: 700;
+  }
+}
