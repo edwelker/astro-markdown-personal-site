@@ -59,6 +59,20 @@ function albumLookupKey(artistName, albumName) {
   return `${normalizeKey(artistName)}\0${normalizeKey(albumName)}`;
 }
 
+// ListenBrainz auto-mapping matches classical tracks by (composer, movement)
+// and ignores release_name; pin specific albums to their actual MusicBrainz release group.
+export const ALBUM_OVERRIDES = {
+  [albumLookupKey('Sergei Prokofiev', 'Cinderella / "Classical" Symphony')]: {
+    releaseGroupMbid: 'f612ef7c-8ee7-4db1-b653-f546efe891d2',
+    image: buildCoverArtUrl('50950b7b-db98-4a4f-9a96-1240cc159016', '39876093854'),
+  },
+};
+
+function getAlbumOverride(artistName, albumName) {
+  if (!artistName || !albumName) return null;
+  return ALBUM_OVERRIDES[albumLookupKey(artistName, albumName)] || null;
+}
+
 export function getListenMinutes(listen) {
   const info = listen?.track_metadata?.additional_info || {};
   const durationMs = Number(info.duration_ms);
@@ -86,6 +100,7 @@ function parseListen(listen) {
   const info = meta.additional_info || {};
   const album = meta.release_name?.trim() || '';
   const track = meta.track_name?.trim() || '';
+  const albumOverride = getAlbumOverride(artist, album);
 
   return {
     ts,
@@ -94,9 +109,13 @@ function parseListen(listen) {
     track,
     minutes: getListenMinutes(listen),
     artistMbid: mapping.artist_mbids?.[0] || info.artist_mbids?.[0] || null,
-    releaseGroupMbid: mapping.release_group_mbid || info.release_group_mbid || null,
+    releaseGroupMbid:
+      albumOverride?.releaseGroupMbid ||
+      mapping.release_group_mbid ||
+      info.release_group_mbid ||
+      null,
     recordingMbid: mapping.recording_mbid || info.recording_mbid || null,
-    image: buildCoverArtUrl(mapping.caa_release_mbid, mapping.caa_id),
+    image: albumOverride?.image || buildCoverArtUrl(mapping.caa_release_mbid, mapping.caa_id),
   };
 }
 
@@ -105,7 +124,8 @@ function buildCoverArtIndex(allTimeAlbumsRaw, parsedListens) {
   const albums = allTimeAlbumsRaw?.payload?.release_groups || [];
   for (const item of albums) {
     if (isExcludedArtist(item.artist_name)) continue;
-    const image = buildCoverArtUrl(item.caa_release_mbid, item.caa_id);
+    const override = getAlbumOverride(item.artist_name, item.release_group_name);
+    const image = override?.image || buildCoverArtUrl(item.caa_release_mbid, item.caa_id);
     if (image && item.artist_name && item.release_group_name) {
       index.set(albumLookupKey(item.artist_name, item.release_group_name), image);
     }
@@ -219,13 +239,20 @@ function mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks) {
 
   const albums = (allTimeAlbums?.payload?.release_groups || [])
     .filter((a) => !isExcludedArtist(a.artist_name))
-    .map((a) => ({
-      name: a.release_group_name,
-      url: buildAlbumUrl(a.release_group_name, a.artist_name, a.release_group_mbid),
-      artist: a.artist_name,
-      plays: String(a.listen_count || 0),
-      image: buildCoverArtUrl(a.caa_release_mbid, a.caa_id),
-    }));
+    .map((a) => {
+      const override = getAlbumOverride(a.artist_name, a.release_group_name);
+      return {
+        name: a.release_group_name,
+        url: buildAlbumUrl(
+          a.release_group_name,
+          a.artist_name,
+          override?.releaseGroupMbid || a.release_group_mbid
+        ),
+        artist: a.artist_name,
+        plays: String(a.listen_count || 0),
+        image: override?.image || buildCoverArtUrl(a.caa_release_mbid, a.caa_id),
+      };
+    });
 
   const tracks = (allTimeTracks?.payload?.recordings || [])
     .filter((t) => !isExcludedArtist(t.artist_name))

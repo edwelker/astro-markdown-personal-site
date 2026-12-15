@@ -420,5 +420,51 @@ describe('Music Logic (ListenBrainz)', () => {
       expect(result.allTime.albums.map((a) => a.artist)).toEqual(['Nine Inch Nails']);
       expect(result.allTime.tracks.map((t) => t.artist)).toEqual(['Nine Inch Nails']);
     });
+
+    it('overrides mis-mapped Cinderella / "Classical" Symphony to the Andre Previn release group and cover', () => {
+      const now = new Date('2026-10-13T18:00:00Z');
+      const nowSec = Math.floor(now.getTime() / 1000);
+
+      const result = transformMusicData(
+        {
+          listens: [
+            makeListen({
+              ts: nowSec - 60,
+              artist: 'Sergei Prokofiev',
+              album: 'Cinderella / "Classical" Symphony',
+              track: 'Cinderella, Op. 87: Introduction',
+              releaseGroupMbid: '2f6c9cef-ad42-40fa-9520-7e96339a0815',
+              caaReleaseMbid: '9654a26d-1315-45ff-8a46-739b6ec5f4cb',
+              caaId: '28675837605',
+            }),
+          ],
+          allTimeAlbums: {
+            payload: {
+              release_groups: [
+                {
+                  release_group_name: 'Cinderella / "Classical" Symphony',
+                  artist_name: 'Sergei Prokofiev',
+                  release_group_mbid: '2f6c9cef-ad42-40fa-9520-7e96339a0815',
+                  caa_release_mbid: '9654a26d-1315-45ff-8a46-739b6ec5f4cb',
+                  caa_id: '28675837605',
+                  listen_count: 72,
+                },
+              ],
+            },
+          },
+        },
+        now
+      );
+
+      const expectedUrl = 'https://listenbrainz.org/album/f612ef7c-8ee7-4db1-b653-f546efe891d2/';
+      const expectedImage =
+        'https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg';
+
+      expect(result.week.albums[0].url).toBe(expectedUrl);
+      expect(result.week.albums[0].image).toBe(expectedImage);
+      expect(result.history[6].topAlbumUrl).toBe(expectedUrl);
+      expect(result.allTime.albums[0].url).toBe(expectedUrl);
+      expect(result.allTime.albums[0].image).toBe(expectedImage);
+    });
   });
 });
