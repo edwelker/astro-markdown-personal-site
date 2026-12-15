@@ -49,7 +49,7 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
-CACHE_SCHEMA_VERSION = 5
+CACHE_SCHEMA_VERSION = 6
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 CONTENT_DIR = Path(__file__).resolve().parents[2] / "src" / "content"
 CONTENT_COLLECTIONS = (
@@ -472,6 +472,84 @@ def merge_referrer_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for item in result:
         item["engagement_seconds"] = round(item["engagement_seconds"], 1)
     result.sort(key=lambda r: (r["sessions"], r["users"]), reverse=True)
+    return result
+
+
+def _clean_dim(value: str | None) -> str:
+    cleaned = (value or "").strip()
+    return "" if cleaned in ("", "(not set)") else cleaned
+
+
+def _normalize_link_target(raw_url: str | None) -> str:
+    """Keep external/mailto/tel URLs intact; normalize site-relative paths."""
+    cleaned = _clean_dim(raw_url)
+    if not cleaned:
+        return ""
+    if cleaned.lower().startswith(("http://", "https://", "mailto:", "tel:")):
+        return cleaned
+    parsed = urlsplit(cleaned)
+    path = normalize_url_path(parsed.path or "/")
+    return f"{path}#{parsed.fragment}" if parsed.fragment else path
+
+
+def _build_event_detail(row: dict[str, Any]) -> dict[str, Any]:
+    event = str(row.get("event") or "")
+    raw_page = _clean_dim(row.get("page_path"))
+    from_url = normalize_url_path(raw_page) if raw_page else ""
+    to_url = _normalize_link_target(row.get("link_url"))
+    location = _clean_dim(row.get("click_location"))
+    count = int(row.get("count") or 0)
+
+    if event == "link_click":
+        if from_url and to_url:
+            base = f"{from_url} -> {to_url}"
+        else:
+            base = to_url or from_url or "(no detail)"
+        detail = f"{base} ({location})" if location and base != "(no detail)" else base
+        return {
+            "event": event,
+            "detail": detail,
+            "from_url": from_url,
+            "to_url": to_url,
+            "location": location,
+            "count": count,
+        }
+
+    parts = [
+        cleaned
+        for key in ("profile_platform", "recipe_slug", "gas_region", "tool_action", "missing_path")
+        if (cleaned := _clean_dim(row.get(key)))
+    ]
+    if event == "profile_click" and location and location not in parts:
+        parts.append(location)
+    detail = " / ".join(parts) if parts else (from_url or "(no detail)")
+    record: dict[str, Any] = {"event": event, "detail": detail, "count": count}
+    if to_url:
+        record["from_url"] = from_url
+        record["to_url"] = to_url
+        record["location"] = location
+    return record
+
+
+def merge_custom_event_details(raw_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Normalize custom event detail rows and merge duplicates caused by '' vs '(not set)'."""
+    merged: dict[tuple[str, str, str, str, str], dict[str, Any]] = {}
+    for raw in raw_rows:
+        item = _build_event_detail(raw)
+        key = (
+            item["event"],
+            item["detail"],
+            item.get("from_url", ""),
+            item.get("to_url", ""),
+            item.get("location", ""),
+        )
+        if key in merged:
+            merged[key]["count"] += item["count"]
+        else:
+            merged[key] = item
+
+    result = list(merged.values())
+    result.sort(key=lambda r: (-r["count"], r["event"], r["detail"]))
     return result
 
 
@@ -916,7 +994,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         )
     )
 
-    # Batch 2: cities + custom event counts + custom event details
+    # Batch 2: cities + custom event counts + custom event details + link_click details
     custom_event_filter = FilterExpression(
         and_group=FilterExpressionList(
             expressions=[
@@ -925,6 +1003,37 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                     filter=Filter(
                         field_name="eventName",
                         in_list_filter=Filter.InListFilter(values=CUSTOM_EVENTS),
+                    )
+                ),
+            ]
+        )
+    )
+    non_link_event_filter = FilterExpression(
+        and_group=FilterExpressionList(
+            expressions=[
+                base_filter,
+                FilterExpression(
+                    filter=Filter(
+                        field_name="eventName",
+                        in_list_filter=Filter.InListFilter(
+                            values=[e for e in CUSTOM_EVENTS if e != "link_click"]
+                        ),
+                    )
+                ),
+            ]
+        )
+    )
+    link_click_filter = FilterExpression(
+        and_group=FilterExpressionList(
+            expressions=[
+                base_filter,
+                FilterExpression(
+                    filter=Filter(
+                        field_name="eventName",
+                        string_filter=Filter.StringFilter(
+                            match_type=Filter.StringFilter.MatchType.EXACT,
+                            value="link_click",
+                        ),
                     )
                 ),
             ]
@@ -956,7 +1065,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                     dimension_filter=custom_event_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="eventCount"), desc=True)],
                 ),
-                # 2: Custom event parameter details
+                # 2: Non-link custom event parameter details (keeps total dimensions <= 9 with base_filter)
                 RunReportRequest(
                     date_ranges=[current_range],
                     dimensions=[
@@ -968,7 +1077,20 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
                         Dimension(name="customEvent:missing_path"),
                     ],
                     metrics=[Metric(name="eventCount")],
-                    dimension_filter=custom_event_filter,
+                    dimension_filter=non_link_event_filter,
+                    order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="eventCount"), desc=True)],
+                    limit=40,
+                ),
+                # 3: Link click start/destination URLs and section
+                RunReportRequest(
+                    date_ranges=[current_range],
+                    dimensions=[
+                        Dimension(name="pagePath"),
+                        Dimension(name="linkUrl"),
+                        Dimension(name="customEvent:click_location"),
+                    ],
+                    metrics=[Metric(name="eventCount")],
+                    dimension_filter=link_click_filter,
                     order_bys=[OrderBy(metric=OrderBy.MetricOrderBy(metric_name="eventCount"), desc=True)],
                     limit=40,
                 ),
@@ -977,7 +1099,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
     )
 
     r_totals, r_daily, r_pages, r_refs, r_countries = batch_1.reports
-    r_cities, r_events, r_event_details = batch_2.reports
+    r_cities, r_events, r_event_details, r_link_clicks = batch_2.reports
 
     # Parse period totals
     totals_current = {"views": 0, "users": 0, "sessions": 0, "engaged_sessions": 0, "engagement_seconds": 0.0}
@@ -1085,22 +1207,33 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
     for row in r_events.rows:
         event_totals[row.dimension_values[0].value] = _metric_int(row, 0)
 
-    event_details = []
+    raw_event_details = []
     for row in r_event_details.rows:
         vals = [dv.value for dv in row.dimension_values]
         name, profile_platform, recipe_slug, gas_region, tool_action, missing_path = vals
-        parts = [
-            p
-            for p in (profile_platform, recipe_slug, gas_region, tool_action, missing_path)
-            if p and p != "(not set)"
-        ]
-        event_details.append(
+        raw_event_details.append(
             {
                 "event": name,
-                "detail": " / ".join(parts) if parts else "(no detail)",
+                "profile_platform": profile_platform,
+                "recipe_slug": recipe_slug,
+                "gas_region": gas_region,
+                "tool_action": tool_action,
+                "missing_path": missing_path,
                 "count": _metric_int(row, 0),
             }
         )
+    for row in r_link_clicks.rows:
+        page_path, link_url, click_location = [dv.value for dv in row.dimension_values]
+        raw_event_details.append(
+            {
+                "event": "link_click",
+                "page_path": page_path,
+                "link_url": link_url,
+                "click_location": click_location,
+                "count": _metric_int(row, 0),
+            }
+        )
+    event_details = merge_custom_event_details(raw_event_details)
 
     gsc_queries, gsc_error = fetch_gsc_queries(credentials, days)
     tracked_experiments, tracked_experiments_error = fetch_tracked_experiments(credentials)
@@ -1129,7 +1262,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         },
         "custom_events": {
             "totals": event_totals,
-            "details": event_details[:20],
+            "details": event_details[:30],
         },
         "search_queries": gsc_queries,
         "gsc_error": gsc_error,

@@ -27,6 +27,34 @@ EVENT_LABELS = {
     "page_not_found": "404 Missing Pages",
 }
 
+EXPERIMENT_FILTERS = (
+    ("all", "All"),
+    ("blog", "Blog"),
+    ("recipes", "Recipes"),
+    ("about", "About"),
+    ("tools", "Gas / Sports / API"),
+)
+TOOL_PATH_PREFIXES = ("/gas", "/sports", "/api")
+
+
+def _matches_prefix(path: str, prefix: str) -> bool:
+    return path == prefix or path.startswith(f"{prefix}/")
+
+
+def classify_experiment_category(exp: dict[str, Any]) -> str:
+    """Map a tracked experiment to a filter bucket: blog, recipes, about, tools, or other."""
+    exp_type = str(exp.get("type") or "").strip().lower()
+    stripped = str(exp.get("url_path") or "").strip().lower().strip("/")
+    path = f"/{stripped}" if stripped else "/"
+
+    rules = (
+        ("about", exp_type == "about" or _matches_prefix(path, "/about")),
+        ("blog", exp_type == "blog" or _matches_prefix(path, "/blog")),
+        ("recipes", exp_type == "recipe" or _matches_prefix(path, "/recipes")),
+        ("tools", any(_matches_prefix(path, prefix) for prefix in TOOL_PATH_PREFIXES)),
+    )
+    return next((category for category, matched in rules if matched), "other")
+
 
 def format_duration(seconds: float) -> str:
     """Format seconds into a human-readable duration like 1m 24s."""
@@ -186,8 +214,9 @@ def _render_experiment_row(exp: dict[str, Any]) -> str:
         post_pos_str = f"#{float(post_pos):.1f}" if post_pos is not None else "n/a"
         pos_cell = f"{pre_pos_str} &rarr; {post_pos_str}"
 
+    category = classify_experiment_category(exp)
     return (
-        "<tr>"
+        f'<tr data-exp-cat="{escape(category)}">'
         f"<td><div class='row-title'>{title}</div><div class='row-sub'>{url_path}</div>{note_line}</td>"
         f"<td>{status_pill}</td>"
         f"<td class='num'>{imp_cell}</td>"
@@ -198,6 +227,29 @@ def _render_experiment_row(exp: dict[str, Any]) -> str:
     )
 
 
+def _render_experiment_filters(experiments: list[dict[str, Any]]) -> str:
+    counts: dict[str, int] = {"all": len(experiments)}
+    for exp in experiments:
+        cat = classify_experiment_category(exp)
+        counts[cat] = counts.get(cat, 0) + 1
+
+    filter_defs = list(EXPERIMENT_FILTERS)
+    if counts.get("other", 0) > 0:
+        filter_defs.append(("other", "Other"))
+
+    buttons = []
+    for key, label in filter_defs:
+        is_default = key == "all"
+        cls = "filter-btn is-active" if is_default else "filter-btn"
+        pressed = "true" if is_default else "false"
+        buttons.append(
+            f'<button type="button" class="{cls}" data-exp-filter="{escape(key)}" '
+            f'aria-pressed="{pressed}">{escape(label)} '
+            f'<span class="filter-count">{counts.get(key, 0)}</span></button>'
+        )
+    return f'<div class="filter-bar" data-exp-filters role="group" aria-label="Filter tracked search changes">{"".join(buttons)}</div>'
+
+
 def _render_tracked_experiments_section(
     experiments: list[dict[str, Any]], error: str | None
 ) -> str:
@@ -206,13 +258,16 @@ def _render_tracked_experiments_section(
     elif not experiments:
         return ""
     else:
+        filters_html = _render_experiment_filters(experiments)
         rows = "".join(_render_experiment_row(exp) for exp in experiments)
         body = (
             '<p class="muted" style="margin:0 0 10px">Symmetric Google Search before vs. after windows from published updatedDate frontmatter and ops/ideas/tracked-refreshes.json (grows day by day up to 28d).</p>'
+            f"{filters_html}"
             "<table><thead><tr><th>Page &amp; Change</th><th>Window</th>"
             "<th class='num'>Impressions</th><th class='num'>Clicks</th>"
             "<th class='num'>CTR</th><th class='num'>Avg Spot</th></tr></thead>"
             f"<tbody>{rows}</tbody></table>"
+            '<p class="empty" id="exp-filter-empty" hidden>No tracked search changes in this category yet.</p>'
         )
     return (
         '<section class="card">'
@@ -220,6 +275,24 @@ def _render_tracked_experiments_section(
         f"{body}"
         "</section>"
     )
+
+
+def _render_event_detail_cell(item: dict[str, Any]) -> str:
+    from_url = str(item.get("from_url") or "").strip()
+    to_url = str(item.get("to_url") or "").strip()
+    location = str(item.get("location") or "").strip()
+    if from_url or to_url:
+        parts = []
+        if item.get("event") != "link_click" and item.get("detail"):
+            parts.append(f'<div class="row-title">{escape(str(item["detail"]))}</div>')
+        if from_url:
+            parts.append(f'<div class="url-line"><span class="url-tag">From</span> {escape(from_url)}</div>')
+        if to_url:
+            parts.append(f'<div class="url-line"><span class="url-tag">To</span> {escape(to_url)}</div>')
+        if location and item.get("event") == "link_click":
+            parts.append(f'<div class="row-sub">section: {escape(location)}</div>')
+        return "".join(parts)
+    return escape(str(item.get("detail") or "(no detail)"))
 
 
 def _render_kpi_card(label: str, value_str: str, delta_text: str, delta_cls: str) -> str:
@@ -357,9 +430,9 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
     )
     event_detail_rows = "".join(
         f'<tr><td>{escape(EVENT_LABELS.get(d["event"], d["event"]))}</td>'
-        f'<td>{escape(d["detail"])}</td>'
+        f"<td>{_render_event_detail_cell(d)}</td>"
         f'<td class="num">{d["count"]:,}</td></tr>'
-        for d in events.get("details", [])[:12]
+        for d in events.get("details", [])[:20]
     )
     events_body = (
         f'<div class="mini-grid">{event_cards}</div>'
@@ -503,6 +576,51 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
     .mini-label {{ font-size: 0.78rem; color: var(--muted); }}
     .mini-val {{ font-size: 1.25rem; font-weight: 700; margin-top: 2px; }}
     .empty {{ color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }}
+    .filter-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+    }}
+    .filter-btn {{
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .filter-btn:hover {{ border-color: #94a3b8; background: #f1f5f9; }}
+    .filter-btn.is-active {{
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }}
+    .filter-count {{
+      font-size: 0.75rem;
+      opacity: 0.75;
+      font-variant-numeric: tabular-nums;
+    }}
+    .url-line {{
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }}
+    .url-tag {{
+      display: inline-block;
+      min-width: 34px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }}
   </style>
 </head>
 <body>
@@ -566,6 +684,33 @@ def render_dashboard_html(data: dict[str, Any]) -> str:
 
     {experiments_section}
   </div>
+  <script>
+    (() => {{
+      const bar = document.querySelector("[data-exp-filters]");
+      if (!bar) return;
+      const buttons = Array.from(bar.querySelectorAll("button[data-exp-filter]"));
+      const rows = Array.from(document.querySelectorAll("tr[data-exp-cat]"));
+      const emptyMsg = document.getElementById("exp-filter-empty");
+      const applyFilter = (category) => {{
+        let visible = 0;
+        rows.forEach((row) => {{
+          const show = category === "all" || row.dataset.expCat === category;
+          row.hidden = !show;
+          if (show) visible += 1;
+        }});
+        buttons.forEach((btn) => {{
+          const active = btn.dataset.expFilter === category;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        }});
+        if (emptyMsg) emptyMsg.hidden = visible > 0;
+      }};
+      bar.addEventListener("click", (event) => {{
+        const btn = event.target.closest("button[data-exp-filter]");
+        if (btn) applyFilter(btn.dataset.expFilter);
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """

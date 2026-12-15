@@ -16,6 +16,7 @@ from fetch import (
     fetch_tracked_experiments,
     friendly_source_label,
     load_tracked_experiments,
+    merge_custom_event_details,
     merge_page_rows,
     merge_referrer_rows,
     normalize_url_path,
@@ -25,7 +26,7 @@ from fetch import (
     should_use_cache,
     write_cache_snapshot,
 )
-from render import format_delta, render_dashboard_html
+from render import classify_experiment_category, format_delta, render_dashboard_html
 
 
 def test_normalize_url_path_strips_query_fragment_and_trailing_slash() -> None:
@@ -536,3 +537,150 @@ def test_fetch_tracked_experiments_batches_gsc_queries_by_window(monkeypatch) ->
     assert results[0]["post"]["impressions"] == 40
     assert results[1]["pre"]["impressions"] == 0
     assert results[1]["post"]["position"] is None
+
+
+def test_merge_custom_event_details_includes_link_urls_and_merges_not_set_duplicates() -> None:
+    """Guards against: dropping start/destination URLs on link_click or splitting '' vs '(not set)' rows."""
+    details = merge_custom_event_details(
+        [
+            {
+                "event": "link_click",
+                "page_path": "/uses/",
+                "link_url": "/about/",
+                "click_location": "nav",
+                "profile_platform": "",
+                "recipe_slug": "",
+                "gas_region": "",
+                "tool_action": "",
+                "missing_path": "",
+                "count": 2,
+            },
+            {
+                "event": "link_click",
+                "page_path": "/uses",
+                "link_url": "/about",
+                "click_location": "nav",
+                "profile_platform": "(not set)",
+                "recipe_slug": "(not set)",
+                "gas_region": "(not set)",
+                "tool_action": "(not set)",
+                "missing_path": "(not set)",
+                "count": 1,
+            },
+            {
+                "event": "link_click",
+                "page_path": "/recipes/bread/",
+                "link_url": "https://archive.org/details/book_0",
+                "click_location": "main",
+                "count": 1,
+            },
+            {
+                "event": "recipe_tool_used",
+                "page_path": "/recipes/bread/",
+                "link_url": "",
+                "click_location": "(not set)",
+                "recipe_slug": "bread",
+                "tool_action": "print",
+                "count": 2,
+            },
+            {
+                "event": "recipe_tool_used",
+                "page_path": "/recipes/bread/",
+                "link_url": "",
+                "click_location": "",
+                "recipe_slug": "bread",
+                "tool_action": "print",
+                "count": 1,
+            },
+            {
+                "event": "code_copy",
+                "page_path": "/blog/xslt/",
+                "link_url": "",
+                "click_location": "(not set)",
+                "count": 1,
+            },
+        ]
+    )
+
+    assert details == [
+        {
+            "event": "link_click",
+            "detail": "/uses -> /about (nav)",
+            "from_url": "/uses",
+            "to_url": "/about",
+            "location": "nav",
+            "count": 3,
+        },
+        {
+            "event": "recipe_tool_used",
+            "detail": "bread / print",
+            "count": 3,
+        },
+        {
+            "event": "code_copy",
+            "detail": "/blog/xslt",
+            "count": 1,
+        },
+        {
+            "event": "link_click",
+            "detail": "/recipes/bread -> https://archive.org/details/book_0 (main)",
+            "from_url": "/recipes/bread",
+            "to_url": "https://archive.org/details/book_0",
+            "location": "main",
+            "count": 1,
+        },
+    ]
+
+
+def test_classify_experiment_category_and_render_filter_buttons() -> None:
+    """Guards against: miscategorizing gas/sports/api/about experiments or omitting category filter buttons."""
+    assert classify_experiment_category({"type": "blog", "url_path": "/blog/2026/a/"}) == "blog"
+    assert classify_experiment_category({"type": "recipe", "url_path": "/recipes/chili/"}) == "recipes"
+    assert classify_experiment_category({"type": "page", "url_path": "/about/"}) == "about"
+    assert classify_experiment_category({"type": "page", "url_path": "/gas/columbia_md/"}) == "tools"
+    assert classify_experiment_category({"type": "page", "url_path": "/sports/"}) == "tools"
+    assert classify_experiment_category({"type": "page", "url_path": "/api/"}) == "tools"
+    assert classify_experiment_category({"type": "page", "url_path": "/uses/"}) == "other"
+
+    html = render_dashboard_html(
+        {
+            "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-15T12:00:00Z"},
+            "summary": {"current": {}, "prior": {}},
+            "custom_events": {
+                "totals": {"link_click": 2},
+                "details": [
+                    {
+                        "event": "link_click",
+                        "detail": "/uses -> https://example.com/?a=1&b=2 (nav)",
+                        "from_url": "/uses",
+                        "to_url": "https://example.com/?a=1&b=2",
+                        "location": "nav",
+                        "count": 2,
+                    }
+                ],
+            },
+            "tracked_experiments": [
+                {"type": "blog", "title": "Bike Post", "url_path": "/blog/2026/bike/", "updated_date": "2026-12-14", "status": "pending"},
+                {"type": "recipe", "title": "Chili", "url_path": "/recipes/chili/", "updated_date": "2026-12-14", "status": "pending"},
+                {"type": "page", "title": "About", "url_path": "/about/", "updated_date": "2026-12-14", "status": "pending"},
+                {"type": "page", "title": "Gas", "url_path": "/gas/columbia_md/", "updated_date": "2026-12-12", "status": "pending"},
+                {"type": "page", "title": "Sports", "url_path": "/sports/", "updated_date": "2026-11-27", "status": "pending"},
+                {"type": "page", "title": "API", "url_path": "/api/", "updated_date": "2026-11-27", "status": "pending"},
+            ],
+        }
+    )
+
+    assert 'data-exp-filter="all"' in html
+    assert 'data-exp-filter="blog"' in html
+    assert 'data-exp-filter="recipes"' in html
+    assert 'data-exp-filter="about"' in html
+    assert 'data-exp-filter="tools"' in html
+    assert "Gas / Sports / API" in html
+    assert 'data-exp-filter="other"' not in html
+    assert '<tr data-exp-cat="blog">' in html
+    assert '<tr data-exp-cat="recipes">' in html
+    assert '<tr data-exp-cat="about">' in html
+    assert '<tr data-exp-cat="tools">' in html
+    assert '<span class="url-tag">From</span> /uses' in html
+    assert '<span class="url-tag">To</span> https://example.com/?a=1&amp;b=2' in html
+    assert "section: nav" in html
