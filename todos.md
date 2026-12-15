@@ -39,6 +39,8 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   - `/gas/long_island/`: 1 click, 402 impressions, 0.25% CTR, avg pos 9.6.
   - `/gas/western_ma/`: 3 clicks, 701 impressions, 0.43% CTR, avg pos 10.2.
   - Combined `/gas/` baseline: 7 clicks, 1,951 impressions, 0.36% CTR (added cheapest station summary, `Last updated` timestamp, and price-led meta description).
+- [ ] Check December 14 All-City Space Horse update after January 11, 2027 (compare 28-day pre window Nov 16 to Dec 13 against post window Dec 15 to Jan 11; leave `all_city_space_horse.md` alone until Jan 12 so the comparison stays clean). Logged in [tracked-refreshes.json](ops/ideas/tracked-refreshes.json).
+  - `/blog/2025/12/05/all_city_space_horse/`: 1 click, 50 impressions, 2.0% CTR, avg pos 11.5 (added tire clearance stats, sizing/fit notes vs. Surly Straggler, and loaded front-rack/Arkel frame bag setup).
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas

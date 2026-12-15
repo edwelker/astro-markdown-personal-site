@@ -2,7 +2,7 @@
 title: "Bikes: All-City Space Horse"
 description: "A look at my All City Space Horse bike setup. After several long tours on the GAP and C&O, here is why this rose colored bike is still my favorite."
 date: '2025-12-05T17:30:00-05:00'
-updatedDate: '2026-12-05T13:58:00-05:00'
+updatedDate: '2026-12-14T22:45:00-05:00'
 slug: "2025/12/05/all_city_space_horse"
 coverImage: "https://live.staticflickr.com/65535/54542368037_d912326138_b.jpg"
 coverImageAlt: "All-City Dusty Rose Space Horse post C&O tour at mile 0"
@@ -63,14 +63,30 @@ Though [All-City ceased this year](https://theradavist.com/all-city-cycles-closi
 | | Bottle Cages | [Arundel Looney Bin](https://arundelbike.com/products/looney-bin), [Widefoot LiterCage](https://widefoot.com/product/litercage/) |
 | | Lights | [SON Edelux II headlight](https://nabendynamo.de/en/products/headlights/edelux-2/), [B&M Secuzed taillight](https://www.rivbike.com/products/xfhz66816) |
 | | Stem Bags | Two [Needle and Axe stem bags](https://www.needleandaxe.com/store-1), which are my absolute fav |
+| | Frame Bag | [Arkel Waterproof Frame Bag](https://arkel.ca/collections/frame-bags/products/waterproof-frame-bag) (medium, 4L) |
 
 ---
 
 ## Gearing and Fit
 
-Most of what makes this bike work for loaded touring comes down to lowering the gearing past what Shimano ships stock. I swapped the inner chainring to a [28-tooth Spécialités TA ring](https://specialites-ta.com/double/442-1816-double-plateau-gravel-specialites-ta-x80-grx-2-10-11-12v-interieur-specialites-ta-pl480801g9.html#/11,denture,28-dts) on the lighter RX800 crank, which meant shaving down the small chain-slip tab behind the crank arm so the smaller ring would clear. Out back, I'm running an 11-40t cassette right now for climbing, though I'll swap to a tighter 32-tooth cassette for flatter touring.
+Most of what makes this Space Horse GRX work for loaded touring comes down to lowering the gearing past what Shimano ships stock. I swapped the inner chainring to a [28-tooth Spécialités TA ring](https://specialites-ta.com/double/442-1816-double-plateau-gravel-specialites-ta-x80-grx-2-10-11-12v-interieur-specialites-ta-pl480801g9.html#/11,denture,28-dts) on the lighter RX800 crank, which meant shaving down the small chain-slip tab behind the crank arm so the smaller ring would clear. Out back, I'm running an 11-40t cassette right now for climbing, though I'll swap to a tighter 32-tooth cassette for flatter touring.
 
-For fit, I run a short 70mm stem angled up 17 degrees to keep the bars comfortable over long days, and tilt the Berthoud saddle nose slightly up (a 9% angle on the non-drive side, measured with my phone aligned with the nose).
+For sizing and fit, I'm 6' with a long torso on the size 58 frame, and it felt more balanced than the Surly Straggler frame I sold. I run a short 70mm stem angled up 17 degrees to keep the bars comfortable over long days, and tilt the Berthoud saddle nose slightly up (a 9% angle on the non-drive side, measured with my phone aligned with the nose).
+
+## Tire Clearance
+
+For the thru-axle Space Horse (the Dusty Rose / GRX generation), All-City's official max tire clearance is:
+
+* **650b:** up to **47mm** without fenders, **42mm** with fenders
+* **700c:** up to **45mm** without fenders, **42mm** with fenders *(sizes 49-61cm; 43cm and 46cm are 650b-only)*
+
+In practice, I'm currently running **650b x 48mm** Panaracer GravelKings front and rear under Portland Design Works fenders on this size 58 frame, so you can push past the conservative fender spec depending on the tire and rim combo.
+
+## Touring Setup and Loaded Handling
+
+Loaded, the Space Horse handles terrifically. It feels really planted, and while the steering is a little bit slow with front panniers, it feels great, which is why I keep all of my luggage up front on the Nitto Campee 32F, Tubus Tara Titan, and Wald 137 half-basket.
+
+In the main triangle, I run a medium (4L) [Arkel Waterproof Frame Bag](https://arkel.ca/collections/frame-bags/products/waterproof-frame-bag) (seen in the photos above) that locks down super solidly. That's where I keep my pass-through battery charging off the dynamo via an Igaro D2 or my Sinewave stem charger.
 
 ## Fall 2026 Update
 
