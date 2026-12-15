@@ -3,6 +3,14 @@ const MAX_TRACK_MINUTES = 60;
 const WINDOW_LIMIT = 40;
 const SECONDS_PER_DAY = 24 * 60 * 60;
 
+export const EXCLUDED_ARTISTS = ['taylor swift'];
+
+export function isExcludedArtist(artistName) {
+  const normalized = normalizeKey(artistName);
+  if (!normalized) return false;
+  return EXCLUDED_ARTISTS.some((blocked) => normalized.includes(blocked));
+}
+
 export function buildCoverArtUrl(caaReleaseMbid, caaId) {
   if (!caaReleaseMbid || !caaId) return '';
   return `https://coverartarchive.org/release/${caaReleaseMbid}/${caaId}-250.jpg`;
@@ -72,7 +80,7 @@ function parseListen(listen) {
   const ts = Number(listen?.listened_at);
   const meta = listen?.track_metadata;
   const artist = meta?.artist_name?.trim();
-  if (!Number.isFinite(ts) || ts <= 0 || !artist) return null;
+  if (!Number.isFinite(ts) || ts <= 0 || !artist || isExcludedArtist(artist)) return null;
 
   const mapping = meta.mbid_mapping || {};
   const info = meta.additional_info || {};
@@ -96,6 +104,7 @@ function buildCoverArtIndex(allTimeAlbumsRaw, parsedListens) {
   const index = new Map();
   const albums = allTimeAlbumsRaw?.payload?.release_groups || [];
   for (const item of albums) {
+    if (isExcludedArtist(item.artist_name)) continue;
     const image = buildCoverArtUrl(item.caa_release_mbid, item.caa_id);
     if (image && item.artist_name && item.release_group_name) {
       index.set(albumLookupKey(item.artist_name, item.release_group_name), image);
@@ -198,29 +207,35 @@ function aggregateWindow(parsedListens, minTs, coverArtIndex, limit = WINDOW_LIM
 }
 
 function mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks) {
-  const artists = (allTimeArtists?.payload?.artists || []).map((a) => ({
-    name: a.artist_name,
-    url: buildArtistUrl(a.artist_name, a.artist_mbid || a.artist_mbids?.[0]),
-    artist: undefined,
-    plays: String(a.listen_count || 0),
-    image: '',
-  }));
+  const artists = (allTimeArtists?.payload?.artists || [])
+    .filter((a) => !isExcludedArtist(a.artist_name))
+    .map((a) => ({
+      name: a.artist_name,
+      url: buildArtistUrl(a.artist_name, a.artist_mbid || a.artist_mbids?.[0]),
+      artist: undefined,
+      plays: String(a.listen_count || 0),
+      image: '',
+    }));
 
-  const albums = (allTimeAlbums?.payload?.release_groups || []).map((a) => ({
-    name: a.release_group_name,
-    url: buildAlbumUrl(a.release_group_name, a.artist_name, a.release_group_mbid),
-    artist: a.artist_name,
-    plays: String(a.listen_count || 0),
-    image: buildCoverArtUrl(a.caa_release_mbid, a.caa_id),
-  }));
+  const albums = (allTimeAlbums?.payload?.release_groups || [])
+    .filter((a) => !isExcludedArtist(a.artist_name))
+    .map((a) => ({
+      name: a.release_group_name,
+      url: buildAlbumUrl(a.release_group_name, a.artist_name, a.release_group_mbid),
+      artist: a.artist_name,
+      plays: String(a.listen_count || 0),
+      image: buildCoverArtUrl(a.caa_release_mbid, a.caa_id),
+    }));
 
-  const tracks = (allTimeTracks?.payload?.recordings || []).map((t) => ({
-    name: t.track_name,
-    url: buildTrackUrl(t.track_name, t.artist_name, t.recording_mbid),
-    artist: t.artist_name,
-    plays: String(t.listen_count || 0),
-    image: buildCoverArtUrl(t.caa_release_mbid, t.caa_id),
-  }));
+  const tracks = (allTimeTracks?.payload?.recordings || [])
+    .filter((t) => !isExcludedArtist(t.artist_name))
+    .map((t) => ({
+      name: t.track_name,
+      url: buildTrackUrl(t.track_name, t.artist_name, t.recording_mbid),
+      artist: t.artist_name,
+      plays: String(t.listen_count || 0),
+      image: buildCoverArtUrl(t.caa_release_mbid, t.caa_id),
+    }));
 
   return { artists, albums, tracks };
 }

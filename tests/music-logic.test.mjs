@@ -5,6 +5,7 @@ import {
   buildCoverArtUrl,
   buildTrackUrl,
   getListenMinutes,
+  isExcludedArtist,
   transformMusicData,
 } from '../scripts/music-logic.mjs';
 
@@ -341,6 +342,83 @@ describe('Music Logic (ListenBrainz)', () => {
       expect(last.topAlbum).toBe('Real Album');
       expect(last.topAlbumArtist).toBe('Artist B');
       expect(last.topAlbumUrl).toContain('search_term=Artist%20B%20Real%20Album');
+    });
+
+    it('filters excluded artists from history, rolling windows, and allTime stats', () => {
+      expect(isExcludedArtist('Taylor Swift')).toBe(true);
+      expect(isExcludedArtist('taylor swift feat. Post Malone')).toBe(true);
+      expect(isExcludedArtist('Nine Inch Nails')).toBe(false);
+      expect(isExcludedArtist('')).toBe(false);
+
+      const now = new Date('2026-10-13T18:00:00Z');
+      const nowSec = Math.floor(now.getTime() / 1000);
+
+      const result = transformMusicData(
+        {
+          listenCount: { payload: { count: 100 } },
+          listens: [
+            makeListen({
+              ts: nowSec - 60,
+              artist: 'Taylor Swift',
+              album: 'The Tortured Poets Department',
+              track: 'Fortnight',
+            }),
+            makeListen({
+              ts: nowSec - 120,
+              artist: 'Taylor Swift feat. Post Malone',
+              album: 'The Tortured Poets Department',
+              track: 'Fortnight',
+            }),
+            makeListen({
+              ts: nowSec - 180,
+              artist: 'Nine Inch Nails',
+              album: 'The Fragile',
+              track: 'Somewhat Damaged',
+            }),
+          ],
+          allTimeArtists: {
+            payload: {
+              artists: [
+                { artist_name: 'Taylor Swift', listen_count: 500 },
+                { artist_name: 'Nine Inch Nails', listen_count: 1000 },
+              ],
+            },
+          },
+          allTimeAlbums: {
+            payload: {
+              release_groups: [
+                { release_group_name: 'Midnights', artist_name: 'Taylor Swift', listen_count: 200 },
+                {
+                  release_group_name: 'The Fragile',
+                  artist_name: 'Nine Inch Nails',
+                  listen_count: 500,
+                },
+              ],
+            },
+          },
+          allTimeTracks: {
+            payload: {
+              recordings: [
+                { track_name: 'Anti-Hero', artist_name: 'Taylor Swift', listen_count: 100 },
+                {
+                  track_name: 'Somewhat Damaged',
+                  artist_name: 'Nine Inch Nails',
+                  listen_count: 250,
+                },
+              ],
+            },
+          },
+        },
+        now
+      );
+
+      expect(result.history[6].topArtist).toBe('Nine Inch Nails');
+      expect(result.week.artists.map((a) => a.name)).toEqual(['Nine Inch Nails']);
+      expect(result.month.albums.map((a) => a.artist)).toEqual(['Nine Inch Nails']);
+      expect(result.year.tracks.map((t) => t.artist)).toEqual(['Nine Inch Nails']);
+      expect(result.allTime.artists.map((a) => a.name)).toEqual(['Nine Inch Nails']);
+      expect(result.allTime.albums.map((a) => a.artist)).toEqual(['Nine Inch Nails']);
+      expect(result.allTime.tracks.map((t) => t.artist)).toEqual(['Nine Inch Nails']);
     });
   });
 });
