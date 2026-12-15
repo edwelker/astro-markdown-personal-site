@@ -2,6 +2,7 @@
 title: "St. Patrick's Day Corned Beef and Cabbage"
 description: "A gentle simmer method for flat-cut corned beef brisket, pulling at 190°F internal for tender slices without drying out the meat."
 date: 2026-03-24T00:24:00-04:00
+updatedDate: 2026-12-14T23:43:00-05:00
 draft: false
 prepTime: "PT15M"
 cookTime: "PT3H15M"

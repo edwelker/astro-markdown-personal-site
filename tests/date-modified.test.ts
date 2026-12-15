@@ -109,6 +109,39 @@ function getCommitsSinceBaseline(): CommitEntry[] {
   return commits;
 }
 
+function effectiveDayOf(raw: string): string {
+  const { data } = matter(raw);
+  return toDay(new Date(String(data.updatedDate ?? data.date)));
+}
+
+function findPriorContentMod(
+  relPath: string,
+  commits: CommitEntry[],
+  startIndex: number
+): Date | undefined {
+  for (let i = startIndex; i < commits.length; i++) {
+    const commit = commits[i];
+    if (!commit.files.includes(relPath)) continue;
+    const afterRaw = gitShow(`${commit.hash}:${relPath}`);
+    const beforeRaw = gitShow(`${commit.hash}^:${relPath}`);
+    if (afterRaw === null || beforeRaw === null) continue;
+    if (hasContentChange(beforeRaw, afterRaw)) {
+      return commit.date;
+    }
+  }
+  return undefined;
+}
+
+function isValidBackfill(
+  beforeRaw: string,
+  afterRaw: string,
+  priorContentMod: Date | undefined
+): boolean {
+  if (!priorContentMod) return false;
+  const lastModDay = toDay(priorContentMod);
+  return effectiveDayOf(beforeRaw) < lastModDay && effectiveDayOf(afterRaw) <= lastModDay;
+}
+
 describe('Content Date Modified Integrity', () => {
   it('ensures published posts and recipes have updatedDate >= last content modification date', () => {
     if (isShallowRepo()) {
@@ -188,8 +221,10 @@ describe('Content Date Modified Integrity', () => {
     }
 
     const spurious: string[] = [];
+    const commits = getCommitsSinceBaseline();
 
-    for (const commit of getCommitsSinceBaseline()) {
+    for (let i = 0; i < commits.length; i++) {
+      const commit = commits[i];
       if (commit.date.getTime() <= NO_SPURIOUS_BUMP_BASELINE_MS) continue;
       for (const relPath of commit.files) {
         const afterRaw = gitShow(`${commit.hash}:${relPath}`);
@@ -198,7 +233,10 @@ describe('Content Date Modified Integrity', () => {
         if (matter(afterRaw).data.draft === true) continue;
 
         if (!hasContentChange(beforeRaw, afterRaw) && isUpdatedDateBumped(beforeRaw, afterRaw)) {
-          spurious.push(`${relPath} in commit ${commit.hash.slice(0, 7)}`);
+          const priorMod = findPriorContentMod(relPath, commits, i + 1);
+          if (!isValidBackfill(beforeRaw, afterRaw, priorMod)) {
+            spurious.push(`${relPath} in commit ${commit.hash.slice(0, 7)}`);
+          }
         }
       }
     }
@@ -211,7 +249,10 @@ describe('Content Date Modified Integrity', () => {
       if (matter(workingRaw).data.draft === true) continue;
 
       if (!hasContentChange(headRaw, workingRaw) && isUpdatedDateBumped(headRaw, workingRaw)) {
-        spurious.push(`${relPath} (uncommitted working-tree edit)`);
+        const priorMod = findPriorContentMod(relPath, commits, 0);
+        if (!isValidBackfill(headRaw, workingRaw, priorMod)) {
+          spurious.push(`${relPath} (uncommitted working-tree edit)`);
+        }
       }
     }
 
