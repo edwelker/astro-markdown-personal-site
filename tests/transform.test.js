@@ -6,6 +6,8 @@ import { transformStravaData } from '../scripts/cycling-logic.mjs';
 import { transformFlickrData } from '../scripts/flickr-logic.mjs';
 import { transformPlexData } from '../scripts/plex-logic.mjs';
 
+const STRAVA_ACTIVITY_URL_RE = /^https:\/\/www\.strava\.com\/activities\/\d+$/;
+
 const getData = (filename) => {
   const fullPath = path.resolve(`./src/data/${filename}`);
   if (!fs.existsSync(fullPath)) return null;
@@ -88,6 +90,20 @@ describe('Data Transformation Logic', () => {
       if (!cycling) return console.warn('Skipping: cycling.json not found');
       expect(cycling).toHaveProperty('year');
       expect(Array.isArray(cycling.chart)).toBe(true);
+      expect(cycling.recent.length).toBeGreaterThan(0);
+      for (const ride of cycling.recent) {
+        expect(ride.url).toMatch(STRAVA_ACTIVITY_URL_RE);
+      }
+    });
+
+    it('validates cached cycling recent rides link to Strava activities', () => {
+      const cached = JSON.parse(
+        fs.readFileSync(path.resolve('./src/data/cache/cycling.json'), 'utf8')
+      );
+      expect(cached.recent.length).toBeGreaterThan(0);
+      for (const ride of cached.recent) {
+        expect(ride.url).toMatch(STRAVA_ACTIVITY_URL_RE);
+      }
     });
 
     it('validates flickr data if present', () => {

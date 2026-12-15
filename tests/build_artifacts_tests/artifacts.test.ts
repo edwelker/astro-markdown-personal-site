@@ -142,8 +142,19 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(data).toHaveProperty('year');
       expect(data).toHaveProperty('recent');
       expect(Array.isArray(data.recent)).toBe(true);
+      expect(data.recent.length).toBeGreaterThan(0);
       for (const ride of data.recent) {
-        expect(ride.url).toMatch(/^https:\/\/www\.strava\.com\//);
+        expect(ride.url).toMatch(/^https:\/\/www\.strava\.com\/activities\/\d+$/);
+      }
+    });
+
+    it('should link homepage recent rides to individual Strava activities', () => {
+      const html = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
+      const rideAnchors = html.match(/<a\b[^>]*\bcycling-ride__link\b[^>]*>/g) || [];
+      expect(rideAnchors.length).toBeGreaterThan(0);
+      for (const anchor of rideAnchors) {
+        const hrefMatch = anchor.match(/\bhref="([^"]+)"/);
+        expect(hrefMatch?.[1]).toMatch(/^https:\/\/www\.strava\.com\/activities\/\d+$/);
       }
     });
 
