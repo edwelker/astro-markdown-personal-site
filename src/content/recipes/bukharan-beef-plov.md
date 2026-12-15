@@ -1,7 +1,7 @@
 ---
 title: "Bukharan Beef Plov"
 description: "Bukharan-style beef, carrot, and medium-grain rice plov spiced with Uzbeki cumin seeds and barberries, starting from the NYT base recipe with first-attempt notes and variations to test."
-date: 2017-08-12T00:00:00-04:00
+date: 2017-08-12T13:35:58-04:00
 draft: true
 prepTime: "PT30M"
 cookTime: "PT2H10M"
