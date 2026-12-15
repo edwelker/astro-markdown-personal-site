@@ -22,7 +22,7 @@ const { title, items = [], limit, showArtist = false } = Astro.props;
             <a href={item.url} target="_blank" class="no-underline">
               {item.name}
             </a>
-            {showArtist && <span class="music-rank-item__artist">-{item.artist}</span>}
+            {showArtist && <span class="music-rank-item__artist">- {item.artist}</span>}
           </div>
         </div>
         <span class="music-rank-item__plays tabular-nums">{item.plays}</span>

@@ -2,6 +2,8 @@ const DEFAULT_TRACK_MINUTES = 3.5;
 const MAX_TRACK_MINUTES = 60;
 const WINDOW_LIMIT = 40;
 const SECONDS_PER_DAY = 24 * 60 * 60;
+const EDITION_SUFFIX_PATTERN =
+  /\s*\(\s*(?:\d{4}\s+)?(?:deluxe|remaster(?:ed)?|expanded|special|bonus|explicit|clean)[^)]*\)/gi;
 
 export const EXCLUDED_ARTISTS = ['taylor swift'];
 
@@ -21,8 +23,9 @@ export function buildArtistUrl(artistName, artistMbid) {
   return `https://listenbrainz.org/search/?search_term=${encodeURIComponent(artistName || '')}&search_type=artist`;
 }
 
-export function buildAlbumUrl(albumName, artistName, releaseGroupMbid) {
+export function buildAlbumUrl(albumName, artistName, releaseGroupMbid, releaseMbid) {
   if (releaseGroupMbid) return `https://listenbrainz.org/album/${releaseGroupMbid}/`;
+  if (releaseMbid) return `https://musicbrainz.org/release/${releaseMbid}`;
   const term = [artistName, albumName].filter(Boolean).join(' ');
   return `https://listenbrainz.org/search/?search_term=${encodeURIComponent(term)}&search_type=album`;
 }
@@ -55,22 +58,128 @@ function normalizeKey(value) {
     .toLowerCase();
 }
 
-function albumLookupKey(artistName, albumName) {
-  return `${normalizeKey(artistName)}\0${normalizeKey(albumName)}`;
+export function albumLookupKey(artistName, albumName) {
+  return `${normalizeKey(artistName)} :: ${normalizeKey(albumName)}`;
 }
 
-// ListenBrainz auto-mapping matches classical tracks by (composer, movement)
-// and ignores release_name; pin specific albums to their actual MusicBrainz release group.
-export const ALBUM_OVERRIDES = {
-  [albumLookupKey('Sergei Prokofiev', 'Cinderella / "Classical" Symphony')]: {
-    releaseGroupMbid: 'f612ef7c-8ee7-4db1-b653-f546efe891d2',
-    image: buildCoverArtUrl('50950b7b-db98-4a4f-9a96-1240cc159016', '39876093854'),
-  },
-};
+export function normalizeAlbumText(value) {
+  return String(value || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(EDITION_SUFFIX_PATTERN, ' ')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 
-function getAlbumOverride(artistName, albumName) {
-  if (!artistName || !albumName) return null;
-  return ALBUM_OVERRIDES[albumLookupKey(artistName, albumName)] || null;
+function stripArtistAffixes(normalizedTitle, normalizedArtist) {
+  if (!normalizedTitle || !normalizedArtist) return normalizedTitle;
+  const artistTokens = normalizedArtist.split(' ').filter(Boolean);
+  const prefixes = [normalizedArtist];
+  const surname = artistTokens[artistTokens.length - 1];
+  if (surname && surname.length >= 4 && surname !== normalizedArtist) {
+    prefixes.push(surname);
+  }
+
+  for (const needle of prefixes) {
+    if (normalizedTitle.startsWith(`${needle} `) && normalizedTitle.length > needle.length + 1) {
+      return normalizedTitle.slice(needle.length + 1).trim();
+    }
+    if (normalizedTitle.endsWith(` ${needle}`) && normalizedTitle.length > needle.length + 1) {
+      return normalizedTitle.slice(0, -(needle.length + 1)).trim();
+    }
+  }
+  return normalizedTitle;
+}
+
+function extractNumbers(normalizedText) {
+  return (normalizedText.match(/\d+/g) || []).sort();
+}
+
+function compareTokenLists(aTokens, bTokens) {
+  if (aTokens.length === 0 || bTokens.length === 0) return 0;
+
+  const aJoined = aTokens.join(' ');
+  const bJoined = bTokens.join(' ');
+  if (extractNumbers(aJoined).join(',') !== extractNumbers(bJoined).join(',')) {
+    return 0;
+  }
+  if (aJoined === bJoined) return 1;
+
+  const setA = new Set(aTokens);
+  const setB = new Set(bTokens);
+  if (Math.min(setA.size, setB.size) <= 2) return 0;
+
+  let intersection = 0;
+  for (const token of setA) {
+    if (setB.has(token)) intersection += 1;
+  }
+  const union = setA.size + setB.size - intersection;
+  return union > 0 ? intersection / union : 0;
+}
+
+export function albumTitleSimilarity(listenTitle, candidateTitle, artistName = '') {
+  const normListen = normalizeAlbumText(listenTitle);
+  const normCandidate = normalizeAlbumText(candidateTitle);
+  if (!normListen || !normCandidate) return 0;
+
+  const normArtist = normalizeAlbumText(artistName);
+  const listenVariants = [normListen];
+  const candidateVariants = [normCandidate];
+
+  if (normArtist) {
+    const strippedListen = stripArtistAffixes(normListen, normArtist);
+    if (strippedListen && strippedListen !== normListen) listenVariants.push(strippedListen);
+    const strippedCandidate = stripArtistAffixes(normCandidate, normArtist);
+    if (strippedCandidate && strippedCandidate !== normCandidate) {
+      candidateVariants.push(strippedCandidate);
+    }
+  }
+
+  let best = 0;
+  for (const lv of listenVariants) {
+    const lTokens = lv.split(' ').filter(Boolean);
+    for (const cv of candidateVariants) {
+      const cTokens = cv.split(' ').filter(Boolean);
+      const score = compareTokenLists(lTokens, cTokens);
+      if (score > best) best = score;
+    }
+  }
+  return best;
+}
+
+export function albumTitlesMatch(listenTitle, candidateTitle, artistName = '') {
+  return albumTitleSimilarity(listenTitle, candidateTitle, artistName) >= 0.75;
+}
+
+function containsWholePhrase(haystack, phrase) {
+  if (!haystack || !phrase) return false;
+  return ` ${haystack} `.includes(` ${phrase} `);
+}
+
+export function artistMatchesCandidate(
+  listenArtist,
+  candidateArtist,
+  candidateTitle = '',
+  extraArtists = []
+) {
+  const haystack =
+    `${normalizeAlbumText(candidateArtist)} ${normalizeAlbumText(candidateTitle)}`.trim();
+  if (!haystack) return false;
+
+  const candidates = [listenArtist, ...(Array.isArray(extraArtists) ? extraArtists : [])];
+  for (const artist of candidates) {
+    const norm = normalizeAlbumText(artist);
+    if (!norm) continue;
+    if (containsWholePhrase(haystack, norm)) return true;
+
+    const tokens = norm.split(' ').filter(Boolean);
+    const surname = tokens[tokens.length - 1];
+    if (surname && surname.length >= 4 && containsWholePhrase(haystack, surname)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function getListenMinutes(listen) {
@@ -90,7 +199,7 @@ export function getListenMinutes(listen) {
   return DEFAULT_TRACK_MINUTES;
 }
 
-function parseListen(listen) {
+function parseListen(listen, releaseGroupMeta = null) {
   const ts = Number(listen?.listened_at);
   const meta = listen?.track_metadata;
   const artist = meta?.artist_name?.trim();
@@ -100,7 +209,20 @@ function parseListen(listen) {
   const info = meta.additional_info || {};
   const album = meta.release_name?.trim() || '';
   const track = meta.track_name?.trim() || '';
-  const albumOverride = getAlbumOverride(artist, album);
+
+  const explicitReleaseMbid = info.release_mbid || info.lastfm_release_mbid || null;
+  let releaseGroupMbid = mapping.release_group_mbid || info.release_group_mbid || null;
+  let image = buildCoverArtUrl(mapping.caa_release_mbid, mapping.caa_id);
+
+  if (releaseGroupMbid && album && releaseGroupMeta?.[releaseGroupMbid]) {
+    const rgMeta = releaseGroupMeta[releaseGroupMbid];
+    if (rgMeta.name && !albumTitlesMatch(album, rgMeta.name, artist)) {
+      releaseGroupMbid = null;
+      image = '';
+    } else if (!image && rgMeta.caaReleaseMbid && rgMeta.caaId) {
+      image = buildCoverArtUrl(rgMeta.caaReleaseMbid, rgMeta.caaId);
+    }
+  }
 
   return {
     ts,
@@ -109,13 +231,10 @@ function parseListen(listen) {
     track,
     minutes: getListenMinutes(listen),
     artistMbid: mapping.artist_mbids?.[0] || info.artist_mbids?.[0] || null,
-    releaseGroupMbid:
-      albumOverride?.releaseGroupMbid ||
-      mapping.release_group_mbid ||
-      info.release_group_mbid ||
-      null,
+    releaseGroupMbid,
+    explicitReleaseMbid,
     recordingMbid: mapping.recording_mbid || info.recording_mbid || null,
-    image: albumOverride?.image || buildCoverArtUrl(mapping.caa_release_mbid, mapping.caa_id),
+    image,
   };
 }
 
@@ -124,8 +243,7 @@ function buildCoverArtIndex(allTimeAlbumsRaw, parsedListens) {
   const albums = allTimeAlbumsRaw?.payload?.release_groups || [];
   for (const item of albums) {
     if (isExcludedArtist(item.artist_name)) continue;
-    const override = getAlbumOverride(item.artist_name, item.release_group_name);
-    const image = override?.image || buildCoverArtUrl(item.caa_release_mbid, item.caa_id);
+    const image = buildCoverArtUrl(item.caa_release_mbid, item.caa_id);
     if (image && item.artist_name && item.release_group_name) {
       index.set(albumLookupKey(item.artist_name, item.release_group_name), image);
     }
@@ -153,7 +271,40 @@ function bumpEntry(map, key, create) {
   return entry;
 }
 
-function aggregateWindow(parsedListens, minTs, coverArtIndex, limit = WINDOW_LIMIT) {
+function recordCandidateMbid(countsMap, mbid) {
+  if (!mbid) return;
+  countsMap.set(mbid, (countsMap.get(mbid) || 0) + 1);
+}
+
+function pickMostFrequentKey(countsMap) {
+  let bestKey = null;
+  let bestCount = 0;
+  for (const [key, count] of countsMap.entries()) {
+    if (count > bestCount) {
+      bestKey = key;
+      bestCount = count;
+    }
+  }
+  return bestKey;
+}
+
+function resolveAlbumFields(entry, albumResolutions) {
+  const resolution = albumResolutions?.[entry.key] || null;
+  const verifiedRgMbid = pickMostFrequentKey(entry.releaseGroupCounts);
+  const releaseGroupMbid = verifiedRgMbid || resolution?.releaseGroupMbid || null;
+  const releaseMbid = resolution?.releaseMbid || null;
+  const image = entry.image || resolution?.image || '';
+  return {
+    name: entry.name,
+    url: buildAlbumUrl(entry.name, entry.artist, releaseGroupMbid, releaseMbid),
+    artist: entry.artist,
+    plays: String(entry.count),
+    image,
+  };
+}
+
+function aggregateWindow(parsedListens, minTs, ctx, limit = WINDOW_LIMIT) {
+  const { coverArtIndex, albumResolutions = null } = ctx;
   const artists = new Map();
   const albums = new Map();
   const tracks = new Map();
@@ -171,15 +322,14 @@ function aggregateWindow(parsedListens, minTs, coverArtIndex, limit = WINDOW_LIM
     if (l.album) {
       const albKey = albumLookupKey(l.artist, l.album);
       const albEntry = bumpEntry(albums, albKey, () => ({
+        key: albKey,
         name: l.album,
         artist: l.artist,
         count: 0,
-        releaseGroupMbid: l.releaseGroupMbid,
+        releaseGroupCounts: new Map(),
         image: l.image || coverArtIndex.get(albKey) || '',
       }));
-      if (!albEntry.releaseGroupMbid && l.releaseGroupMbid) {
-        albEntry.releaseGroupMbid = l.releaseGroupMbid;
-      }
+      recordCandidateMbid(albEntry.releaseGroupCounts, l.releaseGroupMbid);
       if (!albEntry.image && l.image) albEntry.image = l.image;
     }
 
@@ -207,13 +357,7 @@ function aggregateWindow(parsedListens, minTs, coverArtIndex, limit = WINDOW_LIM
       })),
     albums: sortByCountDesc([...albums.values()])
       .slice(0, limit)
-      .map((a) => ({
-        name: a.name,
-        url: buildAlbumUrl(a.name, a.artist, a.releaseGroupMbid),
-        artist: a.artist,
-        plays: String(a.count),
-        image: a.image,
-      })),
+      .map((a) => resolveAlbumFields(a, albumResolutions)),
     tracks: sortByCountDesc([...tracks.values()])
       .slice(0, limit)
       .map((t) => ({
@@ -226,7 +370,7 @@ function aggregateWindow(parsedListens, minTs, coverArtIndex, limit = WINDOW_LIM
   };
 }
 
-function mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks) {
+function mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks, albumResolutions = null) {
   const artists = (allTimeArtists?.payload?.artists || [])
     .filter((a) => !isExcludedArtist(a.artist_name))
     .map((a) => ({
@@ -240,17 +384,14 @@ function mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks) {
   const albums = (allTimeAlbums?.payload?.release_groups || [])
     .filter((a) => !isExcludedArtist(a.artist_name))
     .map((a) => {
-      const override = getAlbumOverride(a.artist_name, a.release_group_name);
+      const resolution = albumResolutions?.[albumLookupKey(a.artist_name, a.release_group_name)];
+      const image = buildCoverArtUrl(a.caa_release_mbid, a.caa_id) || resolution?.image || '';
       return {
         name: a.release_group_name,
-        url: buildAlbumUrl(
-          a.release_group_name,
-          a.artist_name,
-          override?.releaseGroupMbid || a.release_group_mbid
-        ),
+        url: buildAlbumUrl(a.release_group_name, a.artist_name, a.release_group_mbid),
         artist: a.artist_name,
         plays: String(a.listen_count || 0),
-        image: override?.image || buildCoverArtUrl(a.caa_release_mbid, a.caa_id),
+        image,
       };
     });
 
@@ -275,7 +416,7 @@ function pickTopEntry(map) {
   return best;
 }
 
-function buildDailyHistory(parsedListens, now) {
+function buildDailyHistory(parsedListens, now, albumResolutions = null) {
   const daysMap = new Map();
 
   for (const l of parsedListens) {
@@ -296,15 +437,15 @@ function buildDailyHistory(parsedListens, now) {
     if (!artEntry.mbid && l.artistMbid) artEntry.mbid = l.artistMbid;
 
     if (l.album) {
-      const albEntry = bumpEntry(day.albums, albumLookupKey(l.artist, l.album), () => ({
+      const albKey = albumLookupKey(l.artist, l.album);
+      const albEntry = bumpEntry(day.albums, albKey, () => ({
+        key: albKey,
         name: l.album,
         artist: l.artist,
         count: 0,
-        releaseGroupMbid: l.releaseGroupMbid,
+        releaseGroupCounts: new Map(),
       }));
-      if (!albEntry.releaseGroupMbid && l.releaseGroupMbid) {
-        albEntry.releaseGroupMbid = l.releaseGroupMbid;
-      }
+      recordCandidateMbid(albEntry.releaseGroupCounts, l.releaseGroupMbid);
     }
   }
 
@@ -329,6 +470,12 @@ function buildDailyHistory(parsedListens, now) {
     const lastDay = daysMap.get(dateStrLast);
     const topArtistEntry = thisDay ? pickTopEntry(thisDay.artists) : null;
     const topAlbumEntry = thisDay ? pickTopEntry(thisDay.albums) : null;
+    const topAlbumResolution = topAlbumEntry ? albumResolutions?.[topAlbumEntry.key] : null;
+    const topAlbumRgMbid = topAlbumEntry
+      ? pickMostFrequentKey(topAlbumEntry.releaseGroupCounts) ||
+        topAlbumResolution?.releaseGroupMbid ||
+        null
+      : null;
 
     history.push({
       dayName: getLocalDayName(current),
@@ -342,7 +489,12 @@ function buildDailyHistory(parsedListens, now) {
       topAlbum: topAlbumEntry?.name ?? null,
       topAlbumArtist: topAlbumEntry?.artist ?? null,
       topAlbumUrl: topAlbumEntry
-        ? buildAlbumUrl(topAlbumEntry.name, topAlbumEntry.artist, topAlbumEntry.releaseGroupMbid)
+        ? buildAlbumUrl(
+            topAlbumEntry.name,
+            topAlbumEntry.artist,
+            topAlbumRgMbid,
+            topAlbumResolution?.releaseMbid || null
+          )
         : null,
     });
   }
@@ -350,18 +502,110 @@ function buildDailyHistory(parsedListens, now) {
   return history;
 }
 
+export function collectTopAlbumCandidates(raw = {}, now = new Date()) {
+  const { listens = [], allTimeAlbums } = raw || {};
+  const parsedListens = (Array.isArray(listens) ? listens : [])
+    .map((l) => parseListen(l))
+    .filter(Boolean);
+  const nowSec = Math.floor(now.getTime() / 1000);
+
+  const albumIndex = new Map();
+  for (const l of parsedListens) {
+    if (!l.album) continue;
+    const key = albumLookupKey(l.artist, l.album);
+    let info = albumIndex.get(key);
+    if (!info) {
+      info = {
+        key,
+        artist: l.artist,
+        album: l.album,
+        candidateReleaseGroupMbids: new Set(),
+        explicitReleaseMbids: new Set(),
+        hasInlineCover: false,
+      };
+      albumIndex.set(key, info);
+    }
+    if (l.releaseGroupMbid) info.candidateReleaseGroupMbids.add(l.releaseGroupMbid);
+    if (l.explicitReleaseMbid) info.explicitReleaseMbids.add(l.explicitReleaseMbid);
+    if (l.image) info.hasInlineCover = true;
+  }
+
+  const allTimeCoverKeys = new Set();
+  for (const item of allTimeAlbums?.payload?.release_groups || []) {
+    if (
+      buildCoverArtUrl(item.caa_release_mbid, item.caa_id) &&
+      item.artist_name &&
+      item.release_group_name
+    ) {
+      allTimeCoverKeys.add(albumLookupKey(item.artist_name, item.release_group_name));
+    }
+  }
+
+  const topKeys = new Set();
+  const windowSpecs = [
+    [nowSec - 7 * SECONDS_PER_DAY, 10],
+    [nowSec - 90 * SECONDS_PER_DAY, 10],
+    [nowSec - 365 * SECONDS_PER_DAY, 15],
+  ];
+
+  for (const [minTs, limit] of windowSpecs) {
+    const counts = new Map();
+    for (const l of parsedListens) {
+      if (l.ts < minTs || !l.album) continue;
+      const key = albumLookupKey(l.artist, l.album);
+      bumpEntry(counts, key, () => ({ key, name: l.album, count: 0 }));
+    }
+    for (const entry of sortByCountDesc([...counts.values()]).slice(0, limit)) {
+      topKeys.add(entry.key);
+    }
+  }
+
+  for (const day of buildDailyHistory(parsedListens, now)) {
+    if (day.topAlbum && day.topAlbumArtist) {
+      topKeys.add(albumLookupKey(day.topAlbumArtist, day.topAlbum));
+    }
+  }
+
+  const candidates = [];
+  for (const key of topKeys) {
+    const info = albumIndex.get(key);
+    if (!info) continue;
+    candidates.push({
+      key: info.key,
+      artist: info.artist,
+      album: info.album,
+      candidateReleaseGroupMbids: [...info.candidateReleaseGroupMbids],
+      explicitReleaseMbids: [...info.explicitReleaseMbids],
+      hasCover: info.hasInlineCover || allTimeCoverKeys.has(key),
+    });
+  }
+  return candidates;
+}
+
 export function transformMusicData(raw = {}, now = new Date()) {
-  const { listenCount, listens = [], allTimeArtists, allTimeAlbums, allTimeTracks } = raw || {};
-  const parsedListens = (Array.isArray(listens) ? listens : []).map(parseListen).filter(Boolean);
+  const {
+    listenCount,
+    listens = [],
+    allTimeArtists,
+    allTimeAlbums,
+    allTimeTracks,
+    releaseGroupMeta = null,
+    albumResolutions = null,
+  } = raw || {};
+  const parsedListens = (Array.isArray(listens) ? listens : [])
+    .map((l) => parseListen(l, releaseGroupMeta))
+    .filter(Boolean);
   const coverArtIndex = buildCoverArtIndex(allTimeAlbums, parsedListens);
   const nowSec = Math.floor(now.getTime() / 1000);
 
+  const ctx = { coverArtIndex, albumResolutions };
+
   return {
     user: { scrobbles: Number.parseInt(listenCount?.payload?.count ?? 0, 10) || 0 },
-    history: buildDailyHistory(parsedListens, now),
-    week: aggregateWindow(parsedListens, nowSec - 7 * SECONDS_PER_DAY, coverArtIndex),
-    month: aggregateWindow(parsedListens, nowSec - 90 * SECONDS_PER_DAY, coverArtIndex),
-    year: aggregateWindow(parsedListens, nowSec - 365 * SECONDS_PER_DAY, coverArtIndex),
-    allTime: mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks),
+    history: buildDailyHistory(parsedListens, now, albumResolutions),
+    week: aggregateWindow(parsedListens, nowSec - 7 * SECONDS_PER_DAY, ctx),
+    month: aggregateWindow(parsedListens, nowSec - 90 * SECONDS_PER_DAY, ctx),
+    year: aggregateWindow(parsedListens, nowSec - 365 * SECONDS_PER_DAY, ctx),
+    allTime: mapAllTime(allTimeArtists, allTimeAlbums, allTimeTracks, albumResolutions),
   };
 }

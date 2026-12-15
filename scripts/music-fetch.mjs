@@ -1,6 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import './lib-credentials.mjs';
 import { runETL } from './lib-etl.mjs';
+import { DEFAULT_ALBUM_CACHE_PATH, resolveAlbumMetadata } from './music-album-resolver.mjs';
 import { transformMusicData } from './music-logic.mjs';
 import { runIfMain, sanitizeUrl } from './lib-utils.mjs';
 
@@ -93,6 +94,7 @@ export async function fetchMusicData({
   nowMs = Date.now(),
   fetchFn = fetch,
   sleepFn = delay,
+  cachePath = DEFAULT_ALBUM_CACHE_PATH,
 } = {}) {
   const encodedUser = encodeURIComponent(username);
   const minTs = Math.floor(nowMs / 1000) - WINDOW_365_DAYS_SECONDS;
@@ -122,12 +124,30 @@ export async function fetchMusicData({
     sleepFn,
   });
 
+  let releaseGroupMeta = {};
+  let albumResolutions = {};
+  try {
+    ({ releaseGroupMeta, albumResolutions } = await resolveAlbumMetadata({
+      listens,
+      allTimeAlbums,
+      nowMs,
+      token,
+      fetchFn,
+      sleepFn,
+      cachePath,
+    }));
+  } catch (err) {
+    console.warn(`⚠️ Music: Album cover resolution skipped (${err?.message || err})`);
+  }
+
   return {
     listenCount,
     listens,
     allTimeArtists,
     allTimeAlbums,
     allTimeTracks,
+    releaseGroupMeta,
+    albumResolutions,
   };
 }
 

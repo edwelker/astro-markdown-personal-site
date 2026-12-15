@@ -1,9 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
+  albumLookupKey,
+  albumTitlesMatch,
+  artistMatchesCandidate,
   buildAlbumUrl,
   buildArtistUrl,
   buildCoverArtUrl,
   buildTrackUrl,
+  collectTopAlbumCandidates,
   getListenMinutes,
   isExcludedArtist,
   transformMusicData,
@@ -18,6 +22,7 @@ function makeListen({
   durationSec,
   artistMbid,
   releaseGroupMbid,
+  lastfmReleaseMbid,
   recordingMbid,
   caaReleaseMbid,
   caaId,
@@ -25,6 +30,7 @@ function makeListen({
   const additional_info = {};
   if (durationMs !== undefined) additional_info.duration_ms = durationMs;
   if (durationSec !== undefined) additional_info.duration = durationSec;
+  if (lastfmReleaseMbid) additional_info.lastfm_release_mbid = lastfmReleaseMbid;
 
   const mbid_mapping = {};
   if (artistMbid) mbid_mapping.artist_mbids = [artistMbid];
@@ -421,50 +427,171 @@ describe('Music Logic (ListenBrainz)', () => {
       expect(result.allTime.tracks.map((t) => t.artist)).toEqual(['Nine Inch Nails']);
     });
 
-    it('overrides mis-mapped Cinderella / "Classical" Symphony to the Andre Previn release group and cover', () => {
+    it('matches album titles and artists strictly while rejecting classical mismatches', () => {
+      expect(
+        albumTitlesMatch('These Killing Times', 'These Killing Times', 'Emma Ruth Rundle')
+      ).toBe(true);
+      expect(
+        albumTitlesMatch('Boulez Conducts Bartók', 'Boulez conducts Bartók', 'Béla Bartók')
+      ).toBe(true);
+      expect(
+        albumTitlesMatch('Boulez Conducts Bartók', 'Pierre Boulez conducts Bartók', 'Béla Bartók')
+      ).toBe(true);
+      expect(albumTitlesMatch('Anna Clyne: Abstractions', 'Abstractions', 'Anna Clyne')).toBe(true);
+      expect(
+        albumTitlesMatch(
+          '20th Century Classics - Joaquín Rodrigo',
+          '20th Century Classics',
+          'Joaquín Rodrigo'
+        )
+      ).toBe(true);
+      expect(albumTitlesMatch('Superunknown (Deluxe Edition)', 'Superunknown', 'Soundgarden')).toBe(
+        true
+      );
+      expect(
+        albumTitlesMatch(
+          'Cinderella / "Classical" Symphony',
+          "Prokofiev: Cinderella - 'Classical' Symphony",
+          'Sergei Prokofiev'
+        )
+      ).toBe(true);
+      expect(
+        albumTitlesMatch(
+          'Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1',
+          'Prokofiev: Piano Concerto No. 2 - Tchaikovsky: Piano Concerto No. 1',
+          'Sergei Prokofiev'
+        )
+      ).toBe(true);
+
+      // Mismatches that ListenBrainz / iTunes search can return
+      expect(albumTitlesMatch('Boulez Conducts Bartók', 'Piano Concertos', 'Béla Bartók')).toBe(
+        false
+      );
+      expect(
+        albumTitlesMatch(
+          'Cinderella / Summer Night Suite',
+          'Prokofiev - Ballets',
+          'Sergei Prokofiev'
+        )
+      ).toBe(false);
+      expect(
+        albumTitlesMatch('Cinderella / Summer Night Suite', 'Cinderella Suite', 'Sergei Prokofiev')
+      ).toBe(false);
+      expect(
+        albumTitlesMatch(
+          'Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1',
+          'Tchaikovsky: Piano Concerto no. 1 / Prokofiev: Piano Concerto no. 3',
+          'Sergei Prokofiev'
+        )
+      ).toBe(false);
+      expect(
+        albumTitlesMatch(
+          'Prokofiev: Winter Bonfire (World Premiere with the Original Text)',
+          '"Bonfire" World Premiere',
+          'Sergei Prokofiev'
+        )
+      ).toBe(false);
+
+      expect(
+        artistMatchesCandidate(
+          'Sergei Prokofiev',
+          'Prokofiev, Gewandhausorchester Leipzig, Kurt Masur',
+          'The Five Piano Concertos'
+        )
+      ).toBe(true);
+      expect(
+        artistMatchesCandidate(
+          'Dobrinka Tabakova',
+          'Lithuanian Chamber Orchestra & Maxim Rysanov',
+          'Dobrinka Tabakova: String Paths'
+        )
+      ).toBe(true);
+      expect(
+        artistMatchesCandidate('Dobrinka Tabakova', 'Off the Beaten Path Ensemble', 'Stone Trail', [
+          'Off the Beaten Path Ensemble',
+        ])
+      ).toBe(true);
+      expect(artistMatchesCandidate('Sergei Prokofiev', 'AC/DC', '"Bonfire" World Premiere')).toBe(
+        false
+      );
+    });
+
+    it('rejects mismatched mbid_mappings using releaseGroupMeta and applies albumResolutions', () => {
       const now = new Date('2026-10-13T18:00:00Z');
       const nowSec = Math.floor(now.getTime() / 1000);
 
+      const listens = [
+        makeListen({
+          ts: nowSec - 60,
+          artist: 'Sergei Prokofiev',
+          album: 'Cinderella / "Classical" Symphony',
+          track: 'Cinderella, Op. 87: Introduction',
+          releaseGroupMbid: 'rg-wrong-ballets',
+          caaReleaseMbid: 'rel-wrong',
+          caaId: '111',
+        }),
+        makeListen({
+          ts: nowSec - 120,
+          artist: 'Sergei Prokofiev',
+          album: 'Fiftieth Anniversary Edition',
+          track: 'Concerto no. 4',
+          lastfmReleaseMbid: 'rel-50th',
+          releaseGroupMbid: 'rg-wrong-sym6',
+          caaReleaseMbid: 'rel-wrong-sym6',
+          caaId: '222',
+        }),
+        makeListen({
+          ts: nowSec - 180,
+          artist: 'Sergei Prokofiev',
+          album: 'Prokofiev: Winter Bonfire (World Premiere with the Original Text)',
+          track: 'The Snow Falls',
+          releaseGroupMbid: 'rg-wrong-bonfire',
+          caaReleaseMbid: 'rel-wrong-bonfire',
+          caaId: '333',
+        }),
+      ];
+
+      const candidates = collectTopAlbumCandidates({ listens }, now);
+      const fiftieth = candidates.find((c) => c.album === 'Fiftieth Anniversary Edition');
+      expect(fiftieth.explicitReleaseMbids).toEqual(['rel-50th']);
+      expect(fiftieth.candidateReleaseGroupMbids).toEqual(['rg-wrong-sym6']);
+
       const result = transformMusicData(
         {
-          listens: [
-            makeListen({
-              ts: nowSec - 60,
-              artist: 'Sergei Prokofiev',
-              album: 'Cinderella / "Classical" Symphony',
-              track: 'Cinderella, Op. 87: Introduction',
-              releaseGroupMbid: '2f6c9cef-ad42-40fa-9520-7e96339a0815',
-              caaReleaseMbid: '9654a26d-1315-45ff-8a46-739b6ec5f4cb',
-              caaId: '28675837605',
-            }),
-          ],
-          allTimeAlbums: {
-            payload: {
-              release_groups: [
-                {
-                  release_group_name: 'Cinderella / "Classical" Symphony',
-                  artist_name: 'Sergei Prokofiev',
-                  release_group_mbid: '2f6c9cef-ad42-40fa-9520-7e96339a0815',
-                  caa_release_mbid: '9654a26d-1315-45ff-8a46-739b6ec5f4cb',
-                  caa_id: '28675837605',
-                  listen_count: 72,
-                },
-              ],
+          listens,
+          releaseGroupMeta: {
+            'rg-wrong-ballets': { name: 'Prokofiev - Ballets' },
+            'rg-wrong-sym6': { name: 'Prokofiev: Symphony no. 6 / Myaskovsky: Symphony no. 27' },
+            'rg-wrong-bonfire': { name: '"Bonfire" World Premiere' },
+          },
+          albumResolutions: {
+            [albumLookupKey('Sergei Prokofiev', 'Cinderella / "Classical" Symphony')]: {
+              releaseGroupMbid: 'rg-previn',
+              image: 'https://coverartarchive.org/release/rel-previn/999-250.jpg',
+            },
+            [albumLookupKey('Sergei Prokofiev', 'Fiftieth Anniversary Edition')]: {
+              releaseMbid: 'rel-50th',
+              image: 'https://coverartarchive.org/release/rel-50th/4295-250.jpg',
             },
           },
         },
         now
       );
 
-      const expectedUrl = 'https://listenbrainz.org/album/f612ef7c-8ee7-4db1-b653-f546efe891d2/';
-      const expectedImage =
-        'https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg';
+      const cinderella = result.week.albums.find(
+        (a) => a.name === 'Cinderella / "Classical" Symphony'
+      );
+      expect(cinderella.url).toBe('https://listenbrainz.org/album/rg-previn/');
+      expect(cinderella.image).toBe('https://coverartarchive.org/release/rel-previn/999-250.jpg');
 
-      expect(result.week.albums[0].url).toBe(expectedUrl);
-      expect(result.week.albums[0].image).toBe(expectedImage);
-      expect(result.history[6].topAlbumUrl).toBe(expectedUrl);
-      expect(result.allTime.albums[0].url).toBe(expectedUrl);
-      expect(result.allTime.albums[0].image).toBe(expectedImage);
+      const anniversary = result.week.albums.find((a) => a.name === 'Fiftieth Anniversary Edition');
+      expect(anniversary.url).toBe('https://musicbrainz.org/release/rel-50th');
+      expect(anniversary.image).toBe('https://coverartarchive.org/release/rel-50th/4295-250.jpg');
+
+      // Rejected mapping with no resolution stays blank rather than showing a wrong cover
+      const winter = result.week.albums.find((a) => a.name.includes('Winter Bonfire'));
+      expect(winter.image).toBe('');
+      expect(winter.url).toContain('listenbrainz.org/search/');
     });
   });
 });
