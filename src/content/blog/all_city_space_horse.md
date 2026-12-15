@@ -1,6 +1,6 @@
 ---
 title: "Bikes: All-City Space Horse"
-description: "A look at my All City Space Horse bike setup. After several long tours on the GAP and C&O, here is why this rose colored bike is still my favorite."
+description: "My Dusty Rose All-City Space Horse GRX touring setup: full specs, 650b and 700c tire clearance, 58cm sizing notes, and front-loaded handling from GAP and C&O tours."
 date: '2025-12-05T17:30:00-05:00'
 updatedDate: '2026-12-14T22:45:00-05:00'
 slug: "2025/12/05/all_city_space_horse"
@@ -9,21 +9,7 @@ coverImageAlt: "All-City Dusty Rose Space Horse post C&O tour at mile 0"
 tags: ["cycling"]
 ---
 
-Though [All-City ceased this year](https://theradavist.com/all-city-cycles-closing), my Dusty Rose Space Horse is still my favorite current bike. I've done three tours of the GAP and C&O, one of the Erie Canal, and many shorter adventures on it. It fits me like a glove.
-
-<figure>
-  <a href="https://flickr.com/photos/ed_welker/54697029505/" target="_blank">
-    <img src="https://live.staticflickr.com/65535/54697029505_a51a3c4d1a_c.jpg" alt="On the water, summer 2025" />
-  </a>
-  <figcaption>On the water, summer 2025</figcaption>
-</figure>
-
-<figure>
-  <a href="https://flickr.com/photos/ed_welker/54198132135/" target="_blank">
-    <img src="https://live.staticflickr.com/65535/54198132135_ba053c18c5_b.jpg" alt="Loaded for camping, 2024" />
-  </a>
-  <figcaption>Loaded for camping at the start of the GAP and C&O, 2024</figcaption>
-</figure>
+Though [All-City closed](https://theradavist.com/all-city-cycles-closing), my Dusty Rose Space Horse is still my favorite current bike. I've done three tours of the GAP and C&O, one of the Erie Canal, and many shorter adventures on it. It fits me like a glove.
 
 ---
 
@@ -73,6 +59,13 @@ Most of what makes this Space Horse GRX work for loaded touring comes down to lo
 
 For sizing and fit, I'm 6' with a long torso on the size 58 frame, and it felt more balanced than the Surly Straggler frame I sold. I run a short 70mm stem angled up 17 degrees to keep the bars comfortable over long days, and tilt the Berthoud saddle nose slightly up (a 9% angle on the non-drive side, measured with my phone aligned with the nose).
 
+<figure>
+  <a href="https://flickr.com/photos/ed_welker/54697029505/" target="_blank">
+    <img src="https://live.staticflickr.com/65535/54697029505_a51a3c4d1a_c.jpg" alt="On the water, summer 2025" />
+  </a>
+  <figcaption>On the water, summer 2025</figcaption>
+</figure>
+
 ## Tire Clearance
 
 For the thru-axle Space Horse (the Dusty Rose / GRX generation), All-City's official max tire clearance is:
@@ -84,9 +77,16 @@ In practice, I'm currently running **650b x 48mm** Panaracer GravelKings front a
 
 ## Touring Setup and Loaded Handling
 
-Loaded, the Space Horse handles terrifically. It feels really planted, and while the steering is a little bit slow with front panniers, it feels great, which is why I keep all of my luggage up front on the Nitto Campee 32F, Tubus Tara Titan, and Wald 137 half-basket.
+Loaded, the Space Horse handles terrifically. It feels really planted, and while the steering is a little bit slow with front panniers, it feels great, which is why I keep all of my luggage up front on the Nitto Campee 32F, Tubus Tara Titan, and Wald 137 half-basket. (It's a nice contrast to my [Bassi Rachel](/blog/2026/11/28/bassi_rachel/), where a little front basket weight calms down the light steering.)
 
-In the main triangle, I run a medium (4L) [Arkel Waterproof Frame Bag](https://arkel.ca/collections/frame-bags/products/waterproof-frame-bag) (seen in the photos above) that locks down super solidly. That's where I keep my pass-through battery charging off the dynamo via an Igaro D2 or my Sinewave stem charger.
+In the main triangle, I run a medium (4L) [Arkel Waterproof Frame Bag](https://arkel.ca/collections/frame-bags/products/waterproof-frame-bag) (seen in the photo below) that locks down super solidly. That's where I keep my pass-through battery charging off the dynamo via an Igaro D2 or my Sinewave stem charger.
+
+<figure>
+  <a href="https://flickr.com/photos/ed_welker/54198132135/" target="_blank">
+    <img src="https://live.staticflickr.com/65535/54198132135_ba053c18c5_b.jpg" alt="Loaded for camping, 2024" />
+  </a>
+  <figcaption>Loaded for camping at the start of the GAP and C&O, 2024</figcaption>
+</figure>
 
 ## Fall 2026 Update
 
