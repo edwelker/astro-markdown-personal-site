@@ -307,6 +307,12 @@ describe('analytics client helpers', () => {
       link_url: 'https://www.linkedin.com/in/eddiewelker/',
     });
 
+    expect(classifyProfileLink('https://listenbrainz.org/user/edwelker/', {}, '/about/')).toEqual({
+      profile_platform: 'listenbrainz',
+      click_location: 'about',
+      link_url: 'https://listenbrainz.org/user/edwelker/',
+    });
+
     expect(classifyProfileLink('mailto:eddie@eddiewelker.com', {}, '/about/')).toEqual({
       profile_platform: 'email',
       click_location: 'about',

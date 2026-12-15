@@ -31,6 +31,7 @@ const PROFILE_HOSTS: Array<[RegExp, string]> = [
   [/^(?:www\.)?instagram\.com$/i, 'instagram'],
   [/^(?:www\.)?flickr\.com$/i, 'flickr'],
   [/^(?:www\.)?strava\.com$/i, 'strava'],
+  [/^(?:www\.)?listenbrainz\.org$/i, 'listenbrainz'],
   [/^(?:www\.)?last\.fm$/i, 'lastfm'],
   [/^open\.spotify\.com$/i, 'spotify'],
   [/^bsky\.app$/i, 'bluesky'],

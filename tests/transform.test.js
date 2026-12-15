@@ -65,8 +65,8 @@ describe('Data Transformation Logic', () => {
       expect(res[0].isLandscape).toBe(true);
     });
 
-    it('Music: parses playcounts from strings', () => {
-      const res = transformMusicData({ user: { playcount: '500' } });
+    it('Music: parses listen counts from ListenBrainz payload', () => {
+      const res = transformMusicData({ listenCount: { payload: { count: 500 } } });
       expect(res.user.scrobbles).toBe(500);
     });
 

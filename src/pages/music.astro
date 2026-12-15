@@ -18,7 +18,7 @@ const {
 
 <Layout
   title="Listening Habits"
-  description="Last.fm stats of my music listening habits and favorite artists. A look at what I have been playing over the last week, month, and year."
+  description="ListenBrainz stats of my music listening habits and favorite artists. A look at what I have been playing over the last week, 3 months, year, and all time."
 >
   <Container>
     <div class="animate">
@@ -30,16 +30,17 @@ const {
         <div>
           <h1 class="music-page__title">Music Stats</h1>
           <p class="music-page__scrobbles">
-            Lifetime Scrobbles:{' '}
+            Lifetime Listens:{' '}
             <span class="music-page__scrobble-count">{(user.scrobbles || 0).toLocaleString()}</span>
           </p>
         </div>
         <a
-          href="https://www.last.fm/user/edwelker"
+          href="https://listenbrainz.org/user/edwelker/"
           target="_blank"
+          rel="noopener noreferrer"
           class="music-page__link music-page__link--header"
         >
-          last.fm ↗
+          listenbrainz ↗
         </a>
       </header>
 
@@ -89,8 +90,13 @@ const {
         </section>
 
         <div class="music-page__footer">
-          <a href="https://www.last.fm/user/edwelker" target="_blank" class="music-page__link">
-            View full profile on Last.fm ↗
+          <a
+            href="https://listenbrainz.org/user/edwelker/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="music-page__link"
+          >
+            View full profile on ListenBrainz ↗
           </a>
         </div>
       </div>

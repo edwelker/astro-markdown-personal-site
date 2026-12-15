@@ -113,6 +113,37 @@ describe('Plex Fetch Logic', () => {
       const emptyNodes = await fetchPlexCloudRatings({ plexToken: 'tok', userUuid: 'uuid1' });
       expect(emptyNodes).toEqual([]);
     });
+
+    it('throws when GraphQL returns errors and marks auth errors', async () => {
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          errors: [{ message: 'Token expired or unauthorized' }],
+        }),
+      });
+
+      await expect(
+        fetchPlexCloudRatings({ plexToken: 'expired-tok', userUuid: 'uuid1' })
+      ).rejects.toMatchObject({
+        message: 'Plex GraphQL error: Token expired or unauthorized',
+        isAuthError: true,
+      });
+
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          errors: [{ message: 'Internal upstream timeout' }],
+        }),
+      });
+
+      try {
+        await fetchPlexCloudRatings({ plexToken: 'tok', userUuid: 'uuid1' });
+        expect.unreachable('should have thrown');
+      } catch (err) {
+        expect(err.message).toBe('Plex GraphQL error: Internal upstream timeout');
+        expect(err.isAuthError).toBeUndefined();
+      }
+    });
   });
 
   describe('fetchCloudItemMetadata', () => {

@@ -6,7 +6,7 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 
 const title = 'API Endpoints';
 const description =
-  'Public JSON and RSS data feeds powering eddiewelker.com, including Flickr photos, Last.fm music stats, Intervals.icu cycling, Plex media, and highlights.';
+  'Public JSON and RSS data feeds powering eddiewelker.com, including Flickr photos, ListenBrainz music stats, Intervals.icu cycling, Plex media, and highlights.';
 
 const lastUpdated = new Date().toLocaleDateString('en-US', {
   year: 'numeric',
@@ -41,8 +41,8 @@ const endpoints = [
           </p>
           <p>
             This is a static site generated at build time. During the build process, custom scripts
-            pull data from various third-party services (Strava, Flickr, Last.fm, Plex) and format
-            it on the server side before posting.
+            pull data from various third-party services (Intervals.icu, Flickr, ListenBrainz, Plex)
+            and format it on the server side before posting.
           </p>
         </div>
       </header>

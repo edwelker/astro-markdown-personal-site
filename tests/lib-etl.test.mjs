@@ -1,5 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { mapConcurrent, writeFile, hasDataChanged, runETL } from '../scripts/lib-etl.mjs';
+import {
+  mapConcurrent,
+  writeFile,
+  hasDataChanged,
+  classifyETLError,
+  runETL,
+} from '../scripts/lib-etl.mjs';
+import { sanitizeUrl, fetchOrThrow } from '../scripts/lib-utils.mjs';
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
@@ -42,11 +49,20 @@ describe('lib-etl', () => {
       const transform = vi.fn().mockReturnValue({ clean: 'data' });
       const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
-      await runETL({
+      const result = await runETL({
         name: 'Test',
         fetcher,
         transform,
         outFile: 'out.json',
+      });
+
+      expect(result).toEqual({
+        name: 'Test',
+        outFile: 'out.json',
+        ok: true,
+        source: 'fetch',
+        changed: true,
+        error: null,
       });
 
       expect(fetcher).toHaveBeenCalled();
@@ -61,19 +77,34 @@ describe('lib-etl', () => {
     });
 
     it('should handle errors and write default data', async () => {
-      const fetcher = vi.fn().mockRejectedValue(new Error('Fetch failed'));
+      const authErr = new Error('Request failed: 401 Unauthorized');
+      authErr.status = 401;
+      const fetcher = vi.fn().mockRejectedValue(authErr);
       const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
       // Mock existsSync to return false so it falls back to default data
       vi.mocked(existsSync).mockReturnValue(false);
 
-      await runETL({
+      const result = await runETL({
         name: 'Test',
         fetcher,
         transform: vi.fn(),
         outFile: 'out.json',
         defaultData: { default: 'data' },
+      });
+
+      expect(result).toEqual({
+        name: 'Test',
+        outFile: 'out.json',
+        ok: false,
+        source: 'default',
+        changed: false,
+        error: {
+          kind: 'auth',
+          status: 401,
+          message: 'Request failed: 401 Unauthorized',
+        },
       });
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
@@ -220,6 +251,63 @@ describe('lib-etl', () => {
       expect(hasDataChanged({ a: 1 }, { a: 2 })).toBe(true);
       expect(hasDataChanged([1, 2], [1, 2])).toBe(false);
       expect(hasDataChanged([1, 2], [2, 1])).toBe(true);
+    });
+  });
+
+  describe('classifyETLError', () => {
+    it('classifies auth errors by code, flag, status, or message', () => {
+      expect(classifyETLError({ code: 'MISSING_CREDENTIALS', message: 'missing' })).toBe('auth');
+      expect(classifyETLError({ isAuthError: true, message: 'bad key' })).toBe('auth');
+      expect(classifyETLError({ status: 401, message: 'err' })).toBe('auth');
+      expect(classifyETLError({ status: 403, message: 'err' })).toBe('auth');
+      expect(classifyETLError(new Error('Invalid API key'))).toBe('auth');
+    });
+
+    it('classifies rate limit and upstream errors', () => {
+      expect(classifyETLError({ status: 429, message: 'slow down' })).toBe('rate-limit');
+      expect(classifyETLError(new Error('Too many requests'))).toBe('rate-limit');
+      expect(classifyETLError({ status: 503, message: 'Service Unavailable' })).toBe('upstream');
+      expect(classifyETLError('timeout')).toBe('upstream');
+    });
+  });
+
+  describe('lib-utils sanitizeUrl and fetchOrThrow', () => {
+    it('redacts sensitive query parameters on valid and malformed URLs', () => {
+      expect(
+        sanitizeUrl(
+          'https://api.flickr.com/services/rest/?method=search&api_key=supersecret&token=tok123&format=json'
+        )
+      ).toBe(
+        'https://api.flickr.com/services/rest/?method=search&api_key=REDACTED&token=REDACTED&format=json'
+      );
+      expect(sanitizeUrl('not a url ?api_key=abc&X-Plex-Token=xyz&ok=1')).toBe(
+        'not a url ?api_key=REDACTED&X-Plex-Token=REDACTED&ok=1'
+      );
+    });
+
+    it('fetchOrThrow attaches status and redacts secrets in error message', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValueOnce({
+          ok: false,
+          status: 401,
+          statusText: 'Unauthorized',
+        })
+      );
+
+      let caught;
+      try {
+        await fetchOrThrow('https://api.themoviedb.org/3/movie/1?api_key=secret-tmdb-key');
+      } catch (err) {
+        caught = err;
+      }
+
+      expect(caught).toBeInstanceOf(Error);
+      expect(caught.status).toBe(401);
+      expect(caught.statusText).toBe('Unauthorized');
+      expect(caught.message).not.toContain('secret-tmdb-key');
+      expect(caught.message).toContain('api_key=REDACTED');
+      vi.unstubAllGlobals();
     });
   });
 });

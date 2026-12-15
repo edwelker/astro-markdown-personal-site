@@ -12,8 +12,10 @@ export interface DayStat {
   hours: string;
   lastHours: string;
   topArtist: string | null;
+  topArtistUrl?: string | null;
   topAlbum?: string | null;
   topAlbumArtist?: string | null;
+  topAlbumUrl?: string | null;
 }
 
 export type DeltaSign = 'positive' | 'negative' | 'neutral';
@@ -32,8 +34,10 @@ interface DayRowView {
   lastWidthPct: number;
   delta: FormattedDelta;
   topArtist: string | null;
+  topArtistUrl: string | null;
   topAlbum: string | null;
   topAlbumArtist: string | null;
+  topAlbumUrl: string | null;
   tooltip: string;
 }
 
@@ -74,8 +78,10 @@ export function summarizeWeekHistory(history: DayStat[]) {
       lastWidthPct: (lh / maxHours) * 100,
       delta: formatSignedHours(h - lh),
       topArtist: d.topArtist,
+      topArtistUrl: d.topArtistUrl ?? null,
       topAlbum: d.topAlbum ?? null,
       topAlbumArtist: d.topAlbumArtist ?? null,
+      topAlbumUrl: d.topAlbumUrl ?? null,
       tooltip: `${dayName} (${d.date}): ${h.toFixed(1)}h this week vs ${lh.toFixed(1)}h prev week`,
     };
   });

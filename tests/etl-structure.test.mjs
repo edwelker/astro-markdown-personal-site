@@ -25,8 +25,7 @@ describe('ETL Script Structure', () => {
       expect(content).toMatch(/import \{.*runETL.*\} from/);
 
       // 3. Should call runETL inside run()
-      // Simple check: does the file contain 'await runETL({' ?
-      expect(content).toMatch(/await runETL\(\{/);
+      expect(content).toMatch(/(?:return\s+|await\s+)runETL\(\{/);
 
       // 4. Should contain a self-execution block checking process.argv[1] against the module path
       // We now use a helper function runIfMain(import.meta.url, run)

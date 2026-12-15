@@ -115,6 +115,14 @@ export async function fetchPlexCloudRatings({
     });
 
     const data = await res.json();
+    if (Array.isArray(data.errors) && data.errors.length > 0) {
+      const msg = data.errors.map((e) => e?.message || JSON.stringify(e)).join('; ');
+      const err = new Error(`Plex GraphQL error: ${msg}`);
+      if (/unauthorized|unauthenticated|forbidden|token|expired/i.test(msg)) {
+        err.isAuthError = true;
+      }
+      throw err;
+    }
     const ratings = data.data?.user?.ratingsV2;
     if (!ratings) break;
 
@@ -411,7 +419,7 @@ export async function run() {
   const cacheFile = 'src/data/cache/plex.json';
   const archiveFile = 'src/data/cache/historical-ratings.json';
 
-  await runETL({
+  return runETL({
     name: 'Plex',
     fetcher: async () => {
       const { plexToken } = validateEnv({ plexToken: 'PLEX_TOKEN' }, 'Plex');

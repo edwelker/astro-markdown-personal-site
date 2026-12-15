@@ -27,17 +27,20 @@ jobs:
         run: npm ci
 
       - name: Fetch Data
-        run: npm run fetch
+        run: npm run fetch -- --report "${RUNNER_TEMP}/etl-report.json"
         env:
           FLICKR_API_KEY: ${{ secrets.FLICKR_API_KEY }}
           INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
           INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
-          LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LISTENBRAINZ_USERNAME: ${{ secrets.LISTENBRAINZ_USERNAME }}
+          LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
           PLEX_SERVER_URL: ${{ secrets.PLEX_SERVER_URL }}
           PLEX_TOKEN: ${{ secrets.PLEX_TOKEN }}
           PLEX_USERNAME: ${{ secrets.PLEX_USERNAME }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Update ETL Failure State
+        run: node scripts/etl-notify.mjs --report "${RUNNER_TEMP}/etl-report.json" --state src/data/cache/etl-status.json --update-only
 
       - name: Commit and Push Cache
         run: |
@@ -60,3 +63,9 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Check ETL Health and Notify
+        run: node scripts/etl-notify.mjs --report "${RUNNER_TEMP}/etl-report.json" --state src/data/cache/etl-status.json --threshold 5 --notify
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

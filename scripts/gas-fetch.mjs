@@ -83,7 +83,7 @@ export function transformGasData(rawData, now = new Date()) {
 }
 
 export async function run() {
-  await runETL({
+  return runETL({
     name: 'Gas Prices',
     fetcher: fetchGasData,
     transform: transformGasData,

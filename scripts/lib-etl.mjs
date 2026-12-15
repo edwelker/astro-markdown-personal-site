@@ -63,6 +63,37 @@ export function hasDataChanged(prev, next, ignoreKeys = ['lastUpdated']) {
   return JSON.stringify(strip(prev)) !== JSON.stringify(strip(next));
 }
 
+const AUTH_ERROR_PATTERN =
+  /\b(401|403)\b|unauthorized|unauthenticated|forbidden|invalid api key|expired|credentials are missing/i;
+const RATE_LIMIT_PATTERN = /\b429\b|rate limit|too many requests/i;
+
+/**
+ * Classifies an ETL error so alerting can distinguish auth/expiry issues from transient failures.
+ * @param {any} error
+ * @returns {'auth' | 'rate-limit' | 'upstream'}
+ */
+export function classifyETLError(error) {
+  if (
+    error?.code === 'MISSING_CREDENTIALS' ||
+    error?.isAuthError === true ||
+    error?.status === 401 ||
+    error?.status === 403
+  ) {
+    return 'auth';
+  }
+  if (error?.status === 429) {
+    return 'rate-limit';
+  }
+  const message = String(error?.message || error || '');
+  if (AUTH_ERROR_PATTERN.test(message)) {
+    return 'auth';
+  }
+  if (RATE_LIMIT_PATTERN.test(message)) {
+    return 'rate-limit';
+  }
+  return 'upstream';
+}
+
 /**
  * A generic ETL runner that orchestrates fetching, transforming, and writing data.
  * It handles errors and logs progress.
@@ -81,6 +112,9 @@ export async function runETL({ name, fetcher, transform, outFile, defaultData = 
 
   let data;
   let source = 'fetch';
+  let ok = true;
+  let changed = false;
+  let errorInfo = null;
 
   try {
     console.log(`⏳ ${name}: Fetching fresh data...`);
@@ -106,11 +140,18 @@ export async function runETL({ name, fetcher, transform, outFile, defaultData = 
 
     // If fetch succeeds and data meaningfully changed, update the cache file
     if (shouldUpdateCache) {
+      changed = true;
       console.log(`💾 ${name}: Updating cache at ${cacheFile}`);
       await writeFile(cacheFile, data);
     }
   } catch (error) {
-    console.error(`❌ ${name}: Fetch failed (${error.message})`);
+    ok = false;
+    errorInfo = {
+      kind: classifyETLError(error),
+      status: typeof error?.status === 'number' ? error.status : null,
+      message: error?.message || String(error),
+    };
+    console.error(`❌ ${name}: Fetch failed [${errorInfo.kind}] (${errorInfo.message})`);
     source = 'cache';
 
     // Try to load from cache (last good data fetch)
@@ -133,4 +174,5 @@ export async function runETL({ name, fetcher, transform, outFile, defaultData = 
   // Write the result (from fetch, cache, or default) to the build artifact location
   await writeFile(outFile, data);
   console.log(`✅ ${name}: Wrote data to ${outFile} (Source: ${source})`);
+  return { name, outFile, ok, source, changed, error: errorInfo };
 }

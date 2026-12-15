@@ -28,11 +28,12 @@ describe('ETL Runners', () => {
       if (typeof config.fetcher === 'function') {
         await config.fetcher();
       }
+      return { name: config.name, outFile: config.outFile, ok: true, source: 'fetch' };
     });
     process.env.INTERVALS_API_KEY = 'key';
     process.env.INTERVALS_ATHLETE_ID = 'id';
-    process.env.LASTFM_USERNAME = 'user';
-    process.env.LASTFM_API_KEY = 'key';
+    process.env.LISTENBRAINZ_USERNAME = 'edwelker';
+    delete process.env.LISTENBRAINZ_TOKEN;
     process.env.FLICKR_API_KEY = 'key';
     process.env.FLICKR_USER_ID = 'id';
   });
@@ -52,10 +53,11 @@ describe('ETL Runners', () => {
   });
 
   it('should run music ETL and execute its fetcher', async () => {
-    await runMusic();
+    const result = await runMusic();
+    expect(result).toMatchObject({ name: 'Music', ok: true });
     expect(runETL).toHaveBeenCalledWith(expect.objectContaining({ name: 'Music' }));
     expect(global.fetch).toHaveBeenCalledWith(
-      expect.stringContaining('audioscrobbler.com'),
+      expect.stringContaining('api.listenbrainz.org/1/user/edwelker/'),
       expect.anything()
     );
   });

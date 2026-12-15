@@ -48,7 +48,7 @@ export async function fetchIntervalsData({ apiKey, athleteId }) {
 }
 
 export async function run() {
-  await runETL({
+  return runETL({
     name: 'Intervals (Cycling)',
     fetcher: async () => {
       const creds = validateEnv(

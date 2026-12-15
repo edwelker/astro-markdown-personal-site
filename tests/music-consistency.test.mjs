@@ -2,42 +2,26 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 
 describe('Music Data Consistency', () => {
-  it('should have matching periods in fetch script and UI components', () => {
-    // 1. Get periods from fetch script
-    const fetchScript = fs.readFileSync('scripts/music-fetch.mjs', 'utf-8');
-    const periodsMatch = fetchScript.match(/const periods = \[(.*?)\]/s);
-    if (!periodsMatch) throw new Error('Could not find periods in music-fetch.mjs');
+  it('should have matching periods in music logic and UI components', () => {
+    const logicScript = fs.readFileSync('scripts/music-logic.mjs', 'utf-8');
+    expect(logicScript).toContain(
+      'week: aggregateWindow(parsedListens, nowSec - 7 * SECONDS_PER_DAY'
+    );
+    expect(logicScript).toContain(
+      'month: aggregateWindow(parsedListens, nowSec - 90 * SECONDS_PER_DAY'
+    );
+    expect(logicScript).toContain(
+      'year: aggregateWindow(parsedListens, nowSec - 365 * SECONDS_PER_DAY'
+    );
+    expect(logicScript).toContain('allTime: mapAllTime(');
 
-    const periods = periodsMatch[1]
-      .split(',')
-      .map((p) => p.trim().replace(/['"]/g, ''))
-      .filter(Boolean);
-
-    // Define expected headers based on periods
-    const periodToHeader = {
-      '7day': 'Last 7 Days',
-      '1month': 'Last Month',
-      '3month': 'Last 3 Months',
-      '12month': 'Last 12 Months',
-      overall: 'All Time',
-    };
-
-    // 2. Check MusicStats.astro (shows first two periods)
     const musicStats = fs.readFileSync('src/components/MusicStats.astro', 'utf-8');
+    expect(musicStats).toContain('Last 7 Days');
+    expect(musicStats).toContain('Last 3 Months');
 
-    const firstPeriod = periods[0];
-    const secondPeriod = periods[1];
-
-    expect(musicStats).toContain(periodToHeader[firstPeriod]);
-    expect(musicStats).toContain(periodToHeader[secondPeriod]);
-
-    // 3. Check music.astro (shows all periods)
     const musicPage = fs.readFileSync('src/pages/music.astro', 'utf-8');
-
-    periods.forEach((period) => {
-      const expectedHeader = periodToHeader[period];
-      if (!expectedHeader) throw new Error(`No header mapping for period: ${period}`);
-      expect(musicPage).toContain(expectedHeader);
-    });
+    for (const heading of ['Last 7 Days', 'Last 3 Months', 'Last 12 Months', 'All Time']) {
+      expect(musicPage).toContain(heading);
+    }
   });
 });

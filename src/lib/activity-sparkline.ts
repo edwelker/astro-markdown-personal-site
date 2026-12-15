@@ -337,7 +337,7 @@ export function buildActivityFeed(
     });
   }
 
-  // 4. Last.fm daily listening history
+  // 4. ListenBrainz daily listening history
   for (const day of sources.musicHistory ?? []) {
     const dateKey = parseToDateKey(day.date, timeZone);
     const hoursNum = Number(day.hours);

@@ -8,6 +8,7 @@ export const PERSON_SAME_AS = [
   'https://bsky.app/profile/edwelker.bsky.social',
   'https://instagram.com/edwelker',
   'https://www.strava.com/athletes/43444098',
+  'https://listenbrainz.org/user/edwelker/',
   'https://www.last.fm/user/edwelker',
   'https://www.flickr.com/photos/ed_welker/',
   'https://open.spotify.com/user/edwelker',

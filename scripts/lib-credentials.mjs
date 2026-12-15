@@ -28,9 +28,12 @@ export function validateEnv(varMap, serviceName) {
   }
 
   if (missing.length > 0) {
-    throw new Error(
+    const err = new Error(
       `${serviceName} credentials are missing. Please check your environment variables: ${missing.join(', ')}`
     );
+    err.code = 'MISSING_CREDENTIALS';
+    err.missingVars = missing;
+    throw err;
   }
 
   return result;

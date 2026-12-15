@@ -95,10 +95,17 @@ const deltaTone: Record<DeltaSign, string> = {
           const fallbackAlbum = row.topArtist ? weekAlbumByArtist.get(row.topArtist) : undefined;
           const dailyAlbumName = row.topAlbum ?? fallbackAlbum?.name ?? null;
           const dailyAlbumArtist = row.topAlbumArtist ?? fallbackAlbum?.artist ?? row.topArtist;
+          const dailyArtistUrl =
+            row.topArtistUrl ??
+            (row.topArtist
+              ? `https://listenbrainz.org/search/?search_term=${encodeURIComponent(row.topArtist)}&search_type=artist`
+              : null);
           const dailyAlbumUrl =
-            dailyAlbumName && dailyAlbumArtist
-              ? `https://www.last.fm/music/${encodeURIComponent(dailyAlbumArtist)}/${encodeURIComponent(dailyAlbumName)}`
-              : fallbackAlbum?.url;
+            row.topAlbumUrl ??
+            fallbackAlbum?.url ??
+            (dailyAlbumName
+              ? `https://listenbrainz.org/search/?search_term=${encodeURIComponent([dailyAlbumArtist, dailyAlbumName].filter(Boolean).join(' '))}&search_type=album`
+              : null);
           return (
             <div title={row.tooltip} class="music-daily__row">
               {/* Left Half: Day + Bar + Daily/Delta */}
@@ -121,9 +128,9 @@ const deltaTone: Record<DeltaSign, string> = {
               {/* Right Half: Top Artist + Top Album (aligned with Last 3 Months below) */}
               <div class="music-daily__right">
                 <div class="music-daily__artist truncate">
-                  {row.topArtist ? (
+                  {row.topArtist && dailyArtistUrl ? (
                     <a
-                      href={`https://www.last.fm/music/${encodeURIComponent(row.topArtist)}`}
+                      href={dailyArtistUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="music-daily__link"

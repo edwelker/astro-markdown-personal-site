@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fetchIntervalsData } from '../scripts/cycling-fetch.mjs';
-import { fetchMusicData } from '../scripts/music-fetch.mjs';
+import {
+  fetchListenBrainz,
+  fetchListensSince,
+  fetchMusicData,
+  USER_AGENT,
+} from '../scripts/music-fetch.mjs';
 import { fetchFlickrData } from '../scripts/flickr-fetch.mjs';
 
 // Mock the global fetch function
@@ -108,26 +113,182 @@ describe('Cycling Fetch Logic (Intervals.icu)', () => {
   });
 });
 
-describe('Music Fetch Logic', () => {
+describe('Music Fetch Logic (ListenBrainz)', () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
 
-  it('should construct correct URLs and fetch data', async () => {
-    // There are 14 API calls in total for music (1 info + 1 recent + 12 top lists)
-    global.fetch.mockResolvedValue({
-      ok: true,
-      json: async () => ({}),
+  it('fetchListenBrainz sends User-Agent, optional Authorization token, handles 204, and respects rate limits', async () => {
+    const sleepFn = vi.fn().mockResolvedValue(undefined);
+    const headers = new Map([
+      ['x-ratelimit-remaining', '1'],
+      ['x-ratelimit-reset-in', '2'],
+    ]);
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce({ status: 204, ok: true })
+      .mockResolvedValueOnce({
+        status: 200,
+        ok: true,
+        headers: { get: (k) => headers.get(k) ?? null },
+        json: async () => ({ payload: { ok: true } }),
+      });
+
+    const empty = await fetchListenBrainz('https://api.listenbrainz.org/1/test', {
+      token: 'secret-tok',
+      fetchFn,
+      sleepFn,
+    });
+    expect(empty).toBeNull();
+    expect(fetchFn).toHaveBeenNthCalledWith(1, 'https://api.listenbrainz.org/1/test', {
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': USER_AGENT,
+        Authorization: 'Token secret-tok',
+      },
     });
 
-    await fetchMusicData({ username: 'testuser', apiKey: 'testkey' });
+    const data = await fetchListenBrainz('https://api.listenbrainz.org/1/test2', {
+      fetchFn,
+      sleepFn,
+    });
+    expect(data).toEqual({ payload: { ok: true } });
+    expect(fetchFn).toHaveBeenNthCalledWith(2, 'https://api.listenbrainz.org/1/test2', {
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': USER_AGENT,
+      },
+    });
+    expect(sleepFn).toHaveBeenCalledWith(2100);
+  });
 
-    expect(global.fetch).toHaveBeenCalledTimes(14);
-    const firstUrl = global.fetch.mock.calls[0][0];
-    const lastUrl = global.fetch.mock.calls[13][0];
+  it('fetchListenBrainz throws with status and sanitized URL on HTTP failure', async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      statusText: 'Unauthorized',
+    });
 
-    expect(firstUrl).toContain('method=user.getinfo&user=testuser&api_key=testkey');
-    expect(lastUrl).toContain('method=user.gettoptracks&period=overall&limit=40');
+    await expect(
+      fetchListenBrainz('https://api.listenbrainz.org/1/user/edwelker/listens?token=leakme', {
+        fetchFn,
+      })
+    ).rejects.toMatchObject({
+      message: expect.stringContaining('401 Unauthorized'),
+      status: 401,
+      statusText: 'Unauthorized',
+    });
+
+    const fetchFn2 = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 503,
+      statusText: 'Service Unavailable',
+    });
+    try {
+      await fetchListenBrainz('https://api.listenbrainz.org/1/x?token=secret123', {
+        fetchFn: fetchFn2,
+      });
+    } catch (err) {
+      expect(err.message).not.toContain('secret123');
+      expect(err.message).toContain('REDACTED');
+    }
+  });
+
+  it('fetchListensSince paginates with max_ts and stops at minTs or short page', async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          payload: {
+            listens: [{ listened_at: 2000 }, { listened_at: 1800 }],
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          payload: {
+            listens: [{ listened_at: 1500 }, { listened_at: 900 }],
+          },
+        }),
+      });
+
+    const listens = await fetchListensSince({
+      username: 'edwelker',
+      minTs: 1000,
+      count: 2,
+      fetchFn,
+      sleepFn: vi.fn(),
+    });
+
+    expect(listens.map((l) => l.listened_at)).toEqual([2000, 1800, 1500]);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    expect(fetchFn.mock.calls[0][0]).toContain('/user/edwelker/listens?count=2');
+    expect(fetchFn.mock.calls[1][0]).toContain('/user/edwelker/listens?count=2&max_ts=1800');
+  });
+
+  it('fetchListensSince stops immediately on an empty batch', async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ payload: { listens: [] } }),
+    });
+
+    const listens = await fetchListensSince({
+      username: 'edwelker',
+      minTs: 1000,
+      fetchFn,
+      sleepFn: vi.fn(),
+    });
+    expect(listens).toEqual([]);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('fetchMusicData calls listen-count, 3 all_time stats endpoints, and listens pagination', async () => {
+    global.fetch
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ payload: { count: 280000 } }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ payload: { artists: [{ artist_name: 'Phish', listen_count: 100 }] } }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ payload: { release_groups: [] } }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ payload: { recordings: [] } }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ payload: { listens: [{ listened_at: 1_750_000_000 }] } }),
+      });
+
+    const data = await fetchMusicData({
+      username: 'edwelker',
+      nowMs: 1_750_000_100 * 1000,
+    });
+
+    expect(global.fetch).toHaveBeenCalledTimes(5);
+    const urls = global.fetch.mock.calls.map((c) => c[0]);
+    expect(urls[0]).toContain('/user/edwelker/listen-count');
+    expect(urls[1]).toContain('/stats/user/edwelker/artists?range=all_time');
+    expect(urls[2]).toContain('/stats/user/edwelker/release-groups?range=all_time');
+    expect(urls[3]).toContain('/stats/user/edwelker/recordings?range=all_time');
+    expect(urls[4]).toContain('/user/edwelker/listens?count=1000');
+    expect(data.listenCount.payload.count).toBe(280000);
+    expect(data.listens).toHaveLength(1);
   });
 
   it('should throw an error on a failed fetch', async () => {
@@ -136,7 +297,7 @@ describe('Music Fetch Logic', () => {
       status: 503,
       statusText: 'Service Unavailable',
     });
-    await expect(fetchMusicData({ username: 'testuser', apiKey: 'testkey' })).rejects.toThrow(
+    await expect(fetchMusicData({ username: 'testuser' })).rejects.toThrow(
       'Request failed: 503 Service Unavailable'
     );
   });
@@ -148,7 +309,7 @@ describe('Flickr Fetch Logic', () => {
   });
 
   it('should fetch flickr data successfully', async () => {
-    const mockFlickrResponse = { photos: { photo: [{ id: '1' }] } };
+    const mockFlickrResponse = { stat: 'ok', photos: { photo: [{ id: '1' }] } };
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => mockFlickrResponse,
@@ -157,12 +318,40 @@ describe('Flickr Fetch Logic', () => {
     const data = await fetchFlickrData('mock-api-key');
 
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    // fetchOrThrow adds a second argument (options object), so we need to account for that
     expect(global.fetch).toHaveBeenCalledWith(
       expect.stringContaining('flickr.com'),
       expect.anything()
     );
     expect(data).toEqual(mockFlickrResponse);
+  });
+
+  it('throws an auth error when Flickr returns stat fail with code 100', async () => {
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ stat: 'fail', code: 100, message: 'Invalid API Key' }),
+    });
+
+    await expect(fetchFlickrData('bad-key')).rejects.toMatchObject({
+      message: 'Flickr API error 100: Invalid API Key',
+      code: 100,
+      isAuthError: true,
+    });
+  });
+
+  it('throws a non-auth error when Flickr returns stat fail with upstream code', async () => {
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ stat: 'fail', code: 105, message: 'Service currently unavailable' }),
+    });
+
+    try {
+      await fetchFlickrData('good-key');
+      expect.unreachable('should have thrown');
+    } catch (err) {
+      expect(err.message).toBe('Flickr API error 105: Service currently unavailable');
+      expect(err.code).toBe(105);
+      expect(err.isAuthError).toBeUndefined();
+    }
   });
 
   it('should throw an error on a failed fetch', async () => {

@@ -61,7 +61,9 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Export and visualize your Concert Archives history.
 - [ ] Add a Wandrer integration to the cycling section.
 - [ ] Look into cross-posting new posts or photos to Instagram and other platforms.
-- [ ] Refactor CSS to drop Tailwind if you decide to simplify styling later.
+- [x] Refactor CSS to drop Tailwind if you decide to simplify styling later.
+- [ ] Add `LISTENBRAINZ_TOKEN` to GitHub Actions Secrets and Cloudflare Dashboard (Build Variables) so 12-month pagination authenticates cleanly, and remove unused `LASTFM_API_KEY` and `LASTFM_USERNAME` secrets from both places.
+- [ ] Optional: archive full ListenBrainz listen history (~280k listens) in git using yearly compressed shards (for example `listens-YYYY.ndjson.gz` or `.zst` with compact tuple rows `[ts, artist, album, track, ms]`) so old years never re-commit and the full archive stays around 3 to 7 MB.
 
 ## Build speed and Astro plugins
 

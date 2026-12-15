@@ -1,72 +1,144 @@
+import { setTimeout as delay } from 'node:timers/promises';
+import './lib-credentials.mjs';
 import { runETL } from './lib-etl.mjs';
 import { transformMusicData } from './music-logic.mjs';
-import { validateEnv } from './lib-credentials.mjs';
-import { fetchOrThrow, runIfMain } from './lib-utils.mjs';
+import { runIfMain, sanitizeUrl } from './lib-utils.mjs';
 
-const periods = ['7day', '3month', '12month', 'overall'];
-const types = ['gettopartists', 'gettopalbums', 'gettoptracks'];
-const limit = 40;
-const recentLimit = 1000;
+export const LISTENBRAINZ_API_BASE = 'https://api.listenbrainz.org/1';
+export const DEFAULT_USERNAME = 'edwelker';
+export const USER_AGENT = 'eddiewelker.com/1.0 (https://eddiewelker.com)';
 
-// Local helper to fetch URLs with concurrency while strictly preserving order
-async function fetchInOrder(urls, concurrency) {
-  const results = new Array(urls.length);
-  let nextIndex = 0;
+const LISTENS_PAGE_SIZE = 1000;
+const MAX_LISTEN_PAGES = 30;
+const ALL_TIME_COUNT = 20;
+const WINDOW_365_DAYS_SECONDS = 365 * 24 * 60 * 60;
 
-  const worker = async () => {
-    while (nextIndex < urls.length) {
-      const index = nextIndex++;
-      // Capture index in closure to ensure result goes to correct slot
-      results[index] = await fetchOrThrow(urls[index]);
-    }
+function buildHeaders(token) {
+  const headers = {
+    Accept: 'application/json',
+    'User-Agent': USER_AGENT,
   };
-
-  const workers = Array.from({ length: Math.min(concurrency, urls.length) }, () => worker());
-
-  await Promise.all(workers);
-  return results;
+  if (token) {
+    headers.Authorization = `Token ${token}`;
+  }
+  return headers;
 }
 
-export async function fetchMusicData({ username, apiKey }) {
-  const params = `user=${username}&api_key=${apiKey}&format=json&_=${Date.now()}`;
-  const base = 'https://ws.audioscrobbler.com/2.0/';
+export async function fetchListenBrainz(
+  url,
+  { token = '', fetchFn = fetch, sleepFn = delay } = {}
+) {
+  const res = await fetchFn(url, { headers: buildHeaders(token) });
 
-  // Calculate timestamp for 15 days ago
-  const from = Math.floor(Date.now() / 1000) - 15 * 24 * 60 * 60;
+  if (res.status === 204) {
+    return null;
+  }
 
-  const urls = [
-    `${base}?method=user.getinfo&${params}`,
-    // Fetch recent tracks for detailed history
-    `${base}?method=user.getrecenttracks&limit=${recentLimit}&from=${from}&${params}`,
-    ...periods.flatMap((period) =>
-      types.map((type) => `${base}?method=user.${type}&period=${period}&limit=${limit}&${params}`)
+  if (!res.ok) {
+    const err = new Error(`Request failed: ${res.status} ${res.statusText} (${sanitizeUrl(url)})`);
+    err.status = res.status;
+    err.statusText = res.statusText;
+    throw err;
+  }
+
+  const remaining = res.headers?.get?.('x-ratelimit-remaining');
+  const resetIn = res.headers?.get?.('x-ratelimit-reset-in');
+  if (remaining !== null && remaining !== undefined && Number(remaining) <= 1) {
+    const waitSeconds = Number(resetIn);
+    if (Number.isFinite(waitSeconds) && waitSeconds > 0) {
+      await sleepFn((waitSeconds + 0.1) * 1000);
+    }
+  }
+
+  return res.json();
+}
+
+export async function fetchListensSince({
+  username,
+  minTs,
+  token = '',
+  maxPages = MAX_LISTEN_PAGES,
+  count = LISTENS_PAGE_SIZE,
+  fetchFn = fetch,
+  sleepFn = delay,
+}) {
+  const encodedUser = encodeURIComponent(username);
+  const listens = [];
+  let maxTs = null;
+
+  for (let page = 0; page < maxPages; page++) {
+    const query = maxTs ? `count=${count}&max_ts=${maxTs}` : `count=${count}`;
+    const url = `${LISTENBRAINZ_API_BASE}/user/${encodedUser}/listens?${query}`;
+    const data = await fetchListenBrainz(url, { token, fetchFn, sleepFn });
+    const batch = data?.payload?.listens || [];
+    if (batch.length === 0) break;
+
+    for (const listen of batch) {
+      if (listen.listened_at >= minTs) {
+        listens.push(listen);
+      }
+    }
+
+    const oldestTs = batch[batch.length - 1]?.listened_at;
+    if (!oldestTs || oldestTs <= minTs || batch.length < count) break;
+    maxTs = oldestTs;
+  }
+
+  return listens;
+}
+
+export async function fetchMusicData({
+  username = DEFAULT_USERNAME,
+  token = '',
+  nowMs = Date.now(),
+  fetchFn = fetch,
+  sleepFn = delay,
+} = {}) {
+  const encodedUser = encodeURIComponent(username);
+  const minTs = Math.floor(nowMs / 1000) - WINDOW_365_DAYS_SECONDS;
+  const reqOpts = { token, fetchFn, sleepFn };
+
+  const [listenCount, allTimeArtists, allTimeAlbums, allTimeTracks] = await Promise.all([
+    fetchListenBrainz(`${LISTENBRAINZ_API_BASE}/user/${encodedUser}/listen-count`, reqOpts),
+    fetchListenBrainz(
+      `${LISTENBRAINZ_API_BASE}/stats/user/${encodedUser}/artists?range=all_time&count=${ALL_TIME_COUNT}`,
+      reqOpts
     ),
-  ];
+    fetchListenBrainz(
+      `${LISTENBRAINZ_API_BASE}/stats/user/${encodedUser}/release-groups?range=all_time&count=${ALL_TIME_COUNT}`,
+      reqOpts
+    ),
+    fetchListenBrainz(
+      `${LISTENBRAINZ_API_BASE}/stats/user/${encodedUser}/recordings?range=all_time&count=${ALL_TIME_COUNT}`,
+      reqOpts
+    ),
+  ]);
 
-  // Use local helper instead of mapConcurrent to ensure order
-  const responses = await fetchInOrder(urls, 2);
-  return Promise.all(responses.map((r) => r.json()));
-}
+  const listens = await fetchListensSince({
+    username,
+    minTs,
+    token,
+    fetchFn,
+    sleepFn,
+  });
 
-// Wrapper to match the signature expected by runETL and transformMusicData
-function transform(rawData) {
-  return transformMusicData(...rawData);
+  return {
+    listenCount,
+    listens,
+    allTimeArtists,
+    allTimeAlbums,
+    allTimeTracks,
+  };
 }
 
 export async function run() {
-  await runETL({
+  const username = process.env.LISTENBRAINZ_USERNAME || DEFAULT_USERNAME;
+  const token = process.env.LISTENBRAINZ_TOKEN || '';
+
+  return runETL({
     name: 'Music',
-    fetcher: async () => {
-      const creds = validateEnv(
-        {
-          username: 'LASTFM_USERNAME',
-          apiKey: 'LASTFM_API_KEY',
-        },
-        'Last.fm'
-      );
-      return fetchMusicData(creds);
-    },
-    transform,
+    fetcher: () => fetchMusicData({ username, token }),
+    transform: transformMusicData,
     outFile: 'src/data/music.json',
   });
 }
