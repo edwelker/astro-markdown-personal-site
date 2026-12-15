@@ -2,7 +2,7 @@
 title: "Traditional Irish Boxty"
 description: "A crisp, traditional Irish boxty potato pancake cooked in a cast iron skillet and sliced into wedges. Four basic ingredients and a golden crust."
 date: 2026-03-17T12:24:00-04:00
-updatedDate: 2026-12-05T10:25:00-05:00
+updatedDate: 2026-12-14T23:30:00-05:00
 prepTime: "PT20M"
 cookTime: "PT30M"
 totalTime: "PT50M"
@@ -47,4 +47,4 @@ Because it only uses basic ingredients, I find it easy, accessible, and I apprec
 The success of boxty hinges on removing as much moisture as possible. If the potato mixture is too wet, the cake will steam instead of forming a crust. I try to wring the potato to extract the most liquid.
 
 ### What to serve with boxty wedges
-Traditionally served with crème fraîche and applesauce, but it also pairs well with smoked salmon, sour cream, or a fried egg on top. Herbs, and parsley in particular, is just barely optional. I usually do sour cream and parsley.
+Traditionally served with crème fraîche and applesauce, but it also pairs well with smoked salmon, sour cream, or a fried egg on top. Herbs, and parsley in particular, is just barely optional. I usually do sour cream and parsley. For St. Patrick's Day, it also makes a great side alongside [St. Patrick's Day Corned Beef and Cabbage](/recipes/st-patricks-day-corned-beef-and-cabbage/) and [Cast Iron Irish Soda Bread](/recipes/irish-soda-bread/).

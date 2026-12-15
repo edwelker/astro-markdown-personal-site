@@ -29,13 +29,27 @@ describe('Recipe Schema', () => {
       recipeCategory: 'Dinner',
       recipeCuisine: 'American',
       keywords: ['tasty', 'food'],
+      nutrition: {
+        calories: '450 kcal',
+        carbohydrateContent: '30 g',
+        proteinContent: '25 g',
+        fatContent: '20 g',
+        sodiumContent: '800 mg',
+      },
       recipeIngredient: ['Item'],
       recipeInstructions: ['Do it'],
       draft: false,
     };
 
-    const result = RecipeSchema.safeParse(fullRecipe);
+    const result = RecipeSchema.safeParse({
+      ...fullRecipe,
+      aggregateRating: { ratingValue: '5', reviewCount: '1' },
+    });
     expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.nutrition?.calories).toBe('450 kcal');
+      expect(result.data).not.toHaveProperty('aggregateRating');
+    }
   });
 
   it('fails on missing required fields', () => {

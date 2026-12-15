@@ -8,7 +8,7 @@ import PostNavigation from '@components/PostNavigation.astro';
 import { formatIsoDuration, groupRecipeSections, indexRecipeGroups } from '@lib/recipe';
 import { createHeadingSlugger } from '@lib/markdown-plugins.mjs';
 import { getOgImagePath } from '@lib/og';
-import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
+import { buildRecipeJsonLd, safeJsonForScript } from '@lib/schema';
 import '@styles/components/recipe-item.css';
 
 type Recipe = CollectionEntry<'recipes'>;
@@ -63,7 +63,6 @@ const ingredientGroups = groupRecipeSections(data.recipeIngredient);
 const indexedIngredientGroups = indexRecipeGroups(ingredientGroups, sectionSlugger);
 const instructionGroups = groupRecipeSections(data.recipeInstructions);
 const indexedInstructionGroups = indexRecipeGroups(instructionGroups, sectionSlugger);
-const hasInstructionSections = instructionGroups.some((g) => g.header !== null);
 
 const prepLabel = formatIsoDuration(data.prepTime);
 const cookLabel = formatIsoDuration(data.cookTime);
@@ -76,33 +75,12 @@ const metadataPills = [
   totalLabel ? { label: 'Total', value: totalLabel } : null,
 ].filter((pill): pill is { label: string; value: string } => pill !== null);
 
-const ldJson = {
-  '@context': 'https://schema.org/',
-  '@type': 'Recipe',
-  name: data.title,
-  author: getAuthorSchema(Astro.site),
-  datePublished: data.date.toISOString().split('T')[0],
-  dateModified: (data.updatedDate ?? data.date).toISOString().split('T')[0],
-  description: data.description,
-  image: data.coverPhoto
-    ? new URL(data.coverPhoto, Astro.site).href
-    : new URL(ogImage || '/social-card.png', Astro.site).href,
-  prepTime: data.prepTime,
-  cookTime: data.cookTime,
-  totalTime: data.totalTime,
-  recipeYield: data.recipeYield,
-  recipeCategory: data.recipeCategory,
-  recipeCuisine: data.recipeCuisine,
-  keywords: data.keywords?.join(', '),
-  recipeIngredient: data.recipeIngredient.filter((line) => !/^===\s*.+?\s*===$/.test(line)),
-  recipeInstructions: hasInstructionSections
-    ? instructionGroups.map((g) => ({
-        '@type': 'HowToSection',
-        name: g.header || 'Instructions',
-        itemListElement: g.items.map((text) => ({ '@type': 'HowToStep', text })),
-      }))
-    : data.recipeInstructions.map((text) => ({ '@type': 'HowToStep', text })),
-};
+const ldJson = buildRecipeJsonLd({
+  slug: recipe.id,
+  site: Astro.site,
+  ogImage,
+  data,
+});
 ---
 
 <Layout

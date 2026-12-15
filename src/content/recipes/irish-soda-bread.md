@@ -2,7 +2,7 @@
 title: "Cast Iron Irish Soda Bread"
 description: "An optimized, high-caraway traditional soda bread baked in a covered Lodge chicken fryer. Adapted for cold-house baking and fresh-milled grains."
 date: 2026-03-24T00:20:00-04:00
-updatedDate: 2026-12-05T13:50:00-05:00
+updatedDate: 2026-12-14T23:30:00-05:00
 prepTime: "PT15M"
 cookTime: "PT40M"
 totalTime: "PT55M"
@@ -44,3 +44,6 @@ Since the house runs cold, let the buttermilk sit out to take the chill off befo
 
 ### Baking Vessel
 This is optimized for the Lodge chicken fryer. The heavy lid traps steam escaping from the wet dough, allowing the bread to rise significantly taller before the outer crust hardens.
+
+### Serving
+Serve warm with salted butter, or alongside [St. Patrick's Day Corned Beef and Cabbage](/recipes/st-patricks-day-corned-beef-and-cabbage/) to soak up the spiced broth.
