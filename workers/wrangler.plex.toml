@@ -1,0 +1,10 @@
+name = "plex-ratings-poller"
+main = "plex_poller.js"
+compatibility_date = "2026-02-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "PLEX_RATINGS_KV"
+id = "041e95c3446949b18140e966e1e9c67d"

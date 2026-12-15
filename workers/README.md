@@ -1,6 +1,8 @@
-# Strava Webhook Bridge (`strava-webhook-bridge`)
+# Cloudflare Workers
 
-This folder holds the source code for the standalone Cloudflare Worker that triggers instant site rebuilds and Discord pings whenever a new Strava activity is created.
+This folder holds the source code for the standalone Cloudflare Workers that trigger automatic site rebuilds and Discord notifications for external activity.
+
+## 1. Strava Webhook Bridge (`strava-webhook-bridge`)
 
 ## How the whole pipeline works
 
@@ -62,8 +64,43 @@ Your cycling stats already come from **Intervals.icu** (`scripts/cycling-fetch.m
 
 ## Tests
 
-Run the unit tests after any edit to `workers/cloudflare_strava.js`:
+Run the unit tests after any edit to the workers:
 
 ```bash
-npx vitest run tests/cloudflare-strava.test.mjs
+npx vitest run tests/cloudflare-strava.test.mjs tests/plex-poller.test.mjs
 ```
+
+---
+
+## 2. Plex Ratings Poller (`plex-ratings-poller` / `plex_poller.js`)
+
+* **Config:** `wrangler.plex.toml`
+* **Trigger:** Cloudflare Cron Trigger (`*/15 * * * *`) polling Plex Cloud (`https://community.plex.tv/api` GraphQL `ratingsV2`).
+* **State:** Cloudflare KV namespace `PLEX_RATINGS_KV` storing `last_seen_date` and cached `plex_user_uuid`.
+* **Secrets:**
+  * `PLEX_TOKEN`
+  * `DEPLOY_HOOK_URL`
+  * `DISCORD_WEBHOOK_URL` *(or `DISCORD_PLEX_WEBHOOK_URL` to route Plex alerts to a separate Discord channel)*
+* **Deploy:**
+  ```bash
+  npx wrangler deploy --config workers/wrangler.plex.toml
+  ```
+
+### Why Plex Uses Polling Instead of Webhooks (Research Notes)
+
+We investigated and live-tested Plex Webhooks (`media.rate`) against `shostakovich` before choosing polling. **Do not try to switch Movies/TV ratings back to Plex Webhooks unless Plex adds Cloud webhooks:**
+
+1. **Plex Webhooks only fire from local Plex Media Server (PMS).**
+   * Confirmed via `wrangler tail`: `shostakovich` had `WebHooksEnabled: true`, Lifetime Plex Pass active, and the webhook registered under Plex Account Settings.
+   * Playback events (`media.play`, `media.pause`, `media.stop`) and **music** ratings (`media.rate` for `album`) hit `shostakovich` and fired webhooks immediately.
+2. **Movie & TV ratings bypass PMS when "Sync My Watch State and Ratings" is enabled.**
+   * Tested live by rating both a TV Season (*The Hawk - Season 1*) and a Movie (*The End of Oak Street*).
+   * Both ratings landed immediately in Plex Cloud (`community.plex.tv` `ratingsV2`), left `userRating: undefined` on `shostakovich`, and fired **zero** webhooks.
+3. **Plex Cloud has no push mechanism for ratings.**
+   * `community.plex.tv` exposes no webhooks, no WebSockets, and no RSS feed for ratings (RSS exists only for Watchlists).
+   * Disabling "Sync My Watch State and Ratings" would break the Cloud-first multi-server (`shostakovich` + `stravinsky`) + streaming/Discover architecture in `scripts/plex-fetch.mjs`.
+   * Major community tools (PlexTraktSync, WatchState, Tautulli) hit the same limitation and fall back to polling for ratings.
+4. **How `last_seen_date` handles re-ratings & batching:**
+   * Plex sets `date` to `NOW()` whenever you rate *or re-rate* an item, so re-rating the same movie/show still triggers a rebuild and Discord notice.
+   * Multiple rating tweaks within a 15-minute window collapse into a single Pages rebuild and one Discord message.
+   * The KV watermark prevents boundary misses or double-triggers from cron jitter.
