@@ -5,7 +5,7 @@
 
 This is the repository for my personal site, eddiewelker.com.
 
-It uses the [Astro Micro](https://github.com/trevortylerlee/astro-micro) theme, as well as the [Inter](https://github.com/rsms/inter/) font.
+It uses the [Astro Micro](https://github.com/trevortylerlee/astro-micro) theme, as well as the [Inter](https://github.com/rsms/inter/) font. But I burned tailwind to the ground.
 
 ### History
 
