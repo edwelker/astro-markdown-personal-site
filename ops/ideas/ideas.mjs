@@ -176,6 +176,7 @@ function scanPublishedUpdatedContent() {
         type: root.type,
         title: String(data.title || slug),
         urlPath: `${root.prefix}/${slug}/`,
+        publishedDate: data.date ?? null,
         updatedDate: data.updatedDate,
         draft: false,
       });

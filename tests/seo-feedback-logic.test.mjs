@@ -274,4 +274,47 @@ describe('SEO Feedback Loop Logic', () => {
       },
     ]);
   });
+
+  it('skips auto-scanned edits within 28 days of publish while keeping mature posts and explicit JSON entries', () => {
+    const scanned = [
+      {
+        type: 'blog',
+        title: 'Bikes: Bassi Rachel',
+        urlPath: '/blog/2026/11/28/bassi_rachel/',
+        publishedDate: new Date('2026-11-28T10:00:00-05:00'),
+        updatedDate: new Date('2026-12-14T23:14:00-05:00'),
+        draft: false,
+      },
+      {
+        type: 'blog',
+        title: 'Mature Post',
+        urlPath: '/blog/2026/11/16/mature_post/',
+        publishedDate: '2026-11-16',
+        updatedDate: '2026-12-14',
+        draft: false,
+      },
+      {
+        type: 'recipe',
+        title: 'Explicit Young Recipe',
+        urlPath: '/recipes/explicit-young/',
+        publishedDate: '2026-11-25',
+        updatedDate: '2026-12-06',
+        draft: false,
+      },
+    ];
+    const tracked = [
+      {
+        type: 'recipe',
+        title: 'Explicit Young Recipe',
+        urlPath: '/recipes/explicit-young/',
+        updatedDate: '2026-12-06',
+      },
+    ];
+
+    const merged = mergeTrackedRefreshEntries(scanned, tracked);
+    expect(merged.map((e) => e.urlPath)).toEqual([
+      '/blog/2026/11/16/mature_post/',
+      '/recipes/explicit-young/',
+    ]);
+  });
 });

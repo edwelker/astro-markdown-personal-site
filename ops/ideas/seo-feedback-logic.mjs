@@ -3,6 +3,7 @@
  */
 
 const DAY_MS = 86_400_000;
+const MIN_BASELINE_AGE_DAYS = 28;
 
 /**
  * Identify striking-distance (page, query) opportunities from GSC rows.
@@ -213,16 +214,40 @@ function normalizeUrlPath(rawPath) {
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
+function toUtcDayMs(value) {
+  if (!value) return null;
+  if (typeof value === 'string') {
+    const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (match) {
+      return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+  }
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.valueOf())) return null;
+  return Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate());
+}
+
+function isWithinInitialPublishWindow(publishedDate, updatedDate, minDays = MIN_BASELINE_AGE_DAYS) {
+  const pubDay = toUtcDayMs(publishedDate);
+  const updDay = toUtcDayMs(updatedDate);
+  if (pubDay === null || updDay === null) return false;
+  return (updDay - pubDay) / DAY_MS < minDays;
+}
+
 /**
  * Merge scanned frontmatter entries with manually tracked non-markdown page updates.
- * Normalizes paths, skips invalid entries, and keeps the newest updatedDate per urlPath.
- * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} scannedEntries
+ * Skips auto-scanned edits made within 28 days of initial publish (no clean before-window),
+ * while keeping explicit entries from tracked-refreshes.json.
+ * @param {Array<{ type?: string, title?: string, urlPath?: string, publishedDate?: string | Date | null, updatedDate?: string | Date | null, draft?: boolean }>} scannedEntries
  * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} trackedEntries
  */
 export function mergeTrackedRefreshEntries(scannedEntries = [], trackedEntries = []) {
   const byPath = new Map();
+  const eligibleScanned = scannedEntries.filter(
+    (raw) => raw && !isWithinInitialPublishWindow(raw.publishedDate, raw.updatedDate)
+  );
 
-  for (const raw of [...scannedEntries, ...trackedEntries]) {
+  for (const raw of [...eligibleScanned, ...trackedEntries]) {
     if (!raw || raw.draft === true || !raw.updatedDate) continue;
     const urlPath = normalizeUrlPath(raw.urlPath);
     const updatedMs = new Date(raw.updatedDate).getTime();

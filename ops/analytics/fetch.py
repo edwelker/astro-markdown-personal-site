@@ -57,6 +57,7 @@ CONTENT_COLLECTIONS = (
     ("recipes", "recipe", "/recipes"),
 )
 TRACKED_REFRESHES_PATH = Path(__file__).resolve().parents[1] / "ideas" / "tracked-refreshes.json"
+MIN_BASELINE_AGE_DAYS = 28
 SITE_ORIGIN = "https://eddiewelker.com"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 XML_CONTENT_TYPES = {"xml", "rss", "atom"}
@@ -658,6 +659,19 @@ def _parse_frontmatter(text: str) -> dict[str, str]:
     return {}
 
 
+def _is_within_initial_window(
+    published_date: str | None,
+    updated_date: str,
+    min_days: int = MIN_BASELINE_AGE_DAYS,
+) -> bool:
+    if not published_date:
+        return False
+    try:
+        return (date.fromisoformat(updated_date) - date.fromisoformat(published_date)).days < min_days
+    except ValueError:
+        return False
+
+
 def _parse_content_file(
     md_path: Path, root: Path, item_type: str, url_prefix: str
 ) -> dict[str, Any] | None:
@@ -666,6 +680,9 @@ def _parse_content_file(
         return None
     updated_date = _extract_iso_date(fields.get("updatedDate"))
     if not updated_date:
+        return None
+    published_date = _extract_iso_date(fields.get("date"))
+    if _is_within_initial_window(published_date, updated_date):
         return None
     rel_slug = re.sub(r"\.(md|mdx)$", "", md_path.relative_to(root).as_posix(), flags=re.I)
     slug = fields.get("slug", "").strip() or rel_slug

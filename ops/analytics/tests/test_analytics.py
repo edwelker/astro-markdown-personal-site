@@ -418,6 +418,65 @@ def test_scan_content_refreshes_reads_published_frontmatter_and_skips_drafts(tmp
     ]
 
 
+def test_scan_content_refreshes_skips_edits_within_28_days_of_publish(tmp_path: Path) -> None:
+    """Guards against: auto-tracking early tweaks on freshly published posts without a 28d baseline."""
+    blog_dir = tmp_path / "content" / "blog"
+    blog_dir.mkdir(parents=True)
+    (blog_dir / "bassi_rachel.md").write_text(
+        '---\n'
+        'title: "Bikes: Bassi Rachel"\n'
+        'date: 2026-11-28T10:00:00-05:00\n'
+        'updatedDate: 2026-12-14T23:14:00-05:00\n'
+        'slug: "2026/11/28/bassi_rachel"\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
+    (blog_dir / "mature_post.md").write_text(
+        '---\n'
+        'title: "Mature Post"\n'
+        'date: 2026-11-16T10:00:00-05:00\n'
+        'updatedDate: 2026-12-14T10:00:00-05:00\n'
+        'slug: "2026/11/16/mature_post"\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
+    (blog_dir / "explicit_young.md").write_text(
+        '---\n'
+        'title: "Explicit Young"\n'
+        'date: 2026-11-25T10:00:00-05:00\n'
+        'updatedDate: 2026-12-06T10:00:00-05:00\n'
+        'slug: "2026/11/25/explicit_young"\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
+
+    scanned = scan_content_refreshes(tmp_path / "content")
+    assert [e["url_path"] for e in scanned] == ["/blog/2026/11/16/mature_post/"]
+
+    tracked_file = tmp_path / "tracked.json"
+    tracked_file.write_text(
+        json.dumps(
+            [
+                {
+                    "type": "blog",
+                    "title": "Explicit Young",
+                    "urlPath": "/blog/2026/11/25/explicit_young/",
+                    "updatedDate": "2026-12-06",
+                    "note": "Explicitly tracked",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    merged = discover_tracked_experiments(
+        tracked_path=tracked_file, content_dir=tmp_path / "content"
+    )
+    assert [e["url_path"] for e in merged] == [
+        "/blog/2026/11/16/mature_post/",
+        "/blog/2026/11/25/explicit_young/",
+    ]
+
+
 def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path: Path) -> None:
     """Guards against: losing tracked-refreshes notes/baselines on date ties or shadowing newer Markdown edits."""
     recipes_dir = tmp_path / "content" / "recipes"
