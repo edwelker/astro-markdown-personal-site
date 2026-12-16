@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280136
+    "scrobbles": 279881
   },
   "history": [
-    {
-      "dayName": "Tue",
-      "date": "2026-12-08",
-      "hours": "2.3",
-      "lastHours": "2.2",
-      "topArtist": "Emma Ruth Rundle",
-      "topArtistUrl": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
-      "topAlbum": "These Killing Times",
-      "topAlbumArtist": "Emma Ruth Rundle",
-      "topAlbumUrl": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/"
-    },
     {
       "dayName": "Wed",
       "date": "2026-12-09",
@@ -79,10 +68,27 @@
       "topAlbum": "Cello Concertos",
       "topAlbumArtist": "Paul Hindemith",
       "topAlbumUrl": "https://listenbrainz.org/album/dac1c936-6811-4b15-bb2a-a1e08056a008/"
+    },
+    {
+      "dayName": "Tue",
+      "date": "2026-12-15",
+      "hours": "5.0",
+      "lastHours": "2.3",
+      "topArtist": "Ludwig van Beethoven",
+      "topArtistUrl": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
+      "topAlbum": "Theme and Variations II",
+      "topAlbumArtist": "Ludwig van Beethoven",
+      "topAlbumUrl": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/"
     }
   ],
   "week": {
     "artists": [
+      {
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
+        "plays": "38",
+        "image": ""
+      },
       {
         "name": "Dobrinka Tabakova",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
@@ -90,14 +96,20 @@
         "image": ""
       },
       {
-        "name": "Emma Ruth Rundle",
-        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
-        "plays": "23",
+        "name": "Robert Schumann",
+        "url": "https://listenbrainz.org/artist/b90c4001-4c7d-4de2-a3e0-1afbc548af54/",
+        "plays": "18",
         "image": ""
       },
       {
         "name": "Elastica",
         "url": "https://listenbrainz.org/artist/46693641-1e2e-4aae-80ed-6b28170de63a/",
+        "plays": "16",
+        "image": ""
+      },
+      {
+        "name": "Sergei Prokofiev",
+        "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
         "plays": "16",
         "image": ""
       },
@@ -114,6 +126,18 @@
         "image": ""
       },
       {
+        "name": "Emma Ruth Rundle",
+        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
+        "plays": "14",
+        "image": ""
+      },
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "11",
+        "image": ""
+      },
+      {
         "name": "Gustav Mahler",
         "url": "https://listenbrainz.org/artist/8d610e51-64b4-4654-b8df-064b0fb7a9d9/",
         "plays": "10",
@@ -123,18 +147,6 @@
         "name": "Philip Glass",
         "url": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
         "plays": "8",
-        "image": ""
-      },
-      {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
-        "plays": "8",
-        "image": ""
-      },
-      {
-        "name": "Frank Bridge",
-        "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge&search_type=artist",
-        "plays": "7",
         "image": ""
       },
       {
@@ -174,8 +186,8 @@
         "image": ""
       },
       {
-        "name": "César Franck",
-        "url": "https://listenbrainz.org/search/?search_term=C%C3%A9sar%20Franck&search_type=artist",
+        "name": "Castelnuovo-Tedesco",
+        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco&search_type=artist",
         "plays": "4",
         "image": ""
       },
@@ -198,26 +210,20 @@
         "image": ""
       },
       {
+        "name": "G.F. Malipiero",
+        "url": "https://listenbrainz.org/search/?search_term=G.F.%20Malipiero&search_type=artist",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "Henryk Górecki",
         "url": "https://listenbrainz.org/search/?search_term=Henryk%20G%C3%B3recki&search_type=artist",
         "plays": "3",
         "image": ""
       },
       {
-        "name": "Leoš Janáček",
-        "url": "https://listenbrainz.org/artist/49ae5227-605a-47a8-9b8e-cd89bf01a97c/",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Mel Bonis",
-        "url": "https://listenbrainz.org/search/?search_term=Mel%20Bonis&search_type=artist",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Nadia Boulanger",
-        "url": "https://listenbrainz.org/search/?search_term=Nadia%20Boulanger&search_type=artist",
+        "name": "R. Malipiero",
+        "url": "https://listenbrainz.org/search/?search_term=R.%20Malipiero&search_type=artist",
         "plays": "3",
         "image": ""
       },
@@ -228,38 +234,8 @@
         "image": ""
       },
       {
-        "name": "Zoltán Kodály",
-        "url": "https://listenbrainz.org/search/?search_term=Zolt%C3%A1n%20Kod%C3%A1ly&search_type=artist",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Castelnuovo-Tedesco",
-        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Charlotte Sohy",
-        "url": "https://listenbrainz.org/search/?search_term=Charlotte%20Sohy&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Claude Debussy",
-        "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Darius Milhaud",
-        "url": "https://listenbrainz.org/artist/a7ef6698-3056-4e80-880d-0f9d106cc8e2/",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Gabriel Fauré",
-        "url": "https://listenbrainz.org/search/?search_term=Gabriel%20Faur%C3%A9&search_type=artist",
+        "name": "Frank Bridge",
+        "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge&search_type=artist",
         "plays": "1",
         "image": ""
       },
@@ -270,20 +246,8 @@
         "image": ""
       },
       {
-        "name": "Jules Massenet",
-        "url": "https://listenbrainz.org/search/?search_term=Jules%20Massenet&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Nina Simone",
-        "url": "https://listenbrainz.org/artist/2944824d-4c26-476f-a981-be849081942f/",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Toru Takemitsu",
-        "url": "https://listenbrainz.org/search/?search_term=Toru%20Takemitsu&search_type=artist",
+        "name": "Veruca Salt",
+        "url": "https://listenbrainz.org/artist/86e8e21a-d29f-47d2-bbf0-e079f7044e71/",
         "plays": "1",
         "image": ""
       },
@@ -296,11 +260,25 @@
     ],
     "albums": [
       {
-        "name": "These Killing Times",
-        "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
-        "artist": "Emma Ruth Rundle",
-        "plays": "23",
-        "image": "https://coverartarchive.org/release/601e423b-237d-4681-92e9-f328d5cdbaa6/46259256746-250.jpg"
+        "name": "Theme and Variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "20",
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
+      },
+      {
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/1a8ca82b-7679-4ec3-92f0-d3614ef7a39e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "18",
+        "image": ""
+      },
+      {
+        "name": "Theme and variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Robert Schumann",
+        "plays": "18",
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
       },
       {
         "name": "Elastica",
@@ -329,6 +307,20 @@
         "artist": "Dobrinka Tabakova",
         "plays": "15",
         "image": "https://coverartarchive.org/release/deec9326-0b79-4d60-abab-e700bd387da5/46746016109-250.jpg"
+      },
+      {
+        "name": "These Killing Times",
+        "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
+        "artist": "Emma Ruth Rundle",
+        "plays": "14",
+        "image": "https://coverartarchive.org/release/601e423b-237d-4681-92e9-f328d5cdbaa6/46259256746-250.jpg"
+      },
+      {
+        "name": "Summer Night Suite, Op. 123 / Seven, They Are Seven / The Meeting of the Volga",
+        "url": "https://listenbrainz.org/album/ef5a0817-23f9-4d11-9dc8-a44bcba3f501/",
+        "artist": "Sergei Prokofiev",
+        "plays": "12",
+        "image": "https://coverartarchive.org/release/ba1b862c-368d-4178-a781-6897553800ea/28675997764-250.jpg"
       },
       {
         "name": "Dobrinka Tabakova: String Paths",
@@ -360,15 +352,8 @@
       },
       {
         "name": "Cello Concertos",
-        "url": "https://listenbrainz.org/album/37cf6a90-440b-4dcb-adbe-31399b3f0ef9/",
+        "url": "https://listenbrainz.org/search/?search_term=Bohuslav%20Martin%C5%AF%20Cello%20Concertos&search_type=album",
         "artist": "Bohuslav Martinů",
-        "plays": "6",
-        "image": "https://coverartarchive.org/release/455da6e0-31c7-4ddc-a5b7-2ec5188cd9e1/36586240534-250.jpg"
-      },
-      {
-        "name": "Earth, Sea & Air",
-        "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge%20Earth%2C%20Sea%20%26%20Air&search_type=album",
-        "artist": "Frank Bridge",
         "plays": "6",
         "image": ""
       },
@@ -401,16 +386,16 @@
         "image": "https://coverartarchive.org/release/5485cb5d-c882-48c3-9fc5-6bd585c82b8b/27340909941-250.jpg"
       },
       {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=C%C3%A9sar%20Franck%20Lumi%C3%A8re&search_type=album",
-        "artist": "César Franck",
+        "name": "Mahler: Symphony No.1; Lieder eines fahrenden Gesellen",
+        "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1%3B%20Lieder%20eines%20fahrenden%20Gesellen&search_type=album",
+        "artist": "Gustav Mahler",
         "plays": "4",
         "image": ""
       },
       {
-        "name": "Mahler: Symphony No.1; Lieder eines fahrenden Gesellen",
-        "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1%3B%20Lieder%20eines%20fahrenden%20Gesellen&search_type=album",
-        "artist": "Gustav Mahler",
+        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
+        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
+        "artist": "Castelnuovo-Tedesco",
         "plays": "4",
         "image": ""
       },
@@ -420,6 +405,13 @@
         "artist": "Mason Bates",
         "plays": "4",
         "image": ""
+      },
+      {
+        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
+        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
+        "artist": "Sergei Prokofiev",
+        "plays": "4",
+        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
       },
       {
         "name": "Violin Concertos Nos. 1 & 2",
@@ -450,25 +442,25 @@
         "image": ""
       },
       {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=Mel%20Bonis%20Lumi%C3%A8re&search_type=album",
-        "artist": "Mel Bonis",
+        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
+        "url": "https://listenbrainz.org/search/?search_term=R.%20Malipiero%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
+        "artist": "R. Malipiero",
         "plays": "3",
         "image": ""
       },
       {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=Nadia%20Boulanger%20Lumi%C3%A8re&search_type=album",
-        "artist": "Nadia Boulanger",
+        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
+        "url": "https://listenbrainz.org/search/?search_term=G.F.%20Malipiero%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
+        "artist": "G.F. Malipiero",
         "plays": "3",
         "image": ""
       },
       {
-        "name": "Pohádka - Tales from Prague to Budapest",
-        "url": "https://listenbrainz.org/album/0e4c31f2-01f2-42f7-bd89-80885f7f78d9/",
-        "artist": "Leoš Janáček",
+        "name": "PROKOFIEV: Piano Concerto No. 2 / TCHAIKOVSKY: Piano Concerto No. 1",
+        "url": "https://listenbrainz.org/album/747c6901-8ef9-460d-a0af-264e9b17b571/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "3",
-        "image": ""
+        "image": "https://coverartarchive.org/release/d60131aa-788a-4f83-b44e-fe3e0ed51c32/33330699984-250.jpg"
       },
       {
         "name": "The American Masters - Barber & Bates: Violin Concertos - Corigliano: Lullaby for Natalie",
@@ -485,11 +477,11 @@
         "image": "https://coverartarchive.org/release/b4655431-fb34-46ad-ae13-f60140867b7a/22580737308-250.jpg"
       },
       {
-        "name": "Pohádka - Tales from Prague to Budapest",
-        "url": "https://listenbrainz.org/search/?search_term=Zolt%C3%A1n%20Kod%C3%A1ly%20Poh%C3%A1dka%20-%20Tales%20from%20Prague%20to%20Budapest&search_type=album",
-        "artist": "Zoltán Kodály",
-        "plays": "2",
-        "image": ""
+        "name": "American Thighs",
+        "url": "https://listenbrainz.org/album/9682037a-7cbc-3a74-9d65-05e6cf9451e9/",
+        "artist": "Veruca Salt",
+        "plays": "1",
+        "image": "https://coverartarchive.org/release/c84acb45-03ba-4a22-a483-ebf1b68d2833/18140759661-250.jpg"
       },
       {
         "name": "Bridge: Oration / Frances Hoad: Earth, Sea, Air / Walton: Cello Concerto",
@@ -506,65 +498,9 @@
         "image": "https://coverartarchive.org/release/351e0b1c-346b-4a7c-a9e3-11a4ad464487/38963748139-250.jpg"
       },
       {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=Jules%20Massenet%20Lumi%C3%A8re&search_type=album",
-        "artist": "Jules Massenet",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/album/e9c34c8f-e72a-4d35-b070-b88370268a54/",
-        "artist": "Darius Milhaud",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/7f0b5baa-e1a9-41a1-b386-851758a3c564/36693406775-250.jpg"
-      },
-      {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=Gabriel%20Faur%C3%A9%20Lumi%C3%A8re&search_type=album",
-        "artist": "Gabriel Fauré",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Lumière",
-        "url": "https://listenbrainz.org/search/?search_term=Charlotte%20Sohy%20Lumi%C3%A8re&search_type=album",
-        "artist": "Charlotte Sohy",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "Mahler: Symphony No.1",
         "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1&search_type=album",
         "artist": "Gustav Mahler",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
-        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
-        "artist": "Castelnuovo-Tedesco",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Path to the Moon",
-        "url": "https://listenbrainz.org/album/b6006e98-4f69-48d2-b6c1-3f9ae9c99e87/",
-        "artist": "Claude Debussy",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/5cfbffea-b613-4665-acb2-adfd4827b366/34057036887-250.jpg"
-      },
-      {
-        "name": "Path to the Moon",
-        "url": "https://listenbrainz.org/album/abb74c32-c9c3-30e7-bf72-93e1ead55db8/",
-        "artist": "Nina Simone",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/0e31f22b-d90a-48ac-9fff-69249c486fb1/5208815238-250.jpg"
-      },
-      {
-        "name": "Path to the Moon",
-        "url": "https://listenbrainz.org/search/?search_term=Toru%20Takemitsu%20Path%20to%20the%20Moon&search_type=album",
-        "artist": "Toru Takemitsu",
         "plays": "1",
         "image": ""
       },
@@ -581,42 +517,14 @@
         "name": "Enough",
         "url": "https://musicbrainz.org/recording/ac8062e7-22c9-47e6-a713-5ee2b7a8bcb8",
         "artist": "Emma Ruth Rundle",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "Oration, H. 180 \"Concerto elegiaco\": VIII. Epilogue. Andante tranquillo",
-        "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge%20Oration%2C%20H.%20180%20%22Concerto%20elegiaco%22%3A%20VIII.%20Epilogue.%20Andante%20tranquillo&search_type=track",
-        "artist": "Frank Bridge",
-        "plays": "5",
+        "plays": "4",
         "image": ""
       },
       {
         "name": "Oceans Of Time",
         "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
         "artist": "Emma Ruth Rundle",
-        "plays": "4",
-        "image": ""
-      },
-      {
-        "name": "Human Kindness",
-        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
-        "artist": "Emma Ruth Rundle",
         "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Anvil",
-        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
-        "artist": "Emma Ruth Rundle",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Catherine Wheel",
-        "url": "https://musicbrainz.org/recording/2e767f49-1cb4-4e82-ad8a-7a98850ccbdb",
-        "artist": "Emma Ruth Rundle",
-        "plays": "2",
         "image": ""
       },
       {
@@ -641,15 +549,15 @@
         "image": ""
       },
       {
-        "name": "Don't Delay Heaven",
-        "url": "https://musicbrainz.org/recording/0f9a827f-5337-4363-9187-c86ec591c0ad",
-        "artist": "Emma Ruth Rundle",
+        "name": "Concerto per violoncello e orchestra in sol minore, Op.72 (1935): Sostenuto ed appassionato",
+        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco%20Concerto%20per%20violoncello%20e%20orchestra%20in%20sol%20minore%2C%20Op.72%20(1935)%3A%20Sostenuto%20ed%20appassionato&search_type=track",
+        "artist": "Castelnuovo-Tedesco",
         "plays": "2",
         "image": ""
       },
       {
-        "name": "God's Picture",
-        "url": "https://musicbrainz.org/recording/f96c42dc-beb3-4ff8-b8d0-2576d7f63f0a",
+        "name": "Human Kindness",
+        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
         "artist": "Emma Ruth Rundle",
         "plays": "2",
         "image": ""
@@ -672,13 +580,6 @@
         "name": "Konzert für Violoncello und Orchester: III. Marsch, lebhaft",
         "url": "https://listenbrainz.org/search/?search_term=Paul%20Hindemith%20Konzert%20f%C3%BCr%20Violoncello%20und%20Orchester%3A%20III.%20Marsch%2C%20lebhaft&search_type=track",
         "artist": "Paul Hindemith",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Powerless",
-        "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
-        "artist": "Emma Ruth Rundle",
         "plays": "2",
         "image": ""
       },
@@ -711,30 +612,156 @@
         "image": ""
       },
       {
-        "name": "3 Pièces: No. 1, Modéré",
-        "url": "https://listenbrainz.org/search/?search_term=Nadia%20Boulanger%203%20Pi%C3%A8ces%3A%20No.%201%2C%20Mod%C3%A9r%C3%A9&search_type=track",
-        "artist": "Nadia Boulanger",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "3 Pièces: No. 2, Sans vitesse et à l’aise",
-        "url": "https://listenbrainz.org/search/?search_term=Nadia%20Boulanger%203%20Pi%C3%A8ces%3A%20No.%202%2C%20Sans%20vitesse%20et%20%C3%A0%20l%E2%80%99aise&search_type=track",
-        "artist": "Nadia Boulanger",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "3 Pièces: No. 3, Vite et nerveusement rythmé",
-        "url": "https://listenbrainz.org/search/?search_term=Nadia%20Boulanger%203%20Pi%C3%A8ces%3A%20No.%203%2C%20Vite%20et%20nerveusement%20rythm%C3%A9&search_type=track",
-        "artist": "Nadia Boulanger",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "4th of July",
         "url": "https://musicbrainz.org/recording/bf24750a-0a60-4d34-808a-0154b1655075",
         "artist": "Soundgarden",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Thema (Tempo moderato)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Thema%20(Tempo%20moderato)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var I",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20I&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var II",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20II&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var III",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20III&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var IV",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20IV&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var V - Coda",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20V%20-%20Coda&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Thema (Adagio)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Thema%20(Adagio)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var I",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20I&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var II (Allegro ma non troppo)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20II%20(Allegro%20ma%20non%20troppo)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var III (Allegretto)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20III%20(Allegretto)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var IV (Tempo di menuetto)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20IV%20(Tempo%20di%20menuetto)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var V (Marcia. Allegretto)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20V%20(Marcia.%20Allegretto)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in F, op. 34: Var VI (Allegretto) - Coda",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20VI%20(Allegretto)%20-%20Coda&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Thema (Andantino)",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Thema%20(Andantino)&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var I",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20I&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var II",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20II&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var III",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20III&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var IV",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20IV&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var V",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20V&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var VI",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20VI&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "All Hail Me",
+        "url": "https://musicbrainz.org/recording/0d1b67d4-4b6e-491d-9c32-168d2c4f0e32",
+        "artist": "Veruca Salt",
         "plays": "1",
         "image": ""
       },
@@ -746,6 +773,13 @@
         "image": ""
       },
       {
+        "name": "American Overture, Op.42",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20American%20Overture%2C%20Op.42&search_type=track",
+        "artist": "Sergei Prokofiev",
+        "plays": "1",
+        "image": ""
+      },
+      {
         "name": "Annie",
         "url": "https://musicbrainz.org/recording/410a3437-f282-4a87-b4cd-c17d8f3c4cc0",
         "artist": "Elastica",
@@ -753,107 +787,9 @@
         "image": ""
       },
       {
-        "name": "Bates: The B-Sides: I. Broom of the System",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20I.%20Broom%20of%20the%20System&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: II. Aerosol Melody (Hanalei)",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20II.%20Aerosol%20Melody%20(Hanalei)&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: III. Gemini in the Solar Wind",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20III.%20Gemini%20in%20the%20Solar%20Wind&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: IV. Temescal Noir",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20IV.%20Temescal%20Noir&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Black Hole Sun",
-        "url": "https://musicbrainz.org/recording/14e9b000-b3d8-453f-abb9-26fbdecf3dbc",
-        "artist": "Soundgarden",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Blue",
-        "url": "https://musicbrainz.org/recording/df4a8f5f-1136-46f8-93fe-0262fb1ee83c",
-        "artist": "Elastica",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Car Song",
-        "url": "https://musicbrainz.org/recording/fa3e4453-355d-4775-95e7-5392fe92c6e9",
-        "artist": "Elastica",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto \"Earth, Sea, Air\": I. Earth",
-        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad%20Cello%20Concerto%20%22Earth%2C%20Sea%2C%20Air%22%3A%20I.%20Earth&search_type=track",
-        "artist": "Cheryl Frances-Hoad",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto \"Earth, Sea, Air\": III. Air",
-        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad%20Cello%20Concerto%20%22Earth%2C%20Sea%2C%20Air%22%3A%20III.%20Air&search_type=track",
-        "artist": "Cheryl Frances-Hoad",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto \"Earth, Sea, Air\"': II. Sea",
-        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad%20Cello%20Concerto%20%22Earth%2C%20Sea%2C%20Air%22'%3A%20II.%20Sea&search_type=track",
-        "artist": "Cheryl Frances-Hoad",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto: I. Turbulent, Tense",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%20Cello%20Concerto%3A%20I.%20Turbulent%2C%20Tense&search_type=track",
-        "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto: II. Longing",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%20Cello%20Concerto%3A%20II.%20Longing&search_type=track",
-        "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Concerto: III. Radiant",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%20Cello%20Concerto%3A%20III.%20Radiant&search_type=track",
-        "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Sonata in F Major, Op. 67: I. Moderato quasi andante",
-        "url": "https://listenbrainz.org/search/?search_term=Mel%20Bonis%20Cello%20Sonata%20in%20F%20Major%2C%20Op.%2067%3A%20I.%20Moderato%20quasi%20andante&search_type=track",
-        "artist": "Mel Bonis",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Cello Sonata in F Major, Op. 67: II. Très lent",
-        "url": "https://listenbrainz.org/search/?search_term=Mel%20Bonis%20Cello%20Sonata%20in%20F%20Major%2C%20Op.%2067%3A%20II.%20Tr%C3%A8s%20lent&search_type=track",
-        "artist": "Mel Bonis",
+        "name": "Anvil",
+        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
+        "artist": "Emma Ruth Rundle",
         "plays": "1",
         "image": ""
       }
@@ -864,13 +800,19 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "269",
+        "plays": "283",
         "image": ""
       },
       {
         "name": "Emma Ruth Rundle",
         "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
         "plays": "111",
+        "image": ""
+      },
+      {
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
+        "plays": "102",
         "image": ""
       },
       {
@@ -882,7 +824,7 @@
       {
         "name": "Béla Bartók",
         "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
-        "plays": "77",
+        "plays": "75",
         "image": ""
       },
       {
@@ -895,12 +837,6 @@
         "name": "ohGr",
         "url": "https://listenbrainz.org/artist/bf307de0-a1c5-4cd9-b7e5-aa6d8aede3fb/",
         "plays": "65",
-        "image": ""
-      },
-      {
-        "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/125ec42a-7229-4250-afc5-e057484327fe/",
-        "plays": "64",
         "image": ""
       },
       {
@@ -928,21 +864,21 @@
         "image": ""
       },
       {
-        "name": "Dmitri Shostakovich",
-        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
-        "plays": "54",
-        "image": ""
-      },
-      {
         "name": "Claude Debussy",
         "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
         "plays": "53",
         "image": ""
       },
       {
+        "name": "Dmitri Shostakovich",
+        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
+        "plays": "53",
+        "image": ""
+      },
+      {
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
-        "plays": "51",
+        "plays": "50",
         "image": ""
       },
       {
@@ -1018,12 +954,6 @@
         "image": ""
       },
       {
-        "name": "Sleater-Kinney",
-        "url": "https://listenbrainz.org/artist/e36e78eb-3ace-4acd-882c-16789e700ab7/",
-        "plays": "26",
-        "image": ""
-      },
-      {
         "name": "Dobrinka Tabakova",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
         "plays": "24",
@@ -1084,9 +1014,9 @@
         "image": ""
       },
       {
-        "name": "Ioanna Gika",
-        "url": "https://listenbrainz.org/artist/a1718b08-842b-4ea0-9921-544aa3318b9b/",
-        "plays": "20",
+        "name": "Robert Schumann",
+        "url": "https://listenbrainz.org/artist/b90c4001-4c7d-4de2-a3e0-1afbc548af54/",
+        "plays": "21",
         "image": ""
       },
       {
@@ -1098,6 +1028,12 @@
       {
         "name": "Switchblade Symphony",
         "url": "https://listenbrainz.org/artist/e20c20e9-8b3d-4dc3-b8d9-374869cfa12a/",
+        "plays": "19",
+        "image": ""
+      },
+      {
+        "name": "The Birthday Massacre",
+        "url": "https://listenbrainz.org/artist/83d8a06a-4145-444a-b4ae-49e1e986206f/",
         "plays": "19",
         "image": ""
       }
@@ -1209,11 +1145,11 @@
         "image": "https://coverartarchive.org/release/351e0b1c-346b-4a7c-a9e3-11a4ad464487/38963748139-250.jpg"
       },
       {
-        "name": "Dig Me Out (Remastered)",
-        "url": "https://listenbrainz.org/album/209b45b7-8b2f-3e07-b194-efff9cde80dd/",
-        "artist": "Sleater-Kinney",
-        "plays": "26",
-        "image": "https://coverartarchive.org/release/d3bca172-fa17-4f55-8011-0a2851e59d19/17353601806-250.jpg"
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/1a8ca82b-7679-4ec3-92f0-d3614ef7a39e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "24",
+        "image": ""
       },
       {
         "name": "Symphony no. 5 / The Year 1941",
@@ -1251,6 +1187,13 @@
         "image": ""
       },
       {
+        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
+        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
+        "artist": "Sergei Prokofiev",
+        "plays": "21",
+        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
+      },
+      {
         "name": "Caroline Shaw: Orange",
         "url": "https://listenbrainz.org/album/7b2eb1be-47af-4928-99d2-66b1a9f18369/",
         "artist": "Caroline Shaw",
@@ -1279,11 +1222,11 @@
         "image": ""
       },
       {
-        "name": "Thalassa",
-        "url": "https://listenbrainz.org/album/2276b5ff-b04f-4211-ada8-87dfbc7b65ce/",
-        "artist": "Ioanna Gika",
+        "name": "Theme and Variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Ludwig van Beethoven",
         "plays": "20",
-        "image": "https://coverartarchive.org/release/b93584a3-0c04-4327-82be-aca678066031/28176004701-250.jpg"
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
       },
       {
         "name": "Diamonds",
@@ -1321,6 +1264,13 @@
         "image": "https://coverartarchive.org/release/6dc66f34-266e-4e80-a91d-51aae609ea5c/29504888842-250.jpg"
       },
       {
+        "name": "Theme and variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Robert Schumann",
+        "plays": "18",
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
+      },
+      {
         "name": "Complete String Quartets / Reflections on the theme B-A-C-H / Quintet / Trio / Freue Dich!",
         "url": "https://listenbrainz.org/search/?search_term=Sofia%20Gubaidulina%20Complete%20String%20Quartets%20%2F%20Reflections%20on%20the%20theme%20B-A-C-H%20%2F%20Quintet%20%2F%20Trio%20%2F%20Freue%20Dich!&search_type=album",
         "artist": "Sofia Gubaidulina",
@@ -1335,25 +1285,11 @@
         "image": "https://coverartarchive.org/release/cc9ccf18-1c7a-4e97-a525-abcbe53eebdf/35272984487-250.jpg"
       },
       {
-        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
-        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
-        "artist": "Sergei Prokofiev",
-        "plays": "17",
-        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
-      },
-      {
         "name": "The Beauty Of Two",
         "url": "https://listenbrainz.org/search/?search_term=Kennedy%20Center%20Chamber%20Players%20The%20Beauty%20Of%20Two&search_type=album",
         "artist": "Kennedy Center Chamber Players",
         "plays": "17",
         "image": ""
-      },
-      {
-        "name": "Boys for Pele (Deluxe Edition)",
-        "url": "https://listenbrainz.org/album/120da7c5-dd0f-38cd-abcd-3c3b8f0dcde9/",
-        "artist": "Tori Amos",
-        "plays": "16",
-        "image": "https://coverartarchive.org/release/011bab10-510c-34d1-acab-cc3a18d95729/3627817856-250.jpg"
       },
       {
         "name": "Live: And All That Could Have Been",
@@ -1463,6 +1399,27 @@
         "image": ""
       },
       {
+        "name": "Piano Concerto No. 2 in G minor, Op. 16: I. Andantino - Allegretto",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20I.%20Andantino%20-%20Allegretto&search_type=track",
+        "artist": "Sergei Prokofiev",
+        "plays": "7",
+        "image": ""
+      },
+      {
+        "name": "Piano Concerto No. 2 in G minor, Op. 16: II. Scherzo: Vivace",
+        "url": "https://musicbrainz.org/recording/d4c14a81-cced-4a5e-8b43-5884011384dd",
+        "artist": "Sergei Prokofiev",
+        "plays": "7",
+        "image": ""
+      },
+      {
+        "name": "Piano Concerto No. 2 in G minor, Op. 16: III. Intermezzo: Allegro moderato",
+        "url": "https://musicbrainz.org/recording/44a9770b-8ecf-4ac7-817c-a4c5b8ba29e0",
+        "artist": "Sergei Prokofiev",
+        "plays": "7",
+        "image": ""
+      },
+      {
         "name": "Symphony No. 5 in B-Flat Major, Op. 100: II. Allegro marcato",
         "url": "https://musicbrainz.org/recording/6ad25418-031b-4bd3-b387-ec6d279b7646",
         "artist": "Sergei Prokofiev",
@@ -1505,27 +1462,6 @@
         "image": ""
       },
       {
-        "name": "Piano Concerto No. 2 in G minor, Op. 16: I. Andantino - Allegretto",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20I.%20Andantino%20-%20Allegretto&search_type=track",
-        "artist": "Sergei Prokofiev",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "Piano Concerto No. 2 in G minor, Op. 16: II. Scherzo: Vivace",
-        "url": "https://musicbrainz.org/recording/d4c14a81-cced-4a5e-8b43-5884011384dd",
-        "artist": "Sergei Prokofiev",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "Piano Concerto No. 2 in G minor, Op. 16: III. Intermezzo: Allegro moderato",
-        "url": "https://musicbrainz.org/recording/44a9770b-8ecf-4ac7-817c-a4c5b8ba29e0",
-        "artist": "Sergei Prokofiev",
-        "plays": "6",
-        "image": ""
-      },
-      {
         "name": "Spem In Alium",
         "url": "https://musicbrainz.org/recording/45501883-ad0d-4e39-9abb-1fbeeff76ba6",
         "artist": "Kronos Quartet",
@@ -1564,6 +1500,13 @@
         "name": "Fallen Cloud",
         "url": "https://musicbrainz.org/recording/fa69d4c3-07a0-4b64-8461-09748907f8e7",
         "artist": "Austra",
+        "plays": "5",
+        "image": ""
+      },
+      {
+        "name": "Piano Concerto No. 2 in G minor, Op. 16: IV. Finale: Allegro tempestoso",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20IV.%20Finale%3A%20Allegro%20tempestoso&search_type=track",
+        "artist": "Sergei Prokofiev",
         "plays": "5",
         "image": ""
       },
@@ -1657,13 +1600,6 @@
         "artist": "ohGr",
         "plays": "4",
         "image": ""
-      },
-      {
-        "name": "Halloween",
-        "url": "https://musicbrainz.org/recording/a85e4add-7910-4873-bbfe-2c29515ffdd4",
-        "artist": "Siouxsie and the Banshees",
-        "plays": "4",
-        "image": ""
       }
     ]
   },
@@ -1672,7 +1608,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "770",
+        "plays": "783",
         "image": ""
       },
       {
@@ -1694,6 +1630,12 @@
         "image": ""
       },
       {
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
+        "plays": "180",
+        "image": ""
+      },
+      {
         "name": "Claude Debussy",
         "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
         "plays": "177",
@@ -1702,13 +1644,7 @@
       {
         "name": "Dmitri Shostakovich",
         "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
-        "plays": "168",
-        "image": ""
-      },
-      {
-        "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/125ec42a-7229-4250-afc5-e057484327fe/",
-        "plays": "142",
+        "plays": "164",
         "image": ""
       },
       {
@@ -1724,8 +1660,8 @@
         "image": ""
       },
       {
-        "name": "Béla Bartók",
-        "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
         "plays": "126",
         "image": ""
       },
@@ -1736,9 +1672,9 @@
         "image": ""
       },
       {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "123",
+        "name": "Béla Bartók",
+        "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
+        "plays": "119",
         "image": ""
       },
       {
@@ -1808,6 +1744,12 @@
         "image": ""
       },
       {
+        "name": "Robert Schumann",
+        "url": "https://listenbrainz.org/artist/b90c4001-4c7d-4de2-a3e0-1afbc548af54/",
+        "plays": "93",
+        "image": ""
+      },
+      {
         "name": "Benjamin Britten",
         "url": "https://listenbrainz.org/artist/49ae5227-605a-47a8-9b8e-cd89bf01a97c/",
         "plays": "90",
@@ -1823,12 +1765,6 @@
         "name": "Siouxsie and the Banshees",
         "url": "https://listenbrainz.org/artist/78ea5ea1-3c4d-4b7e-ac5d-68900319ebe2/",
         "plays": "80",
-        "image": ""
-      },
-      {
-        "name": "Robert Schumann",
-        "url": "https://listenbrainz.org/artist/3bb8b89e-5700-4d7a-aa0b-d48f8706831d/",
-        "plays": "75",
         "image": ""
       },
       {
@@ -1961,6 +1897,13 @@
         "image": "https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg"
       },
       {
+        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
+        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
+        "artist": "Sergei Prokofiev",
+        "plays": "67",
+        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
+      },
+      {
         "name": "Devils In My Details",
         "url": "https://listenbrainz.org/album/0c3930e9-71b5-38d5-8047-464e136b6c3b/",
         "artist": "ohGr",
@@ -1968,18 +1911,18 @@
         "image": "https://coverartarchive.org/release/b4655431-fb34-46ad-ae13-f60140867b7a/22580737308-250.jpg"
       },
       {
+        "name": "Theme and variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Robert Schumann",
+        "plays": "65",
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
+      },
+      {
         "name": "Music as a Mirror",
         "url": "https://listenbrainz.org/album/54fc7173-9864-482c-96a8-e8f2e82f3654/",
         "artist": "Sophia Jani",
         "plays": "63",
         "image": "https://coverartarchive.org/release/3ed3b219-454d-4552-9590-f25cf5ba27d5/43731422348-250.jpg"
-      },
-      {
-        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
-        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
-        "artist": "Sergei Prokofiev",
-        "plays": "63",
-        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
       },
       {
         "name": "Prokofiev: Winter Bonfire (World Premiere with the Original Text)",
@@ -2066,11 +2009,11 @@
         "image": ""
       },
       {
-        "name": "Theme and variations II",
-        "url": "https://listenbrainz.org/album/dbd5f9a9-d560-4b43-ac3d-f43087d4cfc1/",
-        "artist": "Robert Schumann",
+        "name": "Theme and Variations II",
+        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "artist": "Ludwig van Beethoven",
         "plays": "47",
-        "image": "https://coverartarchive.org/release/fd7fb57e-033c-4b0b-9a57-98d4420c21f6/41649181084-250.jpg"
+        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
       },
       {
         "name": "Kicker",
@@ -2183,13 +2126,6 @@
         "artist": "Siouxsie and the Banshees",
         "plays": "37",
         "image": "https://coverartarchive.org/release/3d8e6ee7-b4f9-4dc6-bb7a-2ea5e53d5d01/7976593755-250.jpg"
-      },
-      {
-        "name": "May Our Chambers Be Full",
-        "url": "https://listenbrainz.org/album/dcc88efc-fd69-42fb-9985-20e10e5eda5d/",
-        "artist": "Emma Ruth Rundle & Thou",
-        "plays": "37",
-        "image": "https://coverartarchive.org/release/799a12ae-3f15-4a16-8e13-274bde62b3ee/42911835097-250.jpg"
       }
     ],
     "tracks": [
@@ -2204,7 +2140,7 @@
         "name": "Piano Concerto No. 2 in G minor, Op. 16: I. Andantino - Allegretto",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20I.%20Andantino%20-%20Allegretto&search_type=track",
         "artist": "Sergei Prokofiev",
-        "plays": "29",
+        "plays": "30",
         "image": ""
       },
       {
@@ -2225,20 +2161,27 @@
         "name": "Piano Concerto No. 2 in G minor, Op. 16: II. Scherzo: Vivace",
         "url": "https://musicbrainz.org/recording/d4c14a81-cced-4a5e-8b43-5884011384dd",
         "artist": "Sergei Prokofiev",
-        "plays": "21",
+        "plays": "22",
         "image": ""
       },
       {
         "name": "Piano Concerto No. 2 in G minor, Op. 16: III. Intermezzo: Allegro moderato",
         "url": "https://musicbrainz.org/recording/44a9770b-8ecf-4ac7-817c-a4c5b8ba29e0",
         "artist": "Sergei Prokofiev",
-        "plays": "20",
+        "plays": "21",
         "image": ""
       },
       {
         "name": "Math Equation",
         "url": "https://musicbrainz.org/recording/0ee97c83-fa62-4b59-9ae7-429a521e8632",
         "artist": "Austra",
+        "plays": "19",
+        "image": ""
+      },
+      {
+        "name": "Piano Concerto No. 2 in G minor, Op. 16: IV. Finale: Allegro tempestoso",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20IV.%20Finale%3A%20Allegro%20tempestoso&search_type=track",
+        "artist": "Sergei Prokofiev",
         "plays": "19",
         "image": ""
       },
@@ -2253,13 +2196,6 @@
         "name": "Lontano",
         "url": "https://musicbrainz.org/recording/4dfc4cb7-68ef-4593-9d4b-dfc28b108970",
         "artist": "György Ligeti",
-        "plays": "18",
-        "image": ""
-      },
-      {
-        "name": "Piano Concerto No. 2 in G minor, Op. 16: IV. Finale: Allegro tempestoso",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20IV.%20Finale%3A%20Allegro%20tempestoso&search_type=track",
-        "artist": "Sergei Prokofiev",
         "plays": "18",
         "image": ""
       },
