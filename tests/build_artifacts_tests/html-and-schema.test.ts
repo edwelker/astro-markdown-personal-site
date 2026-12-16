@@ -38,6 +38,34 @@ function resolveBuiltUrl(rawUrl: string): boolean {
   return fs.existsSync(direct) || fs.existsSync(asDirIndex);
 }
 
+const NOINDEX_RE = /<meta\s+name="robots"\s+content="noindex/i;
+
+/**
+ * Optional Google Rich Results warnings from `@adobe/structured-data-validator`
+ * that we intentionally accept on indexable pages. Any warning outside this set
+ * fails the build so newly missing recommended fields (nutrition, HowToStep
+ * name/url, prep/cook times, keywords, etc.) are caught automatically.
+ */
+const ALLOWED_SCHEMA_WARNINGS = new Set([
+  'Recipe.Recipe.aggregateRating', // No reader rating UI; self-assigned ratings violate Google guidelines
+  'Recipe.Recipe.video', // No recipe videos
+  'Recipe.HowToStep.image', // No per-step photos
+  'Recipe.HowToStep.video', // No per-step videos
+  'Recipe.HowToStep.itemListElement', // Steps use `text` instead of nested HowToDirection/HowToTip sub-steps
+  'Review.Review.datePublished', // Plex decade archives omit datePublished when rating dates are unavailable
+]);
+
+function getSchemaWarningKeys(issue: {
+  rootType?: string;
+  fieldNames?: string[];
+  path?: Array<{ type?: string }>;
+}): string[] {
+  const rootType = issue.rootType || 'Unknown';
+  const targetType = issue.path?.[issue.path.length - 1]?.type || rootType;
+  const fields = issue.fieldNames?.length ? issue.fieldNames : ['unknown'];
+  return fields.map((field) => `${rootType}.${targetType}.${field}`);
+}
+
 describe('Built HTML5 and JSON-LD validation', () => {
   const htmlFiles = walkHtmlFiles(DIST_CLIENT_DIR);
 
@@ -67,7 +95,7 @@ describe('Built HTML5 and JSON-LD validation', () => {
     expect(failures, failures.slice(0, 30).join('\n')).toEqual([]);
   }, 60_000);
 
-  it('passes Adobe Structured Data Validator and cross-page graph checks', async () => {
+  it('passes Adobe Structured Data Validator (errors + warnings allowlist) and cross-page graph checks', async () => {
     const schemaOrg = JSON.parse(fs.readFileSync(SCHEMA_ORG_PATH, 'utf8'));
     const validator = new Validator(schemaOrg);
     const extractor = new WebAutoExtractor({
@@ -76,12 +104,14 @@ describe('Built HTML5 and JSON-LD validation', () => {
     });
 
     const schemaErrors: string[] = [];
+    const schemaWarnings: string[] = [];
     const graphErrors: string[] = [];
     const personDefs = new Map<string, { name?: string; sameAs: string[] }>();
 
     for (const file of htmlFiles) {
       const rel = path.relative(DIST_CLIENT_DIR, file);
       const html = fs.readFileSync(file, 'utf8');
+      const isNoIndex = NOINDEX_RE.test(html);
       const extracted = extractor.parse(html);
       const issues = await validator.validate(extracted);
 
@@ -90,6 +120,12 @@ describe('Built HTML5 and JSON-LD validation', () => {
           schemaErrors.push(
             `${rel}: ${issue.issueMessage} (${issue.fieldNames?.join(', ') || ''})`
           );
+        } else if (issue.severity === 'WARNING' && !isNoIndex) {
+          const keys = getSchemaWarningKeys(issue);
+          const disallowed = keys.filter((key) => !ALLOWED_SCHEMA_WARNINGS.has(key));
+          if (disallowed.length > 0) {
+            schemaWarnings.push(`${rel}: ${issue.issueMessage} [${disallowed.join(', ')}]`);
+          }
         }
       }
 
@@ -122,6 +158,19 @@ describe('Built HTML5 and JSON-LD validation', () => {
             }
           }
 
+          if (type === 'Recipe' && Array.isArray(item.recipeInstructions)) {
+            const steps = item.recipeInstructions.flatMap((entry: any) =>
+              entry['@type'] === 'HowToSection' ? (entry.itemListElement ?? []) : [entry]
+            );
+            for (const step of steps) {
+              if (typeof step?.url !== 'string') continue;
+              const hash = new URL(step.url).hash.replace(/^#/, '');
+              if (!hash || !html.includes(`id="${hash}"`)) {
+                graphErrors.push(`${rel}: HowToStep.url ${step.url} missing matching DOM anchor`);
+              }
+            }
+          }
+
           for (const field of ['url', 'image']) {
             const val = item[field];
             if (typeof val === 'string' && !resolveBuiltUrl(val)) {
@@ -134,143 +183,14 @@ describe('Built HTML5 and JSON-LD validation', () => {
 
     expect(personDefs.has(PERSON_ID)).toBe(true);
     expect(schemaErrors, schemaErrors.slice(0, 30).join('\n')).toEqual([]);
+    expect(schemaWarnings, schemaWarnings.slice(0, 30).join('\n')).toEqual([]);
     expect(graphErrors, graphErrors.slice(0, 30).join('\n')).toEqual([]);
   }, 60_000);
-});
 
-interface BuiltRecipePage {
-  slug: string;
-  html: string;
-  recipe: Record<string, any>;
-}
-
-function loadPublishedBuiltRecipes(): BuiltRecipePage[] {
-  const recipesDir = path.join(DIST_CLIENT_DIR, 'recipes');
-  const extractor = new WebAutoExtractor({ addLocation: false });
-  const pages: BuiltRecipePage[] = [];
-
-  for (const entry of fs.readdirSync(recipesDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const htmlPath = path.join(recipesDir, entry.name, 'index.html');
-    if (!fs.existsSync(htmlPath)) continue;
-    const html = fs.readFileSync(htmlPath, 'utf8');
-    if (/<meta\s+name="robots"\s+content="noindex/i.test(html)) continue;
-    const extracted = extractor.parse(html);
-    const recipe = extracted.jsonld?.Recipe?.[0];
-    if (recipe) {
-      pages.push({ slug: entry.name, html, recipe });
-    }
-  }
-
-  return pages.sort((a, b) => a.slug.localeCompare(b.slug));
-}
-
-describe('Published Recipe JSON-LD ("Improve item appearance" coverage)', () => {
-  const publishedRecipes = loadPublishedBuiltRecipes();
-  const flatRecipes = publishedRecipes.filter(
-    ({ recipe }) =>
-      Array.isArray(recipe.recipeInstructions) &&
-      recipe.recipeInstructions.every((step: any) => step['@type'] === 'HowToStep')
-  );
-  const sectionedRecipes = publishedRecipes.filter(
-    ({ recipe }) =>
-      Array.isArray(recipe.recipeInstructions) &&
-      recipe.recipeInstructions.some((step: any) => step['@type'] === 'HowToSection')
-  );
-
-  it('finds both flat and sectioned published recipe pages in dist', () => {
-    expect(publishedRecipes.length).toBeGreaterThan(0);
-    expect(flatRecipes.length).toBeGreaterThan(0);
-    expect(sectionedRecipes.length).toBeGreaterThan(0);
-  });
-
-  // Guards against: missing nutrition frontmatter or stale .astro/data-store.json dropping nutrition from built HTML.
-  it('emits NutritionInformation with calories and recipeYield on every published recipe', () => {
-    const failures: string[] = [];
-
-    for (const { slug, recipe } of publishedRecipes) {
-      if (recipe.nutrition?.['@type'] !== 'NutritionInformation') {
-        failures.push(`${slug}: missing nutrition NutritionInformation`);
-      }
-      if (typeof recipe.nutrition?.calories !== 'string' || !recipe.nutrition.calories.trim()) {
-        failures.push(`${slug}: missing nutrition.calories`);
-      }
-      if (typeof recipe.recipeYield !== 'string' || !recipe.recipeYield.trim()) {
-        failures.push(`${slug}: missing recipeYield (required alongside nutrition.calories)`);
-      }
-    }
-
-    expect(failures).toEqual([]);
-  });
-
-  // Guards against: flat recipeInstructions HowToStep missing name or url, or url hash not matching an HTML anchor.
-  it('emits non-empty name and matching HTML #step-N url on every flat recipeInstructions HowToStep', () => {
-    const failures: string[] = [];
-
-    for (const { slug, html, recipe } of flatRecipes) {
-      const expectedBase = `${SITE_ORIGIN}/recipes/${slug}/`;
-      recipe.recipeInstructions.forEach((step: any, idx: number) => {
-        const stepNum = idx + 1;
-        if (typeof step.name !== 'string' || !step.name.trim()) {
-          failures.push(`${slug} step ${stepNum}: missing HowToStep.name`);
-        }
-        const expectedUrl = `${expectedBase}#step-${stepNum}`;
-        if (step.url !== expectedUrl) {
-          failures.push(`${slug} step ${stepNum}: expected url ${expectedUrl}, got ${step.url}`);
-        }
-        if (!html.includes(`id="step-${stepNum}"`)) {
-          failures.push(`${slug} step ${stepNum}: built HTML missing anchor id="step-${stepNum}"`);
-        }
-      });
-    }
-
-    expect(failures).toEqual([]);
-  });
-
-  // Guards against: sectioned recipeInstructions.itemListElement HowToStep missing name, sequential url, or HTML anchor.
-  it('emits non-empty name and sequential matching #step-N url on every sectioned HowToSection.itemListElement step', () => {
-    const failures: string[] = [];
-
-    for (const { slug, html, recipe } of sectionedRecipes) {
-      const expectedBase = `${SITE_ORIGIN}/recipes/${slug}/`;
-      let stepNum = 0;
-
-      for (const section of recipe.recipeInstructions) {
-        if (section['@type'] !== 'HowToSection' || !Array.isArray(section.itemListElement)) {
-          failures.push(`${slug}: expected HowToSection with itemListElement`);
-          continue;
-        }
-        for (const step of section.itemListElement) {
-          stepNum += 1;
-          if (typeof step.name !== 'string' || !step.name.trim()) {
-            failures.push(`${slug} step ${stepNum}: missing itemListElement HowToStep.name`);
-          }
-          const expectedUrl = `${expectedBase}#step-${stepNum}`;
-          if (step.url !== expectedUrl) {
-            failures.push(
-              `${slug} step ${stepNum}: expected itemListElement url ${expectedUrl}, got ${step.url}`
-            );
-          }
-          if (!html.includes(`id="step-${stepNum}"`)) {
-            failures.push(
-              `${slug} step ${stepNum}: built HTML missing anchor id="step-${stepNum}"`
-            );
-          }
-        }
-      }
-    }
-
-    expect(failures).toEqual([]);
-  });
-
-  // Guards against: emitting fabricated self-assigned aggregateRating or keeping dead aggregateRating frontmatter.
-  it('intentionally omits aggregateRating from published recipe JSON-LD and recipe frontmatter', () => {
-    const jsonLdFailures = publishedRecipes
-      .filter(({ recipe }) => 'aggregateRating' in recipe)
-      .map(({ slug }) => `${slug}: unexpected aggregateRating in JSON-LD`);
-
+  // Guards against dead aggregateRating YAML sneaking back into recipe markdown frontmatter.
+  it('keeps unused aggregateRating out of recipe frontmatter', () => {
     const contentDir = path.resolve(process.cwd(), 'src/content/recipes');
-    const frontmatterFailures = fs
+    const failures = fs
       .readdirSync(contentDir)
       .filter((file) => file.endsWith('.md'))
       .filter(
@@ -278,31 +198,6 @@ describe('Published Recipe JSON-LD ("Improve item appearance" coverage)', () => 
           'aggregateRating' in matter(fs.readFileSync(path.join(contentDir, file), 'utf8')).data
       )
       .map((file) => `${file}: dead aggregateRating in frontmatter`);
-
-    expect([...jsonLdFailures, ...frontmatterFailures]).toEqual([]);
-  });
-
-  // Guards against: fabricating video or duplicating the cover photo onto HowToStep items without step media.
-  it('intentionally omits video and step-level image/video when recipes have no video or per-step photos', () => {
-    const failures: string[] = [];
-
-    for (const { slug, recipe } of publishedRecipes) {
-      if ('video' in recipe) {
-        failures.push(`${slug}: unexpected Recipe.video`);
-      }
-
-      const steps = recipe.recipeInstructions.flatMap((entry: any) =>
-        entry['@type'] === 'HowToSection' ? (entry.itemListElement ?? []) : [entry]
-      );
-      steps.forEach((step: any, idx: number) => {
-        if ('image' in step) {
-          failures.push(`${slug} step ${idx + 1}: unexpected HowToStep.image`);
-        }
-        if ('video' in step) {
-          failures.push(`${slug} step ${idx + 1}: unexpected HowToStep.video`);
-        }
-      });
-    }
 
     expect(failures).toEqual([]);
   });
