@@ -39,6 +39,14 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(content).not.toMatch(/X-Robots-Tag:\s*index/i);
     });
 
+    it('should allow cross-origin access to hashed /_astro/* assets in _headers', () => {
+      const headersPath = path.join(distPath, '_headers');
+      expect(fs.existsSync(headersPath)).toBe(true);
+      const content = fs.readFileSync(headersPath, 'utf-8');
+      const astroBlock = content.match(/^\/_astro\/\*\r?\n((?:[ \t]+\S.*\r?\n?)*)/m);
+      expect(astroBlock?.[1]).toMatch(/^\s+Access-Control-Allow-Origin:\s*\*\s*$/m);
+    });
+
     it('should have valid web manifest without placeholder names', () => {
       const manifestPath = path.join(distPath, 'site.webmanifest');
       expect(fs.existsSync(manifestPath)).toBe(true);
