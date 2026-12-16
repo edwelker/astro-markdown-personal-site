@@ -63,6 +63,7 @@ SEARCH_SECTION_ROLLUPS = (
 )
 TRACKED_REFRESHES_PATH = Path(__file__).resolve().parents[1] / "ideas" / "tracked-refreshes.json"
 MIN_BASELINE_AGE_DAYS = 28
+NEW_PUBLISH_TRACK_WINDOW_DAYS = 60
 SITE_ORIGIN = "https://eddiewelker.com"
 CLOUDFLARE_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 XML_CONTENT_TYPES = {"xml", "rss", "atom"}
@@ -562,9 +563,14 @@ def merge_custom_event_details(raw_rows: list[dict[str, Any]]) -> list[dict[str,
 def compute_tracked_fingerprint(
     tracked_path: Path = TRACKED_REFRESHES_PATH,
     content_dir: Path = CONTENT_DIR,
+    today: date | None = None,
 ) -> str:
     """Hash discovered tracked experiments so edits auto-invalidate same-day cache."""
-    entries = discover_tracked_experiments(tracked_path=tracked_path, content_dir=content_dir)
+    entries = discover_tracked_experiments(
+        tracked_path=tracked_path,
+        content_dir=content_dir,
+        today=today,
+    )
     canonical = json.dumps(entries, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
@@ -698,18 +704,45 @@ def _is_within_initial_window(
         return False
 
 
+def _resolve_content_tracking(
+    published_date: str | None,
+    updated_date: str | None,
+    item_type: str,
+    today: date,
+) -> tuple[str, str] | None:
+    """Return (tracked_date, note) for mature edits or recently published posts."""
+    if updated_date and not _is_within_initial_window(published_date, updated_date):
+        return updated_date, ""
+    if not published_date:
+        return None
+    try:
+        age_days = (today - date.fromisoformat(published_date)).days
+    except ValueError:
+        return None
+    if 0 <= age_days <= NEW_PUBLISH_TRACK_WINDOW_DAYS:
+        label = "New recipe published" if item_type == "recipe" else "New post published"
+        return published_date, label
+    return None
+
+
 def _parse_content_file(
-    md_path: Path, root: Path, item_type: str, url_prefix: str
+    md_path: Path,
+    root: Path,
+    item_type: str,
+    url_prefix: str,
+    today: date | None = None,
 ) -> dict[str, Any] | None:
     fields = _parse_frontmatter(md_path.read_text(encoding="utf-8"))
     if fields.get("draft", "").lower() == "true":
         return None
-    updated_date = _extract_iso_date(fields.get("updatedDate"))
-    if not updated_date:
-        return None
     published_date = _extract_iso_date(fields.get("date"))
-    if _is_within_initial_window(published_date, updated_date):
+    updated_date = _extract_iso_date(fields.get("updatedDate"))
+    resolved = _resolve_content_tracking(
+        published_date, updated_date, item_type, today or date.today()
+    )
+    if not resolved:
         return None
+    tracked_date, note = resolved
     rel_slug = re.sub(r"\.(md|mdx)$", "", md_path.relative_to(root).as_posix(), flags=re.I)
     slug = fields.get("slug", "").strip() or rel_slug
     url_path = _normalize_experiment_path(f"{url_prefix}/{slug}")
@@ -719,14 +752,18 @@ def _parse_content_file(
         "type": item_type,
         "title": fields.get("title") or slug,
         "url_path": url_path,
-        "updated_date": updated_date,
-        "note": "",
+        "updated_date": tracked_date,
+        "note": note,
         "baseline": None,
     }
 
 
-def scan_content_refreshes(content_dir: Path = CONTENT_DIR) -> list[dict[str, Any]]:
-    """Scan published blog and recipe Markdown files for updatedDate frontmatter."""
+def scan_content_refreshes(
+    content_dir: Path = CONTENT_DIR,
+    today: date | None = None,
+) -> list[dict[str, Any]]:
+    """Scan published blog and recipe Markdown files for mature updates or recent publishes."""
+    effective_today = today or date.today()
     entries: list[dict[str, Any]] = []
     for subdir, item_type, url_prefix in CONTENT_COLLECTIONS:
         root = content_dir / subdir
@@ -734,7 +771,9 @@ def scan_content_refreshes(content_dir: Path = CONTENT_DIR) -> list[dict[str, An
             continue
         for md_path in sorted(root.rglob("*")):
             if md_path.is_file() and md_path.suffix.lower() in {".md", ".mdx"}:
-                entry = _parse_content_file(md_path, root, item_type, url_prefix)
+                entry = _parse_content_file(
+                    md_path, root, item_type, url_prefix, today=effective_today
+                )
                 if entry:
                     entries.append(entry)
     entries.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)
@@ -813,10 +852,11 @@ def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[s
 def discover_tracked_experiments(
     tracked_path: Path = TRACKED_REFRESHES_PATH,
     content_dir: Path = CONTENT_DIR,
+    today: date | None = None,
 ) -> list[dict[str, Any]]:
-    """Combine published Markdown updatedDate frontmatter with tracked-refreshes.json."""
+    """Combine published Markdown dates/updates with tracked-refreshes.json."""
     return merge_tracked_experiments(
-        scan_content_refreshes(content_dir),
+        scan_content_refreshes(content_dir, today=today),
         load_tracked_experiments(tracked_path),
     )
 

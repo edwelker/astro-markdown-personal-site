@@ -388,7 +388,7 @@ def test_render_tracked_experiments_card_shows_pending_and_early_deltas() -> Non
         }
     )
     assert "Tracked Search Changes (Before vs. After)" in html
-    assert "published updatedDate frontmatter and ops/ideas/tracked-refreshes.json" in html
+    assert "published post dates, updatedDate frontmatter, and ops/ideas/tracked-refreshes.json" in html
     assert "Waiting (0/28d)" in html
     assert "301" in html
     assert "6d / 28d" in html
@@ -447,10 +447,13 @@ def test_scan_content_refreshes_reads_published_frontmatter_and_skips_drafts(tmp
     ]
 
 
-def test_scan_content_refreshes_skips_edits_within_28_days_of_publish(tmp_path: Path) -> None:
-    """Guards against: auto-tracking early tweaks on freshly published posts without a 28d baseline."""
+def test_scan_content_refreshes_tracks_new_publishes_and_ignores_early_edit_dates(tmp_path: Path) -> None:
+    """Guards against: dropping recently published posts (like Bassi Rachel) or tracking early tweaks instead of launch date."""
     blog_dir = tmp_path / "content" / "blog"
+    recipes_dir = tmp_path / "content" / "recipes"
     blog_dir.mkdir(parents=True)
+    recipes_dir.mkdir(parents=True)
+
     (blog_dir / "bassi_rachel.md").write_text(
         '---\n'
         'title: "Bikes: Bassi Rachel"\n'
@@ -460,12 +463,28 @@ def test_scan_content_refreshes_skips_edits_within_28_days_of_publish(tmp_path: 
         '---\nBody\n',
         encoding="utf-8",
     )
+    (recipes_dir / "brand_new_recipe.md").write_text(
+        '---\n'
+        'title: "Brand New Recipe"\n'
+        'date: 2026-12-15T10:00:00-05:00\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
     (blog_dir / "mature_post.md").write_text(
         '---\n'
         'title: "Mature Post"\n'
         'date: 2026-11-16T10:00:00-05:00\n'
         'updatedDate: 2026-12-14T10:00:00-05:00\n'
         'slug: "2026/11/16/mature_post"\n'
+        '---\nBody\n',
+        encoding="utf-8",
+    )
+    (blog_dir / "old_early_edit.md").write_text(
+        '---\n'
+        'title: "Old Post With Early Edit"\n'
+        'date: 2025-05-01T10:00:00-05:00\n'
+        'updatedDate: 2025-05-10T10:00:00-05:00\n'
+        'slug: "2025/05/01/old_early_edit"\n'
         '---\nBody\n',
         encoding="utf-8",
     )
@@ -479,8 +498,22 @@ def test_scan_content_refreshes_skips_edits_within_28_days_of_publish(tmp_path: 
         encoding="utf-8",
     )
 
-    scanned = scan_content_refreshes(tmp_path / "content")
-    assert [e["url_path"] for e in scanned] == ["/blog/2026/11/16/mature_post/"]
+    today = date(2026, 12, 16)
+    scanned = scan_content_refreshes(tmp_path / "content", today=today)
+    by_path = {e["url_path"]: e for e in scanned}
+
+    assert set(by_path.keys()) == {
+        "/recipes/brand_new_recipe/",
+        "/blog/2026/11/16/mature_post/",
+        "/blog/2026/11/28/bassi_rachel/",
+        "/blog/2026/11/25/explicit_young/",
+    }
+    assert by_path["/blog/2026/11/28/bassi_rachel/"]["updated_date"] == "2026-11-28"
+    assert by_path["/blog/2026/11/28/bassi_rachel/"]["note"] == "New post published"
+    assert by_path["/recipes/brand_new_recipe/"]["updated_date"] == "2026-12-15"
+    assert by_path["/recipes/brand_new_recipe/"]["note"] == "New recipe published"
+    assert by_path["/blog/2026/11/16/mature_post/"]["updated_date"] == "2026-12-14"
+    assert by_path["/blog/2026/11/16/mature_post/"]["note"] == ""
 
     tracked_file = tmp_path / "tracked.json"
     tracked_file.write_text(
@@ -498,12 +531,14 @@ def test_scan_content_refreshes_skips_edits_within_28_days_of_publish(tmp_path: 
         encoding="utf-8",
     )
     merged = discover_tracked_experiments(
-        tracked_path=tracked_file, content_dir=tmp_path / "content"
+        tracked_path=tracked_file,
+        content_dir=tmp_path / "content",
+        today=today,
     )
-    assert [e["url_path"] for e in merged] == [
-        "/blog/2026/11/16/mature_post/",
-        "/blog/2026/11/25/explicit_young/",
-    ]
+    merged_by_path = {e["url_path"]: e for e in merged}
+    assert merged_by_path["/blog/2026/11/25/explicit_young/"]["updated_date"] == "2026-12-06"
+    assert merged_by_path["/blog/2026/11/25/explicit_young/"]["note"] == "Explicitly tracked"
+    assert merged_by_path["/blog/2026/11/28/bassi_rachel/"]["updated_date"] == "2026-11-28"
 
 
 def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path: Path) -> None:

@@ -387,7 +387,7 @@ def _render_tracked_experiments_section(
         empty_hidden = " hidden" if counts.get(default_cat, 0) > 0 else ""
         body = (
             f"{rollups_html}"
-            '<p class="section-desc">Compares Google Search traffic before and after each page edit using equal day counts (growing day by day up to 28d). Built from published updatedDate frontmatter and ops/ideas/tracked-refreshes.json.</p>'
+            '<p class="section-desc">Compares Google Search traffic before and after each new post or page edit using equal day counts (growing day by day up to 28d). Built automatically from published post dates, updatedDate frontmatter, and ops/ideas/tracked-refreshes.json.</p>'
             f"{filters_html}"
             "<table><thead><tr><th>Page &amp; Change</th><th>Window</th>"
             f"{_render_tip_th('Impressions', 'impressions')}"

@@ -164,7 +164,7 @@ function scanPublishedUpdatedContent() {
     for (const file of collectContentFiles(root.dir)) {
       const raw = fs.readFileSync(file, 'utf8');
       const { data } = matter(raw);
-      if (data.draft === true || !data.updatedDate) continue;
+      if (data.draft === true || (!data.updatedDate && !data.date)) continue;
 
       const rel = path.relative(root.dir, file).split(path.sep).join('/');
       const slug =
@@ -177,7 +177,7 @@ function scanPublishedUpdatedContent() {
         title: String(data.title || slug),
         urlPath: `${root.prefix}/${slug}/`,
         publishedDate: data.date ?? null,
-        updatedDate: data.updatedDate,
+        updatedDate: data.updatedDate ?? null,
         draft: false,
       });
     }

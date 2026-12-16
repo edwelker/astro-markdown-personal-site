@@ -275,7 +275,8 @@ describe('SEO Feedback Loop Logic', () => {
     ]);
   });
 
-  it('skips auto-scanned edits within 28 days of publish while keeping mature posts and explicit JSON entries', () => {
+  it('tracks recently published posts from launch date, ignores early tweaks, and keeps mature/explicit entries', () => {
+    const now = new Date('2026-12-16T12:00:00Z');
     const scanned = [
       {
         type: 'blog',
@@ -286,11 +287,27 @@ describe('SEO Feedback Loop Logic', () => {
         draft: false,
       },
       {
+        type: 'recipe',
+        title: 'Brand New Recipe',
+        urlPath: '/recipes/brand-new/',
+        publishedDate: '2026-12-15',
+        updatedDate: null,
+        draft: false,
+      },
+      {
         type: 'blog',
         title: 'Mature Post',
         urlPath: '/blog/2026/11/16/mature_post/',
         publishedDate: '2026-11-16',
         updatedDate: '2026-12-14',
+        draft: false,
+      },
+      {
+        type: 'blog',
+        title: 'Old Early Edit',
+        urlPath: '/blog/2025/05/01/old_early_edit/',
+        publishedDate: '2025-05-01',
+        updatedDate: '2025-05-10',
         draft: false,
       },
       {
@@ -311,11 +328,20 @@ describe('SEO Feedback Loop Logic', () => {
       },
     ];
 
-    const merged = mergeTrackedRefreshEntries(scanned, tracked);
-    expect(merged.map((e) => e.urlPath)).toEqual([
+    const merged = mergeTrackedRefreshEntries(scanned, tracked, { now });
+    const byPath = new Map(merged.map((e) => [e.urlPath, e]));
+    expect([...byPath.keys()]).toEqual([
+      '/blog/2026/11/28/bassi_rachel/',
+      '/recipes/brand-new/',
       '/blog/2026/11/16/mature_post/',
       '/recipes/explicit-young/',
     ]);
+    expect(byPath.get('/blog/2026/11/28/bassi_rachel/').updatedDate).toEqual(
+      new Date('2026-11-28T10:00:00-05:00')
+    );
+    expect(byPath.get('/recipes/brand-new/').updatedDate).toBe('2026-12-15');
+    expect(byPath.get('/blog/2026/11/16/mature_post/').updatedDate).toBe('2026-12-14');
+    expect(byPath.get('/recipes/explicit-young/').updatedDate).toBe('2026-12-06');
   });
 
   it('preserves prefix match mode on section-wide tracked refresh entries', () => {

@@ -234,18 +234,41 @@ function isWithinInitialPublishWindow(publishedDate, updatedDate, minDays = MIN_
   return (updDay - pubDay) / DAY_MS < minDays;
 }
 
+const NEW_PUBLISH_TRACK_WINDOW_DAYS = 60;
+
+function resolveScannedTrackingDate(raw, nowDayMs, newPublishWindowDays) {
+  if (raw.updatedDate && !isWithinInitialPublishWindow(raw.publishedDate, raw.updatedDate)) {
+    return raw.updatedDate;
+  }
+  const pubDay = toUtcDayMs(raw.publishedDate);
+  if (pubDay === null) return null;
+  const ageDays = (nowDayMs - pubDay) / DAY_MS;
+  return ageDays >= 0 && ageDays <= newPublishWindowDays ? raw.publishedDate : null;
+}
+
 /**
  * Merge scanned frontmatter entries with manually tracked non-markdown page updates.
- * Skips auto-scanned edits made within 28 days of initial publish (no clean before-window),
- * while keeping explicit entries from tracked-refreshes.json.
+ * Uses mature updatedDate (>= 28 days after publish), falls back to publishedDate for
+ * recently published posts (within 60 days) so launch day counts as a tracked change,
+ * and always keeps explicit entries from tracked-refreshes.json.
  * @param {Array<{ type?: string, title?: string, urlPath?: string, publishedDate?: string | Date | null, updatedDate?: string | Date | null, draft?: boolean }>} scannedEntries
  * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} trackedEntries
+ * @param {{ now?: Date, newPublishWindowDays?: number }} [opts]
  */
-export function mergeTrackedRefreshEntries(scannedEntries = [], trackedEntries = []) {
+export function mergeTrackedRefreshEntries(
+  scannedEntries = [],
+  trackedEntries = [],
+  { now = new Date(), newPublishWindowDays = NEW_PUBLISH_TRACK_WINDOW_DAYS } = {}
+) {
   const byPath = new Map();
-  const eligibleScanned = scannedEntries.filter(
-    (raw) => raw && !isWithinInitialPublishWindow(raw.publishedDate, raw.updatedDate)
-  );
+  const nowDayMs = toUtcDayMs(now);
+  const eligibleScanned = scannedEntries
+    .filter((raw) => raw && raw.draft !== true)
+    .map((raw) => {
+      const trackedDate = resolveScannedTrackingDate(raw, nowDayMs, newPublishWindowDays);
+      return trackedDate ? { ...raw, updatedDate: trackedDate } : null;
+    })
+    .filter(Boolean);
 
   for (const raw of [...eligibleScanned, ...trackedEntries]) {
     if (!raw || raw.draft === true || !raw.updatedDate) continue;
