@@ -165,7 +165,9 @@ def render_traffic_svg(daily: list[dict[str, Any]]) -> str:
 
 def _render_experiment_row(exp: dict[str, Any]) -> str:
     title = escape(str(exp.get("title") or exp.get("url_path") or ""))
-    url_path = escape(str(exp.get("url_path") or ""))
+    raw_url_path = str(exp.get("url_path") or "")
+    display_path = f"{raw_url_path}*" if exp.get("match") == "prefix" and raw_url_path else raw_url_path
+    url_path = escape(display_path)
     updated_date = escape(str(exp.get("updated_date") or ""))
     note = escape(str(exp.get("note") or ""))
     status = str(exp.get("status") or "pending")

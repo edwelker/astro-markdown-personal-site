@@ -317,4 +317,29 @@ describe('SEO Feedback Loop Logic', () => {
       '/recipes/explicit-young/',
     ]);
   });
+
+  it('preserves prefix match mode on section-wide tracked refresh entries', () => {
+    const merged = mergeTrackedRefreshEntries(
+      [],
+      [
+        {
+          type: 'recipe',
+          title: 'All Recipes (Structured Data)',
+          urlPath: '/recipes/',
+          match: 'prefix',
+          updatedDate: '2026-12-16',
+        },
+      ]
+    );
+    expect(merged).toEqual([
+      {
+        type: 'recipe',
+        title: 'All Recipes (Structured Data)',
+        urlPath: '/recipes/',
+        match: 'prefix',
+        updatedDate: '2026-12-16',
+        draft: false,
+      },
+    ]);
+  });
 });

@@ -220,7 +220,7 @@ async function fetchRefreshChecks(gscUrl, headers) {
           filters: [
             {
               dimension: 'page',
-              operator: 'equals',
+              operator: item.match === 'prefix' ? 'contains' : 'equals',
               expression: `${SITE_ORIGIN}${item.urlPath}`,
             },
           ],

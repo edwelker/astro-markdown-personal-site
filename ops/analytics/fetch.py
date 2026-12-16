@@ -774,6 +774,7 @@ def load_tracked_experiments(path: Path = TRACKED_REFRESHES_PATH) -> list[dict[s
                 "type": str(item.get("type") or "page"),
                 "title": str(item.get("title") or url_path),
                 "url_path": url_path,
+                "match": "prefix" if item.get("match") == "prefix" else "exact",
                 "updated_date": raw_date,
                 "note": str(item.get("note") or ""),
                 "baseline": item.get("baseline") if isinstance(item.get("baseline"), dict) else None,
@@ -864,6 +865,35 @@ def _query_gsc_pages_in_window(
     }
 
 
+def aggregate_gsc_page_metrics(
+    pages_by_url: dict[str, dict[str, Any]],
+    url_prefix: str,
+) -> dict[str, Any]:
+    """Sum clicks/impressions and compute weighted CTR/position across all URLs matching a prefix."""
+    clicks = 0
+    impressions = 0
+    weighted_pos = 0.0
+    weighted_imp = 0
+
+    for url, metrics in pages_by_url.items():
+        if not url.startswith(url_prefix):
+            continue
+        row_imp = int(metrics.get("impressions", 0))
+        clicks += int(metrics.get("clicks", 0))
+        impressions += row_imp
+        pos = metrics.get("position")
+        if pos is not None and row_imp > 0:
+            weighted_pos += float(pos) * row_imp
+            weighted_imp += row_imp
+
+    return {
+        "clicks": clicks,
+        "impressions": impressions,
+        "ctr_pct": round((clicks / impressions) * 100, 2) if impressions > 0 else 0.0,
+        "position": round(weighted_pos / weighted_imp, 1) if weighted_imp > 0 else None,
+    }
+
+
 def fetch_tracked_experiments(
     credentials: service_account.Credentials,
     experiments: list[dict[str, Any]] | None = None,
@@ -899,8 +929,12 @@ def fetch_tracked_experiments(
                     window_cache[post_key] = _query_gsc_pages_in_window(
                         session, gsc_url, post_key[0], post_key[1]
                     )
-                pre_metrics = window_cache[pre_key].get(full_url, empty_metrics)
-                post_metrics = window_cache[post_key].get(full_url, empty_metrics)
+                if entry.get("match") == "prefix":
+                    pre_metrics = aggregate_gsc_page_metrics(window_cache[pre_key], full_url)
+                    post_metrics = aggregate_gsc_page_metrics(window_cache[post_key], full_url)
+                else:
+                    pre_metrics = window_cache[pre_key].get(full_url, empty_metrics)
+                    post_metrics = window_cache[post_key].get(full_url, empty_metrics)
 
             results.append(
                 {

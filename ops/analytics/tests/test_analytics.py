@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fetch import (
     CACHE_SCHEMA_VERSION,
     SPAM_REFERRER_SOURCES,
+    aggregate_gsc_page_metrics,
     build_base_dimension_filter,
     compute_experiment_windows,
     discover_tracked_experiments,
@@ -596,6 +597,83 @@ def test_fetch_tracked_experiments_batches_gsc_queries_by_window(monkeypatch) ->
     assert results[0]["post"]["impressions"] == 40
     assert results[1]["pre"]["impressions"] == 0
     assert results[1]["post"]["position"] is None
+
+
+def test_fetch_tracked_experiments_aggregates_prefix_entries_and_renders_wildcard(
+    monkeypatch, tmp_path: Path
+) -> None:
+    """Guards against: prefix experiments only matching the index page instead of all child URLs."""
+    tracked_file = tmp_path / "tracked.json"
+    tracked_file.write_text(
+        json.dumps(
+            [
+                {
+                    "type": "recipe",
+                    "title": "All Recipes (Structured Data)",
+                    "urlPath": "/recipes/",
+                    "match": "prefix",
+                    "updatedDate": "2026-12-05",
+                    "note": "Added nutrition and step links",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    loaded = load_tracked_experiments(tracked_file)
+    assert loaded[0]["match"] == "prefix"
+
+    agg = aggregate_gsc_page_metrics(
+        {
+            "https://eddiewelker.com/recipes/a/": {"clicks": 2, "impressions": 100, "ctr_pct": 2.0, "position": 4.0},
+            "https://eddiewelker.com/recipes/b/": {"clicks": 3, "impressions": 300, "ctr_pct": 1.0, "position": 8.0},
+            "https://eddiewelker.com/blog/other/": {"clicks": 99, "impressions": 999, "ctr_pct": 9.9, "position": 1.0},
+        },
+        "https://eddiewelker.com/recipes/",
+    )
+    assert agg == {"clicks": 5, "impressions": 400, "ctr_pct": 1.25, "position": 7.0}
+
+    class FakeResponse:
+        def __init__(self, rows: list[dict]) -> None:
+            self._rows = rows
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {"rows": self._rows}
+
+    class FakeSession:
+        def __init__(self, _creds) -> None:
+            pass
+
+        def post(self, _url: str, json: dict, timeout: int) -> FakeResponse:
+            if json["startDate"] == "2026-11-29":
+                return FakeResponse(
+                    [
+                        {"keys": ["https://eddiewelker.com/recipes/a/"], "clicks": 1, "impressions": 20, "ctr": 0.05, "position": 10.0},
+                        {"keys": ["https://eddiewelker.com/recipes/b/"], "clicks": 1, "impressions": 80, "ctr": 0.0125, "position": 5.0},
+                        {"keys": ["https://eddiewelker.com/blog/x/"], "clicks": 50, "impressions": 500, "ctr": 0.1, "position": 2.0},
+                    ]
+                )
+            return FakeResponse(
+                [
+                    {"keys": ["https://eddiewelker.com/recipes/a/"], "clicks": 4, "impressions": 50, "ctr": 0.08, "position": 4.0},
+                    {"keys": ["https://eddiewelker.com/recipes/b/"], "clicks": 6, "impressions": 150, "ctr": 0.04, "position": 6.0},
+                ]
+            )
+
+    import fetch as fetch_mod
+
+    monkeypatch.setattr(fetch_mod, "AuthorizedSession", FakeSession)
+    results, err = fetch_tracked_experiments(credentials=None, experiments=loaded, today=date(2026, 12, 12))
+    assert err is None
+    assert results[0]["pre"] == {"clicks": 2, "impressions": 100, "ctr_pct": 2.0, "position": 6.0}
+    assert results[0]["post"] == {"clicks": 10, "impressions": 200, "ctr_pct": 5.0, "position": 5.5}
+
+    html = render_dashboard_html({"tracked_experiments": results})
+    assert 'data-exp-cat="recipes"' in html
+    assert "/recipes/*" in html
+    assert "All Recipes (Structured Data)" in html
 
 
 def test_merge_custom_event_details_includes_link_urls_and_merges_not_set_duplicates() -> None:

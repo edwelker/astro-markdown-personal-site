@@ -259,6 +259,7 @@ export function mergeTrackedRefreshEntries(scannedEntries = [], trackedEntries =
       urlPath,
       updatedDate: raw.updatedDate,
       draft: false,
+      ...(raw.match === 'prefix' ? { match: 'prefix' } : {}),
     };
 
     const existing = byPath.get(urlPath);

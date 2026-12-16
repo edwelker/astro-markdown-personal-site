@@ -1,5 +1,20 @@
 [
   {
+    "type": "recipe",
+    "title": "All Recipes (Structured Data: nutrition + HowToStep name/url)",
+    "urlPath": "/recipes/",
+    "match": "prefix",
+    "updatedDate": "2026-12-16",
+    "note": "Added missing nutrition frontmatter, emitted HowToStep name and #step-N anchor URLs, forced fresh Astro content builds, and enabled Adobe structured-data warning checks",
+    "baseline": {
+      "window": "2026-11-18..2026-12-15",
+      "clicks": 28,
+      "impressions": 888,
+      "ctr": 3.15,
+      "position": 9.3
+    }
+  },
+  {
     "type": "blog",
     "title": "Bikes: All-City Space Horse",
     "urlPath": "/blog/2025/12/05/all_city_space_horse/",
