@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -49,12 +50,16 @@ CUSTOM_EVENTS = [
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 LATEST_CACHE_PATH = CACHE_DIR / "latest.json"
-CACHE_SCHEMA_VERSION = 6
+CACHE_SCHEMA_VERSION = 7
 REPO_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 CONTENT_DIR = Path(__file__).resolve().parents[2] / "src" / "content"
 CONTENT_COLLECTIONS = (
     ("blog", "blog", "/blog"),
     ("recipes", "recipe", "/recipes"),
+)
+SEARCH_SECTION_ROLLUPS = (
+    {"title": "All Recipes", "url_path": "/recipes/", "category": "recipes"},
+    {"title": "All Blog Posts", "url_path": "/blog/", "category": "blog"},
 )
 TRACKED_REFRESHES_PATH = Path(__file__).resolve().parents[1] / "ideas" / "tracked-refreshes.json"
 MIN_BASELINE_AGE_DAYS = 28
@@ -554,7 +559,23 @@ def merge_custom_event_details(raw_rows: list[dict[str, Any]]) -> list[dict[str,
     return result
 
 
-def should_use_cache(cache_path: Path, days: int, refresh: bool, today: date | None = None) -> bool:
+def compute_tracked_fingerprint(
+    tracked_path: Path = TRACKED_REFRESHES_PATH,
+    content_dir: Path = CONTENT_DIR,
+) -> str:
+    """Hash discovered tracked experiments so edits auto-invalidate same-day cache."""
+    entries = discover_tracked_experiments(tracked_path=tracked_path, content_dir=content_dir)
+    canonical = json.dumps(entries, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+def should_use_cache(
+    cache_path: Path,
+    days: int,
+    refresh: bool,
+    today: date | None = None,
+    tracked_fingerprint: str | None = None,
+) -> bool:
     """Return True if today's cached JSON for the requested window can be reused."""
     if refresh or not cache_path.exists():
         return False
@@ -565,10 +586,15 @@ def should_use_cache(cache_path: Path, days: int, refresh: bool, today: date | N
 
     current_day = (today or date.today()).isoformat()
     meta = payload.get("meta", {})
+    fingerprint_ok = (
+        tracked_fingerprint is None
+        or meta.get("tracked_fingerprint") == tracked_fingerprint
+    )
     return (
         meta.get("days") == days
         and meta.get("cache_date") == current_day
         and meta.get("schema_version") == CACHE_SCHEMA_VERSION
+        and fingerprint_ok
     )
 
 
@@ -892,6 +918,55 @@ def aggregate_gsc_page_metrics(
         "ctr_pct": round((clicks / impressions) * 100, 2) if impressions > 0 else 0.0,
         "position": round(weighted_pos / weighted_imp, 1) if weighted_imp > 0 else None,
     }
+
+
+def fetch_search_section_rollups(
+    credentials: service_account.Credentials,
+    today: date | None = None,
+    window_days: int = 28,
+    sections: tuple[dict[str, str], ...] = SEARCH_SECTION_ROLLUPS,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch rolling 28d vs. prior 28d GSC totals for major site sections (/recipes/*, /blog/*)."""
+    try:
+        session = AuthorizedSession(credentials)
+        encoded_site = quote(GSC_SITE_URL, safe="")
+        gsc_url = f"https://www.googleapis.com/webmasters/v3/sites/{encoded_site}/searchAnalytics/query"
+
+        post_end = (today or date.today()) - timedelta(days=1)
+        post_start = post_end - timedelta(days=window_days - 1)
+        pre_end = post_start - timedelta(days=1)
+        pre_start = pre_end - timedelta(days=window_days - 1)
+
+        pre_pages = _query_gsc_pages_in_window(
+            session, gsc_url, pre_start.isoformat(), pre_end.isoformat()
+        )
+        post_pages = _query_gsc_pages_in_window(
+            session, gsc_url, post_start.isoformat(), post_end.isoformat()
+        )
+
+        rollups = [
+            {
+                "title": section["title"],
+                "url_path": section["url_path"],
+                "category": section["category"],
+                "match": "prefix",
+                "window_days": window_days,
+                "pre_start": pre_start.isoformat(),
+                "pre_end": pre_end.isoformat(),
+                "post_start": post_start.isoformat(),
+                "post_end": post_end.isoformat(),
+                "pre": aggregate_gsc_page_metrics(
+                    pre_pages, f"{SITE_ORIGIN}{section['url_path']}"
+                ),
+                "post": aggregate_gsc_page_metrics(
+                    post_pages, f"{SITE_ORIGIN}{section['url_path']}"
+                ),
+            }
+            for section in sections
+        ]
+        return rollups, None
+    except Exception as exc:  # noqa: BLE001
+        return [], str(exc)
 
 
 def fetch_tracked_experiments(
@@ -1287,6 +1362,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
     event_details = merge_custom_event_details(raw_event_details)
 
     gsc_queries, gsc_error = fetch_gsc_queries(credentials, days)
+    search_section_rollups, search_section_rollups_error = fetch_search_section_rollups(credentials)
     tracked_experiments, tracked_experiments_error = fetch_tracked_experiments(credentials)
     cf_metrics, cf_error = fetch_cloudflare_metrics(days)
 
@@ -1298,6 +1374,7 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
             "days": days,
             "cache_date": date.today().isoformat(),
             "schema_version": CACHE_SCHEMA_VERSION,
+            "tracked_fingerprint": compute_tracked_fingerprint(),
             "generated_at": now_utc.isoformat(),
         },
         "summary": {
@@ -1313,10 +1390,12 @@ def fetch_all_data(property_id: str, credentials_path: Path, days: int) -> dict[
         },
         "custom_events": {
             "totals": event_totals,
-            "details": event_details[:30],
+            "details": event_details[:80],
         },
         "search_queries": gsc_queries,
         "gsc_error": gsc_error,
+        "search_section_rollups": search_section_rollups,
+        "search_section_rollups_error": search_section_rollups_error,
         "tracked_experiments": tracked_experiments,
         "tracked_experiments_error": tracked_experiments_error,
         "cloudflare": cf_metrics,
@@ -1362,7 +1441,13 @@ def write_cache_snapshot(
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    if should_use_cache(LATEST_CACHE_PATH, args.days, args.refresh):
+    tracked_fingerprint = compute_tracked_fingerprint()
+    if should_use_cache(
+        LATEST_CACHE_PATH,
+        args.days,
+        args.refresh,
+        tracked_fingerprint=tracked_fingerprint,
+    ):
         print(f"Using today's cached analytics ({LATEST_CACHE_PATH})")
         return 0
 

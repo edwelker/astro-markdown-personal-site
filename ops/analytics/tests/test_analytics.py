@@ -1,6 +1,7 @@
 """Unit tests for ops/analytics fetch normalization and HTML rendering."""
 
 from datetime import date
+from html import escape
 import json
 from pathlib import Path
 import sys
@@ -13,7 +14,9 @@ from fetch import (
     aggregate_gsc_page_metrics,
     build_base_dimension_filter,
     compute_experiment_windows,
+    compute_tracked_fingerprint,
     discover_tracked_experiments,
+    fetch_search_section_rollups,
     fetch_tracked_experiments,
     friendly_source_label,
     load_tracked_experiments,
@@ -27,7 +30,15 @@ from fetch import (
     should_use_cache,
     write_cache_snapshot,
 )
-from render import classify_experiment_category, format_delta, render_dashboard_html
+from render import (
+    CLOUDFLARE_CARD_DESCRIPTIONS,
+    KPI_DESCRIPTIONS,
+    SEARCH_METRIC_TIPS,
+    SECTION_DESCRIPTIONS,
+    classify_experiment_category,
+    format_delta,
+    render_dashboard_html,
+)
 
 
 def test_normalize_url_path_strips_query_fragment_and_trailing_slash() -> None:
@@ -113,7 +124,14 @@ def test_base_dimension_filter_excludes_spam_referrers_and_local_hosts() -> None
 
 
 def test_should_use_cache(tmp_path: Path) -> None:
+    """Guards against: reusing same-day cache after schema bumps or tracked-refreshes.json edits."""
     cache_file = tmp_path / "latest.json"
+    tracked_file = tmp_path / "tracked.json"
+    content_dir = tmp_path / "content"
+    content_dir.mkdir()
+    tracked_file.write_text("[]", encoding="utf-8")
+    fp_before = compute_tracked_fingerprint(tracked_path=tracked_file, content_dir=content_dir)
+
     today = date(2026, 12, 5)
     cache_file.write_text(
         json.dumps(
@@ -122,22 +140,32 @@ def test_should_use_cache(tmp_path: Path) -> None:
                     "days": 30,
                     "cache_date": "2026-12-05",
                     "schema_version": CACHE_SCHEMA_VERSION,
+                    "tracked_fingerprint": fp_before,
                 }
             }
         ),
         encoding="utf-8",
     )
-    assert should_use_cache(cache_file, days=30, refresh=False, today=today) is True
-    assert should_use_cache(cache_file, days=30, refresh=True, today=today) is False
-    assert should_use_cache(cache_file, days=7, refresh=False, today=today) is False
-    assert should_use_cache(cache_file, days=30, refresh=False, today=date(2026, 12, 6)) is False
+    assert should_use_cache(cache_file, days=30, refresh=False, today=today, tracked_fingerprint=fp_before) is True
+    assert should_use_cache(cache_file, days=30, refresh=True, today=today, tracked_fingerprint=fp_before) is False
+    assert should_use_cache(cache_file, days=7, refresh=False, today=today, tracked_fingerprint=fp_before) is False
+    assert should_use_cache(cache_file, days=30, refresh=False, today=date(2026, 12, 6), tracked_fingerprint=fp_before) is False
+
+    # Editing tracked-refreshes.json must invalidate same-day cache automatically
+    tracked_file.write_text(
+        json.dumps([{"type": "recipe", "title": "All Recipes", "urlPath": "/recipes/", "match": "prefix", "updatedDate": "2026-12-16"}]),
+        encoding="utf-8",
+    )
+    fp_after = compute_tracked_fingerprint(tracked_path=tracked_file, content_dir=content_dir)
+    assert fp_after != fp_before
+    assert should_use_cache(cache_file, days=30, refresh=False, today=today, tracked_fingerprint=fp_after) is False
 
     # Stale cache without schema_version must trigger a refresh
     cache_file.write_text(
         json.dumps({"meta": {"days": 30, "cache_date": "2026-12-05"}}),
         encoding="utf-8",
     )
-    assert should_use_cache(cache_file, days=30, refresh=False, today=today) is False
+    assert should_use_cache(cache_file, days=30, refresh=False, today=today, tracked_fingerprint=fp_before) is False
 
 
 def test_format_delta_and_render_html_escapes_content() -> None:
@@ -807,17 +835,147 @@ def test_classify_experiment_category_and_render_filter_buttons() -> None:
         }
     )
 
-    assert 'data-exp-filter="all"' in html
+    assert 'class="filter-btn is-active" data-exp-filter="recipes" aria-pressed="true"' in html
+    assert 'class="filter-btn" data-exp-filter="all" aria-pressed="false"' in html
     assert 'data-exp-filter="blog"' in html
-    assert 'data-exp-filter="recipes"' in html
     assert 'data-exp-filter="about"' in html
     assert 'data-exp-filter="tools"' in html
     assert "Gas / Sports / API" in html
     assert 'data-exp-filter="other"' not in html
-    assert '<tr data-exp-cat="blog">' in html
     assert '<tr data-exp-cat="recipes">' in html
-    assert '<tr data-exp-cat="about">' in html
-    assert '<tr data-exp-cat="tools">' in html
+    assert '<tr data-exp-cat="blog" hidden>' in html
+    assert '<tr data-exp-cat="about" hidden>' in html
+    assert '<tr data-exp-cat="tools" hidden>' in html
     assert '<span class="url-tag">From</span> /uses' in html
     assert '<span class="url-tag">To</span> https://example.com/?a=1&amp;b=2' in html
     assert "section: nav" in html
+
+    blog_only_html = render_dashboard_html(
+        {
+            "tracked_experiments": [
+                {"type": "blog", "title": "Bike Post", "url_path": "/blog/2026/bike/", "updated_date": "2026-12-14", "status": "pending"},
+                {"type": "page", "title": "Gas", "url_path": "/gas/columbia_md/", "updated_date": "2026-12-12", "status": "pending"},
+            ]
+        }
+    )
+    assert 'class="filter-btn is-active" data-exp-filter="blog" aria-pressed="true"' in blog_only_html
+    assert '<tr data-exp-cat="blog">' in blog_only_html
+    assert '<tr data-exp-cat="tools" hidden>' in blog_only_html
+
+
+def test_fetch_search_section_rollups_aggregates_recipes_and_blog_and_renders(monkeypatch) -> None:
+    """Guards against: dropping /recipes/* or /blog/* whole-section rollups or miscomputing 28d windows."""
+    calls: list[tuple[str, str]] = []
+
+    class FakeResponse:
+        def __init__(self, rows: list[dict]) -> None:
+            self._rows = rows
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {"rows": self._rows}
+
+    class FakeSession:
+        def __init__(self, _creds) -> None:
+            pass
+
+        def post(self, _url: str, json: dict, timeout: int) -> FakeResponse:
+            calls.append((json["startDate"], json["endDate"]))
+            if json["startDate"] == "2026-10-21":
+                return FakeResponse(
+                    [
+                        {"keys": ["https://eddiewelker.com/recipes/a/"], "clicks": 4, "impressions": 100, "ctr": 0.04, "position": 10.0},
+                        {"keys": ["https://eddiewelker.com/blog/x/"], "clicks": 2, "impressions": 50, "ctr": 0.04, "position": 20.0},
+                    ]
+                )
+            return FakeResponse(
+                [
+                    {"keys": ["https://eddiewelker.com/recipes/a/"], "clicks": 8, "impressions": 150, "ctr": 0.0533, "position": 6.0},
+                    {"keys": ["https://eddiewelker.com/recipes/b/"], "clicks": 2, "impressions": 50, "ctr": 0.04, "position": 10.0},
+                    {"keys": ["https://eddiewelker.com/blog/x/"], "clicks": 5, "impressions": 100, "ctr": 0.05, "position": 12.0},
+                ]
+            )
+
+    import fetch as fetch_mod
+
+    monkeypatch.setattr(fetch_mod, "AuthorizedSession", FakeSession)
+    rollups, err = fetch_search_section_rollups(credentials=None, today=date(2026, 12, 16))
+    assert err is None
+    assert calls == [("2026-10-21", "2026-11-17"), ("2026-11-18", "2026-12-15")]
+    assert [r["url_path"] for r in rollups] == ["/recipes/", "/blog/"]
+    assert rollups[0]["pre"] == {"clicks": 4, "impressions": 100, "ctr_pct": 4.0, "position": 10.0}
+    assert rollups[0]["post"] == {"clicks": 10, "impressions": 200, "ctr_pct": 5.0, "position": 7.0}
+    assert rollups[1]["pre"] == {"clicks": 2, "impressions": 50, "ctr_pct": 4.0, "position": 20.0}
+    assert rollups[1]["post"] == {"clicks": 5, "impressions": 100, "ctr_pct": 5.0, "position": 12.0}
+
+    html = render_dashboard_html({"search_section_rollups": rollups})
+    assert "Whole-Section Rollups (Last 28d vs. Prior 28d)" in html
+    assert "All Recipes" in html
+    assert "/recipes/*" in html
+    assert "All Blog Posts" in html
+    assert "/blog/*" in html
+
+
+def test_render_clickable_event_filters_plain_definitions_and_tooltips() -> None:
+    """Guards against: non-clickable click cards, missing plain-English definitions, or missing search tooltips."""
+    details = [
+        {"event": "link_click", "detail": f"/p{i} -> /q{i}", "count": 25 - i}
+        for i in range(21)
+    ] + [{"event": "recipe_tool_used", "detail": "chili / print", "count": 1}]
+
+    html = render_dashboard_html(
+        {
+            "meta": {"site": "eddiewelker.com", "days": 30, "generated_at": "2026-12-16T12:00:00Z"},
+            "summary": {
+                "current": {"users": 100, "views": 200, "sessions": 120, "engaged_sessions": 40, "engagement_seconds": 3600},
+                "prior": {"users": 80, "views": 160, "sessions": 100, "engaged_sessions": 30, "engagement_seconds": 3000},
+            },
+            "cloudflare": {"page_views": 300, "unique_visitors": 150, "xml_feed_requests": 20, "total_requests": 1200},
+            "custom_events": {
+                "totals": {
+                    "link_click": 21,
+                    "profile_click": 0,
+                    "recipe_tool_used": 1,
+                    "gas_tool_used": 0,
+                    "search_open": 0,
+                    "search": 0,
+                    "code_copy": 0,
+                    "sports_tab_click": 0,
+                    "page_not_found": 0,
+                },
+                "details": details,
+            },
+            "search_queries": [{"query": "pelmeni", "clicks": 2, "impressions": 20, "position": 4.2}],
+            "tracked_experiments": [
+                {"type": "recipe", "title": "Chili", "url_path": "/recipes/chili/", "updated_date": "2026-12-12", "status": "pending"},
+            ],
+        }
+    )
+
+    for event_key in (
+        "link_click",
+        "profile_click",
+        "recipe_tool_used",
+        "gas_tool_used",
+        "search_open",
+        "search",
+        "code_copy",
+        "sports_tab_click",
+        "page_not_found",
+    ):
+        assert f'data-event-filter="{event_key}"' in html
+    assert '<tr data-event-type="link_click">' in html
+    assert '<tr data-event-type="recipe_tool_used" hidden>' in html
+    assert 'id="event-filter-reset"' in html
+
+    for desc in KPI_DESCRIPTIONS.values():
+        assert escape(desc) in html
+    for desc in CLOUDFLARE_CARD_DESCRIPTIONS.values():
+        assert escape(desc) in html
+    for desc in SECTION_DESCRIPTIONS.values():
+        assert escape(desc) in html
+    for tip in SEARCH_METRIC_TIPS.values():
+        assert f'data-tip="{escape(tip)}"' in html
+    assert "\u2014" not in html
