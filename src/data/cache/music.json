@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 279881
+    "scrobbles": 279945
   },
   "history": [
-    {
-      "dayName": "Wed",
-      "date": "2026-12-09",
-      "hours": "3.3",
-      "lastHours": "7.6",
-      "topArtist": "Soundgarden",
-      "topArtistUrl": "https://listenbrainz.org/artist/153c9281-268f-4cf3-8938-f5a4593e5df4/",
-      "topAlbum": "Superunknown (Deluxe Edition)",
-      "topAlbumArtist": "Soundgarden",
-      "topAlbumUrl": "https://listenbrainz.org/album/8300fe9c-0022-3c55-8a3e-8dc61f282e8c/"
-    },
     {
       "dayName": "Thu",
       "date": "2026-12-10",
@@ -79,6 +68,17 @@
       "topAlbum": "Theme and Variations II",
       "topAlbumArtist": "Ludwig van Beethoven",
       "topAlbumUrl": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/"
+    },
+    {
+      "dayName": "Wed",
+      "date": "2026-12-16",
+      "hours": "3.7",
+      "lastHours": "3.3",
+      "topArtist": "Nikolai Tcherepnin",
+      "topArtistUrl": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
+      "topAlbum": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
+      "topAlbumArtist": "Nikolai Tcherepnin",
+      "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album"
     }
   ],
   "week": {
@@ -87,6 +87,12 @@
         "name": "Ludwig van Beethoven",
         "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
         "plays": "38",
+        "image": ""
+      },
+      {
+        "name": "Nikolai Tcherepnin",
+        "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
+        "plays": "31",
         "image": ""
       },
       {
@@ -102,27 +108,9 @@
         "image": ""
       },
       {
-        "name": "Elastica",
-        "url": "https://listenbrainz.org/artist/46693641-1e2e-4aae-80ed-6b28170de63a/",
-        "plays": "16",
-        "image": ""
-      },
-      {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
         "plays": "16",
-        "image": ""
-      },
-      {
-        "name": "Soundgarden",
-        "url": "https://listenbrainz.org/artist/153c9281-268f-4cf3-8938-f5a4593e5df4/",
-        "plays": "16",
-        "image": ""
-      },
-      {
-        "name": "Joaquín Rodrigo",
-        "url": "https://listenbrainz.org/search/?search_term=Joaqu%C3%ADn%20Rodrigo&search_type=artist",
-        "plays": "15",
         "image": ""
       },
       {
@@ -144,6 +132,18 @@
         "image": ""
       },
       {
+        "name": "Bohuslav Martinů",
+        "url": "https://listenbrainz.org/search/?search_term=Bohuslav%20Martin%C5%AF&search_type=artist",
+        "plays": "9",
+        "image": ""
+      },
+      {
+        "name": "Manuel de Falla",
+        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla&search_type=artist",
+        "plays": "8",
+        "image": ""
+      },
+      {
         "name": "Philip Glass",
         "url": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
         "plays": "8",
@@ -162,8 +162,8 @@
         "image": ""
       },
       {
-        "name": "Bohuslav Martinů",
-        "url": "https://listenbrainz.org/search/?search_term=Bohuslav%20Martin%C5%AF&search_type=artist",
+        "name": "Carlos Guastavino",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino&search_type=artist",
         "plays": "6",
         "image": ""
       },
@@ -186,6 +186,12 @@
         "image": ""
       },
       {
+        "name": "Boris Tishchenko",
+        "url": "https://listenbrainz.org/search/?search_term=Boris%20Tishchenko&search_type=artist",
+        "plays": "4",
+        "image": ""
+      },
+      {
         "name": "Castelnuovo-Tedesco",
         "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco&search_type=artist",
         "plays": "4",
@@ -194,6 +200,18 @@
       {
         "name": "Dmitri Shostakovich",
         "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Enrique Granados",
+        "url": "https://listenbrainz.org/artist/e378c6b3-7d74-48b5-ab04-9aac0df7562c/",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Xavier Montsalvatge",
+        "url": "https://listenbrainz.org/search/?search_term=Xavier%20Montsalvatge&search_type=artist",
         "plays": "4",
         "image": ""
       },
@@ -225,6 +243,18 @@
         "name": "R. Malipiero",
         "url": "https://listenbrainz.org/search/?search_term=R.%20Malipiero&search_type=artist",
         "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Alberto Ginastera",
+        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Carlos López Buchardo",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo&search_type=artist",
+        "plays": "2",
         "image": ""
       },
       {
@@ -260,6 +290,13 @@
     ],
     "albums": [
       {
+        "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
+        "url": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album",
+        "artist": "Nikolai Tcherepnin",
+        "plays": "31",
+        "image": ""
+      },
+      {
         "name": "Theme and Variations II",
         "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
         "artist": "Ludwig van Beethoven",
@@ -279,27 +316,6 @@
         "artist": "Robert Schumann",
         "plays": "18",
         "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
-      },
-      {
-        "name": "Elastica",
-        "url": "https://listenbrainz.org/album/f1cbf448-c205-3642-a4c5-6042989d8ed4/",
-        "artist": "Elastica",
-        "plays": "16",
-        "image": "https://coverartarchive.org/release/0d079341-a607-43be-8751-e442032fe6c4/13095084378-250.jpg"
-      },
-      {
-        "name": "Superunknown (Deluxe Edition)",
-        "url": "https://listenbrainz.org/album/8300fe9c-0022-3c55-8a3e-8dc61f282e8c/",
-        "artist": "Soundgarden",
-        "plays": "16",
-        "image": "https://coverartarchive.org/release/76c4b437-5af1-46aa-946b-fadd2d378003/45124521191-250.jpg"
-      },
-      {
-        "name": "20th Century Classics - Joaquín Rodrigo",
-        "url": "https://listenbrainz.org/album/5fa4e445-6ba3-41ac-9bbe-1e61a97c52f9/",
-        "artist": "Joaquín Rodrigo",
-        "plays": "15",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/96/fd/a8/96fda89e-54ff-1fbb-6621-154aad30fcce/5099923768154.jpg/300x300bb.jpg"
       },
       {
         "name": "Stone Trail",
@@ -330,6 +346,13 @@
         "image": "https://coverartarchive.org/release/83dcc3d3-e9e9-4fa8-9f64-7ccd82a32097/43146086978-250.jpg"
       },
       {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Manuel de Falla",
+        "plays": "8",
+        "image": ""
+      },
+      {
         "name": "Philip Glass: Symphony No.3",
         "url": "https://listenbrainz.org/album/76f63d64-ca1c-3570-8afd-63f082961111/",
         "artist": "Philip Glass",
@@ -342,6 +365,13 @@
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "8",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/aa/53/1c/aa531c8f-77e4-f532-ecc6-b4fad93e4cbf/09UMGIM12371.rgb.jpg/300x300bb.jpg"
+      },
+      {
+        "name": "Asturiana: Songs From Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20Asturiana%3A%20Songs%20From%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Carlos Guastavino",
+        "plays": "6",
+        "image": ""
       },
       {
         "name": "Cello Concertos",
@@ -386,6 +416,20 @@
         "image": "https://coverartarchive.org/release/5485cb5d-c882-48c3-9fc5-6bd585c82b8b/27340909941-250.jpg"
       },
       {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Xavier%20Montsalvatge%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Xavier Montsalvatge",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/album/795118d4-780f-4036-9526-7fb87e217f30/",
+        "artist": "Enrique Granados",
+        "plays": "4",
+        "image": "https://coverartarchive.org/release/b3e68ff4-4011-4f61-a3d2-369f5a6c7e01/45343407248-250.jpg"
+      },
+      {
         "name": "Mahler: Symphony No.1; Lieder eines fahrenden Gesellen",
         "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1%3B%20Lieder%20eines%20fahrenden%20Gesellen&search_type=album",
         "artist": "Gustav Mahler",
@@ -412,6 +456,13 @@
         "artist": "Sergei Prokofiev",
         "plays": "4",
         "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
+      },
+      {
+        "name": "Violin Concerto No. 2, Op. 84",
+        "url": "https://listenbrainz.org/search/?search_term=Boris%20Tishchenko%20Violin%20Concerto%20No.%202%2C%20Op.%2084&search_type=album",
+        "artist": "Boris Tishchenko",
+        "plays": "4",
+        "image": ""
       },
       {
         "name": "Violin Concertos Nos. 1 & 2",
@@ -463,10 +514,31 @@
         "image": "https://coverartarchive.org/release/d60131aa-788a-4f83-b44e-fe3e0ed51c32/33330699984-250.jpg"
       },
       {
+        "name": "Streichquartette - Gesamtaufnahme",
+        "url": "https://listenbrainz.org/search/?search_term=Bohuslav%20Martin%C5%AF%20Streichquartette%20-%20Gesamtaufnahme&search_type=album",
+        "artist": "Bohuslav Martinů",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "The American Masters - Barber & Bates: Violin Concertos - Corigliano: Lullaby for Natalie",
         "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20The%20American%20Masters%20-%20Barber%20%26%20Bates%3A%20Violin%20Concertos%20-%20Corigliano%3A%20Lullaby%20for%20Natalie&search_type=album",
         "artist": "Mason Bates",
         "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Carlos López Buchardo",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Alberto Ginastera",
+        "plays": "2",
         "image": ""
       },
       {
@@ -496,20 +568,6 @@
         "artist": "Frank Bridge",
         "plays": "1",
         "image": "https://coverartarchive.org/release/351e0b1c-346b-4a7c-a9e3-11a4ad464487/38963748139-250.jpg"
-      },
-      {
-        "name": "Mahler: Symphony No.1",
-        "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1&search_type=album",
-        "artist": "Gustav Mahler",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Violin Concerto / Serenades / Humoresque",
-        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius%20Violin%20Concerto%20%2F%20Serenades%20%2F%20Humoresque&search_type=album",
-        "artist": "Jean Sibelius",
-        "plays": "1",
-        "image": ""
       }
     ],
     "tracks": [
@@ -525,6 +583,13 @@
         "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
         "artist": "Emma Ruth Rundle",
         "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Asturiana",
+        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana&search_type=track",
+        "artist": "Manuel de Falla",
+        "plays": "2",
         "image": ""
       },
       {
@@ -584,6 +649,20 @@
         "image": ""
       },
       {
+        "name": "La rosa y el sauce",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20La%20rosa%20y%20el%20sauce&search_type=track",
+        "artist": "Carlos Guastavino",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Triste",
+        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Triste&search_type=track",
+        "artist": "Alberto Ginastera",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Violin Concerto No. 2 in C-Sharp Minor, Op. 129: III. Adagio - Allegro",
         "url": "https://listenbrainz.org/search/?search_term=Dmitri%20Shostakovich%20Violin%20Concerto%20No.%202%20in%20C-Sharp%20Minor%2C%20Op.%20129%3A%20III.%20Adagio%20-%20Allegro&search_type=track",
         "artist": "Dmitri Shostakovich",
@@ -601,20 +680,6 @@
         "name": "2 Songs: No. 2, Fall, Leaves, Fall",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%202%20Songs%3A%20No.%202%2C%20Fall%2C%20Leaves%2C%20Fall&search_type=track",
         "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "2:1",
-        "url": "https://musicbrainz.org/recording/4bb00787-b774-46da-ae54-91b5d954e876",
-        "artist": "Elastica",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "4th of July",
-        "url": "https://musicbrainz.org/recording/bf24750a-0a60-4d34-808a-0154b1655075",
-        "artist": "Soundgarden",
         "plays": "1",
         "image": ""
       },
@@ -759,6 +824,13 @@
         "image": ""
       },
       {
+        "name": "Abismo de sed",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20Abismo%20de%20sed&search_type=track",
+        "artist": "Carlos Guastavino",
+        "plays": "1",
+        "image": ""
+      },
+      {
         "name": "All Hail Me",
         "url": "https://musicbrainz.org/recording/0d1b67d4-4b6e-491d-9c32-168d2c4f0e32",
         "artist": "Veruca Salt",
@@ -766,23 +838,9 @@
         "image": ""
       },
       {
-        "name": "All-Nighter",
-        "url": "https://musicbrainz.org/recording/5e90fff9-edf4-4266-b3fd-88b4da7de9ef",
-        "artist": "Elastica",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "American Overture, Op.42",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20American%20Overture%2C%20Op.42&search_type=track",
         "artist": "Sergei Prokofiev",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Annie",
-        "url": "https://musicbrainz.org/recording/410a3437-f282-4a87-b4cd-c17d8f3c4cc0",
-        "artist": "Elastica",
         "plays": "1",
         "image": ""
       },
@@ -819,6 +877,12 @@
         "name": "Igor Stravinsky",
         "url": "https://listenbrainz.org/artist/c278de2c-9696-4fdf-a919-0781cd945e2c/",
         "plays": "96",
+        "image": ""
+      },
+      {
+        "name": "Nikolai Tcherepnin",
+        "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
+        "plays": "81",
         "image": ""
       },
       {
@@ -878,12 +942,6 @@
       {
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
-        "plays": "50",
-        "image": ""
-      },
-      {
-        "name": "Nikolai Tcherepnin",
-        "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
         "plays": "50",
         "image": ""
       },
@@ -1054,6 +1112,13 @@
         "image": "https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg"
       },
       {
+        "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
+        "url": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album",
+        "artist": "Nikolai Tcherepnin",
+        "plays": "62",
+        "image": ""
+      },
+      {
         "name": "Boulez Conducts Bartók",
         "url": "https://listenbrainz.org/album/fe5001d0-6da2-49d0-87a8-2f148365c109/",
         "artist": "Béla Bartók",
@@ -1122,13 +1187,6 @@
         "artist": "Einstürzende Neubauten",
         "plays": "31",
         "image": "https://coverartarchive.org/release/884717b4-42fb-4872-a0ba-aaa77cc45731/27679669148-250.jpg"
-      },
-      {
-        "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
-        "url": "https://listenbrainz.org/album/cc641bf4-d217-47d3-8440-18b05651c9f1/",
-        "artist": "Nikolai Tcherepnin",
-        "plays": "31",
-        "image": "https://coverartarchive.org/release/3e22c938-df52-4506-a6d7-1fe97065af99/41528627657-250.jpg"
       },
       {
         "name": "The Symphonies and Piano Concertos",
@@ -1292,6 +1350,13 @@
         "image": ""
       },
       {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Manuel de Falla",
+        "plays": "16",
+        "image": ""
+      },
+      {
         "name": "Live: And All That Could Have Been",
         "url": "https://listenbrainz.org/album/fc4d7589-a6b9-35ca-a6b6-8c8e70c3baaa/",
         "artist": "Nine Inch Nails",
@@ -1311,13 +1376,6 @@
         "artist": "ohGr",
         "plays": "16",
         "image": "https://coverartarchive.org/release/3a7a4f1c-0af0-484c-8258-7b95e708deb6/6565536289-250.jpg"
-      },
-      {
-        "name": "20th Century Classics - Joaquín Rodrigo",
-        "url": "https://listenbrainz.org/album/5fa4e445-6ba3-41ac-9bbe-1e61a97c52f9/",
-        "artist": "Joaquín Rodrigo",
-        "plays": "15",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/96/fd/a8/96fda89e-54ff-1fbb-6621-154aad30fcce/5099923768154.jpg/300x300bb.jpg"
       }
     ],
     "tracks": [
@@ -1553,6 +1611,13 @@
         "image": ""
       },
       {
+        "name": "Asturiana",
+        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana&search_type=track",
+        "artist": "Manuel de Falla",
+        "plays": "4",
+        "image": ""
+      },
+      {
         "name": "Beat and the Pulse",
         "url": "https://musicbrainz.org/recording/40912d6a-66d4-45dc-b6b5-713641fd69a0",
         "artist": "Austra",
@@ -1591,13 +1656,6 @@
         "name": "Color Field: III. Orange",
         "url": "https://listenbrainz.org/search/?search_term=Anna%20Clyne%20Color%20Field%3A%20III.%20Orange&search_type=track",
         "artist": "Anna Clyne",
-        "plays": "4",
-        "image": ""
-      },
-      {
-        "name": "Eyecandy",
-        "url": "https://musicbrainz.org/recording/f0db907d-1fbb-44ef-8e1c-0c3122b3320e",
-        "artist": "ohGr",
         "plays": "4",
         "image": ""
       }
@@ -1672,6 +1730,12 @@
         "image": ""
       },
       {
+        "name": "Bohuslav Martinů",
+        "url": "https://listenbrainz.org/artist/a81e92aa-7580-4201-a0c3-d66b420695c4/",
+        "plays": "120",
+        "image": ""
+      },
+      {
         "name": "Béla Bartók",
         "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
         "plays": "119",
@@ -1681,12 +1745,6 @@
         "name": "Nine Inch Nails",
         "url": "https://listenbrainz.org/artist/b7ffd2af-418f-4be2-bdd1-22f8b48613da/",
         "plays": "119",
-        "image": ""
-      },
-      {
-        "name": "Bohuslav Martinů",
-        "url": "https://listenbrainz.org/artist/a81e92aa-7580-4201-a0c3-d66b420695c4/",
-        "plays": "117",
         "image": ""
       },
       {
@@ -1735,6 +1793,12 @@
         "name": "Karol Szymanowski",
         "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
         "plays": "96",
+        "image": ""
+      },
+      {
+        "name": "Nikolai Tcherepnin",
+        "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
+        "plays": "95",
         "image": ""
       },
       {
@@ -1810,12 +1874,6 @@
         "image": ""
       },
       {
-        "name": "Nikolai Tcherepnin",
-        "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
-        "plays": "64",
-        "image": ""
-      },
-      {
         "name": "Sophia Jani",
         "url": "https://listenbrainz.org/artist/b436b16f-dc93-4a61-a6fb-80d01c706ffa/",
         "plays": "64",
@@ -1888,6 +1946,13 @@
         "artist": "Sergei Prokofiev",
         "plays": "79",
         "image": "https://coverartarchive.org/release/55895a20-d961-4176-b7eb-b17579bea634/3686198897-250.jpg"
+      },
+      {
+        "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
+        "url": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album",
+        "artist": "Nikolai Tcherepnin",
+        "plays": "76",
+        "image": ""
       },
       {
         "name": "Cinderella / \"Classical\" Symphony",
@@ -2035,13 +2100,6 @@
         "artist": "Iona Zajac",
         "plays": "45",
         "image": "https://coverartarchive.org/release/7616e882-a47f-46ea-adcd-c6602e459108/43207328125-250.jpg"
-      },
-      {
-        "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
-        "url": "https://listenbrainz.org/album/cc641bf4-d217-47d3-8440-18b05651c9f1/",
-        "artist": "Nikolai Tcherepnin",
-        "plays": "45",
-        "image": "https://coverartarchive.org/release/3e22c938-df52-4506-a6d7-1fe97065af99/41528627657-250.jpg"
       },
       {
         "name": "Orange",
