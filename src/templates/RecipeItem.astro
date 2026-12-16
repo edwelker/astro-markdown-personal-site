@@ -310,7 +310,7 @@ const ldJson = buildRecipeJsonLd({
               )}
               <ol class="recipe-steps-list stack stack--sm">
                 {g.items.map((instruction, localIdx) => (
-                  <li class="recipe-step-item">
+                  <li id={`step-${instruction.index + 1}`} class="recipe-step-item">
                     <button
                       type="button"
                       data-step-btn

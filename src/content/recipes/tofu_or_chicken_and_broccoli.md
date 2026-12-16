@@ -11,9 +11,6 @@ recipeCategory: "Main Dish"
 recipeCuisine: "Chinese-American"
 keywords: ["broccoli", "stir fry", "chicken and broccoli stir fry", "tofu and broccoli", "stir fry sauce", "tofu", "chicken", "instant pot", "healthy"]
 coverPhoto: "https://live.staticflickr.com/65535/54134136529_5407e02210_c.jpg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 nutrition:
   calories: "350 calories"
   carbohydrateContent: "20 g"

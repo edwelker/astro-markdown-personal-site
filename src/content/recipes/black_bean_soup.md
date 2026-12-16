@@ -12,6 +12,13 @@ recipeCuisine: "American"
 keywords: ["black bean soup", "pressure cooker", "instant pot", "lorna sass", "mark bittman"]
 coverPhoto: "https://live.staticflickr.com/65535/52423550027_66fdb65abd_h.jpg"
 reference: "https://cooking.nytimes.com/recipes/1015847-pressure-cooker-black-bean-soup"
+nutrition:
+  calories: "260 kcal"
+  carbohydrateContent: "43 g"
+  proteinContent: "15 g"
+  fatContent: "3 g"
+  fiberContent: "11 g"
+  servingSize: "1 bowl (about 1.5 cups)"
 recipeIngredient:
   - "1 tablespoon olive oil"
   - "1 cup coarsely chopped onion"

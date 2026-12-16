@@ -13,9 +13,6 @@ recipeCuisine: "American"
 keywords: ["cranberry", "orange", "bread", "quick bread", "Fannie Farmer"]
 nutrition:
   calories: "250 calories"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "=== Dry Ingredients ==="
   - "2 cups all-purpose flour"

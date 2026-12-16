@@ -11,6 +11,14 @@ recipeCategory: "Side Dish"
 recipeCuisine: "American"
 keywords: ["cranberry sauce", "cranberry relish", "fannie farmer", "ginger", "cardamom", "fresno chili", "make-ahead"]
 coverPhoto: "https://live.staticflickr.com/65535/50722971183_7835e5eea5_b.jpg"
+nutrition:
+  calories: "90 kcal"
+  carbohydrateContent: "22 g"
+  proteinContent: "0 g"
+  fatContent: "0 g"
+  fiberContent: "2 g"
+  sugarContent: "19 g"
+  servingSize: "1/4 cup"
 recipeIngredient:
   - "=== Boiled Ginger-Cardamom Cranberry Sauce ==="
   - "3-4 green cardamom pods, seeds shelled and finely ground"

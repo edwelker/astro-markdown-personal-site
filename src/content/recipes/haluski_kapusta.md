@@ -11,9 +11,6 @@ recipeCategory: "Main Dish"
 recipeCuisine: "Polish"
 keywords: ["haluski", "kapusta", "cabbage", "noodles", "polish", "dumplings", "comfort food"]
 coverPhoto: "https://live.staticflickr.com/65535/49867130271_6bebafb152_b.jpg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 nutrition:
   calories: "400 calories"
   carbohydrateContent: "50 g"

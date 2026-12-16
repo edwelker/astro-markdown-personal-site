@@ -61,6 +61,47 @@ interface RecipeJsonLdInput {
   };
 }
 
+const STEP_LABEL_RE = /^([A-Za-z][A-Za-z0-9 '&/-]{1,40}):\s+/;
+const STEP_SENTENCE_BREAK_RE = /(?<!\d)[.!?;](?:\s+|$)/;
+const TRAILING_PUNCT_RE = /[,:(\-–—\s]+$/;
+const TRAILING_CONNECTOR_RE =
+  /\s+(?:a|an|the|to|of|in|on|at|for|with|and|or|then|into|over|from|by|as|so)$/i;
+const MAX_STEP_NAME_LENGTH = 60;
+
+/** Derive a concise Schema.org HowToStep name from an instruction line. */
+export function deriveRecipeStepName(text: string, stepNumber: number): string {
+  const trimmed = text.trim();
+  if (!trimmed) return `Step ${stepNumber}`;
+
+  const labelMatch = trimmed.match(STEP_LABEL_RE);
+  if (labelMatch) return labelMatch[1].trim();
+
+  const firstClause = trimmed.split(STEP_SENTENCE_BREAK_RE)[0]?.trim() || trimmed;
+  if (firstClause.length <= MAX_STEP_NAME_LENGTH) return firstClause;
+
+  const slice = firstClause.slice(0, MAX_STEP_NAME_LENGTH);
+  const lastSpace = slice.lastIndexOf(' ');
+  let shortened = (lastSpace >= 20 ? slice.slice(0, lastSpace) : slice)
+    .replace(/\s*\([^)]*$/, '')
+    .replace(TRAILING_PUNCT_RE, '')
+    .trim();
+
+  while (TRAILING_CONNECTOR_RE.test(shortened)) {
+    shortened = shortened.replace(TRAILING_CONNECTOR_RE, '').replace(TRAILING_PUNCT_RE, '').trim();
+  }
+
+  return shortened || `Step ${stepNumber}`;
+}
+
+function buildHowToStep(text: string, stepNumber: number, recipeUrl: string) {
+  return {
+    '@type': 'HowToStep',
+    name: deriveRecipeStepName(text, stepNumber),
+    text,
+    url: `${recipeUrl}#step-${stepNumber}`,
+  };
+}
+
 /** Build Schema.org Recipe JSON-LD for a recipe page. */
 export function buildRecipeJsonLd({ slug, site, ogImage, data }: RecipeJsonLdInput) {
   const baseSite = site ?? new URL('https://eddiewelker.com/');
@@ -70,6 +111,7 @@ export function buildRecipeJsonLd({ slug, site, ogImage, data }: RecipeJsonLdInp
   const nutritionEntries = Object.entries(data.nutrition ?? {}).filter(
     ([, value]) => typeof value === 'string' && value.trim().length > 0
   );
+  let stepNumber = 0;
 
   return {
     '@context': 'https://schema.org/',
@@ -107,8 +149,8 @@ export function buildRecipeJsonLd({ slug, site, ogImage, data }: RecipeJsonLdInp
       ? instructionGroups.map((g) => ({
           '@type': 'HowToSection',
           name: g.header || 'Instructions',
-          itemListElement: g.items.map((text) => ({ '@type': 'HowToStep', text })),
+          itemListElement: g.items.map((text) => buildHowToStep(text, ++stepNumber, recipeUrl)),
         }))
-      : data.recipeInstructions.map((text) => ({ '@type': 'HowToStep', text })),
+      : data.recipeInstructions.map((text) => buildHowToStep(text, ++stepNumber, recipeUrl)),
   };
 }

@@ -25,9 +25,6 @@ nutrition:
   proteinContent: "45 g"
   fatContent: "35 g"
   sodiumContent: "2800 mg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "=== To the pot (beef and spices) ==="
   - "3 lbs flat-cut corned beef brisket"

@@ -13,9 +13,6 @@ keywords: ["pulled pork", "pressure cooker", "instant pot", "pork shoulder", "bo
 coverPhoto: "https://live.staticflickr.com/7504/28597270213_6267af0b89_c.jpg"
 nutrition:
   calories: "600 calories"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "8 lb Boston butt (pork shoulder)"
   - "1 head garlic, smashed"

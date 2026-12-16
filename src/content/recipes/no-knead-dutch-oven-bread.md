@@ -17,9 +17,6 @@ nutrition:
   proteinContent: "96 g"
   fatContent: "13 g"
   sodiumContent: "7467 mg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "640g bread flour (or 320g for half size)"
   - "160g dark rye or whole wheat flour (or 80g for half size), or 80g rye, 40g each spelt and hard red winter wheat"

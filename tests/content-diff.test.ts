@@ -123,6 +123,14 @@ See <https://example.com> for more.
     expect(hasContentChange(BASE_POST, editedTags)).toBe(true);
   });
 
+  it('returns false when only structured-data-only frontmatter (nutrition, aggregateRating) changes', () => {
+    const withNutrition = BASE_POST.replace(
+      'tags: ["Astro", "CSS"]',
+      'tags: ["Astro", "CSS"]\nnutrition:\n  calories: "250 kcal"\naggregateRating:\n  ratingValue: "5"\n  reviewCount: "1"'
+    );
+    expect(hasContentChange(BASE_POST, withNutrition)).toBe(false);
+  });
+
   it('handles unquoted YAML Date objects in frontmatter consistently', () => {
     const before = '---\ntitle: "T"\ndate: 2026-01-06\nmeta:\n  a: 1\n  b: 2\n---\nBody\n';
     const after = '---\ntitle: "T"\ndate: 2026-01-06\nmeta:\n  b: 2\n  a: 1\n---\nBody\n';

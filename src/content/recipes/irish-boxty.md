@@ -17,9 +17,6 @@ nutrition:
   proteinContent: "5 g"
   fatContent: "4 g"
   sodiumContent: "585 mg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "6 medium potatoes (approx 1kg), peeled"
   - "30g (1/4 cup) all-purpose flour"

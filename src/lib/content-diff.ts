@@ -77,10 +77,12 @@ function normalizeFrontmatterValue(value: unknown): unknown {
   return value;
 }
 
-function normalizeFrontmatterWithoutUpdatedDate(data: Record<string, unknown>): string {
+const NON_CONTENT_FRONTMATTER_KEYS = new Set(['updatedDate', 'nutrition', 'aggregateRating']);
+
+function normalizeFrontmatterForContentDiff(data: Record<string, unknown>): string {
   const rest: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(data)) {
-    if (key === 'updatedDate') continue;
+    if (NON_CONTENT_FRONTMATTER_KEYS.has(key)) continue;
     rest[key] = value;
   }
   return JSON.stringify(normalizeFrontmatterValue(rest));
@@ -107,8 +109,8 @@ export function hasContentChange(beforeRaw: string, afterRaw: string): boolean {
   const after = matter(afterRaw);
 
   if (
-    normalizeFrontmatterWithoutUpdatedDate(before.data) !==
-    normalizeFrontmatterWithoutUpdatedDate(after.data)
+    normalizeFrontmatterForContentDiff(before.data) !==
+    normalizeFrontmatterForContentDiff(after.data)
   ) {
     return true;
   }

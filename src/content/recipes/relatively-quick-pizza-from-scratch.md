@@ -12,9 +12,6 @@ keywords: ["pizza", "dough", "food processor", "homemade"]
 coverPhoto: "https://live.staticflickr.com/8535/8701132442_5cf497dc94_b_d.jpg"
 nutrition:
   calories: "300 calories"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "1 tsp yeast"
   - "1/2 cup warm water (for proofing)"

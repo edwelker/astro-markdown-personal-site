@@ -17,9 +17,6 @@ nutrition:
   proteinContent: "70 g"
   fatContent: "55 g"
   sodiumContent: "4500 mg"
-aggregateRating:
-  ratingValue: "5"
-  reviewCount: "1"
 recipeIngredient:
   - "2 cups all-purpose flour"
   - "2 cups whole wheat flour"

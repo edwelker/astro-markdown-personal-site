@@ -3,6 +3,7 @@ import {
   PERSON_ID,
   PERSON_SAME_AS,
   buildRecipeJsonLd,
+  deriveRecipeStepName,
   getAuthorSchema,
   safeJsonForScript,
 } from '../src/lib/schema';
@@ -41,7 +42,38 @@ describe('schema helpers', () => {
     expect(safeJsonForScript(undefined)).toBe('null');
   });
 
-  it('buildRecipeJsonLd emits mainEntityOfPage, nutrition, and strips section headers without aggregateRating', () => {
+  it('deriveRecipeStepName extracts colon labels, short sentences, word-bounded summaries, and step fallbacks', () => {
+    expect(deriveRecipeStepName('Prep the bowl: Compose all ingredients.', 1)).toBe(
+      'Prep the bowl'
+    );
+    expect(deriveRecipeStepName('Cut pork into large pieces.', 1)).toBe(
+      'Cut pork into large pieces'
+    );
+    expect(deriveRecipeStepName('Cook on high pressure for 1.5 hours.', 6)).toBe(
+      'Cook on high pressure for 1.5 hours'
+    );
+    expect(
+      deriveRecipeStepName(
+        'Shell the seeds from 3-4 green cardamom pods and grind them finely in a spice grinder',
+        1
+      )
+    ).toBe('Shell the seeds from 3-4 green cardamom pods and grind them');
+    expect(
+      deriveRecipeStepName(
+        'Bring 240 mL (1 cup) water and 225g granulated sugar to a rolling boil over medium heat.',
+        2
+      )
+    ).toBe('Bring 240 mL (1 cup) water and 225g granulated sugar');
+    expect(
+      deriveRecipeStepName(
+        'Add the navel orange wedges, Fresno chili (leave seeds in for extra kick), and zest.',
+        5
+      )
+    ).toBe('Add the navel orange wedges, Fresno chili');
+    expect(deriveRecipeStepName('   ', 3)).toBe('Step 3');
+  });
+
+  it('buildRecipeJsonLd emits mainEntityOfPage, nutrition, step name/url, and omits aggregateRating/video/step image', () => {
     const ldJson = buildRecipeJsonLd({
       slug: 'st-patricks-day-corned-beef-and-cabbage',
       site: new URL('https://eddiewelker.com/'),
@@ -62,7 +94,7 @@ describe('schema helpers', () => {
           proteinContent: '45 g',
         },
         recipeIngredient: ['=== Beef ===', '3 lbs flat-cut corned beef brisket'],
-        recipeInstructions: ['Simmer gently.', 'Rest and slice.'],
+        recipeInstructions: ['Simmer gently.', 'Rest: Tent with foil and slice.'],
       },
     });
 
@@ -79,14 +111,25 @@ describe('schema helpers', () => {
       proteinContent: '45 g',
     });
     expect(ldJson).not.toHaveProperty('aggregateRating');
+    expect(ldJson).not.toHaveProperty('video');
     expect(ldJson.recipeIngredient).toEqual(['3 lbs flat-cut corned beef brisket']);
     expect(ldJson.recipeInstructions).toEqual([
-      { '@type': 'HowToStep', text: 'Simmer gently.' },
-      { '@type': 'HowToStep', text: 'Rest and slice.' },
+      {
+        '@type': 'HowToStep',
+        name: 'Simmer gently',
+        text: 'Simmer gently.',
+        url: 'https://eddiewelker.com/recipes/st-patricks-day-corned-beef-and-cabbage/#step-1',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Rest',
+        text: 'Rest: Tent with foil and slice.',
+        url: 'https://eddiewelker.com/recipes/st-patricks-day-corned-beef-and-cabbage/#step-2',
+      },
     ]);
   });
 
-  it('buildRecipeJsonLd handles sectioned instructions, fallback image, and omits empty nutrition', () => {
+  it('buildRecipeJsonLd numbers sectioned HowToStep urls sequentially across sections and omits empty nutrition', () => {
     const ldJson = buildRecipeJsonLd({
       slug: 'two-sauces',
       data: {
@@ -95,7 +138,13 @@ describe('schema helpers', () => {
         date: new Date('2026-11-20T12:00:00Z'),
         updatedDate: new Date('2026-11-25T12:00:00Z'),
         recipeIngredient: ['1 lb cranberries'],
-        recipeInstructions: ['=== Sauce 1 ===', 'Boil berries.'],
+        recipeInstructions: [
+          '=== Sauce 1 ===',
+          'Boil berries.',
+          'Cool completely.',
+          '=== Sauce 2 ===',
+          'Pulse relish.',
+        ],
       },
     });
 
@@ -106,7 +155,32 @@ describe('schema helpers', () => {
       {
         '@type': 'HowToSection',
         name: 'Sauce 1',
-        itemListElement: [{ '@type': 'HowToStep', text: 'Boil berries.' }],
+        itemListElement: [
+          {
+            '@type': 'HowToStep',
+            name: 'Boil berries',
+            text: 'Boil berries.',
+            url: 'https://eddiewelker.com/recipes/two-sauces/#step-1',
+          },
+          {
+            '@type': 'HowToStep',
+            name: 'Cool completely',
+            text: 'Cool completely.',
+            url: 'https://eddiewelker.com/recipes/two-sauces/#step-2',
+          },
+        ],
+      },
+      {
+        '@type': 'HowToSection',
+        name: 'Sauce 2',
+        itemListElement: [
+          {
+            '@type': 'HowToStep',
+            name: 'Pulse relish',
+            text: 'Pulse relish.',
+            url: 'https://eddiewelker.com/recipes/two-sauces/#step-3',
+          },
+        ],
       },
     ]);
   });
