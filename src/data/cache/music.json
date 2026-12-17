@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 279969
+    "scrobbles": 280029
   },
   "history": [
-    {
-      "dayName": "Thu",
-      "date": "2026-12-10",
-      "hours": "1.0",
-      "lastHours": "5.5",
-      "topArtist": "Philip Glass",
-      "topArtistUrl": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
-      "topAlbum": "Philip Glass: Symphony No.3",
-      "topAlbumArtist": "Philip Glass",
-      "topAlbumUrl": "https://listenbrainz.org/album/76f63d64-ca1c-3570-8afd-63f082961111/"
-    },
     {
       "dayName": "Fri",
       "date": "2026-12-11",
@@ -72,17 +61,34 @@
     {
       "dayName": "Wed",
       "date": "2026-12-16",
-      "hours": "5.1",
+      "hours": "5.2",
       "lastHours": "3.3",
       "topArtist": "Nikolai Tcherepnin",
       "topArtistUrl": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
       "topAlbum": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
       "topAlbumArtist": "Nikolai Tcherepnin",
       "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album"
+    },
+    {
+      "dayName": "Thu",
+      "date": "2026-12-17",
+      "hours": "3.4",
+      "lastHours": "1.0",
+      "topArtist": "Pyotr Ilyich Tchaikovsky",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
+      "topAlbum": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+      "topAlbumArtist": "Pyotr Ilyich Tchaikovsky",
+      "topAlbumUrl": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/"
     }
   ],
   "week": {
     "artists": [
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "43",
+        "image": ""
+      },
       {
         "name": "Ludwig van Beethoven",
         "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
@@ -114,8 +120,14 @@
         "image": ""
       },
       {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "16",
+        "image": ""
+      },
+      {
+        "name": "Herman Severin Løvenskiold",
+        "url": "https://listenbrainz.org/search/?search_term=Herman%20Severin%20L%C3%B8venskiold&search_type=artist",
         "plays": "11",
         "image": ""
       },
@@ -144,21 +156,9 @@
         "image": ""
       },
       {
-        "name": "Philip Glass",
-        "url": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
-        "plays": "8",
-        "image": ""
-      },
-      {
         "name": "Mason Bates",
         "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates&search_type=artist",
         "plays": "7",
-        "image": ""
-      },
-      {
-        "name": "Bedřich Smetana",
-        "url": "https://listenbrainz.org/artist/c2cd043c-67de-487f-9c91-2017a101415a/",
-        "plays": "6",
         "image": ""
       },
       {
@@ -216,12 +216,6 @@
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "4",
-        "image": ""
-      },
-      {
         "name": "Xavier Montsalvatge",
         "url": "https://listenbrainz.org/search/?search_term=Xavier%20Montsalvatge&search_type=artist",
         "plays": "4",
@@ -252,8 +246,8 @@
         "image": ""
       },
       {
-        "name": "Henryk Górecki",
-        "url": "https://listenbrainz.org/search/?search_term=Henryk%20G%C3%B3recki&search_type=artist",
+        "name": "Hans Gál",
+        "url": "https://listenbrainz.org/artist/37ed5f74-65bc-4da5-a2ed-47a626b53313/",
         "plays": "3",
         "image": ""
       },
@@ -278,6 +272,12 @@
       {
         "name": "Carlos López Buchardo",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Mario Castelnuovo-Tedesco",
+        "url": "https://listenbrainz.org/artist/2085b44c-f939-41cc-8745-9f7d63868118/",
         "plays": "2",
         "image": ""
       },
@@ -327,6 +327,13 @@
         "image": ""
       },
       {
+        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "25",
+        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
+      },
+      {
         "name": "Theme and Variations II",
         "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
         "artist": "Ludwig van Beethoven",
@@ -355,11 +362,25 @@
         "image": "https://coverartarchive.org/release/deec9326-0b79-4d60-abab-e700bd387da5/46746016109-250.jpg"
       },
       {
+        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "14",
+        "image": ""
+      },
+      {
         "name": "Summer Night Suite, Op. 123 / Seven, They Are Seven / The Meeting of the Volga",
         "url": "https://listenbrainz.org/album/ef5a0817-23f9-4d11-9dc8-a44bcba3f501/",
         "artist": "Sergei Prokofiev",
         "plays": "12",
         "image": "https://coverartarchive.org/release/ba1b862c-368d-4178-a781-6897553800ea/28675997764-250.jpg"
+      },
+      {
+        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+        "url": "https://listenbrainz.org/search/?search_term=Herman%20Severin%20L%C3%B8venskiold%20Tchaikovsky%3A%20The%20Nutcracker%20%2F%20L%C3%B8venskiold%3A%20La%20Sylphide&search_type=album",
+        "artist": "Herman Severin Løvenskiold",
+        "plays": "11",
+        "image": ""
       },
       {
         "name": "Dobrinka Tabakova: String Paths",
@@ -370,10 +391,10 @@
       },
       {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
+        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "9",
-        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
+        "image": ""
       },
       {
         "name": "Asturiana: Songs from Spain and Argentina",
@@ -383,18 +404,18 @@
         "image": ""
       },
       {
-        "name": "Philip Glass: Symphony No.3",
-        "url": "https://listenbrainz.org/album/76f63d64-ca1c-3570-8afd-63f082961111/",
-        "artist": "Philip Glass",
-        "plays": "8",
-        "image": "https://coverartarchive.org/release/f15af876-9b63-4b8d-ada8-5b4a6c5b189b/32460474386-250.jpg"
-      },
-      {
         "name": "Tchaikovsky: Nutcracker Suite",
         "url": "https://listenbrainz.org/album/65219cf0-da34-447f-bdec-b67588b91c03/",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "8",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/aa/53/1c/aa531c8f-77e4-f532-ecc6-b4fad93e4cbf/09UMGIM12371.rgb.jpg/300x300bb.jpg"
+      },
+      {
+        "name": "Ballet Suites",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Ballet%20Suites&search_type=album",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "7",
+        "image": ""
       },
       {
         "name": "Asturiana: Songs From Spain and Argentina",
@@ -416,13 +437,6 @@
         "artist": "Bohuslav Martinů",
         "plays": "6",
         "image": ""
-      },
-      {
-        "name": "Smetana: Má Vlast",
-        "url": "https://listenbrainz.org/album/c06c7b9c-6071-47ab-910e-ab0969be3919/",
-        "artist": "Bedřich Smetana",
-        "plays": "6",
-        "image": "https://coverartarchive.org/release/68dd229e-d7ba-41b4-9f14-f9d12b4e9a17/40698832700-250.jpg"
       },
       {
         "name": "Gershwin: Rhapsody In Blue, An American in Paris, Piano Concerto in F",
@@ -524,15 +538,15 @@
       },
       {
         "name": "Cello Concertos",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Cello%20Concertos&search_type=album",
-        "artist": "Arthur Honegger",
+        "url": "https://listenbrainz.org/album/143c5b73-3d37-4540-a533-bc45fba5986a/",
+        "artist": "Hans Gál",
         "plays": "3",
-        "image": ""
+        "image": "https://coverartarchive.org/release/2a276c17-fd2c-4ee1-8dc9-d9e1f1ed3cf8/36932747126-250.jpg"
       },
       {
-        "name": "Gorecki: Symphony No.3 - \"Symphony of Sorrowful Songs\"",
-        "url": "https://listenbrainz.org/search/?search_term=Henryk%20G%C3%B3recki%20Gorecki%3A%20Symphony%20No.3%20-%20%22Symphony%20of%20Sorrowful%20Songs%22&search_type=album",
-        "artist": "Henryk Górecki",
+        "name": "Cello Concertos",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Cello%20Concertos&search_type=album",
+        "artist": "Arthur Honegger",
         "plays": "3",
         "image": ""
       },
@@ -584,27 +598,34 @@
         "artist": "Mason Bates",
         "plays": "3",
         "image": ""
-      },
-      {
-        "name": "Asturiana: Songs from Spain and Argentina",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
-        "artist": "Carlos López Buchardo",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Asturiana: Songs from Spain and Argentina",
-        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
-        "artist": "Alberto Ginastera",
-        "plays": "2",
-        "image": ""
       }
     ],
     "tracks": [
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "4",
+        "image": ""
+      },
+      {
         "name": "Asturiana",
         "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana&search_type=track",
         "artist": "Manuel de Falla",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Commando March",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Commando%20March&search_type=track",
+        "artist": "Samuel Barber",
         "plays": "2",
         "image": ""
       },
@@ -626,6 +647,13 @@
         "name": "Concerto for Cello and Orchestra no. 1, H. 196: III. Allegro con brio",
         "url": "https://listenbrainz.org/search/?search_term=Bohuslav%20Martin%C5%AF%20Concerto%20for%20Cello%20and%20Orchestra%20no.%201%2C%20H.%20196%3A%20III.%20Allegro%20con%20brio&search_type=track",
         "artist": "Bohuslav Martinů",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Concerto For Piano And Orchestra: III. Allegro Molto",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Concerto%20For%20Piano%20And%20Orchestra%3A%20III.%20Allegro%20Molto&search_type=track",
+        "artist": "Samuel Barber",
         "plays": "2",
         "image": ""
       },
@@ -668,6 +696,27 @@
         "name": "La rosa y el sauce",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20La%20rosa%20y%20el%20sauce&search_type=track",
         "artist": "Carlos Guastavino",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: I. Ouverture miniature. Allegro giusto",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20I.%20Ouverture%20miniature.%20Allegro%20giusto&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: a. Marche. Tempo di marcia viva",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20a.%20Marche.%20Tempo%20di%20marcia%20viva&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: b. Danse de la Fée-Dragée. Andante non troppo",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20b.%20Danse%20de%20la%20F%C3%A9e-Drag%C3%A9e.%20Andante%20non%20troppo&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "2",
         "image": ""
       },
@@ -831,55 +880,6 @@
         "artist": "Ludwig van Beethoven",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var VI",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20VI&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Abismo de sed",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20Abismo%20de%20sed&search_type=track",
-        "artist": "Carlos Guastavino",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "All Hail Me",
-        "url": "https://musicbrainz.org/recording/0d1b67d4-4b6e-491d-9c32-168d2c4f0e32",
-        "artist": "Veruca Salt",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "American Overture, Op.42",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20American%20Overture%2C%20Op.42&search_type=track",
-        "artist": "Sergei Prokofiev",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: I. Broom of the System",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20I.%20Broom%20of%20the%20System&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: II. Aerosol Melody (Hanalei)",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20II.%20Aerosol%20Melody%20(Hanalei)&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Bates: The B-Sides: III. Gemini in the Solar Wind",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20Bates%3A%20The%20B-Sides%3A%20III.%20Gemini%20in%20the%20Solar%20Wind&search_type=track",
-        "artist": "Mason Bates",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -892,12 +892,6 @@
         "image": ""
       },
       {
-        "name": "Emma Ruth Rundle",
-        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
-        "plays": "111",
-        "image": ""
-      },
-      {
         "name": "Ludwig van Beethoven",
         "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
         "plays": "102",
@@ -907,6 +901,12 @@
         "name": "Igor Stravinsky",
         "url": "https://listenbrainz.org/artist/c278de2c-9696-4fdf-a919-0781cd945e2c/",
         "plays": "99",
+        "image": ""
+      },
+      {
+        "name": "Emma Ruth Rundle",
+        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
+        "plays": "95",
         "image": ""
       },
       {
@@ -973,6 +973,12 @@
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
         "plays": "50",
+        "image": ""
+      },
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "45",
         "image": ""
       },
       {
@@ -1108,21 +1114,15 @@
         "image": ""
       },
       {
-        "name": "William Walton",
-        "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
         "plays": "20",
         "image": ""
       },
       {
-        "name": "Switchblade Symphony",
-        "url": "https://listenbrainz.org/artist/e20c20e9-8b3d-4dc3-b8d9-374869cfa12a/",
-        "plays": "19",
-        "image": ""
-      },
-      {
-        "name": "The Birthday Massacre",
-        "url": "https://listenbrainz.org/artist/83d8a06a-4145-444a-b4ae-49e1e986206f/",
-        "plays": "19",
+        "name": "William Walton",
+        "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
+        "plays": "20",
         "image": ""
       }
     ],
@@ -1131,7 +1131,7 @@
         "name": "These Killing Times",
         "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
         "artist": "Emma Ruth Rundle",
-        "plays": "109",
+        "plays": "93",
         "image": "https://coverartarchive.org/release/601e423b-237d-4681-92e9-f328d5cdbaa6/46259256746-250.jpg"
       },
       {
@@ -1233,6 +1233,13 @@
         "image": "https://coverartarchive.org/release/351e0b1c-346b-4a7c-a9e3-11a4ad464487/38963748139-250.jpg"
       },
       {
+        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "25",
+        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
+      },
+      {
         "name": "Complete Piano Concertos",
         "url": "https://listenbrainz.org/album/1a8ca82b-7679-4ec3-92f0-d3614ef7a39e/",
         "artist": "Ludwig van Beethoven",
@@ -1315,13 +1322,6 @@
         "artist": "Ludwig van Beethoven",
         "plays": "20",
         "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
-      },
-      {
-        "name": "Diamonds",
-        "url": "https://listenbrainz.org/album/c2932e16-abc4-4dd6-bd9d-67ba7446d1e5/",
-        "artist": "The Birthday Massacre",
-        "plays": "19",
-        "image": "https://coverartarchive.org/release/609c9d26-2a3d-466b-9fe7-dfab2507dfa8/35277310799-250.jpg"
       },
       {
         "name": "Earth, Sea & Air",
@@ -1427,54 +1427,19 @@
         "name": "Enough",
         "url": "https://musicbrainz.org/recording/ac8062e7-22c9-47e6-a713-5ee2b7a8bcb8",
         "artist": "Emma Ruth Rundle",
-        "plays": "16",
+        "plays": "14",
         "image": ""
       },
       {
         "name": "Powerless",
         "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
         "artist": "Emma Ruth Rundle",
-        "plays": "15",
+        "plays": "13",
         "image": ""
       },
       {
         "name": "Oceans Of Time",
         "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
-        "artist": "Emma Ruth Rundle",
-        "plays": "14",
-        "image": ""
-      },
-      {
-        "name": "Catherine Wheel",
-        "url": "https://musicbrainz.org/recording/2e767f49-1cb4-4e82-ad8a-7a98850ccbdb",
-        "artist": "Emma Ruth Rundle",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Don't Delay Heaven",
-        "url": "https://musicbrainz.org/recording/0f9a827f-5337-4363-9187-c86ec591c0ad",
-        "artist": "Emma Ruth Rundle",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "God's Picture",
-        "url": "https://musicbrainz.org/recording/f96c42dc-beb3-4ff8-b8d0-2576d7f63f0a",
-        "artist": "Emma Ruth Rundle",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Human Kindness",
-        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
-        "artist": "Emma Ruth Rundle",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Anvil",
-        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
         "artist": "Emma Ruth Rundle",
         "plays": "12",
         "image": ""
@@ -1484,6 +1449,41 @@
         "url": "https://musicbrainz.org/recording/405b249f-b38a-4b01-964f-a51aff034530",
         "artist": "ohGr",
         "plays": "12",
+        "image": ""
+      },
+      {
+        "name": "Catherine Wheel",
+        "url": "https://musicbrainz.org/recording/2e767f49-1cb4-4e82-ad8a-7a98850ccbdb",
+        "artist": "Emma Ruth Rundle",
+        "plays": "11",
+        "image": ""
+      },
+      {
+        "name": "Don't Delay Heaven",
+        "url": "https://musicbrainz.org/recording/0f9a827f-5337-4363-9187-c86ec591c0ad",
+        "artist": "Emma Ruth Rundle",
+        "plays": "11",
+        "image": ""
+      },
+      {
+        "name": "God's Picture",
+        "url": "https://musicbrainz.org/recording/f96c42dc-beb3-4ff8-b8d0-2576d7f63f0a",
+        "artist": "Emma Ruth Rundle",
+        "plays": "11",
+        "image": ""
+      },
+      {
+        "name": "Human Kindness",
+        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
+        "artist": "Emma Ruth Rundle",
+        "plays": "11",
+        "image": ""
+      },
+      {
+        "name": "Anvil",
+        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
+        "artist": "Emma Ruth Rundle",
+        "plays": "10",
         "image": ""
       },
       {
@@ -1736,6 +1736,12 @@
         "image": ""
       },
       {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "158",
+        "image": ""
+      },
+      {
         "name": "Ralph Vaughan Williams",
         "url": "https://listenbrainz.org/artist/4f3b96ed-f1f1-4a68-be73-0e0657837096/",
         "plays": "130",
@@ -1745,12 +1751,6 @@
         "name": "Anna Clyne",
         "url": "https://listenbrainz.org/artist/896c0134-6aa8-46ff-b5b7-f332aa4a6145/",
         "plays": "128",
-        "image": ""
-      },
-      {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "126",
         "image": ""
       },
       {
@@ -1992,6 +1992,13 @@
         "image": "https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg"
       },
       {
+        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "72",
+        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
+      },
+      {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
         "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
         "artist": "Sergei Prokofiev",
@@ -2097,13 +2104,6 @@
         "image": "https://coverartarchive.org/release/ef849c9c-4890-4a2f-bad8-cfefc49b58a4/25747742160-250.jpg"
       },
       {
-        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Tchaikovsky%3A%20The%20Nutcracker%20%2F%20L%C3%B8venskiold%3A%20La%20Sylphide&search_type=album",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "47",
-        "image": ""
-      },
-      {
         "name": "Theme and Variations II",
         "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
         "artist": "Ludwig van Beethoven",
@@ -2133,10 +2133,10 @@
       },
       {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
+        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "45",
-        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
+        "image": ""
       },
       {
         "name": "Orange",
