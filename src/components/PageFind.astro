@@ -88,12 +88,13 @@ import Search from 'astro-pagefind/components/Search.astro';
       }
     });
 
-    // close pagefind when searched result(link) clicked
+    // Close persisted search modal on result clicks (including nested <mark>) or any View Transition.
     document.addEventListener('click', (event) => {
-      if (event.target.classList.contains('pagefind-ui__result-link')) {
+      if (event.target instanceof Element && event.target.closest('.pagefind-ui__result-link')) {
         closePagefind();
       }
     });
+    document.addEventListener('astro:before-swap', closePagefind);
 
     backdrop?.addEventListener('click', (event) => {
       if (!event.target.closest('#pagefind-container')) {

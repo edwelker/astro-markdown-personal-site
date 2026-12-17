@@ -29,6 +29,34 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
 
     let loaded = false;
     let dwellTimer = null;
+    let lastTrackedPath = null;
+
+    function currentPath() {
+      return (window.location.pathname || '/') + (window.location.search || '');
+    }
+
+    function trackPageView() {
+      const nextPath = currentPath();
+      if (nextPath === lastTrackedPath) return;
+      lastTrackedPath = nextPath;
+      window.gtag('event', 'page_view', {
+        page_location: window.location.href,
+        page_path: nextPath,
+        page_title: document.title,
+      });
+    }
+
+    function flushEventQueue() {
+      const queue = window.__analyticsQueue;
+      if (!Array.isArray(queue) || queue.length === 0) return;
+      const pending = queue.splice(0, queue.length);
+      for (let i = 0; i < pending.length; i++) {
+        const entry = pending[i];
+        if (Array.isArray(entry) && typeof entry[0] === 'string') {
+          window.gtag('event', entry[0], entry[1] || {});
+        }
+      }
+    }
 
     function clearDwellTimer() {
       if (dwellTimer !== null) {
@@ -38,7 +66,10 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
     }
 
     function detachListeners() {
-      HUMAN_EVENTS.forEach((evt) => window.removeEventListener(evt, loadAnalytics));
+      // Must pass matching capture: true so the capture-phase listeners are removed.
+      HUMAN_EVENTS.forEach((evt) =>
+        window.removeEventListener(evt, loadAnalytics, { capture: true })
+      );
       document.removeEventListener('visibilitychange', onVisibilityChange);
       clearDwellTimer();
     }
@@ -54,7 +85,10 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       }
       window.gtag = gtag;
       gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID);
+      // Disable automatic initial page_view so initial load and ClientRouter soft navs share one path.
+      gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+      trackPageView();
+      flushEventQueue();
 
       const script = document.createElement('script');
       script.async = true;
@@ -73,6 +107,12 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       document.head.appendChild(clarityScript);
     }
 
+    function onPageLoad() {
+      if (loaded) {
+        trackPageView();
+      }
+    }
+
     function onVisibilityChange() {
       if (document.visibilityState === 'hidden') {
         clearDwellTimer();
@@ -83,8 +123,12 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       }
     }
 
-    HUMAN_EVENTS.forEach((evt) => window.addEventListener(evt, loadAnalytics, { passive: true }));
+    // Capture phase ensures gtag initializes before document/element handlers (e.g. search shortcuts).
+    HUMAN_EVENTS.forEach((evt) =>
+      window.addEventListener(evt, loadAnalytics, { capture: true, passive: true })
+    );
     document.addEventListener('visibilitychange', onVisibilityChange);
+    document.addEventListener('astro:page-load', onPageLoad);
     onVisibilityChange();
   })();
 </script>

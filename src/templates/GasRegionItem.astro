@@ -164,6 +164,7 @@ const description = buildGasMetaDescription(name, cheapest);
   import { trackEvent } from '@lib/analytics';
 
   let activeController: AbortController | null = null;
+  let filterTimer: ReturnType<typeof setTimeout> | null = null;
   let currentData: any[] = [];
   let currentDistances: Record<string, any> = {};
   let currentUserCoords: Coords | null = null;
@@ -259,11 +260,19 @@ const description = buildGasMetaDescription(name, cheapest);
     });
   }
 
-  function initGasPage() {
+  function teardownGasPage() {
+    if (filterTimer !== null) {
+      clearTimeout(filterTimer);
+      filterTimer = null;
+    }
     if (activeController) {
       activeController.abort();
       activeController = null;
     }
+  }
+
+  function initGasPage() {
+    teardownGasPage();
 
     const gasPage = document.querySelector<HTMLElement>('[data-gas-page]');
     if (!gasPage) return;
@@ -288,7 +297,6 @@ const description = buildGasMetaDescription(name, cheapest);
     const statusMsg = document.getElementById('distance-status');
     const tbody = document.getElementById('gas-table-body');
 
-    let filterTimer: ReturnType<typeof setTimeout> | null = null;
     let lastTrackedFilter = '';
 
     // Filter Event
@@ -299,10 +307,15 @@ const description = buildGasMetaDescription(name, cheapest);
           filterTerm = filterInput.value;
           renderTable();
 
-          if (filterTimer) clearTimeout(filterTimer);
+          if (filterTimer !== null) {
+            clearTimeout(filterTimer);
+            filterTimer = null;
+          }
           const trimmed = filterTerm.trim();
           if (trimmed.length >= 2 && trimmed !== lastTrackedFilter) {
             filterTimer = setTimeout(() => {
+              filterTimer = null;
+              if (signal.aborted) return;
               lastTrackedFilter = trimmed;
               trackEvent('gas_tool_used', {
                 gas_region: gasRegion,
@@ -369,24 +382,29 @@ const description = buildGasMetaDescription(name, cheapest);
             userCoords: currentUserCoords,
             uiCallbacks: {
               setStatus: (text: string, show: boolean) => {
+                if (signal.aborted) return;
                 if (statusMsg) {
                   statusMsg.textContent = text;
                   statusMsg.style.display = show ? 'block' : 'none';
                 }
               },
               setButtonState: (text: string, disabled: boolean) => {
+                if (signal.aborted) return;
                 if (sortBtn) {
                   sortBtn.textContent = text;
                   sortBtn.disabled = disabled;
                 }
               },
-              alert: (msg: string) => alert(msg),
+              alert: (msg: string) => {
+                if (!signal.aborted) alert(msg);
+              },
               updateTable: () => {
-                renderTable();
+                if (!signal.aborted) renderTable();
               },
             },
           });
 
+          if (signal.aborted) return;
           if (result) {
             currentUserCoords = result.newUserCoords;
           }
@@ -402,4 +420,5 @@ const description = buildGasMetaDescription(name, cheapest);
   }
 
   document.addEventListener('astro:page-load', initGasPage);
+  document.addEventListener('astro:before-swap', teardownGasPage);
 </script>

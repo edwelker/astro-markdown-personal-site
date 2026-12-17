@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { relative, resolve, sep } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   bindClickTracking,
@@ -12,11 +12,17 @@ import {
 
 interface AnalyticsRunOptions {
   hostname?: string;
+  pathname?: string;
   search?: string;
+  hash?: string;
+  title?: string;
   webdriver?: boolean;
   initialOptOut?: string | null;
   visibilityState?: 'visible' | 'hidden';
+  initialQueue?: Array<[string, Record<string, string | number | boolean>]>;
 }
+
+type ListenerEntry = { fn: () => void; capture: boolean };
 
 function loadAnalyticsInlineScript(): string {
   const source = readFileSync(resolve(process.cwd(), 'src/components/Analytics.astro'), 'utf8');
@@ -27,6 +33,71 @@ function loadAnalyticsInlineScript(): string {
   return match[1];
 }
 
+function extractHumanEventsFromSource(): string[] {
+  const script = loadAnalyticsInlineScript();
+  const match = script.match(/const HUMAN_EVENTS\s*=\s*\[([^\]]+)\]/);
+  if (!match) {
+    throw new Error('Could not find HUMAN_EVENTS in src/components/Analytics.astro');
+  }
+  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+}
+
+interface DiscoveredAnalyticsEvent {
+  file: string;
+  mechanism: 'trackEvent' | 'direct-gtag';
+  eventName: string;
+}
+
+function walkSourceFiles(dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = resolve(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walkSourceFiles(fullPath));
+    } else if (
+      /\.(astro|ts|js|mjs)$/.test(entry.name) &&
+      !/\.test\.(ts|js|mjs)$/.test(entry.name)
+    ) {
+      files.push(fullPath);
+    }
+  }
+  return files.sort();
+}
+
+function discoverAnalyticsEventCallSites(): DiscoveredAnalyticsEvent[] {
+  const srcRoot = resolve(process.cwd(), 'src');
+  const found: DiscoveredAnalyticsEvent[] = [];
+
+  for (const fullPath of walkSourceFiles(srcRoot)) {
+    const relPath = relative(process.cwd(), fullPath).replaceAll(sep, '/');
+    if (relPath === 'src/components/Analytics.astro') continue;
+    const source = readFileSync(fullPath, 'utf8');
+
+    for (const match of source.matchAll(/trackEvent\(\s*['"]([^'"]+)['"]/g)) {
+      found.push({ file: relPath, mechanism: 'trackEvent', eventName: match[1] });
+    }
+    for (const match of source.matchAll(
+      /window\.gtag\?\.\(\s*['"]event['"]\s*,\s*['"]([^'"]+)['"]/g
+    )) {
+      found.push({ file: relPath, mechanism: 'direct-gtag', eventName: match[1] });
+    }
+  }
+
+  // Deduplicate identical (file, mechanism, eventName) tuples for crisp parameterized test names
+  const seen = new Set<string>();
+  return found.filter((item) => {
+    const key = `${item.file}::${item.mechanism}::${item.eventName}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function getCaptureFlag(options?: boolean | { capture?: boolean }): boolean {
+  if (typeof options === 'boolean') return options;
+  return Boolean(options?.capture);
+}
+
 function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   const store = new Map<string, string>();
   if (options.initialOptOut !== undefined && options.initialOptOut !== null) {
@@ -34,23 +105,56 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   }
 
   const appendedScripts: Array<{ async?: boolean; src?: string }> = [];
-  const windowListeners = new Map<string, Set<() => void>>();
-  const docListeners = new Map<string, Set<() => void>>();
+  const windowListeners = new Map<string, ListenerEntry[]>();
+  const docListeners = new Map<string, ListenerEntry[]>();
   const timers = new Map<number, { fn: () => void; delay: number }>();
   let nextTimerId = 1;
 
+  const locationObj = {
+    hostname: options.hostname ?? 'eddiewelker.com',
+    pathname: options.pathname ?? '/',
+    search: options.search ?? '',
+    hash: options.hash ?? '',
+    get href() {
+      return `https://${this.hostname}${this.pathname}${this.search}${this.hash}`;
+    },
+  };
+
+  const addListener = (
+    map: Map<string, ListenerEntry[]>,
+    event: string,
+    fn: () => void,
+    opts?: boolean | { capture?: boolean }
+  ) => {
+    const capture = getCaptureFlag(opts);
+    const list = map.get(event) ?? [];
+    if (!list.some((item) => item.fn === fn && item.capture === capture)) {
+      list.push({ fn, capture });
+      map.set(event, list);
+    }
+  };
+
+  const removeListener = (
+    map: Map<string, ListenerEntry[]>,
+    event: string,
+    fn: () => void,
+    opts?: boolean | { capture?: boolean }
+  ) => {
+    const capture = getCaptureFlag(opts);
+    const list = map.get(event);
+    if (!list) return;
+    map.set(
+      event,
+      list.filter((item) => !(item.fn === fn && item.capture === capture))
+    );
+  };
+
   const mockWindow: Record<string, unknown> = {
-    location: {
-      hostname: options.hostname ?? 'eddiewelker.com',
-      search: options.search ?? '',
-    },
-    addEventListener: (event: string, fn: () => void) => {
-      if (!windowListeners.has(event)) windowListeners.set(event, new Set());
-      windowListeners.get(event)!.add(fn);
-    },
-    removeEventListener: (event: string, fn: () => void) => {
-      windowListeners.get(event)?.delete(fn);
-    },
+    location: locationObj,
+    addEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
+      addListener(windowListeners, event, fn, opts),
+    removeEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
+      removeListener(windowListeners, event, fn, opts),
     setTimeout: (fn: () => void, delay: number) => {
       const id = nextTimerId++;
       timers.set(id, { fn, delay });
@@ -60,6 +164,13 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
       timers.delete(id);
     },
   };
+  if (options.initialQueue) {
+    mockWindow.__analyticsQueue = options.initialQueue.map(([name, params]) => [
+      name,
+      { ...params },
+    ]);
+  }
+
   const mockNavigator = {
     webdriver: options.webdriver ?? false,
   };
@@ -73,14 +184,12 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
     },
   };
   const mockDocument = {
+    title: options.title ?? 'Eddie Welker',
     visibilityState: options.visibilityState ?? 'visible',
-    addEventListener: (event: string, fn: () => void) => {
-      if (!docListeners.has(event)) docListeners.set(event, new Set());
-      docListeners.get(event)!.add(fn);
-    },
-    removeEventListener: (event: string, fn: () => void) => {
-      docListeners.get(event)?.delete(fn);
-    },
+    addEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
+      addListener(docListeners, event, fn, opts),
+    removeEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
+      removeListener(docListeners, event, fn, opts),
     createElement: () => ({ async: false, src: '' }),
     head: {
       appendChild: (node: { async?: boolean; src?: string }) => {
@@ -102,15 +211,30 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   fn('G-19CWWGK0FL', 'v3zc1i6h5v', mockWindow, mockNavigator, mockLocalStorage, mockDocument);
 
   const triggerWindowEvent = (event: string) => {
-    for (const listener of [...(windowListeners.get(event) ?? [])]) {
-      listener();
+    for (const entry of [...(windowListeners.get(event) ?? [])]) {
+      entry.fn();
     }
+  };
+  const triggerDocEvent = (event: string) => {
+    for (const entry of [...(docListeners.get(event) ?? [])]) {
+      entry.fn();
+    }
+  };
+  const navigateTo = (next: {
+    pathname?: string;
+    search?: string;
+    hash?: string;
+    title?: string;
+  }) => {
+    if (next.pathname !== undefined) locationObj.pathname = next.pathname;
+    if (next.search !== undefined) locationObj.search = next.search;
+    if (next.hash !== undefined) locationObj.hash = next.hash;
+    if (next.title !== undefined) mockDocument.title = next.title;
+    triggerDocEvent('astro:page-load');
   };
   const setVisibility = (state: 'visible' | 'hidden') => {
     mockDocument.visibilityState = state;
-    for (const listener of [...(docListeners.get('visibilitychange') ?? [])]) {
-      listener();
-    }
+    triggerDocEvent('visibilitychange');
   };
   const flushTimers = () => {
     for (const [id, timer] of [...timers.entries()]) {
@@ -118,16 +242,25 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
       timer.fn();
     }
   };
+  const getGtagCalls = (): unknown[][] => {
+    const dl = mockWindow.dataLayer as Array<ArrayLike<unknown>> | undefined;
+    return dl ? dl.map((entry) => Array.from(entry)) : [];
+  };
 
   return {
     mockWindow,
+    mockDocument,
     store,
     appendedScripts,
     timers,
     windowListeners,
+    docListeners,
     triggerWindowEvent,
+    triggerDocEvent,
+    navigateTo,
     setVisibility,
     flushTimers,
+    getGtagCalls,
   };
 }
 
@@ -242,16 +375,157 @@ describe('Analytics.astro inline script', () => {
   });
 
   it('skips GA4 and Clarity on preview and localhost hosts', () => {
-    const { mockWindow, appendedScripts, timers, triggerWindowEvent } = runAnalyticsScript({
-      hostname: 'localhost',
-      webdriver: false,
-    });
+    const { mockWindow, appendedScripts, timers, docListeners, triggerWindowEvent } =
+      runAnalyticsScript({
+        hostname: 'localhost',
+        webdriver: false,
+      });
 
     triggerWindowEvent('pointerdown');
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.clarity).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
     expect(timers.size).toBe(0);
+    expect(docListeners.get('astro:page-load') ?? []).toHaveLength(0);
+  });
+
+  // Guards against: missing GA4 page_view on Astro ClientRouter soft navigations (A -> B -> A)
+  // and double-counting on initial astro:page-load or same-page hash jumps.
+  it('sends explicit page_view on initial load and ClientRouter soft navigations without double-counting', () => {
+    const { triggerWindowEvent, navigateTo, getGtagCalls } = runAnalyticsScript({
+      hostname: 'eddiewelker.com',
+      pathname: '/recipes/fannie-farmer-cranberry-orange-bread/',
+      title: 'Cranberry Orange Bread',
+    });
+
+    triggerWindowEvent('scroll');
+
+    expect(getGtagCalls()).toContainEqual(['config', 'G-19CWWGK0FL', { send_page_view: false }]);
+
+    const pageViews = () =>
+      getGtagCalls().filter((call) => call[0] === 'event' && call[1] === 'page_view');
+    expect(pageViews()).toEqual([
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_path: '/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_title: 'Cranberry Orange Bread',
+        },
+      ],
+    ]);
+
+    // Initial astro:page-load or same-page hash navigation must not double-count
+    navigateTo({ hash: '#ingredients' });
+    expect(pageViews()).toHaveLength(1);
+
+    // Soft navigation to /recipes/ and /about/, then back to the recipe
+    navigateTo({ pathname: '/recipes/', hash: '', title: 'Recipes' });
+    navigateTo({ pathname: '/about/', title: 'About' });
+    navigateTo({
+      pathname: '/recipes/fannie-farmer-cranberry-orange-bread/',
+      title: 'Cranberry Orange Bread',
+    });
+
+    expect(pageViews()).toEqual([
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_path: '/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_title: 'Cranberry Orange Bread',
+        },
+      ],
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/recipes/',
+          page_path: '/recipes/',
+          page_title: 'Recipes',
+        },
+      ],
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/about/',
+          page_path: '/about/',
+          page_title: 'About',
+        },
+      ],
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_path: '/recipes/fannie-farmer-cranberry-orange-bread/',
+          page_title: 'Cranberry Orange Bread',
+        },
+      ],
+    ]);
+  });
+
+  // Guards against: capture/bubble listener race (e.g. PageFind keydown on document running before
+  // Analytics.astro loads window.gtag) and leaking capture-phase listeners after load.
+  it.each(extractHumanEventsFromSource())(
+    'initializes GA4 in capture phase on "%s", detaches cleanly, and flushes queued events',
+    (humanEvent) => {
+      const { mockWindow, windowListeners, triggerWindowEvent, getGtagCalls } = runAnalyticsScript({
+        hostname: 'eddiewelker.com',
+        pathname: '/missing-page',
+        title: '404',
+        initialQueue: [['page_not_found', { missing_path: '/missing-page' }]],
+      });
+
+      const registered = windowListeners.get(humanEvent) ?? [];
+      expect(registered).toHaveLength(1);
+      expect(registered[0].capture).toBe(true);
+
+      triggerWindowEvent(humanEvent);
+
+      // Matching capture: true removal must leave zero human listeners behind
+      for (const evt of extractHumanEventsFromSource()) {
+        expect(windowListeners.get(evt) ?? []).toHaveLength(0);
+      }
+
+      const eventCalls = getGtagCalls().filter((call) => call[0] === 'event');
+      expect(eventCalls).toEqual([
+        [
+          'event',
+          'page_view',
+          {
+            page_location: 'https://eddiewelker.com/missing-page',
+            page_path: '/missing-page',
+            page_title: '404',
+          },
+        ],
+        ['event', 'page_not_found', { missing_path: '/missing-page' }],
+      ]);
+      expect(mockWindow.__analyticsQueue).toEqual([]);
+    }
+  );
+
+  // Guards against: flushing queued events for webdriver bots, opted-out users, or non-prod hosts.
+  it.each([
+    { label: 'webdriver bot', options: { hostname: 'eddiewelker.com', webdriver: true } },
+    { label: 'opted-out user', options: { hostname: 'eddiewelker.com', initialOptOut: '1' } },
+    { label: 'localhost dev', options: { hostname: 'localhost' } },
+  ])('never flushes queued events or tracks soft navs for $label', ({ options }) => {
+    const { mockWindow, triggerWindowEvent, navigateTo, flushTimers } = runAnalyticsScript({
+      ...options,
+      initialQueue: [['page_not_found', { missing_path: '/nope' }]],
+    });
+
+    triggerWindowEvent('pointerdown');
+    flushTimers();
+    navigateTo({ pathname: '/about/', title: 'About' });
+
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(mockWindow.dataLayer).toBeUndefined();
+    expect(mockWindow.__analyticsQueue).toHaveLength(1);
   });
 });
 
@@ -260,11 +534,49 @@ describe('analytics client helpers', () => {
     vi.unstubAllGlobals();
   });
 
-  it('trackEvent no-ops safely when window or gtag is unavailable', () => {
+  it('trackEvent buffers pre-load events up to a bounded cap when gtag is not yet loaded', () => {
+    // Guards against: direct-load lifecycle events (e.g. 404 page_not_found) being dropped before
+    // Analytics.astro loads on human interaction or dwell, while preventing unbounded memory growth.
     expect(() => trackEvent('page_not_found', { missing_path: '/nope' })).not.toThrow();
 
-    vi.stubGlobal('window', {});
-    expect(() => trackEvent('page_not_found', { missing_path: '/nope' })).not.toThrow();
+    const stubWin: Record<string, unknown> = {};
+    vi.stubGlobal('window', stubWin);
+
+    trackEvent('page_not_found', { missing_path: '/nope', ignored: undefined });
+    expect(stubWin.__analyticsQueue).toEqual([['page_not_found', { missing_path: '/nope' }]]);
+
+    for (let i = 0; i < 30; i++) {
+      trackEvent('link_click', { idx: i });
+    }
+    expect((stubWin.__analyticsQueue as unknown[]).length).toBe(20);
+  });
+
+  it('delivers pre-load trackEvent calls once Analytics.astro finishes dwell timer', () => {
+    // Guards against: 404.astro firing page_not_found on astro:page-load before gtag initializes.
+    const { mockWindow, flushTimers, getGtagCalls } = runAnalyticsScript({
+      hostname: 'eddiewelker.com',
+      pathname: '/broken-link',
+      title: '404',
+    });
+
+    vi.stubGlobal('window', mockWindow);
+    trackEvent('page_not_found', { missing_path: '/broken-link' });
+    expect(getGtagCalls()).toEqual([]);
+
+    flushTimers();
+    const events = getGtagCalls().filter((call) => call[0] === 'event');
+    expect(events).toEqual([
+      [
+        'event',
+        'page_view',
+        {
+          page_location: 'https://eddiewelker.com/broken-link',
+          page_path: '/broken-link',
+          page_title: '404',
+        },
+      ],
+      ['event', 'page_not_found', { missing_path: '/broken-link' }],
+    ]);
   });
 
   it('trackEvent strips undefined params and calls window.gtag', () => {
@@ -547,4 +859,36 @@ describe('analytics client helpers', () => {
     expect(recipe).toContain("'beforeprint'");
     expect(recipe).toContain("tool_action: 'print'");
   });
+
+  // Parameterized over every GA4 custom event call site dynamically discovered across src/.
+  const discoveredEvents = discoverAnalyticsEventCallSites();
+
+  it('discovers all custom GA4 event call sites in src/', () => {
+    expect(discoveredEvents.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it.each(discoveredEvents)(
+    'GA4 event "$eventName" in $file ($mechanism) is valid and safe across Analytics lifecycle',
+    ({ file, mechanism, eventName }) => {
+      // Guards against: invalid GA4 event names or pre-load event drops in newly added features.
+      expect(eventName).toMatch(/^[a-z][a-z0-9_]{0,39}$/);
+
+      if (mechanism === 'trackEvent') {
+        const { mockWindow, flushTimers, getGtagCalls } = runAnalyticsScript({
+          hostname: 'eddiewelker.com',
+          pathname: '/',
+          title: 'Home',
+        });
+        vi.stubGlobal('window', mockWindow);
+        trackEvent(eventName, { source_file: file });
+        flushTimers();
+        expect(getGtagCalls()).toContainEqual(['event', eventName, { source_file: file }]);
+      } else {
+        // Direct window.gtag calls are only permitted in <script is:inline> files where module imports
+        // aren't available, and Analytics.astro's capture-phase HUMAN_EVENTS initializes gtag first.
+        const source = readFileSync(resolve(process.cwd(), file), 'utf8');
+        expect(source).toMatch(/<script\b[^>]*\bis:inline\b/);
+      }
+    }
+  );
 });

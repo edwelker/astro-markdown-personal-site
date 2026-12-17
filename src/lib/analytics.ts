@@ -1,28 +1,42 @@
 type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
+type CleanAnalyticsEventParams = Record<string, string | number | boolean>;
+type QueuedAnalyticsEvent = [name: string, params: CleanAnalyticsEventParams];
+
+const MAX_ANALYTICS_QUEUE_SIZE = 20;
 
 declare global {
   interface Window {
     gtag?: (
       command: 'event' | 'config' | 'js',
       target: string | Date,
-      params?: Record<string, string | number | boolean>
+      params?: CleanAnalyticsEventParams
     ) => void;
     dataLayer?: unknown[];
+    __analyticsQueue?: QueuedAnalyticsEvent[];
   }
 }
 
 /**
- * Safely forward a GA4 event when gtag is loaded (prod, non-bot, non-opted-out).
+ * Safely forward a GA4 event when gtag is loaded, or buffer it briefly until
+ * Analytics.astro initializes after a human signal or visible dwell.
  */
 export function trackEvent(name: string, params: AnalyticsEventParams = {}): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-  const cleaned: Record<string, string | number | boolean> = {};
+  if (typeof window === 'undefined') return;
+  const cleaned: CleanAnalyticsEventParams = {};
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) {
       cleaned[key] = value;
     }
   }
-  window.gtag('event', name, cleaned);
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, cleaned);
+    return;
+  }
+  // Buffer early lifecycle events (e.g. 404 page_not_found) so Analytics.astro flushes them once loaded.
+  const queue = (window.__analyticsQueue = window.__analyticsQueue || []);
+  if (queue.length < MAX_ANALYTICS_QUEUE_SIZE) {
+    queue.push([name, cleaned]);
+  }
 }
 
 const PROFILE_HOSTS: Array<[RegExp, string]> = [

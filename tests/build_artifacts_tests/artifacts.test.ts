@@ -73,6 +73,39 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
         expect(match[1]).not.toContain('&quot;');
       }
     });
+
+    it('should include ClientRouter and Analytics soft-nav tracking on every built HTML page', () => {
+      // Guards against: any rendered static route missing <ClientRouter /> or Analytics.astro astro:page-load tracking.
+      const htmlFiles: string[] = [];
+      const walk = (dir: string) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            walk(full);
+          } else if (entry.name.endsWith('.html')) {
+            htmlFiles.push(full);
+          }
+        }
+      };
+      walk(distPath);
+      expect(htmlFiles.length).toBeGreaterThan(0);
+
+      const failures: string[] = [];
+      for (const file of htmlFiles.sort()) {
+        const html = fs.readFileSync(file, 'utf-8');
+        // Skip Astro-generated meta-refresh redirect stubs (e.g. /dashboard -> /dash/)
+        if (/<meta\s+http-equiv=["']refresh["']/i.test(html)) continue;
+        const rel = path.relative(distPath, file);
+        if (!html.includes('name="astro-view-transitions-enabled"')) {
+          failures.push(`${rel}: missing astro-view-transitions-enabled meta tag`);
+        }
+        if (!html.includes('G-19CWWGK0FL') || !html.includes('astro:page-load')) {
+          failures.push(`${rel}: missing Analytics.astro soft-nav page_view tracker`);
+        }
+      }
+
+      expect(failures).toEqual([]);
+    });
   });
 
   describe('Data Routes & API Artifacts', () => {
