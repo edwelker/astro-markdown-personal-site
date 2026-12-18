@@ -2,14 +2,14 @@
 title: "Bikes: Bassi Rachel"
 description: "A look at my maroon 59cm Bassi Rachel setup, current specs, and the planned friction-thumbie and wide-range gearing upgrades."
 date: 2026-11-28T10:00:00-05:00
-updatedDate: 2026-12-14T23:14:00-05:00
+updatedDate: 2026-12-18T14:35:00-05:00
 slug: "2026/11/28/bassi_rachel"
 coverImage: "https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg"
 coverImageAlt: "Maroon 59cm Bassi Rachel drive-side profile with Nitto Boscomoose bars, Nitto front rack, and canvas saddlebag"
 tags: ["cycling"]
 ---
 
-My 2021 maroon (formally colored "Beaujolais") 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I bought it for $450, and added a Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including a pair of $10 sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened pads for fresh Kool-Stop Mountain pads made them shockingly good. Really. It brakes way better than the 180mm disc rotors with hydro on my [All-City Space Horse](/blog/2025/12/05/all_city_space_horse/). 
+My 2021 maroon (formally colored "Beaujolais") 59cm Bassi Rachel is strictly an errand bike: bags built in, room for panniers, and definitely not fast. I bought it for $450, and added a Nitto rack and Nitto Boscomoose bars, and most of the rest came off a too-small donor bike I bought from someone in Virginia (wheels, SONdelux dynamo hub, front light, rear rack and taillight, and the wheel stabilizer). Everything else was parts-bin or meant for other bikes, including a pair of ten-dollar sets of Promax V-brakes from [Velocity Bicycle Cooperative](https://velocitycoop.org/) in Alexandria. Swapping the old hardened pads for fresh Kool-Stop Mountain pads made them shockingly good. Really. It brakes way better than the 180mm disc rotors with hydro on my [All-City Space Horse](/blog/2025/12/05/all_city_space_horse/). 
 
 With its stretched-out rear end (490mm chainstays) and semi-wide 700c x 45mm tires, it rides like my grandfather's old Cadillac. At 6' with a long torso, the 59cm mixte frame works well with the long-setback seatpost, Brooks saddle, and swept-back Boscomoose bars keeping me upright and light on the hands, and the steering feels so light that putting some weight in the front basket actually calms it down a bit. Bassi rates the Rachel for up to 700c x 45mm tires without fenders (or 650b x 48mm), and I'm fitting 700c x 45mm GravelKing SKs under SKS Bluemels fenders here. The only real catch is that the gearing isn't right for Maryland hills and a bike and rider this size. 
 

@@ -43,6 +43,9 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   - `/blog/2025/12/05/all_city_space_horse/`: 1 click, 50 impressions, 2.0% CTR, avg pos 11.5 (added tire clearance stats, sizing/fit notes vs. Surly Straggler, and loaded front-rack/Arkel frame bag setup).
 - [ ] Check December 16 site-wide recipe structured data fix (`6de55b4`, `bf046e6`) after January 13, 2027 (compare 28-day pre window Nov 18 to Dec 15 against post window Dec 17 to Jan 13). Logged in [tracked-refreshes.json](ops/ideas/tracked-refreshes.json) with `"match": "prefix"` so both `npm run stats` and `npm run ideas` aggregate all `/recipes/*` pages automatically.
   - `/recipes/*` combined baseline (15 pages): 28 clicks, 888 impressions, 3.15% CTR, weighted avg pos 9.3 (added missing `nutrition` frontmatter without bumping recipe `updatedDate`, emitted `HowToStep.name` + `#step-N` URLs, forced fresh Astro content builds, and enabled Adobe structured-data warning checks).
+- [ ] Check December 18 blog/recipe image SEO + Bassi Rachel update after January 15, 2027 (compare 28-day pre window Nov 20 to Dec 17 against post window Dec 19 to Jan 15; leave `bassi_rachel.md` alone until Jan 16 so the comparison stays clean). Logged in [tracked-refreshes.json](ops/ideas/tracked-refreshes.json).
+  - `/blog/2026/11/28/bassi_rachel/`: 0 clicks, 27 impressions, 0% CTR, avg pos 9.2 (reworded remaining `$10` mention in intro to stop accidental Product price snippet, plus cover-photo OG/schema alignment).
+  - `/blog/*` combined baseline (48 pages): 4 clicks, 930 impressions, 0.43% CTR, weighted avg pos 30.9 (first-party cover photos for `og:image`/`twitter:image`/JSON-LD on blog posts and recipes, `og:type="article"` with `article:*` tags on blog posts, and site-wide `max-image-preview:large`).
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas
@@ -79,6 +82,7 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 
 Already shipped: `@astrojs/mdx`, Adobe Structured Data Validator, `astro-og-canvas`, `lychee` link checking, Cloudflare Workers deploys, IndexNow, and Microsoft Clarity. Remaining ideas to add later:
 
-- [ ] Add Lighthouse CI and Axe-core in GitHub Actions so accessibility or speed regressions fail the build.
+- [x] Add Lighthouse CI in GitHub Actions so SEO, accessibility, best-practices, or speed regressions fail the build (`npm run audit:lighthouse`, `.lighthouserc.json`). (Axe-core remains optional if you ever want deeper a11y checks.)
+- [ ] Darken muted gray tokens slightly (`#737373` on `#f5f5f5` is 4.34:1 vs 4.5:1, plus footer/unit grays) to lift Lighthouse Accessibility from ~96 to 100.
 - [ ] Add WebSub pings on deploy alongside IndexNow.
 - [ ] Monitor backlink health in Ahrefs.

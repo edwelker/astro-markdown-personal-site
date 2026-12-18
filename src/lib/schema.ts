@@ -42,6 +42,7 @@ interface RecipeJsonLdInput {
   slug: string;
   site?: URL;
   ogImage?: string;
+  resolvedImage?: string;
   data: {
     title: string;
     description: string;
@@ -103,7 +104,7 @@ function buildHowToStep(text: string, stepNumber: number, recipeUrl: string) {
 }
 
 /** Build Schema.org Recipe JSON-LD for a recipe page. */
-export function buildRecipeJsonLd({ slug, site, ogImage, data }: RecipeJsonLdInput) {
+export function buildRecipeJsonLd({ slug, site, ogImage, resolvedImage, data }: RecipeJsonLdInput) {
   const baseSite = site ?? new URL('https://eddiewelker.com/');
   const recipeUrl = new URL(`/recipes/${slug}/`, baseSite).href;
   const instructionGroups = groupRecipeSections(data.recipeInstructions);
@@ -126,9 +127,11 @@ export function buildRecipeJsonLd({ slug, site, ogImage, data }: RecipeJsonLdInp
     datePublished: data.date.toISOString().split('T')[0],
     dateModified: (data.updatedDate ?? data.date).toISOString().split('T')[0],
     description: data.description,
-    image: data.coverPhoto
-      ? new URL(data.coverPhoto, baseSite).href
-      : new URL(ogImage || '/social-card.png', baseSite).href,
+    image: resolvedImage
+      ? new URL(resolvedImage, baseSite).href
+      : data.coverPhoto
+        ? new URL(data.coverPhoto, baseSite).href
+        : new URL(ogImage || '/social-card.png', baseSite).href,
     prepTime: data.prepTime,
     cookTime: data.cookTime,
     totalTime: data.totalTime,

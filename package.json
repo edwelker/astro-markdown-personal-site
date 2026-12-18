@@ -26,6 +26,7 @@
     "ideas": "node ops/ideas/ideas.mjs",
     "stats": "sh -c 'uv run --project ops/analytics python ops/analytics/fetch.py \"$@\" && uv run --project ops/analytics python ops/analytics/render.py \"$@\"' --",
     "audit:content": "node ops/audit-content/audit-content.mjs",
+    "audit:lighthouse": "lhci autorun",
     "flickr:public": "node ops/flickr/flickr-public.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "knip": "knip"
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@adobe/structured-data-validator": "^1.7.1",
+    "@lhci/cli": "^0.18.0",
     "@marbec/web-auto-extractor": "^2.2.1",
     "@playwright/test": "^1.57.0",
     "@vitest/coverage-istanbul": "^5.1.2",

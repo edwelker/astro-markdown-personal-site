@@ -47,7 +47,7 @@ const deltaTone: Record<DeltaSign, string> = {
 
 <div class="music-stats">
   <div class="widget-head">
-    <h3 class="widget-head__title">Recent Music</h3>
+    <h2 class="widget-head__title">Recent Music</h2>
     <a href="/music/" class="mono-link">
       Full music stats <span class="arrow-shift">→</span>
     </a>
@@ -170,10 +170,10 @@ const deltaTone: Record<DeltaSign, string> = {
       <div
         class={`music-period stack stack--md ${idx === 0 ? 'music-period--first' : 'music-period--second'}`}
       >
-        <h4 class="music-period__title">{period.label}</h4>
+        <h3 class="music-period__title">{period.label}</h3>
         <div class="stack stack--md">
           <div class="music-period__group">
-            <h5 class="music-period__subtitle">Top Albums</h5>
+            <h4 class="music-period__subtitle">Top Albums</h4>
             <ul class="music-album-list data-list">
               {period.albums.map((alb) => (
                 <li>
@@ -216,7 +216,7 @@ const deltaTone: Record<DeltaSign, string> = {
             </ul>
           </div>
           <div class="music-period__artists-group stack stack--xs">
-            <h5 class="music-period__subtitle">Top Artists</h5>
+            <h4 class="music-period__subtitle">Top Artists</h4>
             <ul class="stack stack--2xs data-list">
               {period.artists.map((art, i) => (
                 <li class="music-artist-item">

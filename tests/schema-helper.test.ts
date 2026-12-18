@@ -184,4 +184,22 @@ describe('schema helpers', () => {
       },
     ]);
   });
+
+  it('buildRecipeJsonLd prefers first-party resolvedImage over raw external coverPhoto', () => {
+    const ldJson = buildRecipeJsonLd({
+      slug: 'instant_pot_chili',
+      site: new URL('https://eddiewelker.com/'),
+      resolvedImage: '/_astro/chili.hash.webp',
+      data: {
+        title: 'Instant Pot Chili',
+        description: 'Chili',
+        date: new Date('2025-11-10T00:00:00Z'),
+        coverPhoto: 'https://live.staticflickr.com/65535/54959162585_e3e7e32263_c.jpg',
+        recipeIngredient: ['1 lb turkey'],
+        recipeInstructions: ['Cook it.'],
+      },
+    });
+
+    expect(ldJson.image).toBe('https://eddiewelker.com/_astro/chili.hash.webp');
+  });
 });

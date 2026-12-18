@@ -25,6 +25,111 @@ interface OgSourceItem {
     draft?: boolean;
     date?: Date;
     recipeCategory?: string;
+    coverImage?: unknown;
+    coverPhoto?: string;
+  };
+}
+
+interface OptimizedImageResult {
+  src: string;
+  attributes?: {
+    width?: number | string;
+    height?: number | string;
+  };
+}
+
+type CoverImageOptimizer = (options: {
+  src: any;
+  inferSize?: boolean;
+  format?: 'jpeg' | 'webp';
+}) => Promise<OptimizedImageResult>;
+
+interface ResolvedEntryMedia {
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
+  schemaImage?: string;
+}
+
+const FLICKR_IMAGE_PREFIX = 'https://live.staticflickr.com/';
+
+function isImageMetadata(
+  value: unknown
+): value is { src: string; width?: number; height?: number } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'src' in value &&
+    typeof (value as { src?: unknown }).src === 'string'
+  );
+}
+
+export function isOptimizableCoverImage(cover: unknown): boolean {
+  if (typeof cover === 'string') {
+    return cover.startsWith(FLICKR_IMAGE_PREFIX);
+  }
+  return isImageMetadata(cover);
+}
+
+function parsePositiveInt(value: unknown): number | undefined {
+  const num = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
+  return Number.isFinite(num) && num > 0 ? Math.round(num) : undefined;
+}
+
+export async function resolveEntryMedia({
+  collection,
+  slug,
+  isDraft,
+  cover,
+  optimize,
+}: {
+  collection: OgCollection;
+  slug: string;
+  isDraft: boolean;
+  cover?: unknown;
+  optimize: CoverImageOptimizer;
+}): Promise<ResolvedEntryMedia> {
+  if (cover) {
+    if (isOptimizableCoverImage(cover)) {
+      const isRemoteString = typeof cover === 'string';
+      const baseOptions = isRemoteString ? { src: cover, inferSize: true } : { src: cover };
+      const hero = await optimize(baseOptions);
+
+      if (isDraft) {
+        return { schemaImage: hero.src };
+      }
+
+      const social = await optimize({ ...baseOptions, format: 'jpeg' });
+      const fallbackWidth = isImageMetadata(cover) ? cover.width : undefined;
+      const fallbackHeight = isImageMetadata(cover) ? cover.height : undefined;
+
+      return {
+        ogImage: social.src,
+        ogImageWidth: parsePositiveInt(social.attributes?.width) ?? parsePositiveInt(fallbackWidth),
+        ogImageHeight:
+          parsePositiveInt(social.attributes?.height) ?? parsePositiveInt(fallbackHeight),
+        ogImageType: 'image/jpeg',
+        schemaImage: hero.src,
+      };
+    }
+
+    if (typeof cover === 'string') {
+      return isDraft ? { schemaImage: cover } : { ogImage: cover, schemaImage: cover };
+    }
+  }
+
+  if (isDraft) {
+    return {};
+  }
+
+  const fallback = getOgImagePath(collection, slug);
+  return {
+    ogImage: fallback,
+    ogImageWidth: OG_IMAGE_WIDTH,
+    ogImageHeight: OG_IMAGE_HEIGHT,
+    ogImageType: 'image/png',
+    schemaImage: fallback,
   };
 }
 
@@ -98,6 +203,7 @@ export function buildOgPages(
   for (const [collection, items] of collections) {
     for (const item of items) {
       if (item.data.draft === true) continue;
+      if (item.data.coverImage || item.data.coverPhoto) continue;
       const key = getOgRouteKey(collection, item.id);
       pages[key] = {
         collection,

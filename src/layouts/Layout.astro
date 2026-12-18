@@ -22,12 +22,34 @@ type Props = {
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: string;
+  ogType?: 'website' | 'article';
+  article?: {
+    publishedTime?: string;
+    modifiedTime?: string;
+    authors?: string[];
+    section?: string;
+    tags?: string[];
+  };
   noindex?: boolean;
 };
 
 import { HOME } from '@consts';
 
-const { title, description, image, imageAlt, noindex } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  imageType,
+  ogType,
+  article,
+  noindex,
+} = Astro.props;
 const fullTitle =
   title === HOME.TITLE
     ? 'Eddie Welker — Software, Bikes, Music & Recipes'
@@ -44,6 +66,11 @@ const fullTitle =
       description={description}
       image={image}
       imageAlt={imageAlt}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      imageType={imageType}
+      ogType={ogType}
+      article={article}
       noindex={noindex}
     />
     <Analytics />

@@ -6,15 +6,18 @@ import { getAuthorSchema, safeJsonForScript } from '@lib/schema';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  image?: string;
 }
 
-const { post } = Astro.props;
+const { post, image: resolvedImage } = Astro.props;
 
 const href = getPostHref(post);
 const url = new URL(href, Astro.site).href;
 
 let image: string | undefined = undefined;
-if (post.data.coverImage) {
+if (resolvedImage) {
+  image = new URL(resolvedImage, Astro.site).href;
+} else if (post.data.coverImage) {
   // Handle both Astro image objects and string paths
   image =
     typeof post.data.coverImage === 'string'

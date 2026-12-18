@@ -177,6 +177,22 @@ describe('Built HTML5 and JSON-LD validation', () => {
               graphErrors.push(`${rel}: ${type}.${field} points to missing built asset ${val}`);
             }
           }
+
+          if ((type === 'BlogPosting' || type === 'Recipe') && typeof item.image === 'string') {
+            if (item.image.startsWith('https://live.staticflickr.com/')) {
+              graphErrors.push(
+                `${rel}: ${type}.image still points to raw Flickr URL (${item.image}) instead of first-party /_astro/ asset`
+              );
+            }
+            if (item.image.startsWith(`${SITE_ORIGIN}/_astro/`)) {
+              const pathname = new URL(item.image).pathname;
+              if (!html.includes(`src="${pathname}"`)) {
+                graphErrors.push(
+                  `${rel}: ${type}.image (${pathname}) does not match any rendered <img src> on the page`
+                );
+              }
+            }
+          }
         }
       }
     }

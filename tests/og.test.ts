@@ -4,11 +4,15 @@ import {
   OG_CACHE_DIR,
   OG_FONT_FAMILY,
   OG_FONT_PATH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
   buildOgImageOptions,
   buildOgPages,
   extractSeoDescription,
   getOgImagePath,
   getOgRouteKey,
+  isOptimizableCoverImage,
+  resolveEntryMedia,
   truncateOgText,
 } from '../src/lib/og';
 
@@ -42,7 +46,7 @@ describe('OpenGraph card helpers', () => {
     expect(truncated).not.toMatch(/\s…$/);
   });
 
-  it('excludes draft entries and maps published blog posts and recipes', () => {
+  it('excludes drafts and cover-photo entries from generated text OG cards', () => {
     const pages = buildOgPages(
       [
         {
@@ -52,6 +56,16 @@ describe('OpenGraph card helpers', () => {
             title: 'Published Post',
             date: new Date('2026-01-06T00:00:00Z'),
             draft: false,
+          },
+        },
+        {
+          id: '2026/11/28/with-cover',
+          body: 'Uses real cover photo instead of text card.',
+          data: {
+            title: 'Post With Cover',
+            date: new Date('2026-11-28T00:00:00Z'),
+            draft: false,
+            coverImage: 'https://live.staticflickr.com/65535/12345_abc_b.jpg',
           },
         },
         {
@@ -73,6 +87,16 @@ describe('OpenGraph card helpers', () => {
             description: 'Weeknight chili with dried beans.',
             date: new Date('2025-11-10T00:00:00Z'),
             draft: false,
+          },
+        },
+        {
+          id: 'recipe_with_photo',
+          data: {
+            title: 'Photo Recipe',
+            description: 'Uses real recipe coverPhoto.',
+            date: new Date('2025-11-12T00:00:00Z'),
+            draft: false,
+            coverPhoto: 'https://live.staticflickr.com/65535/67890_def_b.jpg',
           },
         },
         {
@@ -103,6 +127,126 @@ describe('OpenGraph card helpers', () => {
       description: 'Weeknight chili with dried beans.',
       metaLabel: 'eddiewelker.com  ·  Recipes  ·  Nov 10, 2025',
     });
+  });
+
+  it('identifies optimizable Flickr URLs and Astro ImageMetadata objects', () => {
+    expect(
+      isOptimizableCoverImage('https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg')
+    ).toBe(true);
+    expect(isOptimizableCoverImage({ src: '/_astro/local.png', width: 800, height: 600 })).toBe(
+      true
+    );
+    expect(isOptimizableCoverImage('https://example.com/photo.jpg')).toBe(false);
+    expect(isOptimizableCoverImage('/images/local.jpg')).toBe(false);
+    expect(isOptimizableCoverImage(undefined)).toBe(false);
+  });
+
+  it('resolves cover photo OG and schema media across Flickr, ImageMetadata, plain URL, fallback, and draft cases', async () => {
+    const calls: Array<{ src: unknown; inferSize?: boolean; format?: string }> = [];
+    const fakeOptimize = async (opts: {
+      src: unknown;
+      inferSize?: boolean;
+      format?: 'jpeg' | 'webp';
+    }) => {
+      calls.push(opts);
+      if (opts.format === 'jpeg') {
+        return { src: '/_astro/cover.hash.jpg', attributes: { width: '1024', height: 819 } };
+      }
+      return { src: '/_astro/cover.hash.webp', attributes: { width: 1024, height: 819 } };
+    };
+
+    const flickrResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: '2026/11/28/bassi_rachel',
+      isDraft: false,
+      cover: 'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
+      optimize: fakeOptimize,
+    });
+    expect(flickrResult).toEqual({
+      ogImage: '/_astro/cover.hash.jpg',
+      ogImageWidth: 1024,
+      ogImageHeight: 819,
+      ogImageType: 'image/jpeg',
+      schemaImage: '/_astro/cover.hash.webp',
+    });
+    expect(calls[0]).toEqual({
+      src: 'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
+      inferSize: true,
+    });
+    expect(calls[1]).toEqual({
+      src: 'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
+      inferSize: true,
+      format: 'jpeg',
+    });
+
+    const localMetaResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: '2026/12/01/local',
+      isDraft: false,
+      cover: { src: '/src/assets/photo.jpg', width: 1200, height: 900 },
+      optimize: async (opts) => ({
+        src: opts.format === 'jpeg' ? '/_astro/local.jpg' : '/_astro/local.webp',
+      }),
+    });
+    expect(localMetaResult).toEqual({
+      ogImage: '/_astro/local.jpg',
+      ogImageWidth: 1200,
+      ogImageHeight: 900,
+      ogImageType: 'image/jpeg',
+      schemaImage: '/_astro/local.webp',
+    });
+
+    const draftCoverResult = await resolveEntryMedia({
+      collection: 'recipes',
+      slug: 'draft-soup',
+      isDraft: true,
+      cover: 'https://live.staticflickr.com/65535/54643091613_fdd12269b4_b.jpg',
+      optimize: fakeOptimize,
+    });
+    expect(draftCoverResult).toEqual({ schemaImage: '/_astro/cover.hash.webp' });
+
+    const externalResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: 'external',
+      isDraft: false,
+      cover: '/images/custom.jpg',
+      optimize: fakeOptimize,
+    });
+    expect(externalResult).toEqual({
+      ogImage: '/images/custom.jpg',
+      schemaImage: '/images/custom.jpg',
+    });
+
+    const draftExternalResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: 'draft-external',
+      isDraft: true,
+      cover: '/images/custom.jpg',
+      optimize: fakeOptimize,
+    });
+    expect(draftExternalResult).toEqual({ schemaImage: '/images/custom.jpg' });
+
+    const fallbackResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: '2026/01/06/no-cover',
+      isDraft: false,
+      optimize: fakeOptimize,
+    });
+    expect(fallbackResult).toEqual({
+      ogImage: '/open-graph/blog/2026/01/06/no-cover.png',
+      ogImageWidth: OG_IMAGE_WIDTH,
+      ogImageHeight: OG_IMAGE_HEIGHT,
+      ogImageType: 'image/png',
+      schemaImage: '/open-graph/blog/2026/01/06/no-cover.png',
+    });
+
+    const draftFallbackResult = await resolveEntryMedia({
+      collection: 'blog',
+      slug: '2026/01/06/draft-no-cover',
+      isDraft: true,
+      optimize: fakeOptimize,
+    });
+    expect(draftFallbackResult).toEqual({});
   });
 
   it('configures astro-og-canvas options with cacheDir, local Inter font, and responsive title size', () => {

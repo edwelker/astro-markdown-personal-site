@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Layout from '@layouts/Layout.astro';
 import Container from '@components/Container.astro';
 import FormattedDate from '@components/FormattedDate.astro';
@@ -9,7 +10,7 @@ import PostNavigation from '@components/PostNavigation.astro';
 import TableOfContents from '@components/TableOfContents.astro';
 import BlogSchema from '@components/BlogSchema.astro';
 import { getPostHref } from '@lib/blog';
-import { extractSeoDescription, getOgImagePath } from '@lib/og';
+import { extractSeoDescription, resolveEntryMedia } from '@lib/og';
 import BlogFeaturedImage from '@components/BlogFeaturedImage.astro';
 import { SITE } from '@consts';
 import { hasAmazonLink } from '@lib/amazon-affiliate.mjs';
@@ -45,7 +46,16 @@ const isDraft = post.data.draft === true;
 const showAmazonDisclosure = Boolean(SITE.AMAZON_ASSOCIATES_TAG && hasAmazonLink(post.body));
 
 const seoDescription = extractSeoDescription(post.data.description, post.body);
-const ogImage = !isDraft ? getOgImagePath('blog', post.id) : undefined;
+const media = await resolveEntryMedia({
+  collection: 'blog',
+  slug: post.id,
+  isDraft,
+  cover: post.data.coverImage,
+  optimize: getImage,
+});
+const ogImageAlt = post.data.coverImage
+  ? post.data.coverImageAlt || post.data.title
+  : post.data.title;
 
 const prevHref = prevPost ? getPostHref(prevPost) : undefined;
 const nextHref = nextPost ? getPostHref(nextPost) : undefined;
@@ -54,11 +64,22 @@ const nextHref = nextPost ? getPostHref(nextPost) : undefined;
 <Layout
   title={post.data.title}
   description={seoDescription}
-  image={ogImage}
-  imageAlt={post.data.title}
+  image={media.ogImage}
+  imageAlt={ogImageAlt}
+  imageWidth={media.ogImageWidth}
+  imageHeight={media.ogImageHeight}
+  imageType={media.ogImageType}
+  ogType="article"
+  article={{
+    publishedTime: post.data.date.toISOString(),
+    modifiedTime: (post.data.updatedDate ?? post.data.date).toISOString(),
+    authors: [new URL('/', Astro.site ?? 'https://eddiewelker.com').href],
+    section: 'Blog',
+    tags: post.data.tags,
+  }}
   noindex={isDraft}
 >
-  <BlogSchema post={post} slot="head" />
+  <BlogSchema post={post} image={media.schemaImage} slot="head" />
   <Container>
     <article class="prose post-article" {...(isDraft ? { 'data-pagefind-ignore': true } : {})}>
       {isDraft && (

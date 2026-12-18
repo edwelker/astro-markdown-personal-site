@@ -4,20 +4,50 @@ import { SEO } from 'astro-seo';
 import { SITE } from '@consts';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@lib/og';
 
+type ArticleMeta = {
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
+};
+
 type Props = {
   title: string;
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: string;
+  ogType?: 'website' | 'article';
+  article?: ArticleMeta;
   noindex?: boolean;
 };
 
-const { title, description, image, imageAlt, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  imageType,
+  ogType = 'website',
+  article,
+  noindex = false,
+} = Astro.props;
 
 const siteBase = Astro.site ?? 'https://eddiewelker.com';
 const defaultImage = new URL('/social-card.png', siteBase).href;
 const resolvedImage = image ? new URL(image, siteBase).href : defaultImage;
 const isGeneratedOgImage = Boolean(image?.startsWith('/open-graph/'));
+const resolvedImageWidth = imageWidth ?? (isGeneratedOgImage ? OG_IMAGE_WIDTH : undefined);
+const resolvedImageHeight = imageHeight ?? (isGeneratedOgImage ? OG_IMAGE_HEIGHT : undefined);
+const resolvedImageType = imageType ?? (isGeneratedOgImage ? 'image/png' : undefined);
+const includeOgImageMeta = Boolean(
+  image && (isGeneratedOgImage || resolvedImageWidth || resolvedImageHeight || resolvedImageType)
+);
 ---
 
 {/* We move the standard meta tags here too, so Layout.astro
@@ -30,24 +60,26 @@ const isGeneratedOgImage = Boolean(image?.startsWith('/open-graph/'));
 <SEO
   noindex={noindex}
   nofollow={noindex}
+  robotsExtras={!noindex ? 'max-image-preview:large' : undefined}
   title={title}
   titleTemplate={`%s`}
   description={description}
   openGraph={{
     basic: {
       title: title,
-      type: 'website',
+      type: ogType,
       image: resolvedImage,
     },
-    ...(isGeneratedOgImage && {
+    ...(includeOgImageMeta && {
       image: {
         url: resolvedImage,
-        type: 'image/png',
-        width: OG_IMAGE_WIDTH,
-        height: OG_IMAGE_HEIGHT,
+        ...(resolvedImageType ? { type: resolvedImageType } : {}),
+        ...(resolvedImageWidth ? { width: resolvedImageWidth } : {}),
+        ...(resolvedImageHeight ? { height: resolvedImageHeight } : {}),
         alt: imageAlt || title,
       },
     }),
+    ...(ogType === 'article' && article ? { article } : {}),
     optional: {
       siteName: SITE.TITLE,
       description: description,

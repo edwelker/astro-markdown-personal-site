@@ -1,5 +1,34 @@
 [
   {
+    "type": "blog",
+    "title": "Bikes: Bassi Rachel",
+    "urlPath": "/blog/2026/11/28/bassi_rachel/",
+    "updatedDate": "2026-12-18",
+    "note": "Reworded remaining $10 brake mention in intro to avoid accidental Product price snippet, plus site-wide cover-photo og:image/JSON-LD alignment, og:type=article, and max-image-preview:large",
+    "baseline": {
+      "window": "2026-11-20..2026-12-17",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 9.2
+    }
+  },
+  {
+    "type": "blog",
+    "title": "All Blog Posts (Cover-photo OG/Schema, og:type=article, max-image-preview:large)",
+    "urlPath": "/blog/",
+    "match": "prefix",
+    "updatedDate": "2026-12-18",
+    "note": "Switched cover-image blog posts (and recipes) from text OG cards to first-party optimized cover photos, aligned JSON-LD image URLs with built assets, emitted og:type=article metadata, and added max-image-preview:large site-wide",
+    "baseline": {
+      "window": "2026-11-20..2026-12-17",
+      "clicks": 4,
+      "impressions": 930,
+      "ctr": 0.43,
+      "position": 30.9
+    }
+  },
+  {
     "type": "recipe",
     "title": "All Recipes (Structured Data: nutrition + HowToStep name/url)",
     "urlPath": "/recipes/",

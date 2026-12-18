@@ -220,13 +220,14 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
   describe('OpenGraph Social Cards & Cover Images', () => {
     const allEntries = [...getCollectionEntries('blog'), ...getCollectionEntries('recipes')];
 
-    it('generates PNG OG cards and matching meta tags for every published post and recipe, and none for drafts', () => {
-      // Guards against: missing or broken OG social cards on any published post/recipe, or draft OG leaks.
+    it('uses optimized cover photos for entries with covers, PNG OG cards for the rest, and none for drafts', () => {
+      // Guards against: text-only OG cards overriding real cover photos, missing OG cards, or draft OG leaks.
       const failures: string[] = [];
 
       for (const entry of allEntries) {
         const ogPath = getOgImagePath(entry.collection, entry.slug);
         const pngFile = path.join(distPath, ogPath.replace(/^\/+/, ''));
+        const cover = entry.data.coverImage || entry.data.coverPhoto;
 
         if (entry.data.draft === true) {
           if (fs.existsSync(pngFile)) {
@@ -235,24 +236,123 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
           continue;
         }
 
-        if (!fs.existsSync(pngFile)) {
-          failures.push(`Missing OG PNG: ${ogPath}`);
-        } else if (fs.statSync(pngFile).size <= 5000) {
-          failures.push(`OG PNG suspiciously small (<= 5KB): ${ogPath}`);
-        }
-
         const htmlFile = path.join(distPath, entry.collection, entry.slug, 'index.html');
         if (!fs.existsSync(htmlFile)) {
           failures.push(`Missing built HTML: /${entry.collection}/${entry.slug}/`);
           continue;
         }
         const html = fs.readFileSync(htmlFile, 'utf-8');
-        const expectedOgUrl = `https://eddiewelker.com${ogPath}`;
-        if (!html.includes(`<meta property="og:image" content="${expectedOgUrl}"`)) {
-          failures.push(`Missing og:image for /${entry.collection}/${entry.slug}/`);
+        const ogImageMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+        const twitterImageMatch = html.match(/<meta\s+name="twitter:image"\s+content="([^"]+)"/i);
+
+        if (cover) {
+          if (fs.existsSync(pngFile)) {
+            failures.push(`Unused text OG PNG emitted despite cover photo: ${ogPath}`);
+          }
+          if (!ogImageMatch) {
+            failures.push(`Missing og:image for /${entry.collection}/${entry.slug}/`);
+            continue;
+          }
+          const ogUrl = ogImageMatch[1];
+          if (!twitterImageMatch || twitterImageMatch[1] !== ogUrl) {
+            failures.push(`twitter:image mismatch for /${entry.collection}/${entry.slug}/`);
+          }
+          if (ogUrl.includes('/open-graph/')) {
+            failures.push(
+              `Cover-photo entry still uses text OG card (${ogUrl}): /${entry.collection}/${entry.slug}/`
+            );
+          }
+          if (ogUrl.startsWith('https://eddiewelker.com/')) {
+            const localPath = path.join(distPath, new URL(ogUrl).pathname.replace(/^\/+/, ''));
+            if (!fs.existsSync(localPath)) {
+              failures.push(
+                `og:image asset missing on disk (${ogUrl}) for /${entry.collection}/${entry.slug}/`
+              );
+            } else if (fs.statSync(localPath).size <= 5000) {
+              failures.push(`og:image asset suspiciously small (<= 5KB): ${ogUrl}`);
+            }
+          }
+          if (
+            typeof cover === 'string' &&
+            cover.startsWith('https://live.staticflickr.com/') &&
+            (!ogUrl.startsWith('https://eddiewelker.com/_astro/') ||
+              !html.includes('<meta property="og:image:type" content="image/jpeg"') ||
+              !/<meta\s+property="og:image:width"\s+content="\d+"/i.test(html) ||
+              !/<meta\s+property="og:image:height"\s+content="\d+"/i.test(html))
+          ) {
+            failures.push(
+              `Flickr cover entry missing first-party JPEG OG metadata: /${entry.collection}/${entry.slug}/`
+            );
+          }
+        } else {
+          if (!fs.existsSync(pngFile)) {
+            failures.push(`Missing OG PNG: ${ogPath}`);
+          } else if (fs.statSync(pngFile).size <= 5000) {
+            failures.push(`OG PNG suspiciously small (<= 5KB): ${ogPath}`);
+          }
+
+          const expectedOgUrl = `https://eddiewelker.com${ogPath}`;
+          if (ogImageMatch?.[1] !== expectedOgUrl) {
+            failures.push(`Missing or unexpected og:image for /${entry.collection}/${entry.slug}/`);
+          }
+          if (twitterImageMatch?.[1] !== expectedOgUrl) {
+            failures.push(
+              `Missing or unexpected twitter:image for /${entry.collection}/${entry.slug}/`
+            );
+          }
         }
-        if (!html.includes(`<meta name="twitter:image" content="${expectedOgUrl}"`)) {
-          failures.push(`Missing twitter:image for /${entry.collection}/${entry.slug}/`);
+      }
+
+      expect(failures).toEqual([]);
+    });
+
+    it('emits og:type=article metadata on blog posts and max-image-preview:large on all indexable pages', () => {
+      // Guards against: blog posts losing article OG metadata, duplicate robots meta tags, or missing large image preview directives.
+      const failures: string[] = [];
+
+      for (const entry of getCollectionEntries('blog')) {
+        if (entry.data.draft === true) continue;
+        const htmlFile = path.join(distPath, 'blog', entry.slug, 'index.html');
+        const html = fs.readFileSync(htmlFile, 'utf-8');
+
+        if (!html.includes('<meta property="og:type" content="article"')) {
+          failures.push(`Missing og:type=article on /blog/${entry.slug}/`);
+        }
+        if (!/<meta\s+property="article:published_time"\s+content="[^"]+"/i.test(html)) {
+          failures.push(`Missing article:published_time on /blog/${entry.slug}/`);
+        }
+        if (!/<meta\s+property="article:modified_time"\s+content="[^"]+"/i.test(html)) {
+          failures.push(`Missing article:modified_time on /blog/${entry.slug}/`);
+        }
+      }
+
+      const walkHtml = (dir: string): string[] => {
+        const out: string[] = [];
+        for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, item.name);
+          if (item.isDirectory()) out.push(...walkHtml(full));
+          else if (item.name.endsWith('.html')) out.push(full);
+        }
+        return out;
+      };
+
+      for (const file of walkHtml(distPath)) {
+        const rel = path.relative(distPath, file);
+        const html = fs.readFileSync(file, 'utf-8');
+        const robotsMatches = [...html.matchAll(/<meta\s+name="robots"\s+content="([^"]+)"/gi)];
+        if (robotsMatches.length !== 1) {
+          failures.push(
+            `Expected exactly 1 robots meta tag on ${rel}, found ${robotsMatches.length}`
+          );
+          continue;
+        }
+        const content = robotsMatches[0][1];
+        if (content.startsWith('noindex')) {
+          if (content.includes('max-image-preview')) {
+            failures.push(`Noindex page ${rel} should not emit max-image-preview (${content})`);
+          }
+        } else if (!content.includes('max-image-preview:large')) {
+          failures.push(`Indexable page ${rel} missing max-image-preview:large (${content})`);
         }
       }
 

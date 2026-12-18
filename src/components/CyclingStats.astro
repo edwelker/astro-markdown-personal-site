@@ -53,7 +53,7 @@ const formatDistance = (val: string | number | undefined) => {
 
 <div class="cycling stack stack--xl">
   <div class="widget-head">
-    <h3 class="widget-head__title">Cycling</h3>
+    <h2 class="widget-head__title">Cycling</h2>
     <a href={STRAVA_PROFILE_URL} class="mono-link text-right">
       {year?.count || 0} rides in {currentYear}
       <span class="arrow-shift">→</span>
@@ -84,7 +84,7 @@ const formatDistance = (val: string | number | undefined) => {
   <div class="split-2 cycling__grid">
     <div class="stack stack--lg">
       <div>
-        <h4 class="cycling__subhead">Year to Date</h4>
+        <h3 class="cycling__subhead">Year to Date</h3>
         <div class="cycling-stat">
           <span class="stat__value">
             {formatDistance(year?.distance)}
@@ -96,7 +96,7 @@ const formatDistance = (val: string | number | undefined) => {
         </div>
       </div>
       <div>
-        <h4 class="cycling__subhead">{month?.name}</h4>
+        <h3 class="cycling__subhead">{month?.name}</h3>
         <div class="cycling-stat">
           <span class="stat__value">
             {formatDistance(month?.distance)}
@@ -109,7 +109,7 @@ const formatDistance = (val: string | number | undefined) => {
       </div>
     </div>
     <div>
-      <h4 class="cycling__subhead cycling__subhead--rides">Recent Rides</h4>
+      <h3 class="cycling__subhead cycling__subhead--rides">Recent Rides</h3>
       {filteredRides.length > 0 ? (
         <ul class="cycling-rides data-list">
           {filteredRides.map((r: RecentRide) => (

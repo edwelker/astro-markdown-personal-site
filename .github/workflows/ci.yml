@@ -80,6 +80,20 @@ jobs:
       - name: Run HTML Validation
         run: npm run validate:html
 
+      # Run Lighthouse CI SEO, accessibility, best-practices, and performance audits on dist/client
+      - name: Run Lighthouse CI
+        run: npm run audit:lighthouse
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+      - name: Upload Lighthouse Report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          retention-days: 7
+
       # Run non-snapshot Playwright e2e tests against the built preview server
       - name: Run Build E2E Tests
         run: npm run test:build
