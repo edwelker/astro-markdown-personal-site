@@ -3,7 +3,6 @@ import mdx from '@astrojs/mdx';
 import pagefind from 'astro-pagefind';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
-import indexNow from 'astro-indexnow';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path'; // This fixes the 'path is not defined' error
@@ -16,9 +15,6 @@ import {
 } from './src/lib/markdown-plugins.mjs';
 
 const isBuild = process.argv.includes('build');
-const isProdDeploy =
-  (process.env.WORKERS_CI === '1' && process.env.WORKERS_CI_BRANCH === 'astro') ||
-  (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'astro');
 
 let gitLastModCache = null;
 function getGitLastModMap() {
@@ -86,13 +82,6 @@ export default defineConfig({
         },
       },
     },
-    ...(isProdDeploy
-      ? [
-          indexNow({
-            key: 'a65da6c13546cfc1ba9ce202a16754166c09d7e3f7ce142d60d41ed7d514326b',
-          }),
-        ]
-      : []),
     sitemap({
       filter: (page) => !page.includes('/dash') && !page.includes('/drafts'),
       serialize(item) {

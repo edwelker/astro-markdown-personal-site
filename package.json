@@ -27,6 +27,7 @@
     "stats": "sh -c 'uv run --project ops/analytics python ops/analytics/fetch.py \"$@\" && uv run --project ops/analytics python ops/analytics/render.py \"$@\"' --",
     "audit:content": "node ops/audit-content/audit-content.mjs",
     "flickr:public": "node ops/flickr/flickr-public.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "knip": "knip"
   },
   "dependencies": {
@@ -37,7 +38,6 @@
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource/inter": "^5.2.8",
     "astro": "^7.4.13",
-    "astro-indexnow": "^2.3.10",
     "astro-og-canvas": "^0.13.3",
     "astro-pagefind": "^2.0.1",
     "astro-seo": "^1.2.0",

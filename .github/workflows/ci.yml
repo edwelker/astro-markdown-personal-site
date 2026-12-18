@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -83,3 +85,8 @@ jobs:
         run: npm run test:build
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+
+      # Notify IndexNow of changed canonical URLs after push to astro (Cloudflare deploy is live by this point)
+      - name: Submit Changed URLs to IndexNow
+        if: github.event_name == 'push' && github.ref == 'refs/heads/astro'
+        run: node scripts/indexnow-submit.mjs --from "${{ github.event.before }}" --to "${{ github.sha }}"
