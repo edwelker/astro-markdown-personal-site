@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { SITE } from '../src/consts';
 
 test.describe('Homepage Component & Data Integrity', () => {
   test.beforeEach(async ({ page }) => {
@@ -15,8 +16,10 @@ test.describe('Homepage Component & Data Integrity', () => {
   });
 
   test('visual and count integrity check', async ({ page }) => {
-    // 1. Blog Posts (4)
-    await expect(page.locator('[data-testid="posts-section"] li')).toHaveCount(4);
+    // 1. Blog Posts (from SITE.NUM_POSTS_ON_HOMEPAGE)
+    await expect(page.locator('[data-testid="posts-section"] li')).toHaveCount(
+      SITE.NUM_POSTS_ON_HOMEPAGE
+    );
 
     // 2. Flickr Photos (10)
     await expect(page.locator('[data-testid="flickr-section"] img')).toHaveCount(10);

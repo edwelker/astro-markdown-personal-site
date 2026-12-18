@@ -1,35 +1,47 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { z } from 'astro/zod';
 
-const BLOG_PATH = path.resolve(process.cwd(), 'src/content/blog');
+vi.mock('astro:content', () => ({
+  defineCollection: (config: any) => config,
+  z,
+}));
+
+vi.mock('astro/loaders', () => ({
+  glob: (opts: any) => ({ name: 'glob-loader', ...opts }),
+}));
+
+import { collections } from '../src/content.config';
 
 function getFilesRecursively(dir: string, baseDir: string = dir): string[] {
-  let results: string[] = [];
   if (!fs.existsSync(dir)) return [];
-  const list = fs.readdirSync(dir);
-  for (const file of list) {
-    const fullPath = path.join(dir, file);
-    const stat = fs.statSync(fullPath);
-    if (stat && stat.isDirectory()) {
-      results = results.concat(getFilesRecursively(fullPath, baseDir));
-    } else {
-      if (file.endsWith('.md') || file.endsWith('.mdx')) {
-        results.push(path.relative(baseDir, fullPath));
-      }
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...getFilesRecursively(fullPath, baseDir));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      results.push(path.relative(baseDir, fullPath));
     }
   }
-  return results;
+  return results.sort();
 }
 
-const files = getFilesRecursively(BLOG_PATH);
+const allEntries = (Object.entries(collections) as [string, any][]).flatMap(([name, col]) => {
+  const baseDir = path.resolve(process.cwd(), col.loader.base);
+  return getFilesRecursively(baseDir).map((file) => ({
+    label: `${name}/${file}`,
+    fullPath: path.join(baseDir, file),
+  }));
+});
 
 describe('SEO Metadata Readiness', () => {
-  it.each(files)('checking metadata for: %s', (file) => {
-    const { data, content } = matter(fs.readFileSync(path.join(BLOG_PATH, file), 'utf-8'));
+  it.each(allEntries)('checking metadata for: $label', ({ label, fullPath }) => {
+    const { data, content } = matter(fs.readFileSync(fullPath, 'utf-8'));
 
-    // Fallback Logic: Frontmatter description OR first 100 chars of body
+    // Fallback Logic: Frontmatter description OR first 160 chars of body
     const description =
       data.description ||
       content
@@ -37,7 +49,7 @@ describe('SEO Metadata Readiness', () => {
         .trim()
         .slice(0, 160);
 
-    expect(description, `File ${file} has no description and no body content.`).toBeDefined();
+    expect(description, `File ${label} has no description and no body content.`).toBeDefined();
     expect(description.length).toBeGreaterThan(10);
   });
 });

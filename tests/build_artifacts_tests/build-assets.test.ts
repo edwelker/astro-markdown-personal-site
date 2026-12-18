@@ -85,6 +85,24 @@ describe('Build Assets Integrity', () => {
         ).toBe(true);
       }
 
+      // Check local images (supersedes 4-page site-links.spec.mjs across all built pages)
+      const imgRegex = /<img[^>]+src="([^"]+)"[^>]*>/g;
+      while ((match = imgRegex.exec(content)) !== null) {
+        const src = match[1];
+        if (src.startsWith('http') || src.startsWith('//') || src.startsWith('data:')) continue;
+
+        const cleanPath = decodeURIComponent(src.split('?')[0].split('#')[0]);
+        const assetPath = path.join(
+          DIST_DIR,
+          cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath
+        );
+
+        expect(
+          fs.existsSync(assetPath),
+          `Missing image asset: ${cleanPath} referenced in ${relativePath}`
+        ).toBe(true);
+      }
+
       // Guard CSS cascade layer order: any page with inlined @layer components
       // must declare the full @layer order before it so reset.css never wins.
       const firstComponentLayer = content.indexOf('@layer components');

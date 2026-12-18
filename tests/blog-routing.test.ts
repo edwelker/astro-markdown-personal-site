@@ -6,14 +6,38 @@ import { getPostHref } from '../src/lib/blog';
 
 const BLOG_PATH = path.resolve(process.cwd(), 'src/content/blog');
 
-describe('Blog Routing Engine', () => {
-  it("generates a URL directly from the post's slug frontmatter", () => {
-    const raw = fs.readFileSync(path.join(BLOG_PATH, 'wing-contest-at-quarry-house.md'), 'utf-8');
-    const { data } = matter(raw);
-    const href = getPostHref({ data });
+function getBlogFiles(dir: string, baseDir: string = dir): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...getBlogFiles(fullPath, baseDir));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      results.push(path.relative(baseDir, fullPath));
+    }
+  }
+  return results.sort();
+}
 
-    // The URL should be exactly the slug from the file, prefixed with /blog/ and suffixed with /
-    expect(href).toBe(`/blog/${data.slug}/`);
-    expect(href).toBe('/blog/2013/05/15/wing-contest-at-quarry-house/');
+describe('Blog Routing Engine', () => {
+  it('generates valid /blog/YYYY/MM/DD/slug/ URLs for every blog post', () => {
+    // Guards against: any blog post lacking a valid dated slug or getPostHref() producing malformed URLs.
+    const files = getBlogFiles(BLOG_PATH);
+    expect(files.length).toBeGreaterThan(0);
+
+    const seen = new Set<string>();
+    for (const file of files) {
+      const raw = fs.readFileSync(path.join(BLOG_PATH, file), 'utf-8');
+      const { data } = matter(raw);
+      const id = file.replace(/\.(md|mdx)$/i, '');
+      const href = getPostHref({ id, data });
+
+      expect(href, `Unexpected href for ${file}`).toBe(`/blog/${data.slug || id}/`);
+      expect(href, `Invalid dated route for ${file}`).toMatch(
+        /^\/blog\/\d{4}\/\d{2}\/\d{2}\/.+\/$/
+      );
+      expect(seen.has(href), `Duplicate blog route: ${href}`).toBe(false);
+      seen.add(href);
+    }
   });
 });

@@ -1,37 +1,53 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const FILES_TO_CHECK = [
-  'src/pages/blog/index.astro',
-  'src/pages/tags/[tag].astro',
-  'src/components/TeaserBlogList.astro',
-];
+function collectAstroFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectAstroFiles(fullPath));
+    } else if (entry.name.endsWith('.astro')) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
 
 describe('BlogItem Usage Consistency', () => {
-  FILES_TO_CHECK.forEach((filePath) => {
-    it(`${filePath} should import and use BlogItem`, () => {
-      const fullPath = path.resolve(process.cwd(), filePath);
+  const srcRoot = path.resolve(process.cwd(), 'src');
+  const astroFiles = [
+    ...collectAstroFiles(path.join(srcRoot, 'pages')),
+    ...collectAstroFiles(path.join(srcRoot, 'components')),
+    ...collectAstroFiles(path.join(srcRoot, 'templates')),
+  ].sort();
 
-      if (!fs.existsSync(fullPath)) {
-        // Skip if file doesn't exist in the current environment
-        return;
-      }
+  const importRegex =
+    /import\s+BlogItem\s+from\s+["'](?:@components\/|\.\.?\/.*)BlogItem\.astro["']/;
+  const usageRegex = /<BlogItem\b/;
 
+  it('discovers all callers of BlogItem and keeps imports and template usages in sync', () => {
+    // Guards against: orphaned BlogItem imports, missing imports where <BlogItem /> is rendered,
+    // or hardcoded caller lists silently drifting when pages are added or removed.
+    const filesImporting = [];
+    const filesRendering = [];
+
+    for (const fullPath of astroFiles) {
+      const relPath = path.relative(process.cwd(), fullPath);
       const content = fs.readFileSync(fullPath, 'utf-8');
-
-      // 1. Check for the import statement
-      // Matches: import BlogItem from "@components/BlogItem.astro";
-      const importRegex = /import\s+BlogItem\s+from\s+["']@components\/BlogItem\.astro["']/;
       const hasImport = importRegex.test(content);
-
-      // 2. Check for the component usage in the template
-      // Matches: <BlogItem ... />
-      const usageRegex = /<BlogItem/;
       const hasUsage = usageRegex.test(content);
 
-      expect(hasImport, `${filePath} is missing import of BlogItem`).toBe(true);
-      expect(hasUsage, `${filePath} is not using <BlogItem /> component`).toBe(true);
-    });
+      if (hasImport) filesImporting.push(relPath);
+      if (hasUsage) filesRendering.push(relPath);
+    }
+
+    expect(filesImporting.length).toBeGreaterThan(0);
+    expect(filesImporting).toEqual(filesRendering);
+    expect(filesRendering).toContain('src/pages/blog/index.astro');
+    expect(filesRendering).toContain('src/pages/drafts.astro');
+    expect(filesRendering).toContain('src/components/TeaserBlogList.astro');
   });
 });

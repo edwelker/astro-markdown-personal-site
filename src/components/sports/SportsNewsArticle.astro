@@ -1,58 +1,16 @@
 ---
+import { formatRelativeTime, decodeHtmlEntities, getSourceDomain } from '../../lib/utils';
+
 const { item } = Astro.props;
-
-function formatRelativeTime(dateInput: string | number | Date) {
-  if (!dateInput) return '';
-  const date = new Date(dateInput);
-  if (isNaN(date.getTime())) return '';
-
-  const now = new Date();
-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-  const diffInDays = Math.floor(diffInSeconds / 86400);
-
-  if (diffInDays === 0) {
-    return 'Today';
-  } else if (diffInDays === 1) {
-    return 'Yesterday';
-  } else {
-    return `${diffInDays} days ago`;
-  }
-}
-
-function decodeHtmlEntities(str: string) {
-  if (!str) return '';
-  return str
-    .replace(/&#(\d+);/g, (_match, dec) => String.fromCharCode(Number(dec)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_match, hex) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
-}
-
-function getSourceDomain(url: string) {
-  try {
-    const domain = new URL(url).hostname;
-    return domain.replace('www.', '');
-  } catch (e) {
-    return '';
-  }
-}
 ---
 
 <li>
-  <a
-    href={decodeHtmlEntities(item.url)}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="sports-news-link"
-  >
+  <a href={item.url} target="_blank" rel="noopener noreferrer" class="sports-news-link">
     <h3 class="sports-news-link__title">{decodeHtmlEntities(item.title)}</h3>
   </a>
   <div class="sports-news-meta">
     <span>{formatRelativeTime(item.date)}</span>
     <span class="sports-news-meta__sep">•</span>
-    <span class="sports-news-meta__source">{getSourceDomain(decodeHtmlEntities(item.url))}</span>
+    <span class="sports-news-meta__source">{getSourceDomain(item.url)}</span>
   </div>
 </li>

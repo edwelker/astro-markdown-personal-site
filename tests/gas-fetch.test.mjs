@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   fetchGasData,
   parseCSV,
@@ -35,12 +37,28 @@ describe('Gas Fetch Logic', () => {
         );
       });
 
-      expect(data).toEqual({
-        md: mockText,
-        ny: mockText,
-        ma: mockText,
-        frederick: mockText,
-      });
+      expect(data).toEqual(Object.fromEntries(Object.keys(FILES).map((k) => [k, mockText])));
+    });
+
+    it('keeps FILES regions in sync with GasRegionItem.astro and cache/gas.json', () => {
+      // Guards against: adding a new region to gas-fetch.mjs without wiring its Astro route or cache data.
+      const template = fs.readFileSync(
+        path.resolve(process.cwd(), 'src/templates/GasRegionItem.astro'),
+        'utf-8'
+      );
+      const cached = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'src/data/cache/gas.json'), 'utf-8')
+      );
+
+      for (const region of Object.keys(FILES)) {
+        expect(template, `GasRegionItem.astro should reference gasData.${region}`).toContain(
+          `gasData.${region}`
+        );
+        expect(Array.isArray(cached[region]), `cache/gas.json should have array "${region}"`).toBe(
+          true
+        );
+      }
+      expect(typeof cached.lastUpdated).toBe('string');
     });
 
     it('should throw error on fetch failure', async () => {

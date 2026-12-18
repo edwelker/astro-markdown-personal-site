@@ -1,82 +1,121 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { z } from 'zod';
+import { getPostHref } from '../src/lib/blog';
 
-const BLOG_PATH = path.resolve(process.cwd(), 'src/content/blog');
-const RECIPES_PATH = path.resolve(process.cwd(), 'src/content/recipes');
-const PHOTOS_PATH = path.resolve(process.cwd(), 'src/content/photos');
-
-function getFilesRecursively(dir: string, baseDir: string = dir): string[] {
-  let results: string[] = [];
+function getContentFiles(dir: string, baseDir: string = dir): string[] {
   if (!fs.existsSync(dir)) return [];
-  const list = fs.readdirSync(dir);
-  for (const file of list) {
-    const fullPath = path.join(dir, file);
-    const stat = fs.statSync(fullPath);
-    if (stat && stat.isDirectory()) {
-      results = results.concat(getFilesRecursively(fullPath, baseDir));
-    } else {
-      if (file.endsWith('.md') || file.endsWith('.mdx')) {
-        results.push(path.relative(baseDir, fullPath));
-      }
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...getContentFiles(fullPath, baseDir));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      results.push(path.relative(baseDir, fullPath));
     }
   }
-  return results;
+  return results.sort();
 }
 
+vi.mock('astro/loaders', () => ({
+  glob: (opts: {
+    base: string;
+    generateId?: (args: { entry: string; data: Record<string, unknown> }) => string;
+  }) => ({
+    name: 'glob-loader',
+    ...opts,
+  }),
+}));
+
+vi.mock('astro:content', () => {
+  return {
+    defineCollection: (config: Record<string, unknown>) => config,
+    z,
+    getCollection: async (
+      name: string,
+      filter?: (entry: { id: string; data: Record<string, unknown> }) => boolean
+    ) => {
+      const { collections } = await import('../src/content.config');
+      const col = (collections as Record<string, any>)[name];
+      if (!col) throw new Error(`Unknown collection: ${name}`);
+      const baseDir = path.resolve(process.cwd(), col.loader.base);
+      const files = getContentFiles(baseDir);
+
+      const schema =
+        typeof col.schema === 'function' ? col.schema({ image: () => z.any() }) : col.schema;
+      const entries = files.map((file) => {
+        const { data } = matter(fs.readFileSync(path.join(baseDir, file), 'utf-8'));
+        const parsed = schema.parse(data);
+        const id = col.loader.generateId
+          ? col.loader.generateId({ entry: file, data: parsed })
+          : file.replace(/\.(md|mdx)$/i, '');
+        return { id, data: parsed };
+      });
+
+      return filter ? entries.filter(filter) : entries;
+    },
+  };
+});
+
+import { collections } from '../src/content.config';
+import { GET as getRss } from '../src/pages/rss.xml';
+
 describe('RSS Feed Content Integrity', () => {
-  it('ensures Blog item links match our UTC routing engine', () => {
-    const files = getFilesRecursively(BLOG_PATH);
+  it('generates valid RSS links for every published entry across all configured collections', async () => {
+    // Guards against: RSS link format drifting from real routes (e.g. missing /blog/ prefix),
+    // drafts leaking into rss.xml, or dead/hardcoded collection directories.
+    const collectionNames = Object.keys(collections);
+    expect(collectionNames.length).toBeGreaterThan(0);
 
-    files.forEach((file) => {
-      const { data } = matter(fs.readFileSync(path.join(BLOG_PATH, file), 'utf-8'));
-      if (data.draft) return;
+    const response = await getRss({ site: new URL('https://eddiewelker.com') });
+    expect(response.status).toBe(200);
+    const xml = await response.text();
 
-      const fileSlug = file.replace(/\.(md|mdx)$/, '');
-      const slug = data.slug || fileSlug;
-      const generatedHref = `/${slug}/`;
+    const links = [...xml.matchAll(/<link>(.*?)<\/link>/g)]
+      .map((m) => m[1])
+      .filter((href) => href !== 'https://eddiewelker.com/' && href !== 'https://eddiewelker.com');
 
-      // The RSS feed MUST NOT contain the 16th for this post
-      if (file.includes('wing-contest')) {
-        expect(generatedHref).toContain('/05/15/');
-        expect(generatedHref).not.toContain('/05/16/');
+    let expectedPublishedCount = 0;
+    const draftUrls: string[] = [];
+
+    for (const name of collectionNames) {
+      const col = (collections as Record<string, any>)[name];
+      const baseDir = path.resolve(process.cwd(), col.loader.base);
+      expect(fs.existsSync(baseDir), `Collection base dir missing: ${baseDir}`).toBe(true);
+
+      const files = getContentFiles(baseDir);
+      expect(files.length, `Collection ${name} should have content files`).toBeGreaterThan(0);
+
+      for (const file of files) {
+        const { data } = matter(fs.readFileSync(path.join(baseDir, file), 'utf-8'));
+        const id = col.loader.generateId
+          ? col.loader.generateId({ entry: file, data })
+          : file.replace(/\.(md|mdx)$/i, '');
+        const expectedPath = name === 'blog' ? getPostHref({ id, data }) : `/${name}/${id}/`;
+        const expectedUrl = `https://eddiewelker.com${expectedPath}`;
+
+        if (data.draft) {
+          draftUrls.push(expectedUrl);
+          continue;
+        }
+
+        expectedPublishedCount++;
+        if (name === 'blog') {
+          expect(expectedPath).toMatch(/^\/blog\/\d{4}\/\d{2}\/\d{2}\//);
+        } else {
+          expect(expectedPath).toMatch(new RegExp(`^/${name}/[a-zA-Z0-9._\\-/]+/$`));
+        }
+        expect(links, `Missing published ${name} item in RSS: ${expectedUrl}`).toContain(
+          expectedUrl
+        );
       }
+    }
 
-      // General format check: Blog posts are served at the root based on their slug (YYYY/MM/DD/slug)
-      // The user confirmed "blog isn't there" in the URL.
-      expect(generatedHref).toMatch(/^\/\d{4}\/\d{2}\/\d{2}\//);
-      expect(generatedHref).not.toContain('/blog/');
-    });
-  });
-
-  it('ensures Recipe item links match Astro routes', () => {
-    const files = getFilesRecursively(RECIPES_PATH);
-
-    files.forEach((file) => {
-      const { data } = matter(fs.readFileSync(path.join(RECIPES_PATH, file), 'utf-8'));
-      if (data.draft) return;
-
-      const slug = file.replace(/\.(md|mdx)$/, '');
-      const generatedHref = `/recipes/${slug}/`;
-
-      // Ensure it follows the standard /recipes/slug/ format
-      expect(generatedHref).toMatch(/^\/recipes\/[a-zA-Z0-9._\-\/]+\/$/);
-    });
-  });
-
-  it('ensures Photo item links match Astro routes', () => {
-    const files = getFilesRecursively(PHOTOS_PATH);
-
-    files.forEach((file) => {
-      const { data } = matter(fs.readFileSync(path.join(PHOTOS_PATH, file), 'utf-8'));
-      if (data.draft) return;
-
-      const slug = file.replace(/\.(md|mdx)$/, '');
-      const generatedHref = `/photos/${slug}/`;
-
-      // Forgiving check for photos: ensure it's a valid-ish path structure
-      expect(generatedHref).toMatch(/^\/photos\/[a-zA-Z0-9._\-\/]+\/$/);
-    });
+    expect(links.length).toBe(expectedPublishedCount);
+    for (const draftUrl of draftUrls) {
+      expect(links, `Draft leaked into RSS: ${draftUrl}`).not.toContain(draftUrl);
+    }
   });
 });

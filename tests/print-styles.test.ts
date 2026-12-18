@@ -29,8 +29,13 @@ describe('Print stylesheet and recipe print card', () => {
     expect(recipeTemplate).toContain('id="print-scale-badge"');
     expect(recipeTemplate).toContain('class="not-prose recipe-print-source"');
 
-    // Both flickr <Image> and fallback <img> cover photos must carry print-hidden
-    const coverHiddenMatches = recipeTemplate.match(/recipe-cover print-hidden/g) ?? [];
-    expect(coverHiddenMatches).toHaveLength(2);
+    // Every recipe-cover element in RecipeItem.astro must carry print-hidden
+    const coverClassAttrs = [...recipeTemplate.matchAll(/class="([^"]*\brecipe-cover\b[^"]*)"/g)];
+    expect(coverClassAttrs.length).toBeGreaterThan(0);
+    for (const [, classList] of coverClassAttrs) {
+      expect(classList, `recipe-cover element missing print-hidden: ${classList}`).toMatch(
+        /\bprint-hidden\b/
+      );
+    }
   });
 });

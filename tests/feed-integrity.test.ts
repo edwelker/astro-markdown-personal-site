@@ -1,26 +1,28 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
-import matter from 'gray-matter';
-import { getPostHref } from '../src/lib/blog';
+import { highlights } from '../src/data/highlights';
+import { GET as getHighlightsJson } from '../src/pages/data/highlights.json';
+import { GET as getHighlightsXml } from '../src/pages/highlights.xml';
 
-const BLOG_PATH = path.resolve(process.cwd(), 'src/content/blog');
+describe('Highlights Feed & Data Route Integrity', () => {
+  it('serves every highlight in /data/highlights.json', async () => {
+    // Guards against: /data/highlights.json endpoint dropping items or returning invalid JSON.
+    const res = await getHighlightsJson();
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toContain('application/json');
 
-describe('Feed Content Integrity', () => {
-  it('verifies Blog RSS links match UTC routing', () => {
-    const raw = fs.readFileSync(path.join(BLOG_PATH, 'wing-contest-at-quarry-house.md'), 'utf-8');
-    const { data } = matter(raw);
-    const href = getPostHref({ data });
-
-    expect(href).toBe('/blog/2013/05/15/wing-contest-at-quarry-house/');
+    const payload = await res.json();
+    expect(Array.isArray(payload)).toBe(true);
+    expect(payload).toHaveLength(highlights.length);
   });
 
-  it('checks for existence of highlights source data', () => {
-    const highlightsJson = path.resolve(process.cwd(), 'public/data/highlights.json');
-    const highlightsXml = path.resolve(process.cwd(), 'public/highlights.xml');
+  it('emits every highlight as a sorted RSS item in /highlights.xml', async () => {
+    // Guards against: /highlights.xml omitting highlights or emitting invalid XML.
+    const res = await getHighlightsXml({ site: new URL('https://eddiewelker.com') });
+    expect(res.status).toBe(200);
 
-    // These are generated at build time, but the paths must be valid
-    expect(highlightsJson).toContain('public/data/highlights.json');
-    expect(highlightsXml).toContain('public/highlights.xml');
+    const xml = await res.text();
+    expect(xml.trim().startsWith('<?xml')).toBe(true);
+    const items = xml.match(/<item>/g) || [];
+    expect(items).toHaveLength(highlights.length);
   });
 });

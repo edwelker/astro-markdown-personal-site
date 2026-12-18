@@ -1,59 +1,49 @@
-import { describe, it } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'astro/zod';
-import { BlogSchema } from '../src/schemas/blog';
 
-const BLOG_PATH = path.resolve(process.cwd(), 'src/content/blog');
+vi.mock('astro:content', () => ({
+  defineCollection: (config: any) => config,
+  z,
+}));
+
+vi.mock('astro/loaders', () => ({
+  glob: (opts: any) => ({ name: 'glob-loader', ...opts }),
+}));
+
+import { collections } from '../src/content.config';
 
 function getFilesRecursively(dir: string, baseDir: string = dir): string[] {
-  let results: string[] = [];
   if (!fs.existsSync(dir)) return [];
-  const list = fs.readdirSync(dir);
-  for (const file of list) {
-    const fullPath = path.join(dir, file);
-    const stat = fs.statSync(fullPath);
-    if (stat && stat.isDirectory()) {
-      results = results.concat(getFilesRecursively(fullPath, baseDir));
-    } else {
-      if (file.endsWith('.md') || file.endsWith('.mdx')) {
-        results.push(path.relative(baseDir, fullPath));
-      }
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...getFilesRecursively(fullPath, baseDir));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      results.push(path.relative(baseDir, fullPath));
     }
   }
-  return results;
+  return results.sort();
 }
 
-const files = getFilesRecursively(BLOG_PATH);
-
-// Mock the image helper function required by the schema factory
 const mockImage = () => z.any();
-// Instantiate the schema
-const schema = BlogSchema({ image: mockImage });
 
-// Files to ignore for now
-const knownFailures = new Set(['4.md']);
+describe('Content Collection Schema Audit', () => {
+  for (const [name, col] of Object.entries(collections) as [string, any][]) {
+    const baseDir = path.resolve(process.cwd(), col.loader.base);
+    const files = getFilesRecursively(baseDir);
+    const schema = typeof col.schema === 'function' ? col.schema({ image: mockImage }) : col.schema;
 
-describe('Blog Content Health Audit', () => {
-  describe('Production Ready Posts', () => {
-    const validFiles = files.filter((f) => !knownFailures.has(f));
+    describe(`Collection: ${name}`, () => {
+      it('has content files to audit', () => {
+        expect(files.length).toBeGreaterThan(0);
+      });
 
-    it.each(validFiles)('Pass: %s', (file) => {
-      const filePath = path.join(BLOG_PATH, file);
-      const { data } = matter(fs.readFileSync(filePath, 'utf-8'));
-      schema.parse(data);
-    });
-  });
-
-  const failingFiles = files.filter((f) => knownFailures.has(f));
-
-  if (failingFiles.length > 0) {
-    describe('Pending Refactor (Known Issues)', () => {
-      // .todo() marks these as things to fix but won't stop the test suite from passing
-      it.todo.each(failingFiles)('FIX ME: %s', (file) => {
-        const filePath = path.join(BLOG_PATH, file);
-        const { data } = matter(fs.readFileSync(filePath, 'utf-8'));
+      it.each(files)('validates schema for %s', (file) => {
+        const { data } = matter(fs.readFileSync(path.join(baseDir, file), 'utf-8'));
         schema.parse(data);
       });
     });

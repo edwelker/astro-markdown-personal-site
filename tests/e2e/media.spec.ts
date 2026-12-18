@@ -1,4 +1,13 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
+function loadExpectedPlexData() {
+  const livePath = path.resolve('src/data/plex.json');
+  const cachePath = path.resolve('src/data/cache/plex.json');
+  const filePath = fs.existsSync(livePath) ? livePath : cachePath;
+  return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+}
 
 test.describe('Media Section & Plex Integration', () => {
   test.describe('Homepage Media Teaser', () => {
@@ -89,15 +98,21 @@ test.describe('Media Section & Plex Integration', () => {
     });
 
     test('should navigate to a decade archive and render era movies', async ({ page }) => {
-      // Click the 1980s decade link in the history graph
-      const decade1980Link = page.locator('a[href="/media/1980/"]');
-      await expect(decade1980Link).toBeVisible();
-      await decade1980Link.click();
+      const historySection = page.locator('section:has-text("The History Map")');
+      const firstDecadeLink = historySection.locator('a[href^="/media/"]').first();
+      await expect(firstDecadeLink).toBeVisible();
 
-      await expect(page).toHaveURL(/\/media\/1980\/?$/);
-      await expect(page.getByRole('heading', { level: 1, name: 'The 1980s' })).toBeVisible();
+      const decadeHref = await firstDecadeLink.getAttribute('href');
+      const match = decadeHref?.match(/^\/media\/(\d{4})\/$/);
+      expect(match, `Unexpected decade link href: ${decadeHref}`).toBeTruthy();
+      const decade = match![1];
 
-      // Check that movies from the 1980s are listed
+      await firstDecadeLink.click();
+
+      await expect(page).toHaveURL(new RegExp(`/media/${decade}/?$`));
+      await expect(page.getByRole('heading', { level: 1, name: `The ${decade}s` })).toBeVisible();
+
+      // Check that movies from the selected decade are listed
       const movieItems = page.locator('a[target="_blank"]:has(img)');
       const movieCount = await movieItems.count();
       expect(movieCount).toBeGreaterThan(0);
@@ -111,17 +126,20 @@ test.describe('Media Section & Plex Integration', () => {
 
   test.describe('Plex Data API Endpoint', () => {
     test('should serve valid sovereign ratings JSON from /data/plex.json', async ({ request }) => {
+      const expected = loadExpectedPlexData();
       const response = await request.get('/data/plex.json');
       expect(response.status()).toBe(200);
 
       const data = await response.json();
       expect(data).toHaveProperty('allRatings');
       expect(Array.isArray(data.allRatings)).toBe(true);
-      expect(data.allRatings.length).toBeGreaterThanOrEqual(490);
+      expect(data.allRatings.length).toBeGreaterThan(0);
+      expect(data.allRatings.length).toBe(expected.allRatings.length);
 
       expect(data).toHaveProperty('sparkline');
       expect(Array.isArray(data.sparkline)).toBe(true);
-      expect(data.sparkline.length).toBeGreaterThanOrEqual(8);
+      expect(data.sparkline.length).toBeGreaterThan(0);
+      expect(data.sparkline.length).toBe(expected.sparkline.length);
 
       expect(data).toHaveProperty('genres');
       expect(data).toHaveProperty('directors');

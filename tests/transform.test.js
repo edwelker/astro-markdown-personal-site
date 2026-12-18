@@ -1,18 +1,59 @@
 import { describe, it, expect, vi } from 'vitest';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { transformMusicData } from '../scripts/music-logic.mjs';
 import { transformStravaData } from '../scripts/cycling-logic.mjs';
 import { transformFlickrData } from '../scripts/flickr-logic.mjs';
 import { transformPlexData } from '../scripts/plex-logic.mjs';
+import { FILES as GAS_FILES } from '../scripts/gas-fetch.mjs';
 
 const STRAVA_ACTIVITY_URL_RE = /^https:\/\/www\.strava\.com\/activities\/\d+$/;
 
-const getData = (filename) => {
-  const fullPath = path.resolve(`./src/data/${filename}`);
-  if (!fs.existsSync(fullPath)) return null;
-  return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+const readJsonIfExists = (filePath) => {
+  if (!fs.existsSync(filePath)) return null;
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 };
+
+function assertValidDataset(filename, data) {
+  switch (filename) {
+    case 'cycling.json':
+      expect(data).toHaveProperty('year');
+      expect(Array.isArray(data.chart)).toBe(true);
+      expect(data.recent.length).toBeGreaterThan(0);
+      for (const ride of data.recent) {
+        expect(ride.url).toMatch(STRAVA_ACTIVITY_URL_RE);
+      }
+      break;
+    case 'flickr-photos.json':
+      expect(Array.isArray(data)).toBe(true);
+      expect(data.length).toBeGreaterThan(0);
+      for (const photo of data) {
+        expect(typeof photo.isPortrait).toBe('boolean');
+        expect(photo.src).toMatch(/^https:\/\//);
+      }
+      break;
+    case 'music.json':
+      expect(data.user.scrobbles).toBeGreaterThan(0);
+      expect(data).toHaveProperty('week');
+      break;
+    case 'plex.json':
+      expect(Array.isArray(data.allRatings)).toBe(true);
+      expect(data.allRatings.length).toBeGreaterThan(0);
+      for (const item of data.allRatings) {
+        expect(item).toHaveProperty('title');
+        expect(item).toHaveProperty('imdbId');
+      }
+      break;
+    case 'gas.json':
+      expect(typeof data.lastUpdated).toBe('string');
+      for (const region of Object.keys(GAS_FILES)) {
+        expect(Array.isArray(data[region]), `gas.json missing region array ${region}`).toBe(true);
+      }
+      break;
+    default:
+      expect(data).toBeDefined();
+  }
+}
 
 describe('Data Transformation Logic', () => {
   describe('Transformation Unit Tests', () => {
@@ -80,50 +121,36 @@ describe('Data Transformation Logic', () => {
     });
   });
 
-  describe('Fetched Data Schema Validation', () => {
-    const cycling = getData('cycling.json');
-    const flickr = getData('flickr-photos.json');
-    const music = getData('music.json');
-    const plex = getData('plex.json');
+  describe('Fetched & Cached Data Schema Validation', () => {
+    const cacheDir = path.resolve('./src/data/cache');
+    const liveDir = path.resolve('./src/data');
+    const etlJsonFiles = [
+      'cycling.json',
+      'flickr-photos.json',
+      'gas.json',
+      'music.json',
+      'plex.json',
+    ];
 
-    it('validates cycling data if present', () => {
-      if (!cycling) return console.warn('Skipping: cycling.json not found');
-      expect(cycling).toHaveProperty('year');
-      expect(Array.isArray(cycling.chart)).toBe(true);
-      expect(cycling.recent.length).toBeGreaterThan(0);
-      for (const ride of cycling.recent) {
-        expect(ride.url).toMatch(STRAVA_ACTIVITY_URL_RE);
+    it.each(etlJsonFiles)('validates every item in git-tracked src/data/cache/%s', (filename) => {
+      // Guards against: broken ETL cache snapshots or skipping validation when live src/data/ is absent.
+      const cached = readJsonIfExists(path.join(cacheDir, filename));
+      expect(cached, `Missing required cache file src/data/cache/${filename}`).not.toBeNull();
+      assertValidDataset(filename, cached);
+    });
+
+    it('validates every JSON file present in src/data/cache/ is parseable JSON', () => {
+      const files = fs.readdirSync(cacheDir).filter((f) => f.endsWith('.json'));
+      expect(files.length).toBeGreaterThan(0);
+      for (const file of files) {
+        expect(() => JSON.parse(fs.readFileSync(path.join(cacheDir, file), 'utf8'))).not.toThrow();
       }
     });
 
-    it('validates cached cycling recent rides link to Strava activities', () => {
-      const cached = JSON.parse(
-        fs.readFileSync(path.resolve('./src/data/cache/cycling.json'), 'utf8')
-      );
-      expect(cached.recent.length).toBeGreaterThan(0);
-      for (const ride of cached.recent) {
-        expect(ride.url).toMatch(STRAVA_ACTIVITY_URL_RE);
-      }
-    });
-
-    it('validates flickr data if present', () => {
-      if (!flickr) return console.warn('Skipping: flickr-photos.json not found');
-      expect(Array.isArray(flickr)).toBe(true);
-      if (flickr.length > 0) {
-        expect(flickr[0]).toHaveProperty('isPortrait');
-      }
-    });
-
-    it('validates music data if present', () => {
-      if (!music) return console.warn('Skipping: music.json not found');
-      expect(music.user.scrobbles).toBeGreaterThan(0);
-    });
-
-    it('validates plex data if present', () => {
-      if (!plex) return console.warn('Skipping: plex.json not found');
-      expect(Array.isArray(plex.allRatings)).toBe(true);
-      if (plex.allRatings.length > 0) {
-        expect(plex.allRatings[0]).toHaveProperty('imdbId');
+    it.each(etlJsonFiles)('validates live src/data/%s when present', (filename) => {
+      const live = readJsonIfExists(path.join(liveDir, filename));
+      if (live) {
+        assertValidDataset(filename, live);
       }
     });
   });

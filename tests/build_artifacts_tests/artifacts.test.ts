@@ -1,14 +1,48 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import { getOgImagePath } from '../../src/lib/og';
+import { FILES as GAS_FILES } from '../../scripts/gas-fetch.mjs';
 
 const clientDist = path.join(process.cwd(), 'dist', 'client');
 const distPath = fs.existsSync(clientDist) ? clientDist : path.join(process.cwd(), 'dist');
 const distExists = fs.existsSync(distPath);
 
+function walkFiles(dir: string, predicate: (name: string) => boolean): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full, predicate));
+    } else if (predicate(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results.sort();
+}
+
+function getCollectionEntries(collection: 'blog' | 'recipes') {
+  const baseDir = path.join(process.cwd(), 'src', 'content', collection);
+  return walkFiles(baseDir, (name) => name.endsWith('.md') || name.endsWith('.mdx')).map(
+    (fullPath) => {
+      const rel = path.relative(baseDir, fullPath);
+      const { data } = matter(fs.readFileSync(fullPath, 'utf-8'));
+      const slug =
+        typeof data.slug === 'string' && data.slug.trim()
+          ? data.slug.trim()
+          : rel.replace(/\.(md|mdx)$/i, '');
+      return { collection, rel, slug, data };
+    }
+  );
+}
+
 // Only run these tests if the build output exists
 describe.skipIf(!distExists)('Build Artifact Integrity', () => {
-  describe('Core SEO Artifacts', () => {
+  const allBuiltHtml = distExists ? walkFiles(distPath, (name) => name.endsWith('.html')) : [];
+
+  describe('Core SEO & Static Config Artifacts', () => {
     it('should have generated a valid RSS feed', () => {
       const rssPath = path.join(distPath, 'rss.xml');
       expect(fs.existsSync(rssPath)).toBe(true);
@@ -23,75 +57,125 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(fs.existsSync(path.join(distPath, 'sitemap-index.xml'))).toBe(true);
     });
 
-    it('should have generated robots.txt with expected rules', () => {
-      const robotsPath = path.join(distPath, 'robots.txt');
-      expect(fs.existsSync(robotsPath)).toBe(true);
-      const content = fs.readFileSync(robotsPath, 'utf-8');
-      expect(content).toContain('Sitemap: https://eddiewelker.com/sitemap-index.xml');
-      expect(content).toContain('Disallow: /drafts/');
-      expect(content).toContain('Disallow: /dash/');
+    it.each(['robots.txt', '_headers'])(
+      'copies public/%s verbatim into dist/client/',
+      (filename) => {
+        // Guards against: Cloudflare static config files being dropped or corrupted during build.
+        const source = fs.readFileSync(path.join(process.cwd(), 'public', filename), 'utf-8');
+        const builtPath = path.join(distPath, filename);
+        expect(fs.existsSync(builtPath), `Missing built ${filename}`).toBe(true);
+        expect(fs.readFileSync(builtPath, 'utf-8')).toBe(source);
+      }
+    );
+
+    it('preserves all public/_redirects rules in dist/client/_redirects', () => {
+      // Guards against: Cloudflare _redirects losing manual rules when Astro appends config redirects.
+      const source = fs.readFileSync(path.join(process.cwd(), 'public', '_redirects'), 'utf-8');
+      const builtPath = path.join(distPath, '_redirects');
+      expect(fs.existsSync(builtPath), 'Missing built _redirects').toBe(true);
+      const built = fs.readFileSync(builtPath, 'utf-8');
+      expect(built.startsWith(source.trimEnd())).toBe(true);
     });
 
-    it('should not emit global X-Robots-Tag index header in _headers', () => {
-      const headersPath = path.join(distPath, '_headers');
-      expect(fs.existsSync(headersPath)).toBe(true);
-      const content = fs.readFileSync(headersPath, 'utf-8');
-      expect(content).not.toMatch(/X-Robots-Tag:\s*index/i);
-    });
+    it('should have expected robots.txt rules and safe _headers rules', () => {
+      const robots = fs.readFileSync(path.join(distPath, 'robots.txt'), 'utf-8');
+      expect(robots).toContain('Sitemap: https://eddiewelker.com/sitemap-index.xml');
+      expect(robots).toContain('Disallow: /drafts/');
+      expect(robots).toContain('Disallow: /dash/');
 
-    it('should allow cross-origin access to hashed /_astro/* assets in _headers', () => {
-      const headersPath = path.join(distPath, '_headers');
-      expect(fs.existsSync(headersPath)).toBe(true);
-      const content = fs.readFileSync(headersPath, 'utf-8');
-      const astroBlock = content.match(/^\/_astro\/\*\r?\n((?:[ \t]+\S.*\r?\n?)*)/m);
+      const headers = fs.readFileSync(path.join(distPath, '_headers'), 'utf-8');
+      expect(headers).not.toMatch(/X-Robots-Tag:\s*index/i);
+      const astroBlock = headers.match(/^\/_astro\/\*\r?\n((?:[ \t]+\S.*\r?\n?)*)/m);
       expect(astroBlock?.[1]).toMatch(/^\s+Access-Control-Allow-Origin:\s*\*\s*$/m);
     });
 
-    it('should have valid web manifest without placeholder names', () => {
+    it('verifies every non-splat redirect target in _redirects resolves to a built file', () => {
+      // Guards against: stale 301 redirect rules pointing to deleted or renamed pages.
+      const lines = fs
+        .readFileSync(path.join(distPath, '_redirects'), 'utf-8')
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith('#'));
+
+      const brokenTargets: string[] = [];
+      for (const line of lines) {
+        const parts = line.split(/\s+/);
+        if (parts.length < 2) continue;
+        const target = parts[1];
+        if (!target.startsWith('/') || target.includes(':splat') || target.includes('*')) continue;
+
+        const clean = target.replace(/^\/+/, '');
+        const candidates = clean
+          ? [path.join(distPath, clean), path.join(distPath, clean, 'index.html')]
+          : [path.join(distPath, 'index.html')];
+        if (!candidates.some((p) => fs.existsSync(p) && fs.statSync(p).isFile())) {
+          brokenTargets.push(`${parts[0]} -> ${target}`);
+        }
+      }
+
+      expect(brokenTargets, 'Found _redirects rules pointing to missing targets').toEqual([]);
+    });
+
+    it('should have valid web manifest and every declared icon present on disk', () => {
       const manifestPath = path.join(distPath, 'site.webmanifest');
       expect(fs.existsSync(manifestPath)).toBe(true);
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
       expect(manifest.name).toBe('Eddie Welker');
       expect(manifest.short_name).not.toBe('MySite');
+
+      for (const icon of manifest.icons || []) {
+        const iconPath = path.join(distPath, icon.src.replace(/^\/+/, ''));
+        expect(fs.existsSync(iconPath), `Missing manifest icon: ${icon.src}`).toBe(true);
+      }
     });
 
-    it('should have valid JSON-LD and discovery links on homepage', () => {
-      const html = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
-      expect(html).toContain('rel="manifest" href="/site.webmanifest"');
-      expect(html).toContain('type="application/rss+xml"');
-      expect(html).toContain('href="/rss.xml"');
+    it('should have valid entity-clean JSON-LD and discovery links on every built HTML page', () => {
+      // Guards against: malformed JSON-LD, escaped &apos;/&quot; breaking structured data,
+      // or missing manifest/RSS discovery links on any page.
+      expect(allBuiltHtml.length).toBeGreaterThan(0);
 
-      const ldBlocks = [
-        ...html.matchAll(
-          /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
-        ),
-      ];
-      expect(ldBlocks.length).toBeGreaterThanOrEqual(2);
-      for (const match of ldBlocks) {
-        expect(() => JSON.parse(match[1])).not.toThrow();
-        expect(match[1]).not.toContain('&apos;');
-        expect(match[1]).not.toContain('&quot;');
+      const failures: string[] = [];
+      for (const file of allBuiltHtml) {
+        const html = fs.readFileSync(file, 'utf-8');
+        if (/<meta\s+http-equiv=["']refresh["']/i.test(html)) continue;
+        const rel = path.relative(distPath, file);
+
+        if (!html.includes('rel="manifest" href="/site.webmanifest"')) {
+          failures.push(`${rel}: missing manifest discovery link`);
+        }
+        if (!html.includes('type="application/rss+xml"') || !html.includes('href="/rss.xml"')) {
+          failures.push(`${rel}: missing RSS discovery link`);
+        }
+
+        const ldBlocks = [
+          ...html.matchAll(
+            /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+          ),
+        ];
+        if (rel === 'index.html' && ldBlocks.length < 2) {
+          failures.push(`${rel}: expected >= 2 JSON-LD blocks`);
+        }
+        for (const match of ldBlocks) {
+          try {
+            JSON.parse(match[1]);
+          } catch {
+            failures.push(`${rel}: invalid JSON-LD`);
+          }
+          if (match[1].includes('&apos;') || match[1].includes('&quot;')) {
+            failures.push(`${rel}: escaped entities inside JSON-LD`);
+          }
+        }
       }
+
+      expect(failures).toEqual([]);
     });
 
     it('should include ClientRouter and Analytics soft-nav tracking on every built HTML page', () => {
       // Guards against: any rendered static route missing <ClientRouter /> or Analytics.astro astro:page-load tracking.
-      const htmlFiles: string[] = [];
-      const walk = (dir: string) => {
-        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-          const full = path.join(dir, entry.name);
-          if (entry.isDirectory()) {
-            walk(full);
-          } else if (entry.name.endsWith('.html')) {
-            htmlFiles.push(full);
-          }
-        }
-      };
-      walk(distPath);
-      expect(htmlFiles.length).toBeGreaterThan(0);
+      expect(allBuiltHtml.length).toBeGreaterThan(0);
 
       const failures: string[] = [];
-      for (const file of htmlFiles.sort()) {
+      for (const file of allBuiltHtml) {
         const html = fs.readFileSync(file, 'utf-8');
         // Skip Astro-generated meta-refresh redirect stubs (e.g. /dashboard -> /dash/)
         if (/<meta\s+http-equiv=["']refresh["']/i.test(html)) continue;
@@ -109,47 +193,102 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
   });
 
   describe('Data Routes & API Artifacts', () => {
-    it('should have generated highlights.json', () => {
-      const filePath = path.join(distPath, 'data', 'highlights.json');
-      expect(fs.existsSync(filePath)).toBe(true);
-      const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      expect(Array.isArray(data)).toBe(true);
-    });
+    it('serves every endpoint advertised on /api/ as a valid built artifact', () => {
+      // Guards against: /api/ listing a dead or unbuilt data/feed endpoint.
+      const apiHtmlPath = path.join(distPath, 'api', 'index.html');
+      expect(fs.existsSync(apiHtmlPath)).toBe(true);
 
-    it('should have generated highlights.xml', () => {
-      const filePath = path.join(distPath, 'highlights.xml');
-      expect(fs.existsSync(filePath)).toBe(true);
-      const content = fs.readFileSync(filePath, 'utf-8');
-      expect(content).toContain('<item'); // RSS items
-    });
+      const apiHtml = fs.readFileSync(apiHtmlPath, 'utf-8');
+      const cardHrefs = [
+        ...apiHtml.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*class=["'][^"']*\bapi-card\b/gi),
+      ].map((m) => m[1]);
+      expect(cardHrefs.length).toBeGreaterThan(0);
 
-    it('should have generated the API documentation page', () => {
-      const filePath = path.join(distPath, 'api', 'index.html');
-      expect(fs.existsSync(filePath)).toBe(true);
+      for (const href of cardHrefs) {
+        const filePath = path.join(distPath, href.replace(/^\/+/, ''));
+        expect(fs.existsSync(filePath), `Missing endpoint file for ${href}`).toBe(true);
+        const content = fs.readFileSync(filePath, 'utf-8');
+        if (href.endsWith('.json')) {
+          expect(() => JSON.parse(content), `Invalid JSON at ${href}`).not.toThrow();
+        } else if (href.endsWith('.xml')) {
+          expect(content.trim().startsWith('<?xml'), `Invalid XML at ${href}`).toBe(true);
+        }
+      }
     });
   });
 
-  describe('OpenGraph Social Cards', () => {
-    it('should generate PNG OG cards and reference them in blog and recipe HTML', () => {
-      const blogSlug = '2026/01/06/wordpress-to-hugo-to-astro';
-      const blogPng = path.join(distPath, 'open-graph', 'blog', `${blogSlug}.png`);
-      const blogHtmlPath = path.join(distPath, 'blog', blogSlug, 'index.html');
-      expect(fs.existsSync(blogPng)).toBe(true);
-      expect(fs.statSync(blogPng).size).toBeGreaterThan(5000);
-      const blogHtml = fs.readFileSync(blogHtmlPath, 'utf-8');
-      const expectedBlogOgUrl = `https://eddiewelker.com/open-graph/blog/${blogSlug}.png`;
-      expect(blogHtml).toContain(`<meta property="og:image" content="${expectedBlogOgUrl}"`);
-      expect(blogHtml).toContain(`<meta name="twitter:image" content="${expectedBlogOgUrl}"`);
+  describe('OpenGraph Social Cards & Cover Images', () => {
+    const allEntries = [...getCollectionEntries('blog'), ...getCollectionEntries('recipes')];
 
-      const recipeSlug = 'instant_pot_chili';
-      const recipePng = path.join(distPath, 'open-graph', 'recipes', `${recipeSlug}.png`);
-      const recipeHtmlPath = path.join(distPath, 'recipes', recipeSlug, 'index.html');
-      expect(fs.existsSync(recipePng)).toBe(true);
-      expect(fs.statSync(recipePng).size).toBeGreaterThan(5000);
-      const recipeHtml = fs.readFileSync(recipeHtmlPath, 'utf-8');
-      const expectedRecipeOgUrl = `https://eddiewelker.com/open-graph/recipes/${recipeSlug}.png`;
-      expect(recipeHtml).toContain(`<meta property="og:image" content="${expectedRecipeOgUrl}"`);
-      expect(recipeHtml).toContain(`<meta name="twitter:image" content="${expectedRecipeOgUrl}"`);
+    it('generates PNG OG cards and matching meta tags for every published post and recipe, and none for drafts', () => {
+      // Guards against: missing or broken OG social cards on any published post/recipe, or draft OG leaks.
+      const failures: string[] = [];
+
+      for (const entry of allEntries) {
+        const ogPath = getOgImagePath(entry.collection, entry.slug);
+        const pngFile = path.join(distPath, ogPath.replace(/^\/+/, ''));
+
+        if (entry.data.draft === true) {
+          if (fs.existsSync(pngFile)) {
+            failures.push(`Draft emitted OG PNG: ${ogPath}`);
+          }
+          continue;
+        }
+
+        if (!fs.existsSync(pngFile)) {
+          failures.push(`Missing OG PNG: ${ogPath}`);
+        } else if (fs.statSync(pngFile).size <= 5000) {
+          failures.push(`OG PNG suspiciously small (<= 5KB): ${ogPath}`);
+        }
+
+        const htmlFile = path.join(distPath, entry.collection, entry.slug, 'index.html');
+        if (!fs.existsSync(htmlFile)) {
+          failures.push(`Missing built HTML: /${entry.collection}/${entry.slug}/`);
+          continue;
+        }
+        const html = fs.readFileSync(htmlFile, 'utf-8');
+        const expectedOgUrl = `https://eddiewelker.com${ogPath}`;
+        if (!html.includes(`<meta property="og:image" content="${expectedOgUrl}"`)) {
+          failures.push(`Missing og:image for /${entry.collection}/${entry.slug}/`);
+        }
+        if (!html.includes(`<meta name="twitter:image" content="${expectedOgUrl}"`)) {
+          failures.push(`Missing twitter:image for /${entry.collection}/${entry.slug}/`);
+        }
+      }
+
+      expect(failures).toEqual([]);
+    });
+
+    it('renders valid built cover images for every published post or recipe with coverImage/coverPhoto', () => {
+      // Guards against: broken cover images or missing optimized local image assets on any blog post or recipe.
+      const failures: string[] = [];
+
+      for (const entry of allEntries) {
+        if (entry.data.draft === true) continue;
+        const cover = entry.data.coverImage || entry.data.coverPhoto;
+        if (!cover) continue;
+
+        const htmlFile = path.join(distPath, entry.collection, entry.slug, 'index.html');
+        const html = fs.readFileSync(htmlFile, 'utf-8');
+        const imgSrcs = [...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(
+          (m) => m[1]
+        );
+        if (imgSrcs.length === 0) {
+          failures.push(`No <img> rendered for /${entry.collection}/${entry.slug}/`);
+          continue;
+        }
+
+        for (const src of imgSrcs) {
+          if (src.startsWith('/') && !src.startsWith('//')) {
+            const assetPath = path.join(distPath, src.split('?')[0].replace(/^\/+/, ''));
+            if (!fs.existsSync(assetPath)) {
+              failures.push(`Broken local <img> ${src} on /${entry.collection}/${entry.slug}/`);
+            }
+          }
+        }
+      }
+
+      expect(failures).toEqual([]);
     });
   });
 
@@ -205,19 +344,20 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
 
       const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
       expect(Array.isArray(data)).toBe(true);
+      expect(data.length).toBeGreaterThan(0);
     });
 
-    it('should have valid gas.json', () => {
+    it('should have valid gas.json covering every region from scripts/gas-fetch.mjs', () => {
+      // Guards against: adding a gas region in gas-fetch.mjs without shipping it in dist/client/data/gas.json.
       const filePath = path.join(distPath, 'data', 'gas.json');
       expect(fs.existsSync(filePath)).toBe(true);
 
       const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      expect(data).toHaveProperty('md');
-      expect(data).toHaveProperty('ny');
-      expect(data).toHaveProperty('ma');
-      expect(Array.isArray(data.md)).toBe(true);
-      expect(Array.isArray(data.ny)).toBe(true);
-      expect(Array.isArray(data.ma)).toBe(true);
+      expect(typeof data.lastUpdated).toBe('string');
+      for (const region of Object.keys(GAS_FILES)) {
+        expect(data, `gas.json missing region "${region}"`).toHaveProperty(region);
+        expect(Array.isArray(data[region]), `gas.json "${region}" must be an array`).toBe(true);
+      }
     });
   });
 });

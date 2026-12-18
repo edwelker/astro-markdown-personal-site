@@ -182,17 +182,17 @@ describe('createAmazonAffiliatePlugin', () => {
   });
 });
 
-describe('Blog Amazon link consistency', () => {
-  const blogDir = path.join(process.cwd(), 'src', 'content', 'blog');
-  const blogFiles = getMarkdownFiles(blogDir);
+describe('Content Amazon link consistency', () => {
+  const contentDir = path.join(process.cwd(), 'src', 'content');
+  const contentFiles = getMarkdownFiles(contentDir);
 
   it('configures SITE.AMAZON_ASSOCIATES_TAG globally', () => {
     expect(SITE.AMAZON_ASSOCIATES_TAG).toBe('eddwelsblo-20');
   });
 
-  it('uses clean canonical /dp/<ASIN> Amazon URLs without hardcoded tags or legacy params', () => {
+  it('uses clean canonical /dp/<ASIN> Amazon URLs across all content collections', () => {
     const amazonUrls = [];
-    for (const file of blogFiles) {
+    for (const file of contentFiles) {
       const content = fs.readFileSync(file, 'utf-8');
       const matches = content.match(/https?:\/\/(?:[\w-]+\.)?amazon\.com[^\s)"'>]+/gi) || [];
       for (const url of matches) {
@@ -212,12 +212,12 @@ describe('Blog Amazon link consistency', () => {
     }
   });
 
-  it('does not contain duplicate manual Amazon Associate disclosures in blog Markdown', () => {
-    for (const file of blogFiles) {
+  it('does not contain duplicate manual Amazon Associate disclosures in Markdown content', () => {
+    for (const file of contentFiles) {
       const content = fs.readFileSync(file, 'utf-8');
       expect(
         content,
-        `Remove manual disclosure in ${path.relative(process.cwd(), file)}; BlogPostItem.astro renders it`
+        `Remove manual disclosure in ${path.relative(process.cwd(), file)}; layout renders it`
       ).not.toContain('As an Amazon Associate I earn from qualifying purchases.');
     }
   });

@@ -1,4 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { z } from 'zod';
 
 // Mock astro:content
@@ -14,20 +16,26 @@ vi.mock('astro/loaders', () => ({
 import { collections } from '../src/content.config';
 
 describe('Content Configuration', () => {
-  it('exports collections object', () => {
-    expect(collections).toBeDefined();
-    expect(typeof collections).toBe('object');
-  });
+  it('registers every directory in src/content/ with a loader, schema, and existing base path', () => {
+    // Guards against: adding a new src/content/<dir> without wiring it in src/content.config.ts,
+    // or leaving a stale collection entry pointing to a nonexistent directory.
+    const contentDirs = fs
+      .readdirSync(path.resolve(process.cwd(), 'src/content'), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
 
-  it('defines blog collection', () => {
-    expect(collections.blog).toBeDefined();
-    expect(collections.blog.loader).toBeDefined();
-    expect(collections.blog.schema).toBeDefined();
-  });
+    const configuredNames = Object.keys(collections).sort();
+    expect(configuredNames).toEqual(contentDirs);
 
-  it('defines recipes collection', () => {
-    expect(collections.recipes).toBeDefined();
-    expect(collections.recipes.loader).toBeDefined();
-    expect(collections.recipes.schema).toBeDefined();
+    for (const name of configuredNames) {
+      const col = (collections as Record<string, any>)[name];
+      expect(col.loader, `${name} missing loader`).toBeDefined();
+      expect(col.schema, `${name} missing schema`).toBeDefined();
+      expect(
+        fs.existsSync(path.resolve(process.cwd(), col.loader.base)),
+        `${name} loader.base missing: ${col.loader.base}`
+      ).toBe(true);
+    }
   });
 });

@@ -1,28 +1,53 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { mainLinks, secondaryLinks } from '../src/lib/nav-links';
 import { initMenuModal } from '../src/lib/menu-modal';
 
+function routeExistsOnDisk(href: string): boolean {
+  const clean = href.replace(/^\/|\/$/g, '');
+  if (!clean) return fs.existsSync(path.resolve('src/pages/index.astro'));
+  const candidates = [
+    path.resolve(`src/pages/${clean}.astro`),
+    path.resolve(`src/pages/${clean}/index.astro`),
+    path.resolve(`src/pages/${clean}.md`),
+    path.resolve(`src/pages/${clean}/index.md`),
+    path.resolve(`src/pages/${clean}.mdx`),
+    path.resolve(`src/pages/${clean}/index.mdx`),
+  ];
+  return candidates.some((p) => fs.existsSync(p));
+}
+
 describe('Navigation Links', () => {
-  it('should have Media as the last item in secondary links', () => {
+  const allLinks = [...mainLinks, ...secondaryLinks];
+
+  it('every navigation link has a valid label, normalized href, and matching page route', () => {
+    expect(mainLinks.length).toBeGreaterThan(0);
+    expect(secondaryLinks.length).toBeGreaterThan(0);
+
+    const seenHrefs = new Set<string>();
+    const seenLabels = new Set<string>();
+
+    for (const link of allLinks) {
+      expect(link.label.trim().length, `Empty label for ${link.href}`).toBeGreaterThan(0);
+      expect(link.href, `Href "${link.href}" should start and end with /`).toMatch(/^\/.*\/$/);
+      expect(seenHrefs.has(link.href), `Duplicate nav href: ${link.href}`).toBe(false);
+      expect(seenLabels.has(link.label), `Duplicate nav label: ${link.label}`).toBe(false);
+      seenHrefs.add(link.href);
+      seenLabels.add(link.label);
+
+      expect(
+        routeExistsOnDisk(link.href),
+        `Navigation href "${link.href}" (${link.label}) has no matching page in src/pages/`
+      ).toBe(true);
+    }
+  });
+
+  it('should keep Media as the last item in secondary links and out of main links', () => {
     const lastLink = secondaryLinks[secondaryLinks.length - 1];
     expect(lastLink.label).toBe('Media');
     expect(lastLink.href).toBe('/media/');
-  });
-
-  it('should have expected main links', () => {
-    const labels = mainLinks.map((l) => l.label);
-    expect(labels).toContain('About');
-    expect(labels).toContain('Blog');
-    expect(labels).toContain('Music');
-    expect(labels).not.toContain('Media'); // Moved to secondary
-  });
-
-  it('should have expected secondary links', () => {
-    const labels = secondaryLinks.map((l) => l.label);
-    expect(labels).toContain('GasPrices');
-    expect(labels).toContain('Sports');
-    expect(labels).toContain('Uses');
-    expect(labels).toContain('Media');
+    expect(mainLinks.map((l) => l.label)).not.toContain('Media');
   });
 });
 

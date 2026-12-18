@@ -1,7 +1,39 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
 import { RecipeSchema } from '../src/schemas/recipe';
 
+function collectMarkdownFiles(dir: string, baseDir: string = dir): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMarkdownFiles(fullPath, baseDir));
+    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+      results.push(path.relative(baseDir, fullPath));
+    }
+  }
+  return results.sort();
+}
+
+const RECIPES_DIR = path.resolve(process.cwd(), 'src/content/recipes');
+const recipeFiles = collectMarkdownFiles(RECIPES_DIR);
+
 describe('Recipe Schema', () => {
+  it('validates every real recipe file in src/content/recipes/ against RecipeSchema', () => {
+    // Guards against: frontmatter drift in real recipe markdown files passing unnoticed in unit tests.
+    expect(recipeFiles.length).toBeGreaterThan(0);
+    for (const file of recipeFiles) {
+      const { data } = matter(fs.readFileSync(path.join(RECIPES_DIR, file), 'utf-8'));
+      const result = RecipeSchema.safeParse(data);
+      expect(
+        result.success,
+        `RecipeSchema failed for ${file}: ${!result.success ? JSON.stringify(result.error.flatten().fieldErrors) : ''}`
+      ).toBe(true);
+    }
+  });
+
   it('validates a correct recipe', () => {
     const validRecipe = {
       title: 'Test Recipe',

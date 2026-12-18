@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
 import { createAmazonAffiliatePlugin } from '../src/lib/amazon-affiliate.mjs';
 import {
@@ -199,5 +201,13 @@ describe('Satteri markdown pipeline integration', () => {
 
     expect(second.code).toBe(first.code);
     expect(second.metadata.headings).toEqual(first.metadata.headings);
+  });
+
+  it('registers all markdown HAST plugins in astro.config.mjs', () => {
+    // Guards against: testing markdown plugins in isolation while forgetting to register one in astro.config.mjs.
+    const astroConfig = fs.readFileSync(path.resolve(process.cwd(), 'astro.config.mjs'), 'utf-8');
+    expect(astroConfig).toContain('createAmazonAffiliatePlugin');
+    expect(astroConfig).toContain('createExternalLinksPlugin');
+    expect(astroConfig).toContain('createHeadingAnchorsPlugin');
   });
 });

@@ -1,4 +1,24 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const gasTemplate = fs.readFileSync(path.resolve('src/templates/GasRegionItem.astro'), 'utf-8');
+const GAS_REGIONS = [...gasTemplate.matchAll(/params:\s*\{\s*region:\s*'([^']+)'\s*\}/g)].map(
+  (m) => m[1]
+);
+
+test.describe('Gas Region Pages', () => {
+  test('all configured gas regions load with station rows', async ({ page }) => {
+    expect(GAS_REGIONS.length).toBeGreaterThan(0);
+
+    for (const region of GAS_REGIONS) {
+      const response = await page.goto(`/gas/${region}/`);
+      expect(response?.status(), `/gas/${region}/ should return 200`).toBe(200);
+      const rows = page.locator('#gas-table-body tr');
+      await expect(rows.first(), `/gas/${region}/ should render station rows`).toBeVisible();
+    }
+  });
+});
 
 test.describe('Gas Page Functionality', () => {
   test.beforeEach(async ({ page }) => {

@@ -1,39 +1,66 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import matter from 'gray-matter';
 import { SITE } from '../../src/consts';
+import { hasAmazonLink } from '../../src/lib/amazon-affiliate.mjs';
 
 const clientDist = path.join(process.cwd(), 'dist', 'client');
 const distPath = fs.existsSync(clientDist) ? clientDist : path.join(process.cwd(), 'dist');
 const blogDistPath = path.join(distPath, 'blog');
 const distExists = fs.existsSync(blogDistPath);
 
-function getHtmlFiles(dir) {
-  const results = [];
+function getHtmlFiles(dir: string): string[] {
+  const results: string[] = [];
   if (!fs.existsSync(dir)) return results;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...getHtmlFiles(fullPath));
-    } else if (entry.name === 'index.html') {
+    } else if (entry.name.endsWith('.html')) {
       results.push(fullPath);
     }
   }
-  return results;
+  return results.sort();
 }
 
-function extractSection(html, tagName) {
+function countSourceBlogPostsWithAmazonLinks(): number {
+  const blogSrcDir = path.join(process.cwd(), 'src', 'content', 'blog');
+  const walk = (dir: string): string[] => {
+    const out: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walk(full));
+      else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) out.push(full);
+    }
+    return out;
+  };
+  return walk(blogSrcDir).filter((file) => {
+    const { content } = matter(fs.readFileSync(file, 'utf-8'));
+    return hasAmazonLink(content);
+  }).length;
+}
+
+function extractSection(html: string, tagName: string): string {
   const match = html.match(new RegExp(`<${tagName}\\b[^>]*>[\\s\\S]*?</${tagName}>`, 'i'));
   return match ? match[0] : '';
 }
 
-describe.skipIf(!distExists)('Built Blog Amazon Affiliate Artifacts', () => {
-  const allBlogHtml = getHtmlFiles(blogDistPath).filter(
-    (file) => path.relative(blogDistPath, file) !== 'index.html'
-  );
+describe.skipIf(!distExists)('Built Amazon Affiliate Artifacts', () => {
+  const allHtml = distExists ? getHtmlFiles(distPath) : [];
+  const allBlogHtml = distExists
+    ? getHtmlFiles(blogDistPath).filter(
+        (file) => path.relative(blogDistPath, file) !== 'index.html'
+      )
+    : [];
   const disclosureText = 'As an Amazon Associate I earn from qualifying purchases.';
 
-  it('tags every Amazon link in built blog posts and renders disclosure only on posts with Amazon links', () => {
+  it('tags every Amazon link in built blog posts and matches source post count with per-page disclosure', () => {
+    // Guards against: untagged Amazon links, missing rel=sponsored/noopener, footer disclosure leaks,
+    // or disclosure count drifting from actual Amazon-linked Markdown posts.
+    const expectedCount = countSourceBlogPostsWithAmazonLinks();
+    expect(expectedCount).toBeGreaterThan(0);
+
     let postsWithAmazonLinks = 0;
 
     for (const file of allBlogHtml) {
@@ -75,49 +102,28 @@ describe.skipIf(!distExists)('Built Blog Amazon Affiliate Artifacts', () => {
       }
     }
 
-    expect(postsWithAmazonLinks).toBeGreaterThanOrEqual(15);
+    expect(postsWithAmazonLinks).toBe(expectedCount);
   });
 
-  it('omits Amazon Associates disclosure from homepage', () => {
-    const homeFile = path.join(distPath, 'index.html');
-    expect(fs.existsSync(homeFile)).toBe(true);
-    const html = fs.readFileSync(homeFile, 'utf-8');
-    expect(extractSection(html, 'main')).not.toContain(disclosureText);
-    expect(extractSection(html, 'footer')).not.toContain(disclosureText);
-  });
+  it('never leaks Amazon Associates disclosure onto non-blog pages without Amazon links', () => {
+    // Guards against: global layout or footer accidentally rendering the Amazon disclosure on every page.
+    const blogSet = new Set(allBlogHtml);
+    const leaks: string[] = [];
 
-  it('rewrote David Flanagan book link to eddwelsblo-20 with per-page disclosure', () => {
-    const file = path.join(
-      blogDistPath,
-      '2008',
-      '05',
-      '23',
-      'getting-a-button-elements-value-attribute-not-innerhtml-in-ie',
-      'index.html'
-    );
-    expect(fs.existsSync(file)).toBe(true);
-    const html = fs.readFileSync(file, 'utf-8');
-    expect(html).toContain(
-      `https://www.amazon.com/dp/0596101996?tag=${SITE.AMAZON_ASSOCIATES_TAG}`
-    );
-    expect(html).not.toContain('davidflanagancom');
-    expect(extractSection(html, 'main')).toContain(disclosureText);
-    expect(extractSection(html, 'footer')).not.toContain(disclosureText);
-  });
+    for (const file of allHtml) {
+      if (blogSet.has(file)) continue;
+      const html = fs.readFileSync(file, 'utf-8');
+      const relPath = path.relative(distPath, file);
+      const hasAmazonAnchor = /<a\b[^>]*href=["'][^"']*amazon\.com[^"']*["'][^>]*>/i.test(html);
 
-  it('built bassi_rachel draft without Amazon disclosure and with inverted-pyramid gearing plan', () => {
-    const file = path.join(blogDistPath, '2026', '11', '28', 'bassi_rachel', 'index.html');
-    expect(fs.existsSync(file)).toBe(true);
-    const html = fs.readFileSync(file, 'utf-8');
-    expect(extractSection(html, 'main')).not.toContain(disclosureText);
-    expect(extractSection(html, 'footer')).not.toContain(disclosureText);
-    expect(html).toContain('$160 on a 9-speed 11-36t setup');
-    expect(html).toContain('skip the RoadLink');
-    expect(html).toContain(
-      'https://zerofrictioncycling.com.au/chain-efficiency-wear-life-data-consolidated/'
-    );
-    expect(html).toContain(
-      'https://www.paulcomp.com/shop/components/brake-levers/long-pull/love-lever/'
-    );
+      if (extractSection(html, 'footer').includes(disclosureText)) {
+        leaks.push(`${relPath}: footer contains disclosure`);
+      }
+      if (!hasAmazonAnchor && extractSection(html, 'main').includes(disclosureText)) {
+        leaks.push(`${relPath}: main contains disclosure without Amazon links`);
+      }
+    }
+
+    expect(leaks).toEqual([]);
   });
 });

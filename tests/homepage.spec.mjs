@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { highlights } from '../src/data/highlights';
 
 test.describe('Content Integrity', () => {
   test('Blog count matches non-draft files', async ({ page }) => {
@@ -27,10 +28,12 @@ test.describe('Content Integrity', () => {
     await expect(renderedPosts).toHaveCount(nonDrafts.length);
   });
 
-  test('Highlights full count verification', async ({ page }) => {
+  test('Highlights full count matches highlights data', async ({ page }) => {
     await page.goto('/highlights');
-    const highlights = page.locator('[data-testid="highlights-section"] .highlights-grid > div');
-    await expect(highlights).toHaveCount(6);
+    const renderedHighlights = page.locator(
+      '[data-testid="highlights-section"] .highlights-grid > div'
+    );
+    await expect(renderedHighlights).toHaveCount(highlights.length);
   });
 
   test('Media teaser count on home', async ({ page }) => {
@@ -38,5 +41,11 @@ test.describe('Content Integrity', () => {
     const mediaSection = page.locator('[data-testid="media-section"]');
     const mediaItems = mediaSection.locator('a[target="_blank"]');
     await expect(mediaItems).toHaveCount(8);
+  });
+
+  test('Flickr widget renders photos or empty marker on home', async ({ page }) => {
+    await page.goto('/');
+    const flickr = page.locator('[data-testid="flickr-section"], [data-flickr-empty]');
+    await expect(flickr.first()).toBeAttached();
   });
 });

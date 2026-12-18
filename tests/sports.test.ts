@@ -1,5 +1,46 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getMyTeamsNews, getAllLeagueNews } from '../src/lib/sports/rss_news_logic';
+import { MY_TEAMS, LEAGUES, TEAM_IDS, TEAM_LOGOS, LEAGUE_ICONS } from '../src/lib/sports/constants';
+
+describe('Sports Constants Parity', () => {
+  it('every team in MY_TEAMS has matching TEAM_IDS, TEAM_LOGOS, LEAGUE_ICONS, and feed URL', () => {
+    expect(MY_TEAMS.length).toBeGreaterThan(0);
+
+    for (const team of MY_TEAMS) {
+      expect(team.url, `Feed URL for ${team.name}`).toMatch(/^https:\/\//);
+      expect(LEAGUE_ICONS[team.league], `Missing LEAGUE_ICONS for ${team.league}`).toBeTruthy();
+
+      const idEntry = TEAM_IDS[team.name];
+      expect(idEntry, `Missing TEAM_IDS entry for ${team.name}`).toBeDefined();
+      expect(idEntry.league, `League mismatch in TEAM_IDS for ${team.name}`).toBe(team.league);
+      expect(idEntry.id, `Invalid numeric ID for ${team.name}`).toMatch(/^\d+$/);
+
+      const logo = TEAM_LOGOS[team.name];
+      expect(logo, `Missing TEAM_LOGOS entry for ${team.name}`).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('every league feed in LEAGUES has a known LEAGUE_ICONS entry and HTTPS URL', () => {
+    expect(LEAGUES.length).toBeGreaterThan(0);
+
+    for (const feed of LEAGUES) {
+      expect(LEAGUE_ICONS[feed.league], `Missing LEAGUE_ICONS for ${feed.league}`).toBeTruthy();
+      expect(feed.url, `Invalid feed URL for ${feed.name}`).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('TEAM_IDS and TEAM_LOGOS have 1:1 key parity and valid leagues', () => {
+    const idKeys = Object.keys(TEAM_IDS).sort();
+    const logoKeys = Object.keys(TEAM_LOGOS).sort();
+    expect(idKeys).toEqual(logoKeys);
+
+    for (const [name, entry] of Object.entries(TEAM_IDS)) {
+      expect(entry.id, `Invalid ID for ${name}`).toMatch(/^\d+$/);
+      expect(LEAGUE_ICONS[entry.league], `Unknown league ${entry.league} for ${name}`).toBeTruthy();
+      expect(TEAM_LOGOS[name], `Invalid logo URL for ${name}`).toMatch(/^https:\/\//);
+    }
+  });
+});
 
 describe('Sports News Logic', () => {
   beforeEach(() => {

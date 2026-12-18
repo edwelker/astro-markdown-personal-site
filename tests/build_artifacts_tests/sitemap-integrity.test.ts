@@ -6,19 +6,53 @@ const clientDist = path.join(process.cwd(), 'dist', 'client');
 const distDir = fs.existsSync(clientDist) ? clientDist : path.join(process.cwd(), 'dist');
 const distExists = fs.existsSync(distDir);
 
-describe.skipIf(!distExists)('Sitemap & Page Integrity', () => {
-  it('should verify all sitemap URLs exist as valid HTML files', () => {
-    // Find sitemap files
-    let sitemapFiles: string[] = [];
-
-    if (fs.existsSync(distDir)) {
-      sitemapFiles = fs
-        .readdirSync(distDir)
-        .filter((f) => f.startsWith('sitemap-') && f.endsWith('.xml') && f !== 'sitemap-index.xml')
-        .map((f) => path.join(distDir, f));
+function walkFiles(dir: string, predicate: (name: string) => boolean): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full, predicate));
+    } else if (predicate(entry.name)) {
+      results.push(full);
     }
+  }
+  return results.sort();
+}
 
-    // Fallback for simple sitemap
+function discoverSsrRoutes(): Set<string> {
+  const pagesDir = path.join(process.cwd(), 'src', 'pages');
+  const ssrRoutes = new Set<string>();
+  const pageFiles = walkFiles(pagesDir, (name) => name.endsWith('.astro'));
+
+  for (const file of pageFiles) {
+    const content = fs.readFileSync(file, 'utf-8');
+    if (!/export\s+const\s+prerender\s*=\s*false\b/.test(content)) continue;
+    const rel = path.relative(pagesDir, file).split(path.sep).join('/');
+    const route =
+      rel === 'index.astro'
+        ? '/'
+        : `/${rel.replace(/\/index\.astro$/, '').replace(/\.astro$/, '')}`;
+    ssrRoutes.add(route);
+    ssrRoutes.add(route.endsWith('/') ? route : `${route}/`);
+  }
+  return ssrRoutes;
+}
+
+function htmlFileToPathname(file: string): string {
+  const rel = path.relative(distDir, file).split(path.sep).join('/');
+  if (rel === 'index.html') return '/';
+  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
+  return `/${rel}`;
+}
+
+describe.skipIf(!distExists)('Sitemap & Page Integrity', () => {
+  const getSitemapUrls = () => {
+    let sitemapFiles = fs
+      .readdirSync(distDir)
+      .filter((f) => f.startsWith('sitemap-') && f.endsWith('.xml') && f !== 'sitemap-index.xml')
+      .map((f) => path.join(distDir, f));
+
     if (sitemapFiles.length === 0 && fs.existsSync(path.join(distDir, 'sitemap.xml'))) {
       sitemapFiles.push(path.join(distDir, 'sitemap.xml'));
     }
@@ -33,53 +67,75 @@ describe.skipIf(!distExists)('Sitemap & Page Integrity', () => {
         urls.push(...matches.map((m) => m.replace(/<\/?loc>/g, '')));
       }
     }
-
     expect(urls.length, 'Sitemap should contain URLs').toBeGreaterThan(0);
+    return urls;
+  };
 
-    // Define routes that are server-side rendered and won't exist as static files
-    const ssrRoutes = new Set(['/sports/', '/sports']);
+  it('verifies bidirectional parity between sitemap URLs and indexable built HTML pages', () => {
+    // Guards against: broken sitemap links, hardcoded SSR route lists, indexable pages silently
+    // omitted from the sitemap, or noindex/draft/dash pages leaking into the sitemap.
+    const urls = getSitemapUrls();
+    const ssrRoutes = discoverSsrRoutes();
+    const sitemapPathnames = new Set<string>();
 
-    urls.forEach((url) => {
-      const urlObj = new URL(url);
-      const pathname = decodeURIComponent(urlObj.pathname);
+    // Forward check: every sitemap URL exists as a valid indexable HTML file (or SSR route)
+    for (const url of urls) {
+      const pathname = decodeURIComponent(new URL(url).pathname);
+      sitemapPathnames.add(pathname);
 
-      if (ssrRoutes.has(pathname)) return;
+      expect(pathname, `Disallowed /dash route in sitemap: ${pathname}`).not.toContain('/dash');
+      expect(pathname, `Disallowed /drafts route in sitemap: ${pathname}`).not.toContain('/drafts');
 
-      let possiblePaths: string[] = [];
+      if (ssrRoutes.has(pathname)) continue;
 
-      if (pathname === '/' || pathname === '') {
-        possiblePaths.push(path.join(distDir, 'index.html'));
-      } else if (pathname.endsWith('/')) {
-        possiblePaths.push(path.join(distDir, pathname, 'index.html'));
-      } else if (path.extname(pathname)) {
-        possiblePaths.push(path.join(distDir, pathname));
-      } else {
-        possiblePaths.push(path.join(distDir, pathname, 'index.html'));
-        possiblePaths.push(path.join(distDir, `${pathname}.html`));
-      }
+      const possiblePaths =
+        pathname === '/' || pathname === ''
+          ? [path.join(distDir, 'index.html')]
+          : pathname.endsWith('/')
+            ? [path.join(distDir, pathname, 'index.html')]
+            : path.extname(pathname)
+              ? [path.join(distDir, pathname)]
+              : [
+                  path.join(distDir, pathname, 'index.html'),
+                  path.join(distDir, `${pathname}.html`),
+                ];
 
       const actualPath = possiblePaths.find((p) => fs.existsSync(p));
-
-      // 1. Existence Check
       expect(actualPath, `Route ${pathname} (from ${url}) should exist on disk.`).toBeDefined();
 
       if (actualPath && actualPath.endsWith('.html')) {
         const stats = fs.statSync(actualPath);
         const content = fs.readFileSync(actualPath, 'utf-8');
-
-        // 2. Size Check (Ensure pages aren't empty/truncated)
         expect(
           stats.size,
           `Page ${pathname} is suspiciously small (${stats.size} bytes)`
         ).toBeGreaterThan(500);
-
-        // 3. Content Smoke Test (Ensure basic HTML structure is present)
-        // We check for doctype as a reliable indicator of an HTML build artifact.
-        // We avoid checking for <title> or </html> here as some pages (like redirects
-        // or minimal archives) might have unusual head/body structures that
-        // cause false positives in simple string matching.
         expect(content, `Page ${pathname} is missing doctype`).toContain('<!DOCTYPE html>');
+        expect(content, `noindex page leaked into sitemap: ${pathname}`).not.toMatch(
+          /<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i
+        );
       }
-    });
+    }
+
+    // Reverse check: every indexable static HTML page in dist/client/ is listed in the sitemap
+    const htmlFiles = walkFiles(distDir, (name) => name.endsWith('.html'));
+    const missingFromSitemap: string[] = [];
+
+    for (const file of htmlFiles) {
+      const pathname = htmlFileToPathname(file);
+      if (pathname === '/404.html' || pathname === '/404/') continue;
+      if (pathname.startsWith('/dash') || pathname.startsWith('/drafts')) continue;
+
+      const content = fs.readFileSync(file, 'utf-8');
+      if (/<meta\s+http-equiv=["']refresh["']/i.test(content)) continue;
+      if (/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(content)) continue;
+
+      const altPathname = pathname.endsWith('/') ? pathname.slice(0, -1) || '/' : `${pathname}/`;
+      if (!sitemapPathnames.has(pathname) && !sitemapPathnames.has(altPathname)) {
+        missingFromSitemap.push(pathname);
+      }
+    }
+
+    expect(missingFromSitemap, 'Indexable built HTML pages missing from sitemap').toEqual([]);
   });
 });
