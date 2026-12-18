@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280029
+    "scrobbles": 280033
   },
   "history": [
-    {
-      "dayName": "Fri",
-      "date": "2026-12-11",
-      "hours": "1.4",
-      "lastHours": "1.1",
-      "topArtist": "Dobrinka Tabakova",
-      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
-      "topAlbum": "Stone Trail",
-      "topAlbumArtist": "Dobrinka Tabakova",
-      "topAlbumUrl": "https://listenbrainz.org/album/74199262-16f6-41ab-bde9-fba05bf32d17/"
-    },
     {
       "dayName": "Sat",
       "date": "2026-12-12",
@@ -79,6 +68,17 @@
       "topAlbum": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
       "topAlbumArtist": "Pyotr Ilyich Tchaikovsky",
       "topAlbumUrl": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/"
+    },
+    {
+      "dayName": "Fri",
+      "date": "2026-12-18",
+      "hours": "0.2",
+      "lastHours": "1.4",
+      "topArtist": "Arthur Honegger",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
+      "topAlbum": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
+      "topAlbumArtist": "Arthur Honegger",
+      "topAlbumUrl": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/"
     }
   ],
   "week": {
@@ -99,12 +99,6 @@
         "name": "Nikolai Tcherepnin",
         "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
         "plays": "31",
-        "image": ""
-      },
-      {
-        "name": "Dobrinka Tabakova",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
-        "plays": "24",
         "image": ""
       },
       {
@@ -153,6 +147,12 @@
         "name": "Manuel de Falla",
         "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla&search_type=artist",
         "plays": "8",
+        "image": ""
+      },
+      {
+        "name": "Arthur Honegger",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
+        "plays": "7",
         "image": ""
       },
       {
@@ -228,12 +228,6 @@
         "image": ""
       },
       {
-        "name": "Arthur Honegger",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
-        "plays": "3",
-        "image": ""
-      },
-      {
         "name": "Cheryl Frances-Hoad",
         "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad&search_type=artist",
         "plays": "3",
@@ -272,6 +266,12 @@
       {
         "name": "Carlos López Buchardo",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Dobrinka Tabakova",
+        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
         "plays": "2",
         "image": ""
       },
@@ -355,13 +355,6 @@
         "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
       },
       {
-        "name": "Stone Trail",
-        "url": "https://listenbrainz.org/album/74199262-16f6-41ab-bde9-fba05bf32d17/",
-        "artist": "Dobrinka Tabakova",
-        "plays": "15",
-        "image": "https://coverartarchive.org/release/deec9326-0b79-4d60-abab-e700bd387da5/46746016109-250.jpg"
-      },
-      {
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
         "artist": "Samuel Barber",
@@ -383,18 +376,11 @@
         "image": ""
       },
       {
-        "name": "Dobrinka Tabakova: String Paths",
-        "url": "https://listenbrainz.org/album/8871c347-86a0-40ef-9d70-1c16bc085622/",
-        "artist": "Dobrinka Tabakova",
-        "plays": "9",
-        "image": "https://coverartarchive.org/release/83dcc3d3-e9e9-4fa8-9f64-7ccd82a32097/43146086978-250.jpg"
-      },
-      {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
+        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "9",
-        "image": ""
+        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
       },
       {
         "name": "Asturiana: Songs from Spain and Argentina",
@@ -493,6 +479,13 @@
         "artist": "Mason Bates",
         "plays": "4",
         "image": ""
+      },
+      {
+        "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
+        "url": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/",
+        "artist": "Arthur Honegger",
+        "plays": "4",
+        "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
       },
       {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
@@ -597,6 +590,13 @@
         "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20The%20American%20Masters%20-%20Barber%20%26%20Bates%3A%20Violin%20Concertos%20-%20Corigliano%3A%20Lullaby%20for%20Natalie&search_type=album",
         "artist": "Mason Bates",
         "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Carlos López Buchardo",
+        "plays": "2",
         "image": ""
       }
     ],
@@ -735,20 +735,6 @@
         "image": ""
       },
       {
-        "name": "2 Songs: No. 1, Summer's Night",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%202%20Songs%3A%20No.%201%2C%20Summer's%20Night&search_type=track",
-        "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "2 Songs: No. 2, Fall, Leaves, Fall",
-        "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova%202%20Songs%3A%20No.%202%2C%20Fall%2C%20Leaves%2C%20Fall&search_type=track",
-        "artist": "Dobrinka Tabakova",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Thema (Tempo moderato)",
         "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Thema%20(Tempo%20moderato)&search_type=track",
         "artist": "Ludwig van Beethoven",
@@ -878,6 +864,20 @@
         "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var V",
         "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20V&search_type=track",
         "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var VI",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20VI&search_type=track",
+        "artist": "Ludwig van Beethoven",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Abismo de sed",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20Abismo%20de%20sed&search_type=track",
+        "artist": "Carlos Guastavino",
         "plays": "1",
         "image": ""
       }
@@ -2133,10 +2133,10 @@
       },
       {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
+        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "45",
-        "image": ""
+        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
       },
       {
         "name": "Orange",
