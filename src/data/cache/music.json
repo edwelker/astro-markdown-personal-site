@@ -1,6 +1,6 @@
 {
   "user": {
-    "scrobbles": 280033
+    "scrobbles": 280046
   },
   "history": [
     {
@@ -72,7 +72,7 @@
     {
       "dayName": "Fri",
       "date": "2026-12-18",
-      "hours": "0.2",
+      "hours": "1.0",
       "lastHours": "1.4",
       "topArtist": "Arthur Honegger",
       "topArtistUrl": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
@@ -120,6 +120,12 @@
         "image": ""
       },
       {
+        "name": "Arthur Honegger",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
+        "plays": "12",
+        "image": ""
+      },
+      {
         "name": "Herman Severin Løvenskiold",
         "url": "https://listenbrainz.org/search/?search_term=Herman%20Severin%20L%C3%B8venskiold&search_type=artist",
         "plays": "11",
@@ -150,9 +156,9 @@
         "image": ""
       },
       {
-        "name": "Arthur Honegger",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
-        "plays": "7",
+        "name": "Ralph Vaughan Williams",
+        "url": "https://listenbrainz.org/search/?search_term=Ralph%20Vaughan%20Williams&search_type=artist",
+        "plays": "8",
         "image": ""
       },
       {
@@ -370,6 +376,13 @@
         "image": ""
       },
       {
+        "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
+        "url": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/",
+        "artist": "Arthur Honegger",
+        "plays": "9",
+        "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
+      },
+      {
         "name": "The Three-Cornered Hat",
         "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
@@ -380,6 +393,13 @@
         "name": "Asturiana: Songs from Spain and Argentina",
         "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
         "artist": "Manuel de Falla",
+        "plays": "8",
+        "image": ""
+      },
+      {
+        "name": "Symphony No. 2 \"A London Symphony\" / Concerto Accademico in D minor / The Wasps: Overture",
+        "url": "https://listenbrainz.org/search/?search_term=Ralph%20Vaughan%20Williams%20Symphony%20No.%202%20%22A%20London%20Symphony%22%20%2F%20Concerto%20Accademico%20in%20D%20minor%20%2F%20The%20Wasps%3A%20Overture&search_type=album",
+        "artist": "Ralph Vaughan Williams",
         "plays": "8",
         "image": ""
       },
@@ -473,13 +493,6 @@
         "artist": "Mason Bates",
         "plays": "4",
         "image": ""
-      },
-      {
-        "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
-        "url": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/",
-        "artist": "Arthur Honegger",
-        "plays": "4",
-        "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
       },
       {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
@@ -585,13 +598,6 @@
         "artist": "Mason Bates",
         "plays": "3",
         "image": ""
-      },
-      {
-        "name": "Asturiana: Songs from Spain and Argentina",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
-        "artist": "Carlos López Buchardo",
-        "plays": "2",
-        "image": ""
       }
     ],
     "tracks": [
@@ -690,6 +696,20 @@
         "name": "La rosa y el sauce",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20La%20rosa%20y%20el%20sauce&search_type=track",
         "artist": "Carlos Guastavino",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Pastorale d'été (Summer Pastoral)",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Pastorale%20d'%C3%A9t%C3%A9%20(Summer%20Pastoral)&search_type=track",
+        "artist": "Arthur Honegger",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Symphony no. 4 ('Deliciae Basiliensis'): Lento e misterioso - Allegro",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Symphony%20no.%204%20('Deliciae%20Basiliensis')%3A%20Lento%20e%20misterioso%20-%20Allegro&search_type=track",
+        "artist": "Arthur Honegger",
         "plays": "2",
         "image": ""
       },
@@ -858,20 +878,6 @@
         "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var V",
         "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20V&search_type=track",
         "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var VI",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20VI&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Abismo de sed",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino%20Abismo%20de%20sed&search_type=track",
-        "artist": "Carlos Guastavino",
         "plays": "1",
         "image": ""
       }
@@ -1738,7 +1744,7 @@
       {
         "name": "Ralph Vaughan Williams",
         "url": "https://listenbrainz.org/artist/4f3b96ed-f1f1-4a68-be73-0e0657837096/",
-        "plays": "130",
+        "plays": "138",
         "image": ""
       },
       {
