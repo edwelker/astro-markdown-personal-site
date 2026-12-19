@@ -1,10 +1,10 @@
 {
   "Music": {
-    "streak": 1,
+    "streak": 2,
     "firstFailedAt": "2026-12-19T11:14:51.942Z",
-    "lastFailedAt": "2026-12-19T11:14:51.942Z",
+    "lastFailedAt": "2026-12-19T16:16:34.524Z",
     "kind": "upstream",
-    "status": 500,
-    "message": "Request failed: 500 INTERNAL SERVER ERROR (https://api.listenbrainz.org/1/stats/user/edwelker/artists?range=all_time&count=20)"
+    "status": null,
+    "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   }
 }
