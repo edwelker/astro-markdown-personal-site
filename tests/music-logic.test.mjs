@@ -450,6 +450,13 @@ describe('Music Logic (ListenBrainz)', () => {
       );
       expect(
         albumTitlesMatch(
+          'Narcisse et Echo / Prelude to "La princesse lointaine"',
+          'Tcherepnin: Prelude to "La princesse lointaine", Op. 4 & Narcisse et Echo, Op. 40',
+          'Nikolai Tcherepnin'
+        )
+      ).toBe(true);
+      expect(
+        albumTitlesMatch(
           'Cinderella / "Classical" Symphony',
           "Prokofiev: Cinderella - 'Classical' Symphony",
           'Sergei Prokofiev'

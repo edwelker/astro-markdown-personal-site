@@ -241,4 +241,87 @@ describe('Music Album Resolver', () => {
 
     await fs.rm(tmpDir, { recursive: true, force: true });
   });
+
+  it('prefers a matching release group that has cover art and retries stale empty-image cache entries', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'album-resolver-retry-'));
+    const cachePath = path.join(tmpDir, 'album-covers.json');
+    const nowMs = Date.parse('2026-12-18T12:00:00Z');
+    const nowSec = Math.floor(nowMs / 1000);
+    const key = albumLookupKey('Ludwig van Beethoven', 'Complete Piano Concertos');
+
+    // Seed a stale (>30 days) cache entry with a releaseGroupMbid but empty image
+    await fs.writeFile(
+      cachePath,
+      JSON.stringify({
+        [key]: {
+          releaseGroupMbid: 'rg-no-art',
+          releaseMbid: null,
+          image: '',
+          source: 'musicbrainz-search',
+          checkedAt: '2026-11-01T00:00:00.000Z',
+        },
+      })
+    );
+
+    const listens = [
+      {
+        listened_at: nowSec - 60,
+        track_metadata: {
+          artist_name: 'Ludwig van Beethoven',
+          release_name: 'Complete Piano Concertos',
+          track_name: 'Piano Concerto No. 1',
+        },
+      },
+    ];
+
+    const fetchFn = vi.fn(async (url) => {
+      if (url.includes('/ws/2/release-group/?query=')) {
+        return jsonResponse({
+          'release-groups': [
+            {
+              id: 'rg-no-art',
+              score: 100,
+              title: 'Complete Piano Concertos',
+              'artist-credit': [{ name: 'Ludwig van Beethoven' }],
+            },
+            {
+              id: 'rg-with-art',
+              score: 100,
+              title: 'Complete Piano Concertos',
+              'artist-credit': [{ name: 'Ludwig van Beethoven' }, { name: 'Alfred Brendel' }],
+            },
+          ],
+        });
+      }
+      if (url.includes('/metadata/release_group/')) {
+        return jsonResponse({
+          'rg-no-art': { release_group: { name: 'Complete Piano Concertos' } },
+          'rg-with-art': {
+            release_group: {
+              name: 'Complete Piano Concertos',
+              caa_release_mbid: 'rel-brendel',
+              caa_id: 9876,
+            },
+          },
+        });
+      }
+      return jsonResponse({}, 404);
+    });
+
+    const result = await resolveAlbumMetadata({
+      listens,
+      nowMs,
+      fetchFn,
+      sleepFn: vi.fn(),
+      cachePath,
+    });
+
+    expect(result.albumResolutions[key]).toEqual({
+      releaseGroupMbid: 'rg-with-art',
+      releaseMbid: null,
+      image: 'https://coverartarchive.org/release/rel-brendel/9876-250.jpg',
+    });
+
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  });
 });

@@ -96,18 +96,26 @@ function extractNumbers(normalizedText) {
   return (normalizedText.match(/\d+/g) || []).sort();
 }
 
+function stripOpusNumbers(str) {
+  return String(str || '')
+    .replace(/\b(?:op|opus)\s+\d+[a-z]?\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function compareTokenLists(aTokens, bTokens) {
   if (aTokens.length === 0 || bTokens.length === 0) return 0;
 
-  const aJoined = aTokens.join(' ');
-  const bJoined = bTokens.join(' ');
+  const aJoined = stripOpusNumbers(aTokens.join(' '));
+  const bJoined = stripOpusNumbers(bTokens.join(' '));
+  if (!aJoined || !bJoined) return 0;
   if (extractNumbers(aJoined).join(',') !== extractNumbers(bJoined).join(',')) {
     return 0;
   }
   if (aJoined === bJoined) return 1;
 
-  const setA = new Set(aTokens);
-  const setB = new Set(bTokens);
+  const setA = new Set(aJoined.split(' ').filter(Boolean));
+  const setB = new Set(bJoined.split(' ').filter(Boolean));
   if (Math.min(setA.size, setB.size) <= 2) return 0;
 
   let intersection = 0;

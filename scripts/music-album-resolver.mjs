@@ -158,7 +158,7 @@ export async function searchMusicBrainzReleaseGroup(
   const data = await fetchJsonWithRetry(url, { headers, fetchFn, sleepFn, beforeCall: throttleMb });
   const groups = data?.['release-groups'] || [];
 
-  let best = null;
+  const matches = [];
   for (const rg of groups) {
     const creditArtists = (rg['artist-credit'] || []).map((a) => a.name).filter(Boolean);
     const creditText = creditArtists.join(', ');
@@ -166,21 +166,20 @@ export async function searchMusicBrainzReleaseGroup(
     if (similarity < 0.75) continue;
     if (!artistMatchesCandidate(artist, creditText, rg.title)) continue;
 
-    const score = Number(rg.score) || 0;
-    if (
-      !best ||
-      similarity > best.similarity ||
-      (similarity === best.similarity && score > best.score)
-    ) {
-      best = {
-        releaseGroupMbid: rg.id,
-        creditArtists,
-        similarity,
-        score,
-      };
-    }
+    matches.push({
+      releaseGroupMbid: rg.id,
+      creditArtists,
+      similarity,
+      score: Number(rg.score) || 0,
+    });
   }
-  return best;
+
+  if (matches.length === 0) return null;
+  matches.sort((a, b) => b.similarity - a.similarity || b.score - a.score);
+  return {
+    ...matches[0],
+    candidateReleaseGroupMbids: matches.map((m) => m.releaseGroupMbid),
+  };
 }
 
 function extractCoverArtArchiveThumb(caaJson) {
@@ -261,8 +260,8 @@ async function saveAlbumCache(cachePath, cache) {
 
 function isUsableCacheEntry(entry, nowMs) {
   if (!entry || typeof entry !== 'object') return false;
-  if (entry.releaseGroupMbid || entry.releaseMbid || entry.image) return true;
-  if (entry.notFound && entry.checkedAt) {
+  if (entry.image) return true;
+  if ((entry.notFound || entry.releaseGroupMbid || entry.releaseMbid) && entry.checkedAt) {
     const age = nowMs - Date.parse(entry.checkedAt);
     if (Number.isFinite(age) && age < NEGATIVE_CACHE_TTL_MS) return true;
   }
@@ -284,6 +283,7 @@ function findVerifiedMapping(candidate, releaseGroupMeta) {
 
 async function resolveSingleAlbum(candidate, verifiedMapping, { fetchFn, sleepFn, throttleMb }) {
   let releaseGroupMbid = verifiedMapping?.releaseGroupMbid || null;
+  let candidateReleaseGroupMbids = releaseGroupMbid ? [releaseGroupMbid] : [];
   let releaseMbid = null;
   let image = verifiedMapping?.image || '';
   let creditArtists = [];
@@ -298,6 +298,7 @@ async function resolveSingleAlbum(candidate, verifiedMapping, { fetchFn, sleepFn
     );
     if (explicit) {
       releaseGroupMbid = explicit.releaseGroupMbid || null;
+      if (releaseGroupMbid) candidateReleaseGroupMbids = [releaseGroupMbid];
       releaseMbid = explicit.releaseMbid || null;
       if (explicit.image) image = explicit.image;
       source = 'musicbrainz-release';
@@ -312,12 +313,20 @@ async function resolveSingleAlbum(candidate, verifiedMapping, { fetchFn, sleepFn
     });
     if (mbMatch) {
       releaseGroupMbid = mbMatch.releaseGroupMbid;
+      candidateReleaseGroupMbids = mbMatch.candidateReleaseGroupMbids || [releaseGroupMbid];
       creditArtists = mbMatch.creditArtists || [];
       source = 'musicbrainz-search';
     }
   }
 
-  return { releaseGroupMbid, releaseMbid, image, creditArtists, source };
+  return {
+    releaseGroupMbid,
+    candidateReleaseGroupMbids,
+    releaseMbid,
+    image,
+    creditArtists,
+    source,
+  };
 }
 
 export async function resolveAlbumMetadata({
@@ -377,7 +386,7 @@ export async function resolveAlbumMetadata({
 
   // Batch fetch CAA metadata from ListenBrainz for all newly resolved MusicBrainz release groups
   const newRgMbids = pending
-    .map((p) => p.resolved.releaseGroupMbid)
+    .flatMap((p) => p.resolved.candidateReleaseGroupMbids || [p.resolved.releaseGroupMbid])
     .filter((id) => id && !releaseGroupMeta[id]);
   if (newRgMbids.length > 0) {
     const extraMeta = await fetchReleaseGroupMetaBatch(newRgMbids, { token, fetchFn, sleepFn });
@@ -388,14 +397,41 @@ export async function resolveAlbumMetadata({
   const checkedAt = new Date(nowMs).toISOString();
 
   for (const { candidate, resolved } of pending) {
-    let { releaseGroupMbid, releaseMbid, image, creditArtists, source } = resolved;
+    let {
+      releaseGroupMbid,
+      candidateReleaseGroupMbids,
+      releaseMbid,
+      image,
+      creditArtists,
+      source,
+    } = resolved;
 
-    if (!image && releaseGroupMbid) {
-      const meta = releaseGroupMeta[releaseGroupMbid];
-      if (meta?.caaReleaseMbid && meta?.caaId) {
-        image = buildCoverArtUrl(meta.caaReleaseMbid, meta.caaId);
-      } else {
-        image = await fetchCoverArtForReleaseGroup(releaseGroupMbid, { fetchFn, sleepFn });
+    const rgCandidates =
+      candidateReleaseGroupMbids?.length > 0
+        ? candidateReleaseGroupMbids
+        : releaseGroupMbid
+          ? [releaseGroupMbid]
+          : [];
+
+    if (!image && rgCandidates.length > 0) {
+      for (const rgId of rgCandidates) {
+        const meta = releaseGroupMeta[rgId];
+        if (meta?.caaReleaseMbid && meta?.caaId) {
+          image = buildCoverArtUrl(meta.caaReleaseMbid, meta.caaId);
+          releaseGroupMbid = rgId;
+          break;
+        }
+      }
+    }
+
+    if (!image && rgCandidates.length > 0) {
+      for (const rgId of rgCandidates) {
+        const caaImage = await fetchCoverArtForReleaseGroup(rgId, { fetchFn, sleepFn });
+        if (caaImage) {
+          image = caaImage;
+          releaseGroupMbid = rgId;
+          break;
+        }
       }
     }
 
