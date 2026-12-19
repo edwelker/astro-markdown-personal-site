@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280046
+    "scrobbles": 280056
   },
   "history": [
-    {
-      "dayName": "Sat",
-      "date": "2026-12-12",
-      "hours": "1.1",
-      "lastHours": "1.4",
-      "topArtist": "Gustav Mahler",
-      "topArtistUrl": "https://listenbrainz.org/artist/8d610e51-64b4-4654-b8df-064b0fb7a9d9/",
-      "topAlbum": "Mahler: Symphony No. 2",
-      "topAlbumArtist": "Gustav Mahler",
-      "topAlbumUrl": "https://listenbrainz.org/album/adf7e4eb-e4ae-44f4-8d8a-d28d6608314a/"
-    },
     {
       "dayName": "Sun",
       "date": "2026-12-13",
@@ -79,6 +68,17 @@
       "topAlbum": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
       "topAlbumArtist": "Arthur Honegger",
       "topAlbumUrl": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/"
+    },
+    {
+      "dayName": "Sat",
+      "date": "2026-12-19",
+      "hours": "0.6",
+      "lastHours": "1.1",
+      "topArtist": "Hindemith / Gertler, Tortelier, Ancerl",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl&search_type=artist",
+      "topAlbum": "SUP-955 - Violin & Cello Concertos",
+      "topAlbumArtist": "Hindemith / Gertler, Tortelier, Ancerl",
+      "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl%20SUP-955%20-%20Violin%20%26%20Cello%20Concertos&search_type=album"
     }
   ],
   "week": {
@@ -138,12 +138,6 @@
         "image": ""
       },
       {
-        "name": "Gustav Mahler",
-        "url": "https://listenbrainz.org/artist/8d610e51-64b4-4654-b8df-064b0fb7a9d9/",
-        "plays": "10",
-        "image": ""
-      },
-      {
         "name": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra&search_type=artist",
         "plays": "9",
@@ -162,14 +156,14 @@
         "image": ""
       },
       {
-        "name": "Mason Bates",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates&search_type=artist",
-        "plays": "7",
+        "name": "Carlos Guastavino",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino&search_type=artist",
+        "plays": "6",
         "image": ""
       },
       {
-        "name": "Carlos Guastavino",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino&search_type=artist",
+        "name": "Hindemith / Gertler, Tortelier, Ancerl",
+        "url": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl&search_type=artist",
         "plays": "6",
         "image": ""
       },
@@ -222,6 +216,18 @@
         "image": ""
       },
       {
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Mason Bates",
+        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates&search_type=artist",
+        "plays": "4",
+        "image": ""
+      },
+      {
         "name": "Xavier Montsalvatge",
         "url": "https://listenbrainz.org/search/?search_term=Xavier%20Montsalvatge&search_type=artist",
         "plays": "4",
@@ -230,12 +236,6 @@
       {
         "name": "Anton Webern",
         "url": "https://listenbrainz.org/artist/db511542-7e53-4dfb-b513-504d52a0446f/",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Cheryl Frances-Hoad",
-        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad&search_type=artist",
         "plays": "3",
         "image": ""
       },
@@ -276,6 +276,12 @@
         "image": ""
       },
       {
+        "name": "Cheryl Frances-Hoad",
+        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Mario Castelnuovo-Tedesco",
         "url": "https://listenbrainz.org/artist/2085b44c-f939-41cc-8745-9f7d63868118/",
         "plays": "2",
@@ -285,12 +291,6 @@
         "name": "ohGr",
         "url": "https://listenbrainz.org/artist/bf307de0-a1c5-4cd9-b7e5-aa6d8aede3fb/",
         "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Frank Bridge",
-        "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge&search_type=artist",
-        "plays": "1",
         "image": ""
       },
       {
@@ -439,6 +439,13 @@
         "image": ""
       },
       {
+        "name": "SUP-955 - Violin & Cello Concertos",
+        "url": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl%20SUP-955%20-%20Violin%20%26%20Cello%20Concertos&search_type=album",
+        "artist": "Hindemith / Gertler, Tortelier, Ancerl",
+        "plays": "6",
+        "image": ""
+      },
+      {
         "name": "Gershwin: Rhapsody In Blue, An American in Paris, Piano Concerto in F",
         "url": "https://listenbrainz.org/album/17bda3f7-52e3-4e31-a941-86405aa009f5/",
         "artist": "George Gershwin",
@@ -453,13 +460,6 @@
         "image": ""
       },
       {
-        "name": "Mahler: Symphony No. 2",
-        "url": "https://listenbrainz.org/album/adf7e4eb-e4ae-44f4-8d8a-d28d6608314a/",
-        "artist": "Gustav Mahler",
-        "plays": "5",
-        "image": "https://coverartarchive.org/release/5485cb5d-c882-48c3-9fc5-6bd585c82b8b/27340909941-250.jpg"
-      },
-      {
         "name": "Asturiana: Songs from Spain and Argentina",
         "url": "https://listenbrainz.org/search/?search_term=Xavier%20Montsalvatge%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
         "artist": "Xavier Montsalvatge",
@@ -472,13 +472,6 @@
         "artist": "Enrique Granados",
         "plays": "4",
         "image": "https://coverartarchive.org/release/b3e68ff4-4011-4f61-a3d2-369f5a6c7e01/45343407248-250.jpg"
-      },
-      {
-        "name": "Mahler: Symphony No.1; Lieder eines fahrenden Gesellen",
-        "url": "https://listenbrainz.org/search/?search_term=Gustav%20Mahler%20Mahler%3A%20Symphony%20No.1%3B%20Lieder%20eines%20fahrenden%20Gesellen&search_type=album",
-        "artist": "Gustav Mahler",
-        "plays": "4",
-        "image": ""
       },
       {
         "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
@@ -509,6 +502,13 @@
         "image": ""
       },
       {
+        "name": "Symphony no. 3 \"Song of the Night\" / Violin Concerto no. 1",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Symphony%20no.%203%20%22Song%20of%20the%20Night%22%20%2F%20Violin%20Concerto%20no.%201&search_type=album",
+        "artist": "Karol Szymanowski",
+        "plays": "4",
+        "image": ""
+      },
+      {
         "name": "These Killing Times",
         "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
         "artist": "Emma Ruth Rundle",
@@ -528,13 +528,6 @@
         "artist": "Dmitri Shostakovich",
         "plays": "4",
         "image": "https://coverartarchive.org/release/41c05ea5-f4db-4610-b044-816315d5dca5/37363979881-250.jpg"
-      },
-      {
-        "name": "Bridge: Oration / Frances Hoad: Earth, Sea, Air / Walton: Cello Concerto",
-        "url": "https://listenbrainz.org/search/?search_term=Cheryl%20Frances-Hoad%20Bridge%3A%20Oration%20%2F%20Frances%20Hoad%3A%20Earth%2C%20Sea%2C%20Air%20%2F%20Walton%3A%20Cello%20Concerto&search_type=album",
-        "artist": "Cheryl Frances-Hoad",
-        "plays": "3",
-        "image": ""
       },
       {
         "name": "Cello Concertos",
@@ -593,10 +586,17 @@
         "image": ""
       },
       {
-        "name": "The American Masters - Barber & Bates: Violin Concertos - Corigliano: Lullaby for Natalie",
-        "url": "https://listenbrainz.org/search/?search_term=Mason%20Bates%20The%20American%20Masters%20-%20Barber%20%26%20Bates%3A%20Violin%20Concertos%20-%20Corigliano%3A%20Lullaby%20for%20Natalie&search_type=album",
-        "artist": "Mason Bates",
-        "plays": "3",
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Carlos López Buchardo",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Alberto Ginastera",
+        "plays": "2",
         "image": ""
       }
     ],
@@ -964,12 +964,6 @@
         "image": ""
       },
       {
-        "name": "Dmitri Shostakovich",
-        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
-        "plays": "53",
-        "image": ""
-      },
-      {
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
         "plays": "50",
@@ -991,6 +985,12 @@
         "name": "Mieczysław Weinberg",
         "url": "https://listenbrainz.org/search/?search_term=Mieczys%C5%82aw%20Weinberg&search_type=artist",
         "plays": "43",
+        "image": ""
+      },
+      {
+        "name": "Dmitri Shostakovich",
+        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
+        "plays": "39",
         "image": ""
       },
       {
@@ -1030,6 +1030,12 @@
         "image": ""
       },
       {
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "31",
+        "image": ""
+      },
+      {
         "name": "Александр Николаевич Черепнин",
         "url": "https://listenbrainz.org/search/?search_term=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%BD%D0%B8%D0%BD&search_type=artist",
         "plays": "30",
@@ -1039,12 +1045,6 @@
         "name": "Sofia Gubaidulina",
         "url": "https://listenbrainz.org/search/?search_term=Sofia%20Gubaidulina&search_type=artist",
         "plays": "29",
-        "image": ""
-      },
-      {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-        "plays": "27",
         "image": ""
       },
       {
@@ -1802,6 +1802,12 @@
         "image": ""
       },
       {
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "99",
+        "image": ""
+      },
+      {
         "name": "Miklós Rózsa",
         "url": "https://listenbrainz.org/artist/0008af7d-2aa1-4b4d-80af-b3b64ee3cac6/",
         "plays": "99",
@@ -1817,12 +1823,6 @@
         "name": "Zella Day",
         "url": "https://listenbrainz.org/artist/84f246f7-663b-40cf-a66f-336e8b314836/",
         "plays": "98",
-        "image": ""
-      },
-      {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-        "plays": "96",
         "image": ""
       },
       {
