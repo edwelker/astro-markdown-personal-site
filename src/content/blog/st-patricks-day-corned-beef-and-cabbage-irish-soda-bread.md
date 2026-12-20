@@ -2,13 +2,15 @@
 title: 'St. Patricks Day Corned beef and cabbage & Irish soda bread'
 description: "A detailed recipe for traditional corned beef and cabbage. It includes steps for making Irish soda bread in a cast iron pan."
 date: '2014-03-16T21:25:35-05:00'
-updatedDate: '2026-12-05T13:50:00-05:00'
+updatedDate: '2026-12-20T00:00:00-05:00'
 slug: 2014/03/16/st-patricks-day-corned-beef-and-cabbage-irish-soda-bread
 coverImage: https://live.staticflickr.com/65535/52425587443_640596352e_b_d.jpg
 coverImageAlt: "Bowl of St. Patrick's Day corned beef and cabbage"
-tags: ["St. Patrick''s Day", "cooking"]
+tags: ["St. Patrick's Day", "cooking"]
 ---
 ## Corned Beef and Cabbage
+
+If you want an updated version with refined measurements and target temperatures, see my [St. Patrick's Day Corned Beef and Cabbage](/recipes/st-patricks-day-corned-beef-and-cabbage/) recipe.
 
 - Fresh parsley
 - mustard Seed
@@ -26,7 +28,7 @@ tags: ["St. Patrick''s Day", "cooking"]
 * carrot (5+ medium carrots)
 * celery (3+ small stalks, not too much)
 * cabbage (a small one... it'll have to be cooked after taking some veggies/broth out, so it can't be too large.)
-* corned beef (the larger the better, also try to get a flat cut, not a point cut, ~$10, so x lbs)
+* corned beef (the larger the better, also try to get a flat cut, not a point cut, about ten dollars, so x lbs)
 
 Alt (kosher salt, 2 tbsp, added at the corned beef stage)
 

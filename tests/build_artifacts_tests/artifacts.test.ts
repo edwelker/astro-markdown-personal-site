@@ -116,6 +116,37 @@ describe.skipIf(!distExists)('Build Artifact Integrity', () => {
       expect(brokenTargets, 'Found _redirects rules pointing to missing targets').toEqual([]);
     });
 
+    it('redirects hyphenated slugs for every underscored /gas/ region page', () => {
+      // Guards against: non-canonical hyphenated /gas/ URLs (e.g. /gas/western-ma/) returning 404 instead of 301.
+      const gasDir = path.join(distPath, 'gas');
+      const underscoredRegions = fs
+        .readdirSync(gasDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && d.name.includes('_'))
+        .map((d) => d.name)
+        .sort();
+      expect(underscoredRegions.length).toBeGreaterThan(0);
+
+      const redirects = fs.readFileSync(path.join(distPath, '_redirects'), 'utf-8');
+      const missing: string[] = [];
+      for (const region of underscoredRegions) {
+        const hyphenated = region.replaceAll('_', '-');
+        const rulePattern = new RegExp(`^/gas/${hyphenated}\\s+/gas/${region}/\\s+301\\s*$`, 'm');
+        if (!rulePattern.test(redirects)) {
+          missing.push(`/gas/${hyphenated} -> /gas/${region}/`);
+        }
+      }
+
+      expect(missing, 'Missing hyphenated /gas/ 301 redirects').toEqual([]);
+    });
+
+    it('marks the built 404 page as noindex', () => {
+      // Guards against: /404/ being indexable when served directly.
+      const notFoundPath = path.join(distPath, '404.html');
+      expect(fs.existsSync(notFoundPath), 'Missing built 404.html').toBe(true);
+      const html = fs.readFileSync(notFoundPath, 'utf-8');
+      expect(html).toMatch(/<meta\s+name="robots"\s+content="noindex\b/i);
+    });
+
     it('should have valid web manifest and every declared icon present on disk', () => {
       const manifestPath = path.join(distPath, 'site.webmanifest');
       expect(fs.existsSync(manifestPath)).toBe(true);

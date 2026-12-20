@@ -5,7 +5,7 @@ import BackToPrevious from '@components/BackToPrevious.astro';
 import { SITE } from '@consts';
 ---
 
-<Layout title="404" description={SITE.DESCRIPTION}>
+<Layout title="404" description={SITE.DESCRIPTION} noindex={true}>
   <Container>
     <div class="not-found" data-page-not-found>
       <h4 class="animate not-found__title">404: Page not found</h4>
