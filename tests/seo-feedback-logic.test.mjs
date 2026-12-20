@@ -368,4 +368,89 @@ describe('SEO Feedback Loop Logic', () => {
       },
     ]);
   });
+
+  // Guards against: minor follow-up Markdown edits within a tracked experiment's 28-day window
+  // overwriting the explicit tracked-refreshes.json baseline date, while still allowing
+  // newer explicit tracked entries or post-window (>28d) refreshes to take over.
+  it('preserves active tracked experiments against minor markdown edits within 28 days', () => {
+    const scanned = [
+      {
+        type: 'recipe',
+        title: 'Irish Boxty',
+        urlPath: '/recipes/irish-boxty/',
+        publishedDate: '2025-03-16',
+        updatedDate: '2026-12-14',
+        draft: false,
+      },
+      {
+        type: 'recipe',
+        title: 'Old Tracked Refresh',
+        urlPath: '/recipes/old-refresh/',
+        publishedDate: '2025-03-16',
+        updatedDate: '2027-01-03',
+        draft: false,
+      },
+      {
+        type: 'blog',
+        title: 'Corned Beef',
+        urlPath: '/blog/2008/03/17/corned-beef/',
+        publishedDate: '2008-03-17',
+        updatedDate: '2026-12-20',
+        draft: false,
+      },
+    ];
+    const tracked = [
+      {
+        type: 'recipe',
+        title: 'Irish Boxty (Dec 5 Refresh)',
+        urlPath: '/recipes/irish-boxty/',
+        updatedDate: '2026-12-05',
+      },
+      {
+        type: 'recipe',
+        title: 'Old Tracked Refresh (Dec 5)',
+        urlPath: '/recipes/old-refresh/',
+        updatedDate: '2026-12-05',
+      },
+      {
+        type: 'blog',
+        title: 'Corned Beef (Dec 5)',
+        urlPath: '/blog/2008/03/17/corned-beef/',
+        updatedDate: '2026-12-05',
+      },
+      {
+        type: 'blog',
+        title: 'Corned Beef (Dec 20)',
+        urlPath: '/blog/2008/03/17/corned-beef/',
+        updatedDate: '2026-12-20',
+      },
+    ];
+
+    const merged = mergeTrackedRefreshEntries(scanned, tracked, {
+      now: new Date('2027-01-10T12:00:00Z'),
+    });
+    const byPath = new Map(merged.map((e) => [e.urlPath, e]));
+
+    expect(byPath.get('/recipes/irish-boxty/')).toEqual({
+      type: 'recipe',
+      title: 'Irish Boxty (Dec 5 Refresh)',
+      urlPath: '/recipes/irish-boxty/',
+      updatedDate: '2026-12-05',
+      draft: false,
+    });
+    expect(byPath.get('/recipes/old-refresh/')).toEqual({
+      type: 'recipe',
+      title: 'Old Tracked Refresh',
+      urlPath: '/recipes/old-refresh/',
+      updatedDate: '2027-01-03',
+      draft: false,
+    });
+    expect(byPath.get('/blog/2008/03/17/corned-beef/')).toEqual({
+      type: 'blog',
+      title: 'Corned Beef (Dec 20)',
+      urlPath: '/blog/2008/03/17/corned-beef/',
+      updatedDate: '2026-12-20',
+      draft: false,
+    });
+  });
 });

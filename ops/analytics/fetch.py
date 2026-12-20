@@ -800,15 +800,41 @@ def _upsert_experiment(
         by_path[url_path] = {**entry, "url_path": url_path, "updated_date": updated_date}
 
 
+def _is_within_tracked_window(
+    tracked_date: str,
+    scanned_date: str,
+    window_days: int = MIN_BASELINE_AGE_DAYS,
+) -> bool:
+    """Return True if a scanned edit falls inside an explicit experiment's post window."""
+    try:
+        delta = (date.fromisoformat(scanned_date) - date.fromisoformat(tracked_date)).days
+    except ValueError:
+        return False
+    return 0 <= delta <= window_days
+
+
 def merge_tracked_experiments(
     scanned: list[dict[str, Any]], tracked: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    """Merge Markdown updatedDate entries with tracked-refreshes.json, preserving metadata on ties."""
+    """Merge Markdown updatedDate entries with tracked-refreshes.json.
+
+    Preserves explicit tracked experiments (and their saved baselines) against minor
+    Markdown follow-up edits within their 28-day post window.
+    """
     by_path: dict[str, dict[str, Any]] = {}
-    for entry in scanned:
-        _upsert_experiment(by_path, entry, replace_on_tie=False)
     for entry in tracked:
         _upsert_experiment(by_path, entry, replace_on_tie=True)
+    tracked_paths = set(by_path)
+    for entry in scanned:
+        url_path = _normalize_experiment_path(entry.get("url_path"))
+        updated_date = _extract_iso_date(entry.get("updated_date"))
+        if (
+            url_path in tracked_paths
+            and updated_date
+            and _is_within_tracked_window(by_path[url_path]["updated_date"], updated_date)
+        ):
+            continue
+        _upsert_experiment(by_path, entry, replace_on_tie=False)
 
     merged = list(by_path.values())
     merged.sort(key=lambda e: (e["updated_date"], e["url_path"]), reverse=True)

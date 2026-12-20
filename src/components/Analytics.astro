@@ -4,13 +4,12 @@ const GA_MEASUREMENT_ID = 'G-19CWWGK0FL';
 const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
 ---
 
-{/* GA4 & Microsoft Clarity (native async on prod only, with webdriver guard, human-signal gate, and ?notrack=1 / ?notrack=0 opt-out) */}
+{/* GA4 & Microsoft Clarity (native async on prod only, with webdriver guard, human-interaction gate, and ?notrack=1 / ?notrack=0 opt-out) */}
 <script is:inline define:vars={{ GA_MEASUREMENT_ID, CLARITY_PROJECT_ID }}>
   (function () {
     const PROD_HOSTS = new Set(['eddiewelker.com', 'www.eddiewelker.com']);
     const OPT_OUT_KEY = 'ga_opt_out';
     const HUMAN_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
-    const VISIBLE_DWELL_MS = 2500;
 
     try {
       const params = new URLSearchParams(window.location.search);
@@ -28,7 +27,6 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
     if (!PROD_HOSTS.has(window.location.hostname)) return;
 
     let loaded = false;
-    let dwellTimer = null;
     let lastTrackedPath = null;
 
     function currentPath() {
@@ -58,20 +56,11 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       }
     }
 
-    function clearDwellTimer() {
-      if (dwellTimer !== null) {
-        window.clearTimeout(dwellTimer);
-        dwellTimer = null;
-      }
-    }
-
     function detachListeners() {
       // Must pass matching capture: true so the capture-phase listeners are removed.
       HUMAN_EVENTS.forEach((evt) =>
         window.removeEventListener(evt, loadAnalytics, { capture: true })
       );
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      clearDwellTimer();
     }
 
     function loadAnalytics() {
@@ -113,22 +102,10 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       }
     }
 
-    function onVisibilityChange() {
-      if (document.visibilityState === 'hidden') {
-        clearDwellTimer();
-        return;
-      }
-      if (!loaded && dwellTimer === null) {
-        dwellTimer = window.setTimeout(loadAnalytics, VISIBLE_DWELL_MS);
-      }
-    }
-
     // Capture phase ensures gtag initializes before document/element handlers (e.g. search shortcuts).
     HUMAN_EVENTS.forEach((evt) =>
       window.addEventListener(evt, loadAnalytics, { capture: true, passive: true })
     );
-    document.addEventListener('visibilitychange', onVisibilityChange);
     document.addEventListener('astro:page-load', onPageLoad);
-    onVisibilityChange();
   })();
 </script>

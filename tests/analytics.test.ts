@@ -265,18 +265,18 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
 }
 
 describe('Analytics.astro inline script', () => {
-  it('waits for human interaction or visible dwell before loading GA4 and Clarity', () => {
+  it('waits for human interaction before loading GA4 and Clarity', () => {
     const { mockWindow, appendedScripts, timers, triggerWindowEvent } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       webdriver: false,
     });
 
-    // Not loaded synchronously on initial page load (blocks 0s headless scrapers)
+    // Not loaded synchronously on initial page load and schedules no passive dwell timer
     expect(mockWindow.gtag).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
-    expect(timers.size).toBe(1);
+    expect(timers.size).toBe(0);
 
-    // Loads once on first human interaction and clears pending dwell timer
+    // Loads once on first human interaction
     triggerWindowEvent('pointerdown');
     expect(typeof mockWindow.gtag).toBe('function');
     expect(Array.isArray(mockWindow.dataLayer)).toBe(true);
@@ -293,42 +293,26 @@ describe('Analytics.astro inline script', () => {
     expect(appendedScripts).toHaveLength(2);
   });
 
-  it('loads GA4 and Clarity after visible dwell without interaction', () => {
-    const { mockWindow, appendedScripts, timers, flushTimers } = runAnalyticsScript({
-      hostname: 'eddiewelker.com',
-      webdriver: false,
-    });
-
-    expect(timers.size).toBe(1);
-    const [{ delay }] = [...timers.values()];
-    expect(delay).toBe(2500);
-
-    flushTimers();
-    expect(typeof mockWindow.gtag).toBe('function');
-    expect(typeof mockWindow.clarity).toBe('function');
-    expect(appendedScripts).toHaveLength(2);
-  });
-
-  it('pauses dwell timer while tab is hidden and starts it when visible', () => {
-    const { mockWindow, appendedScripts, timers, setVisibility, flushTimers } = runAnalyticsScript({
-      hostname: 'eddiewelker.com',
-      webdriver: false,
-      visibilityState: 'hidden',
-    });
+  // Guards against: passive headless bots triggering GA4/Clarity without any user interaction.
+  it('stays unloaded without human interaction even across visibility changes', () => {
+    const { mockWindow, appendedScripts, timers, docListeners, setVisibility, flushTimers } =
+      runAnalyticsScript({
+        hostname: 'eddiewelker.com',
+        webdriver: false,
+        visibilityState: 'hidden',
+      });
 
     expect(timers.size).toBe(0);
-    expect(appendedScripts).toHaveLength(0);
+    expect(docListeners.get('visibilitychange') ?? []).toHaveLength(0);
 
     setVisibility('visible');
-    expect(timers.size).toBe(1);
-
     setVisibility('hidden');
-    expect(timers.size).toBe(0);
-
     setVisibility('visible');
     flushTimers();
-    expect(typeof mockWindow.gtag).toBe('function');
-    expect(appendedScripts).toHaveLength(2);
+
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(mockWindow.clarity).toBeUndefined();
+    expect(appendedScripts).toHaveLength(0);
   });
 
   it('skips GA4 and Clarity initialization when navigator.webdriver is true', () => {
@@ -551,9 +535,9 @@ describe('analytics client helpers', () => {
     expect((stubWin.__analyticsQueue as unknown[]).length).toBe(20);
   });
 
-  it('delivers pre-load trackEvent calls once Analytics.astro finishes dwell timer', () => {
+  it('delivers pre-load trackEvent calls once Analytics.astro loads on human interaction', () => {
     // Guards against: 404.astro firing page_not_found on astro:page-load before gtag initializes.
-    const { mockWindow, flushTimers, getGtagCalls } = runAnalyticsScript({
+    const { mockWindow, triggerWindowEvent, getGtagCalls } = runAnalyticsScript({
       hostname: 'eddiewelker.com',
       pathname: '/broken-link',
       title: '404',
@@ -563,7 +547,7 @@ describe('analytics client helpers', () => {
     trackEvent('page_not_found', { missing_path: '/broken-link' });
     expect(getGtagCalls()).toEqual([]);
 
-    flushTimers();
+    triggerWindowEvent('scroll');
     const events = getGtagCalls().filter((call) => call[0] === 'event');
     expect(events).toEqual([
       [
@@ -874,14 +858,14 @@ describe('analytics client helpers', () => {
       expect(eventName).toMatch(/^[a-z][a-z0-9_]{0,39}$/);
 
       if (mechanism === 'trackEvent') {
-        const { mockWindow, flushTimers, getGtagCalls } = runAnalyticsScript({
+        const { mockWindow, triggerWindowEvent, getGtagCalls } = runAnalyticsScript({
           hostname: 'eddiewelker.com',
           pathname: '/',
           title: 'Home',
         });
         vi.stubGlobal('window', mockWindow);
         trackEvent(eventName, { source_file: file });
-        flushTimers();
+        triggerWindowEvent('pointerdown');
         expect(getGtagCalls()).toContainEqual(['event', eventName, { source_file: file }]);
       } else {
         // Direct window.gtag calls are only permitted in <script is:inline> files where module imports

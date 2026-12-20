@@ -246,11 +246,45 @@ function resolveScannedTrackingDate(raw, nowDayMs, newPublishWindowDays) {
   return ageDays >= 0 && ageDays <= newPublishWindowDays ? raw.publishedDate : null;
 }
 
+function isWithinTrackedWindow(trackedDate, scannedDate, windowDays = MIN_BASELINE_AGE_DAYS) {
+  const trackedDay = toUtcDayMs(trackedDate);
+  const scannedDay = toUtcDayMs(scannedDate);
+  if (trackedDay === null || scannedDay === null) return false;
+  const deltaDays = (scannedDay - trackedDay) / DAY_MS;
+  return deltaDays >= 0 && deltaDays <= windowDays;
+}
+
+function toRefreshCandidate(raw) {
+  if (!raw || raw.draft === true || !raw.updatedDate) return null;
+  const urlPath = normalizeUrlPath(raw.urlPath);
+  const updatedMs = new Date(raw.updatedDate).getTime();
+  if (!urlPath || Number.isNaN(updatedMs)) return null;
+  return {
+    type: String(raw.type || 'page'),
+    title: String(raw.title || urlPath),
+    urlPath,
+    updatedDate: raw.updatedDate,
+    draft: false,
+    ...(raw.match === 'prefix' ? { match: 'prefix' } : {}),
+  };
+}
+
+function upsertRefreshCandidate(byPath, candidate, replaceOnTie) {
+  const existing = byPath.get(candidate.urlPath);
+  const candidateMs = new Date(candidate.updatedDate).getTime();
+  const existingMs = existing ? new Date(existing.updatedDate).getTime() : -Infinity;
+  const shouldReplace = replaceOnTie ? candidateMs >= existingMs : candidateMs > existingMs;
+  if (!existing || shouldReplace) {
+    byPath.set(candidate.urlPath, candidate);
+  }
+}
+
 /**
  * Merge scanned frontmatter entries with manually tracked non-markdown page updates.
  * Uses mature updatedDate (>= 28 days after publish), falls back to publishedDate for
  * recently published posts (within 60 days) so launch day counts as a tracked change,
- * and always keeps explicit entries from tracked-refreshes.json.
+ * and preserves explicit tracked-refreshes.json entries against minor Markdown edits
+ * within their 28-day post window.
  * @param {Array<{ type?: string, title?: string, urlPath?: string, publishedDate?: string | Date | null, updatedDate?: string | Date | null, draft?: boolean }>} scannedEntries
  * @param {Array<{ type?: string, title?: string, urlPath?: string, updatedDate?: string | Date | null, draft?: boolean }>} trackedEntries
  * @param {{ now?: Date, newPublishWindowDays?: number }} [opts]
@@ -260,35 +294,28 @@ export function mergeTrackedRefreshEntries(
   trackedEntries = [],
   { now = new Date(), newPublishWindowDays = NEW_PUBLISH_TRACK_WINDOW_DAYS } = {}
 ) {
+  const trackedByPath = new Map();
+  for (const raw of trackedEntries) {
+    const candidate = toRefreshCandidate(raw);
+    if (candidate) upsertRefreshCandidate(trackedByPath, candidate, true);
+  }
+
   const byPath = new Map();
   const nowDayMs = toUtcDayMs(now);
-  const eligibleScanned = scannedEntries
-    .filter((raw) => raw && raw.draft !== true)
-    .map((raw) => {
-      const trackedDate = resolveScannedTrackingDate(raw, nowDayMs, newPublishWindowDays);
-      return trackedDate ? { ...raw, updatedDate: trackedDate } : null;
-    })
-    .filter(Boolean);
-
-  for (const raw of [...eligibleScanned, ...trackedEntries]) {
-    if (!raw || raw.draft === true || !raw.updatedDate) continue;
-    const urlPath = normalizeUrlPath(raw.urlPath);
-    const updatedMs = new Date(raw.updatedDate).getTime();
-    if (!urlPath || Number.isNaN(updatedMs)) continue;
-
-    const candidate = {
-      type: String(raw.type || 'page'),
-      title: String(raw.title || urlPath),
-      urlPath,
-      updatedDate: raw.updatedDate,
-      draft: false,
-      ...(raw.match === 'prefix' ? { match: 'prefix' } : {}),
-    };
-
-    const existing = byPath.get(urlPath);
-    if (!existing || updatedMs > new Date(existing.updatedDate).getTime()) {
-      byPath.set(urlPath, candidate);
+  for (const raw of scannedEntries) {
+    if (!raw || raw.draft === true) continue;
+    const trackedDate = resolveScannedTrackingDate(raw, nowDayMs, newPublishWindowDays);
+    const candidate = trackedDate ? toRefreshCandidate({ ...raw, updatedDate: trackedDate }) : null;
+    if (!candidate) continue;
+    const explicit = trackedByPath.get(candidate.urlPath);
+    if (explicit && isWithinTrackedWindow(explicit.updatedDate, candidate.updatedDate)) {
+      continue;
     }
+    upsertRefreshCandidate(byPath, candidate, false);
+  }
+
+  for (const candidate of trackedByPath.values()) {
+    upsertRefreshCandidate(byPath, candidate, true);
   }
 
   return [...byPath.values()];

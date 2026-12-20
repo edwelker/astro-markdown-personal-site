@@ -542,15 +542,23 @@ def test_scan_content_refreshes_tracks_new_publishes_and_ignores_early_edit_date
 
 
 def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path: Path) -> None:
-    """Guards against: losing tracked-refreshes notes/baselines on date ties or shadowing newer Markdown edits."""
+    """Guards against: losing tracked-refreshes notes/baselines on ties or minor in-window Markdown edits."""
     recipes_dir = tmp_path / "content" / "recipes"
     recipes_dir.mkdir(parents=True)
     (recipes_dir / "chili.md").write_text(
         '---\ntitle: "Chili"\nupdatedDate: 2026-12-12\n---\n',
         encoding="utf-8",
     )
+    (recipes_dir / "boxty.md").write_text(
+        '---\ntitle: "Boxty Crosslink Edit"\nupdatedDate: 2026-12-14\n---\n',
+        encoding="utf-8",
+    )
     (recipes_dir / "bread.md").write_text(
-        '---\ntitle: "Bread Newer"\nupdatedDate: 2026-12-11\n---\n',
+        '---\ntitle: "Bread Post-Window Refresh"\nupdatedDate: 2027-01-03\n---\n',
+        encoding="utf-8",
+    )
+    (recipes_dir / "corned_beef.md").write_text(
+        '---\ntitle: "Corned Beef"\nupdatedDate: 2026-12-20\n---\n',
         encoding="utf-8",
     )
     (recipes_dir / "soup.md").write_text(
@@ -572,10 +580,32 @@ def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path
                 },
                 {
                     "type": "recipe",
+                    "title": "Irish Boxty",
+                    "urlPath": "/recipes/boxty/",
+                    "updatedDate": "2026-12-05",
+                    "note": "Dec 5 title rewrite",
+                    "baseline": {"clicks": 2, "impressions": 110, "ctr": 1.82, "position": 10.1},
+                },
+                {
+                    "type": "recipe",
                     "title": "Bread Older",
                     "urlPath": "/recipes/bread/",
                     "updatedDate": "2026-12-05",
                     "note": "Old note",
+                },
+                {
+                    "type": "recipe",
+                    "title": "Corned Beef Dec 5",
+                    "urlPath": "/recipes/corned_beef/",
+                    "updatedDate": "2026-12-05",
+                    "note": "Initial refresh",
+                },
+                {
+                    "type": "recipe",
+                    "title": "Corned Beef Dec 20",
+                    "urlPath": "/recipes/corned_beef/",
+                    "updatedDate": "2026-12-20",
+                    "note": "Explicit replacement experiment",
                 },
                 {
                     "type": "page",
@@ -593,11 +623,26 @@ def test_discover_tracked_experiments_merges_markdown_and_json_metadata(tmp_path
         tracked_path=tracked_file, content_dir=tmp_path / "content"
     )
     by_path = {entry["url_path"]: entry for entry in merged}
-    assert set(by_path) == {"/recipes/chili/", "/recipes/bread/", "/recipes/soup/", "/gas/"}
+    assert set(by_path) == {
+        "/recipes/chili/",
+        "/recipes/boxty/",
+        "/recipes/bread/",
+        "/recipes/corned_beef/",
+        "/recipes/soup/",
+        "/gas/",
+    }
     assert by_path["/recipes/chili/"]["note"] == "Retitled for dried beans"
     assert by_path["/recipes/chili/"]["baseline"]["impressions"] == 59
-    assert by_path["/recipes/bread/"]["updated_date"] == "2026-12-11"
+    # Minor Markdown edit 9 days later stays anchored to the Dec 5 tracked experiment + baseline
+    assert by_path["/recipes/boxty/"]["updated_date"] == "2026-12-05"
+    assert by_path["/recipes/boxty/"]["note"] == "Dec 5 title rewrite"
+    assert by_path["/recipes/boxty/"]["baseline"]["impressions"] == 110
+    # Markdown edit 29 days later (> 28-day window) starts a fresh cycle
+    assert by_path["/recipes/bread/"]["updated_date"] == "2027-01-03"
     assert by_path["/recipes/bread/"]["note"] == ""
+    # Newer explicit entry in tracked-refreshes.json supersedes the older tracked entry
+    assert by_path["/recipes/corned_beef/"]["updated_date"] == "2026-12-20"
+    assert by_path["/recipes/corned_beef/"]["note"] == "Explicit replacement experiment"
     assert by_path["/recipes/soup/"]["updated_date"] == "2026-12-05"
     assert by_path["/gas/"]["note"] == "Shortened title"
 
