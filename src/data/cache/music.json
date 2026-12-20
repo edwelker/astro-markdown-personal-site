@@ -1,6 +1,6 @@
 {
   "user": {
-    "scrobbles": 280084
+    "scrobbles": 280113
   },
   "history": [
     {
@@ -72,13 +72,13 @@
     {
       "dayName": "Sun",
       "date": "2026-12-20",
-      "hours": "0.1",
+      "hours": "1.8",
       "lastHours": "1.5",
       "topArtist": "George Enescu",
-      "topArtistUrl": "https://listenbrainz.org/search/?search_term=George%20Enescu&search_type=artist",
-      "topAlbum": "Enescu / Prokofiev / Szymanowski",
-      "topAlbumArtist": "George Enescu",
-      "topAlbumUrl": "https://listenbrainz.org/album/1294cd16-7227-4929-8240-a57b8c9497d0/"
+      "topArtistUrl": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+      "topAlbum": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
+      "topAlbumArtist": "Heitor Villa-Lobos",
+      "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album"
     }
   ],
   "week": {
@@ -102,15 +102,21 @@
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "name": "Sergei Prokofiev",
+        "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
+        "plays": "24",
+        "image": ""
+      },
+      {
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
         "plays": "20",
         "image": ""
       },
       {
-        "name": "Sergei Prokofiev",
-        "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "19",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "20",
         "image": ""
       },
       {
@@ -120,9 +126,9 @@
         "image": ""
       },
       {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-        "plays": "17",
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+        "plays": "16",
         "image": ""
       },
       {
@@ -164,6 +170,12 @@
       {
         "name": "Carlos Guastavino",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20Guastavino&search_type=artist",
+        "plays": "6",
+        "image": ""
+      },
+      {
+        "name": "Heitor Villa-Lobos",
+        "url": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos&search_type=artist",
         "plays": "6",
         "image": ""
       },
@@ -234,12 +246,6 @@
         "image": ""
       },
       {
-        "name": "George Gershwin",
-        "url": "https://listenbrainz.org/artist/65744963-191a-44ef-a3c7-b693a808a158/",
-        "plays": "3",
-        "image": ""
-      },
-      {
         "name": "Hans Gál",
         "url": "https://listenbrainz.org/artist/37ed5f74-65bc-4da5-a2ed-47a626b53313/",
         "plays": "3",
@@ -279,12 +285,6 @@
         "name": "ohGr",
         "url": "https://listenbrainz.org/artist/bf307de0-a1c5-4cd9-b7e5-aa6d8aede3fb/",
         "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "George Enescu",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu&search_type=artist",
-        "plays": "1",
         "image": ""
       },
       {
@@ -446,10 +446,24 @@
         "image": ""
       },
       {
+        "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
+        "url": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
+        "artist": "Heitor Villa-Lobos",
+        "plays": "6",
+        "image": ""
+      },
+      {
         "name": "SUP-955 - Violin & Cello Concertos",
         "url": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl%20SUP-955%20-%20Violin%20%26%20Cello%20Concertos&search_type=album",
         "artist": "Hindemith / Gertler, Tortelier, Ancerl",
         "plays": "6",
+        "image": ""
+      },
+      {
+        "name": "Enescu / Prokofiev / Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
+        "artist": "Sergei Prokofiev",
+        "plays": "5",
         "image": ""
       },
       {
@@ -484,6 +498,13 @@
         "name": "BARBER: Piano Concerto / Die Natali / Medea's Meditation",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20BARBER%3A%20Piano%20Concerto%20%2F%20Die%20Natali%20%2F%20Medea's%20Meditation&search_type=album",
         "artist": "Samuel Barber",
+        "plays": "4",
+        "image": ""
+      },
+      {
+        "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
+        "artist": "George Enescu",
         "plays": "4",
         "image": ""
       },
@@ -537,9 +558,23 @@
         "image": ""
       },
       {
-        "name": "Gershwin: Rhapsody In Blue, An American in Paris, Piano Concerto in F",
-        "url": "https://listenbrainz.org/album/17bda3f7-52e3-4e31-a941-86405aa009f5/",
-        "artist": "George Gershwin",
+        "name": "Cello Sonatas",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonatas&search_type=album",
+        "artist": "George Enescu",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Enescu / Prokofiev / Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
+        "artist": "Karol Szymanowski",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Enescu / Prokofiev / Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
+        "artist": "George Enescu",
         "plays": "3",
         "image": ""
       },
@@ -563,41 +598,6 @@
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "3",
         "image": "https://coverartarchive.org/release/d60131aa-788a-4f83-b44e-fe3e0ed51c32/33330699984-250.jpg"
-      },
-      {
-        "name": "Stravinsky: Pétrouchka / Prokofiev: Sonate no. 7 / Webern: Variationen, op. 27 / Boulez: Sonate no. 2",
-        "url": "https://listenbrainz.org/album/11c0cbda-777b-4afe-be4c-3cdc40861783/",
-        "artist": "Anton Webern",
-        "plays": "3",
-        "image": "https://coverartarchive.org/release/e96d5218-8aee-47f7-a865-2aa1650049a3/40085752803-250.jpg"
-      },
-      {
-        "name": "Stravinsky: Pétrouchka / Prokofiev: Sonate no. 7 / Webern: Variationen, op. 27 / Boulez: Sonate no. 2",
-        "url": "https://listenbrainz.org/album/6385a1a5-94d9-4319-b406-8999a3031e8b/",
-        "artist": "Sergei Prokofiev",
-        "plays": "3",
-        "image": "https://coverartarchive.org/release/707d76bd-b990-4411-922e-cc2c0e6e0fc4/33725963287-250.jpg"
-      },
-      {
-        "name": "Stravinsky: Pétrouchka / Prokofiev: Sonate No. 7 / Webern: Variationen, Op. 27 / Boulez: Sonate No. 2",
-        "url": "https://listenbrainz.org/search/?search_term=Igor%20Stravinsky%20Stravinsky%3A%20P%C3%A9trouchka%20%2F%20Prokofiev%3A%20Sonate%20No.%207%20%2F%20Webern%3A%20Variationen%2C%20Op.%2027%20%2F%20Boulez%3A%20Sonate%20No.%202&search_type=album",
-        "artist": "Igor Stravinsky",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "These Killing Times",
-        "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
-        "artist": "Emma Ruth Rundle",
-        "plays": "3",
-        "image": "https://coverartarchive.org/release/601e423b-237d-4681-92e9-f328d5cdbaa6/46259256746-250.jpg"
-      },
-      {
-        "name": "Asturiana: Songs from Spain and Argentina",
-        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
-        "artist": "Carlos López Buchardo",
-        "plays": "2",
-        "image": ""
       }
     ],
     "tracks": [
@@ -696,6 +696,13 @@
         "name": "Pastorale d'été (Summer Pastoral)",
         "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Pastorale%20d'%C3%A9t%C3%A9%20(Summer%20Pastoral)&search_type=track",
         "artist": "Arthur Honegger",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Symphonie Concertante for Cello and Orchestra in B-flat minor, op. 8: Assez lent -",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphonie%20Concertante%20for%20Cello%20and%20Orchestra%20in%20B-flat%20minor%2C%20op.%208%3A%20Assez%20lent%20-&search_type=track",
+        "artist": "George Enescu",
         "plays": "2",
         "image": ""
       },
@@ -873,13 +880,6 @@
         "artist": "Ludwig van Beethoven",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var V (Marcia. Allegretto)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20V%20(Marcia.%20Allegretto)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -888,7 +888,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "286",
+        "plays": "291",
         "image": ""
       },
       {
@@ -904,15 +904,15 @@
         "image": ""
       },
       {
-        "name": "Emma Ruth Rundle",
-        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
-        "plays": "89",
-        "image": ""
-      },
-      {
         "name": "Nikolai Tcherepnin",
         "url": "https://listenbrainz.org/artist/6775554d-38f8-4771-a036-a779c88c582a/",
         "plays": "81",
+        "image": ""
+      },
+      {
+        "name": "Emma Ruth Rundle",
+        "url": "https://listenbrainz.org/artist/7ba593b9-79d4-4860-92c8-ade2a1ef4551/",
+        "plays": "79",
         "image": ""
       },
       {
@@ -976,14 +976,14 @@
         "image": ""
       },
       {
-        "name": "Anna Clyne",
-        "url": "https://listenbrainz.org/search/?search_term=Anna%20Clyne&search_type=artist",
-        "plays": "44",
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "47",
         "image": ""
       },
       {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "name": "Anna Clyne",
+        "url": "https://listenbrainz.org/search/?search_term=Anna%20Clyne&search_type=artist",
         "plays": "44",
         "image": ""
       },
@@ -1084,6 +1084,12 @@
         "image": ""
       },
       {
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+        "plays": "22",
+        "image": ""
+      },
+      {
         "name": "Pig",
         "url": "https://listenbrainz.org/artist/b8964f14-e88f-4070-8ed1-fa18ac44e034/",
         "plays": "22",
@@ -1118,12 +1124,6 @@
         "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
         "plays": "20",
         "image": ""
-      },
-      {
-        "name": "Switchblade Symphony",
-        "url": "https://listenbrainz.org/artist/e20c20e9-8b3d-4dc3-b8d9-374869cfa12a/",
-        "plays": "19",
-        "image": ""
       }
     ],
     "albums": [
@@ -1131,7 +1131,7 @@
         "name": "These Killing Times",
         "url": "https://listenbrainz.org/album/f9ade1f3-14b3-4d5b-a1f5-74524841b114/",
         "artist": "Emma Ruth Rundle",
-        "plays": "87",
+        "plays": "77",
         "image": "https://coverartarchive.org/release/601e423b-237d-4681-92e9-f328d5cdbaa6/46259256746-250.jpg"
       },
       {
@@ -1427,20 +1427,6 @@
         "name": "Enough",
         "url": "https://musicbrainz.org/recording/ac8062e7-22c9-47e6-a713-5ee2b7a8bcb8",
         "artist": "Emma Ruth Rundle",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Oceans Of Time",
-        "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
-        "artist": "Emma Ruth Rundle",
-        "plays": "12",
-        "image": ""
-      },
-      {
-        "name": "Powerless",
-        "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
-        "artist": "Emma Ruth Rundle",
         "plays": "12",
         "image": ""
       },
@@ -1452,38 +1438,52 @@
         "image": ""
       },
       {
-        "name": "Human Kindness",
-        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
+        "name": "Powerless",
+        "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
         "artist": "Emma Ruth Rundle",
         "plays": "11",
+        "image": ""
+      },
+      {
+        "name": "Oceans Of Time",
+        "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
+        "artist": "Emma Ruth Rundle",
+        "plays": "10",
         "image": ""
       },
       {
         "name": "Catherine Wheel",
         "url": "https://musicbrainz.org/recording/2e767f49-1cb4-4e82-ad8a-7a98850ccbdb",
         "artist": "Emma Ruth Rundle",
-        "plays": "10",
+        "plays": "9",
         "image": ""
       },
       {
         "name": "Don't Delay Heaven",
         "url": "https://musicbrainz.org/recording/0f9a827f-5337-4363-9187-c86ec591c0ad",
         "artist": "Emma Ruth Rundle",
-        "plays": "10",
+        "plays": "9",
         "image": ""
       },
       {
         "name": "God's Picture",
         "url": "https://musicbrainz.org/recording/f96c42dc-beb3-4ff8-b8d0-2576d7f63f0a",
         "artist": "Emma Ruth Rundle",
-        "plays": "10",
+        "plays": "9",
+        "image": ""
+      },
+      {
+        "name": "Human Kindness",
+        "url": "https://musicbrainz.org/recording/dff557b1-e257-4d7a-80dd-82389282f67f",
+        "artist": "Emma Ruth Rundle",
+        "plays": "9",
         "image": ""
       },
       {
         "name": "Anvil",
         "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
         "artist": "Emma Ruth Rundle",
-        "plays": "9",
+        "plays": "8",
         "image": ""
       },
       {
@@ -1696,7 +1696,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "786",
+        "plays": "791",
         "image": ""
       },
       {
@@ -1738,7 +1738,7 @@
       {
         "name": "Pyotr Ilyich Tchaikovsky",
         "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "163",
+        "plays": "149",
         "image": ""
       },
       {
@@ -1778,15 +1778,15 @@
         "image": ""
       },
       {
-        "name": "Einstürzende Neubauten",
-        "url": "https://listenbrainz.org/artist/6e9ac29b-798c-4af7-8d9e-55cdc72a999c/",
-        "plays": "113",
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "115",
         "image": ""
       },
       {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-        "plays": "112",
+        "name": "Einstürzende Neubauten",
+        "url": "https://listenbrainz.org/artist/6e9ac29b-798c-4af7-8d9e-55cdc72a999c/",
+        "plays": "113",
         "image": ""
       },
       {
@@ -1916,6 +1916,12 @@
         "image": ""
       },
       {
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+        "plays": "59",
+        "image": ""
+      },
+      {
         "name": "Grateful Dead",
         "url": "https://listenbrainz.org/artist/6faa7ca7-0d99-4a5e-bfa6-1fd5037520c6/",
         "plays": "59",
@@ -1925,12 +1931,6 @@
         "name": "Lera Auerbach",
         "url": "https://listenbrainz.org/search/?search_term=Lera%20Auerbach&search_type=artist",
         "plays": "59",
-        "image": ""
-      },
-      {
-        "name": "Richard Strauss",
-        "url": "https://listenbrainz.org/artist/94320f83-8c79-4a39-8fd6-b16eccd93d9f/",
-        "plays": "55",
         "image": ""
       }
     ],
