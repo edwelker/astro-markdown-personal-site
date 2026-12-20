@@ -14,9 +14,9 @@ Part programmer, cellist, biker, cook, and photographer, I live in the suburbs o
 
 ## Work
 
-I'm a Staff Software Engineer with over 15 years of experience.
+I'm a Staff Software Engineer with over 15 years of experience. Currently, I focus on platform engineering, developer tooling, and delivery workflows.
 
-For nearly two decades, I worked at the [National Center for Biotechnology Information (NCBI)](https://www.ncbi.nlm.nih.gov/), where I wrote code and more. I led the technical migration of NCBI's core stack, from a proprietary legacy XSLT system to a modern Python and Django ecosystem. I architected the high-scale redesign of [PubMed.gov](https://pubmed.ncbi.nlm.nih.gov/) to handle over 5 million daily requests and built a centralized Internal Developer Platform that aggregated data from 47 different sources.
+Before that, I spent nearly two decades at the [National Center for Biotechnology Information (NCBI)](https://www.ncbi.nlm.nih.gov/). I led the migration of NCBI's core stack from a proprietary legacy XSLT system to Python and Django, architected the redesign of [PubMed.gov](https://pubmed.ncbi.nlm.nih.gov/) for over 5 million daily requests, and built an Internal Developer Platform that pulled together data from 47 sources.
 
 I've managed 30-person engineering groups, standardized hiring processes to vet thousands of candidates, and taught Git and CI/CD curriculums to hundreds of established developers.
 
@@ -52,4 +52,4 @@ I used to use [WordPress](https://wordpress.org/) to make things easier, but I f
 
 You can find the source code for this site on [GitHub](https://github.com/edwelker/astro-markdown-personal-site/tree/astro). Note that the astro branch is the active one; the master branch contains the previous Hugo-based version.
 
-I wrote about [the transition from WordPress to Hugo to Astro](/blog/2026/01/06/wordpress-to-hugo-to-astro/). I also build small personal utilities here when the mood strikes, like my [local gas price tracker](/gas/).
+I wrote about [the transition from WordPress to Hugo to Astro](/blog/2026/01/06/wordpress-to-hugo-to-astro/). On public projects like this one, I also pair coding agents with deterministic guardrails (schema checks, build tests, and small eval sets built from real bugs). I build small personal utilities here when the mood strikes, like my [local gas price tracker](/gas/).

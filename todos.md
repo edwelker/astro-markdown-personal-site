@@ -48,6 +48,9 @@ These come straight from the December 2026 content audit and monthly digest. Eac
   - `/blog/*` combined baseline (48 pages): 4 clicks, 930 impressions, 0.43% CTR, weighted avg pos 30.9 (first-party cover photos for `og:image`/`twitter:image`/JSON-LD on blog posts and recipes, `og:type="article"` with `article:*` tags on blog posts, and site-wide `max-image-preview:large`).
 - [ ] Check December 20 2014 Corned Beef blog post update after January 17, 2027 (compare 28-day pre window Nov 22 to Dec 19 against post window Dec 21 to Jan 17; leave `st-patricks-day-corned-beef-and-cabbage-irish-soda-bread.md` alone until Jan 18 so the comparison stays clean). Logged in [tracked-refreshes.json](ops/ideas/tracked-refreshes.json).
   - `/blog/2014/03/16/st-patricks-day-corned-beef-and-cabbage-irish-soda-bread/`: 0 clicks, 12 impressions, 0% CTR, avg pos 38.2 (linked to new `/recipes/st-patricks-day-corned-beef-and-cabbage/`, fixed double-apostrophe tag, and reworded `~$10`).
+- [ ] Check December 20 `/` and `/about/` clarity update after January 17, 2027 (compare 28-day pre window Nov 22 to Dec 19 against post window Dec 21 to Jan 17; leave `/` intro/meta and `/about/` alone until Jan 18 so the comparison stays clean). Logged in [tracked-refreshes.json](ops/ideas/tracked-refreshes.json).
+  - `/`: 3 clicks, 23 impressions, 13.04% CTR, avg pos 14.1 (two-paragraph Staff Software Engineer intro with NCBI/PubMed scale, updated `HOME.DESCRIPTION`, aligned `Person` JSON-LD).
+  - `/about/`: 0 clicks, 20 impressions, 0% CTR, avg pos 21.1 (added employer-free current Staff role line, tightened NCBI paragraph, added public coding-agent/guardrails note, aligned `Person` JSON-LD).
 - [ ] Do a quick visual check in [Microsoft Clarity](https://clarity.microsoft.com/) (Heatmaps -> `/` -> Scroll and Click tabs) and [GA4](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Traffic acquisition, and Pages and screens) to see what visitors actually click on the homepage.
 
 ## Bigger writing ideas
@@ -63,7 +66,7 @@ Concrete, specific posts (bike builds, local spots, real engineering migrations,
 - [ ] Review the daily activity sparkline prototype at [/drafts/activity-sparkline/](https://eddiewelker.com/drafts/activity-sparkline/) ([src/pages/drafts/activity-sparkline.astro](src/pages/drafts/activity-sparkline.astro)) and decide whether to place a version on `/` or `/dash/`.
 - [ ] Optional `MusicStats.astro` album layout alternative: featured #1 album (`80px` cover with corner play-count pill) above compact `36px` #2 and #3 rows (evaluated as Variant A in Dec 2026; currently using uniform `48px` cover rows).
 - [ ] Consider applying the `MusicStats.astro` refactors and visual patterns from [DESIGN.md](DESIGN.md) (shared `music-stats.ts` helpers, daily top artist + top album, clean `48px` album rows, `no-underline` lists, 50/50 grid alignment) to the full `/music/` page ([src/pages/music.astro](src/pages/music.astro)).
-- [ ] Refresh the [/about/](https://eddiewelker.com/about/) page (both about you and about how the site works).
+- [x] Refresh the [/about/](https://eddiewelker.com/about/) page (both about you and about how the site works).
 - [ ] Build a dedicated photo gallery page.
 - [ ] Export and visualize your Concert Archives history.
 - [ ] Add a Wandrer integration to the cycling section.

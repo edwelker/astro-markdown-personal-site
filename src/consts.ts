@@ -13,7 +13,7 @@ export const SITE = {
 export const HOME: Metadata = {
   TITLE: 'Home',
   DESCRIPTION:
-    'The personal site of Eddie Welker. Software Engineer, Cyclist, Cellist, Photographer, Cook, Woodworker, Laurel, MD, USA.',
+    'Eddie Welker is a Staff Software Engineer in Laurel, MD, focused on platform engineering and large-scale Python systems. Bikes, cello, recipes, photos, and notes.',
 };
 
 export const BLOG: Metadata = {

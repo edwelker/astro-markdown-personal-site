@@ -25,6 +25,10 @@
     font-weight: 500;
   }
 
+  .home-intro .link {
+    display: inline;
+  }
+
   .home-more-link {
     margin-left: 0.75rem;
     font-size: var(--text-sm);
