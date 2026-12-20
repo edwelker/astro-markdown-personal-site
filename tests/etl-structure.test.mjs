@@ -39,4 +39,17 @@ describe('ETL Script Structure', () => {
       expect(fs.existsSync(cachePath), `Missing cache fallback file: ${cachePath}`).toBe(true);
     });
   });
+
+  it('prevents cache merge conflicts on re-runs and overlapping rebuild runs', () => {
+    // Guards against: rebuild.yml re-runs checking out a stale github.sha or overlapping runs colliding on src/data/cache/.
+    const workflowPath = path.join(process.cwd(), '.github', 'workflows', 'rebuild.yml');
+    const workflow = fs.readFileSync(workflowPath, 'utf-8');
+
+    expect(workflow).toMatch(
+      /^\s*concurrency:\s*\n\s*group:\s*update-cache-\$\{\{\s*github\.ref\s*\}\}\s*\n\s*cancel-in-progress:\s*false\b/m
+    );
+    expect(workflow).toMatch(
+      /uses:\s*actions\/checkout@[^\n]+\n\s*with:\s*\n\s*ref:\s*\$\{\{\s*github\.ref_name\s*\}\}/
+    );
+  });
 });
