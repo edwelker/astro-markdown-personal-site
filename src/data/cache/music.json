@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280154
+    "scrobbles": 280229
   },
   "history": [
-    {
-      "dayName": "Tue",
-      "date": "2026-12-15",
-      "hours": "5.0",
-      "lastHours": "2.3",
-      "topArtist": "Ludwig van Beethoven",
-      "topArtistUrl": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
-      "topAlbum": "Theme and Variations II",
-      "topAlbumArtist": "Ludwig van Beethoven",
-      "topAlbumUrl": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/"
-    },
     {
       "dayName": "Wed",
       "date": "2026-12-16",
@@ -79,20 +68,31 @@
       "topAlbum": "Respighi: Ballad of the Gnomes and Three Botticelli Pictures",
       "topAlbumArtist": "Ottorino Respighi",
       "topAlbumUrl": "https://listenbrainz.org/album/035bb2af-02e0-401f-aabd-38c74c000f48/"
+    },
+    {
+      "dayName": "Tue",
+      "date": "2026-12-22",
+      "hours": "4.4",
+      "lastHours": "5.0",
+      "topArtist": "George Balanchine's The Nutcracker",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker&search_type=artist",
+      "topAlbum": "George Balanchine's The Nutcracker - Music From The Original Soundtrack",
+      "topAlbumArtist": "George Balanchine's The Nutcracker",
+      "topAlbumUrl": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20George%20Balanchine's%20The%20Nutcracker%20-%20Music%20From%20The%20Original%20Soundtrack&search_type=album"
     }
   ],
   "week": {
     "artists": [
       {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "43",
+        "name": "George Balanchine's The Nutcracker",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker&search_type=artist",
+        "plays": "51",
         "image": ""
       },
       {
-        "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
-        "plays": "38",
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
+        "plays": "48",
         "image": ""
       },
       {
@@ -102,20 +102,20 @@
         "image": ""
       },
       {
-        "name": "Sergei Prokofiev",
-        "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "27",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "26",
+        "image": ""
+      },
+      {
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+        "plays": "23",
         "image": ""
       },
       {
         "name": "Karol Szymanowski",
         "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-        "plays": "20",
-        "image": ""
-      },
-      {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
         "plays": "20",
         "image": ""
       },
@@ -126,15 +126,9 @@
         "image": ""
       },
       {
-        "name": "Robert Schumann",
-        "url": "https://listenbrainz.org/artist/b90c4001-4c7d-4de2-a3e0-1afbc548af54/",
-        "plays": "18",
-        "image": ""
-      },
-      {
-        "name": "George Enescu",
-        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
-        "plays": "16",
+        "name": "Sergei Prokofiev",
+        "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
+        "plays": "14",
         "image": ""
       },
       {
@@ -222,12 +216,6 @@
         "image": ""
       },
       {
-        "name": "G.F. Malipiero",
-        "url": "https://listenbrainz.org/search/?search_term=G.F.%20Malipiero&search_type=artist",
-        "plays": "3",
-        "image": ""
-      },
-      {
         "name": "Hans Gál",
         "url": "https://listenbrainz.org/artist/37ed5f74-65bc-4da5-a2ed-47a626b53313/",
         "plays": "3",
@@ -240,12 +228,6 @@
         "image": ""
       },
       {
-        "name": "R. Malipiero",
-        "url": "https://listenbrainz.org/search/?search_term=R.%20Malipiero&search_type=artist",
-        "plays": "3",
-        "image": ""
-      },
-      {
         "name": "Alberto Ginastera",
         "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera&search_type=artist",
         "plays": "2",
@@ -254,12 +236,6 @@
       {
         "name": "Carlos López Buchardo",
         "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo&search_type=artist",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Castelnuovo-Tedesco",
-        "url": "https://listenbrainz.org/search/?search_term=Castelnuovo-Tedesco&search_type=artist",
         "plays": "2",
         "image": ""
       },
@@ -322,9 +298,40 @@
         "url": "https://listenbrainz.org/search/?search_term=Max%20Reger&search_type=artist",
         "plays": "1",
         "image": ""
+      },
+      {
+        "name": "Otto Nicolai",
+        "url": "https://listenbrainz.org/search/?search_term=Otto%20Nicolai&search_type=artist",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Pierre Boulez",
+        "url": "https://listenbrainz.org/search/?search_term=Pierre%20Boulez&search_type=artist",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Veruca Salt",
+        "url": "https://listenbrainz.org/artist/86e8e21a-d29f-47d2-bbf0-e079f7044e71/",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Victor Hely-Hutchinson",
+        "url": "https://listenbrainz.org/search/?search_term=Victor%20Hely-Hutchinson&search_type=artist",
+        "plays": "1",
+        "image": ""
       }
     ],
     "albums": [
+      {
+        "name": "George Balanchine's The Nutcracker - Music From The Original Soundtrack",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20George%20Balanchine's%20The%20Nutcracker%20-%20Music%20From%20The%20Original%20Soundtrack&search_type=album",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "51",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/3c/e1/91/mzi.dwjiaxyo.jpg/300x300bb.jpg"
+      },
       {
         "name": "Narcisse et Echo / Prelude to \"La princesse lointaine\"",
         "url": "https://listenbrainz.org/search/?search_term=Nikolai%20Tcherepnin%20Narcisse%20et%20Echo%20%2F%20Prelude%20to%20%22La%20princesse%20lointaine%22&search_type=album",
@@ -340,18 +347,11 @@
         "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
       },
       {
-        "name": "Theme and Variations II",
-        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
-        "artist": "Ludwig van Beethoven",
+        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
+        "artist": "Samuel Barber",
         "plays": "20",
-        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
-      },
-      {
-        "name": "Complete Piano Concertos",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%20Complete%20Piano%20Concertos&search_type=album",
-        "artist": "Ludwig van Beethoven",
-        "plays": "18",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/1e/1b/d21e1bea-4511-a818-a760-13050067a4e1/06UMGIM36643.rgb.jpg/300x300bb.jpg"
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
       },
       {
         "name": "Respighi: Ballad of the Gnomes and Three Botticelli Pictures",
@@ -361,18 +361,11 @@
         "image": "https://coverartarchive.org/release/46855e73-615e-4a47-bb59-face175574fc/5873944558-250.jpg"
       },
       {
-        "name": "Theme and variations II",
-        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
-        "artist": "Robert Schumann",
-        "plays": "18",
-        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
-      },
-      {
-        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
-        "artist": "Samuel Barber",
-        "plays": "14",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
+        "name": "Ballet Suites",
+        "url": "https://listenbrainz.org/album/3ba6c57d-23c0-4884-b180-591d00afc939/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "15",
+        "image": "https://coverartarchive.org/release/cc106bd6-3e2a-457b-a95a-c964804dfbb2/28273822680-250.jpg"
       },
       {
         "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
@@ -380,13 +373,6 @@
         "artist": "Arthur Honegger",
         "plays": "12",
         "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
-      },
-      {
-        "name": "Summer Night Suite, Op. 123 / Seven, They Are Seven / The Meeting of the Volga",
-        "url": "https://listenbrainz.org/album/ef5a0817-23f9-4d11-9dc8-a44bcba3f501/",
-        "artist": "Sergei Prokofiev",
-        "plays": "12",
-        "image": "https://coverartarchive.org/release/ba1b862c-368d-4178-a781-6897553800ea/28675997764-250.jpg"
       },
       {
         "name": "Violin Concertos / Mythes",
@@ -404,10 +390,10 @@
       },
       {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
+        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "9",
-        "image": ""
+        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
       },
       {
         "name": "Asturiana: Songs from Spain and Argentina",
@@ -431,9 +417,9 @@
         "image": ""
       },
       {
-        "name": "Ballet Suites",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Ballet%20Suites&search_type=album",
-        "artist": "Pyotr Ilyich Tchaikovsky",
+        "name": "Symphony 4 / Chamber Symphony / Nuages D'Automne Sur Les Forêts",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphony%204%20%2F%20Chamber%20Symphony%20%2F%20Nuages%20D'Automne%20Sur%20Les%20For%C3%AAts&search_type=album",
+        "artist": "George Enescu",
         "plays": "7",
         "image": ""
       },
@@ -455,6 +441,13 @@
         "name": "SUP-955 - Violin & Cello Concertos",
         "url": "https://listenbrainz.org/search/?search_term=Hindemith%20%2F%20Gertler%2C%20Tortelier%2C%20Ancerl%20SUP-955%20-%20Violin%20%26%20Cello%20Concertos&search_type=album",
         "artist": "Hindemith / Gertler, Tortelier, Ancerl",
+        "plays": "6",
+        "image": ""
+      },
+      {
+        "name": "Violin Concertos",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concertos&search_type=album",
+        "artist": "Sergei Prokofiev",
         "plays": "6",
         "image": ""
       },
@@ -499,13 +492,6 @@
         "artist": "George Enescu",
         "plays": "4",
         "image": ""
-      },
-      {
-        "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
-        "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
-        "artist": "Sergei Prokofiev",
-        "plays": "4",
-        "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
       },
       {
         "name": "Streichquartette - Gesamtaufnahme",
@@ -557,27 +543,6 @@
         "image": ""
       },
       {
-        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
-        "url": "https://listenbrainz.org/search/?search_term=R.%20Malipiero%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
-        "artist": "R. Malipiero",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Mario Castelnuovo-Tedesco–Gian Francesco Malipiero–Riccardo Malipiero: Cello concertos",
-        "url": "https://listenbrainz.org/search/?search_term=G.F.%20Malipiero%20Mario%20Castelnuovo-Tedesco%E2%80%93Gian%20Francesco%20Malipiero%E2%80%93Riccardo%20Malipiero%3A%20Cello%20concertos&search_type=album",
-        "artist": "G.F. Malipiero",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "PROKOFIEV: Piano Concerto No. 2 / TCHAIKOVSKY: Piano Concerto No. 1",
-        "url": "https://listenbrainz.org/album/747c6901-8ef9-460d-a0af-264e9b17b571/",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "3",
-        "image": "https://coverartarchive.org/release/d60131aa-788a-4f83-b44e-fe3e0ed51c32/33330699984-250.jpg"
-      },
-      {
         "name": "Stravinsky: Pétrouchka / Prokofiev: Sonate no. 7 / Webern: Variationen, op. 27 / Boulez: Sonate no. 2",
         "url": "https://listenbrainz.org/album/11c0cbda-777b-4afe-be4c-3cdc40861783/",
         "artist": "Anton Webern",
@@ -604,6 +569,41 @@
         "artist": "George Enescu",
         "plays": "3",
         "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Carlos%20L%C3%B3pez%20Buchardo%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Carlos López Buchardo",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Asturiana: Songs from Spain and Argentina",
+        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
+        "artist": "Alberto Ginastera",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Cello Concertos",
+        "url": "https://listenbrainz.org/album/143c5b73-3d37-4540-a533-bc45fba5986a/",
+        "artist": "Mario Castelnuovo-Tedesco",
+        "plays": "2",
+        "image": "https://coverartarchive.org/release/2a276c17-fd2c-4ee1-8dc9-d9e1f1ed3cf8/36932747126-250.jpg"
+      },
+      {
+        "name": "Four Centuries Of Christmas Music",
+        "url": "https://listenbrainz.org/search/?search_term=Igor%20Stravinsky%20Four%20Centuries%20Of%20Christmas%20Music&search_type=album",
+        "artist": "Igor Stravinsky",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Four Centuries Of Christmas Music",
+        "url": "https://listenbrainz.org/search/?search_term=Johann%20Sebastian%20Bach%20Four%20Centuries%20Of%20Christmas%20Music&search_type=album",
+        "artist": "Johann Sebastian Bach",
+        "plays": "2",
+        "image": ""
       }
     ],
     "tracks": [
@@ -611,7 +611,7 @@
         "name": "Die natali, Op. 37",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "8",
+        "plays": "9",
         "image": ""
       },
       {
@@ -625,7 +625,203 @@
         "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "4",
+        "plays": "5",
+        "image": ""
+      },
+      {
+        "name": "Act I: Father-Daughter Dance/Grandparent's Arrival",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Father-Daughter%20Dance%2FGrandparent's%20Arrival&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Act I: Gifts/Herr Drosselmeier's Arrival with his Nephew/Toy Dolls/Toy Soldier",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Gifts%2FHerr%20Drosselmeier's%20Arrival%20with%20his%20Nephew%2FToy%20Dolls%2FToy%20Soldier&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Act I: March",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20March&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Act I: Marie and Fritz Awake/Guests Arrive/Unveiling of the Christmas Tree",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Marie%20and%20Fritz%20Awake%2FGuests%20Arrive%2FUnveiling%20of%20the%20Christmas%20Tree&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Commando March",
+        "url": "https://musicbrainz.org/recording/456f2e62-f333-446c-8b60-6e2964aa7600",
+        "artist": "Samuel Barber",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Concerto For Piano And Orchestra: III. Allegro Molto",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Concerto%20For%20Piano%20And%20Orchestra%3A%20III.%20Allegro%20Molto&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Overture",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Overture&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: I. Ouverture miniature. Allegro giusto",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20I.%20Ouverture%20miniature.%20Allegro%20giusto&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: a. Marche. Tempo di marcia viva",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20a.%20Marche.%20Tempo%20di%20marcia%20viva&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: b. Danse de la Fée-Dragée. Andante non troppo",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20b.%20Danse%20de%20la%20F%C3%A9e-Drag%C3%A9e.%20Andante%20non%20troppo&search_type=track",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Act I: Gifts/Herr Drosselmeier's Gifts: Hobby Horse, The Nutcracker",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Gifts%2FHerr%20Drosselmeier's%20Gifts%3A%20Hobby%20Horse%2C%20The%20Nutcracker&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: Grandfather's Dance",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Grandfather's%20Dance&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: Guests Depart",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Guests%20Depart&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: Marie's Dream",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Marie's%20Dream&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: Nutcracker and Marie Depart for the Pine Forest",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Nutcracker%20and%20Marie%20Depart%20for%20the%20Pine%20Forest&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: The Battle",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20The%20Battle&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act I: Waltz of the Snowflakes",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20I%3A%20Waltz%20of%20the%20Snowflakes&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Candy Cane",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Candy%20Cane&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Coffee",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Coffee&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Finale",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Finale&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Hot Chocolate",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Hot%20Chocolate&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Marzipan",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Marzipan&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Mother Ginger and her Polichinelles",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Mother%20Ginger%20and%20her%20Polichinelles&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Sugarplum Fairy",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Sugarplum%20Fairy&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Sugarplum Fairy and Cavalier Coda",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Sugarplum%20Fairy%20and%20Cavalier%20Coda&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Sugarplum Fairy and Cavalier Pas de Deux",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Sugarplum%20Fairy%20and%20Cavalier%20Pas%20de%20Deux&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Tea",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Tea&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Act II: Waltz of the Flowers",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20Act%20II%3A%20Waltz%20of%20the%20Flowers&search_type=track",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "2",
         "image": ""
       },
       {
@@ -636,15 +832,15 @@
         "image": ""
       },
       {
-        "name": "Commando March",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Commando%20March&search_type=track",
+        "name": "Concerto for Piano and Orchestra: I. Allegro appassionato",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Concerto%20for%20Piano%20and%20Orchestra%3A%20I.%20Allegro%20appassionato&search_type=track",
         "artist": "Samuel Barber",
         "plays": "2",
         "image": ""
       },
       {
-        "name": "Concerto For Piano And Orchestra: III. Allegro Molto",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Concerto%20For%20Piano%20And%20Orchestra%3A%20III.%20Allegro%20Molto&search_type=track",
+        "name": "Concerto For Piano And Orchestra: II. Canzone: Moderato",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Concerto%20For%20Piano%20And%20Orchestra%3A%20II.%20Canzone%3A%20Moderato&search_type=track",
         "artist": "Samuel Barber",
         "plays": "2",
         "image": ""
@@ -690,202 +886,6 @@
         "artist": "Arthur Honegger",
         "plays": "2",
         "image": ""
-      },
-      {
-        "name": "The Nutcracker, Suite from the Ballet, Op. 71: I. Ouverture miniature. Allegro giusto",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20I.%20Ouverture%20miniature.%20Allegro%20giusto&search_type=track",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: a. Marche. Tempo di marcia viva",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20a.%20Marche.%20Tempo%20di%20marcia%20viva&search_type=track",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "The Nutcracker, Suite from the Ballet, Op. 71: II. Danses caractéristiques: b. Danse de la Fée-Dragée. Andante non troppo",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20The%20Nutcracker%2C%20Suite%20from%20the%20Ballet%2C%20Op.%2071%3A%20II.%20Danses%20caract%C3%A9ristiques%3A%20b.%20Danse%20de%20la%20F%C3%A9e-Drag%C3%A9e.%20Andante%20non%20troppo&search_type=track",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Three Botticelli Pictures: I. Spring",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20I.%20Spring&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Three Botticelli Pictures: III. The Birth of Venus",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20III.%20The%20Birth%20of%20Venus&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Triste",
-        "url": "https://listenbrainz.org/search/?search_term=Alberto%20Ginastera%20Triste&search_type=track",
-        "artist": "Alberto Ginastera",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Une Cantate de Noël (A Christmas Cantata): De profundis clamavi",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Une%20Cantate%20de%20No%C3%ABl%20(A%20Christmas%20Cantata)%3A%20De%20profundis%20clamavi&search_type=track",
-        "artist": "Arthur Honegger",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Une Cantate de Noël (A Christmas Cantata): Laudate Dominum omnes gentes",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Une%20Cantate%20de%20No%C3%ABl%20(A%20Christmas%20Cantata)%3A%20Laudate%20Dominum%20omnes%20gentes&search_type=track",
-        "artist": "Arthur Honegger",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Une Cantate de Noël (A Christmas Cantata): Ne craignez point",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Une%20Cantate%20de%20No%C3%ABl%20(A%20Christmas%20Cantata)%3A%20Ne%20craignez%20point&search_type=track",
-        "artist": "Arthur Honegger",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Vom Himmel hoch",
-        "url": "https://listenbrainz.org/search/?search_term=Igor%20Stravinsky%20Vom%20Himmel%20hoch&search_type=track",
-        "artist": "Igor Stravinsky",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "12 deutsche geistliche: Gesänge No. 6, WoO \"O Jesulein suss\" (Arr. For Choir)",
-        "url": "https://listenbrainz.org/search/?search_term=Max%20Reger%2012%20deutsche%20geistliche%3A%20Ges%C3%A4nge%20No.%206%2C%20WoO%20%22O%20Jesulein%20suss%22%20(Arr.%20For%20Choir)&search_type=track",
-        "artist": "Max Reger",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Thema (Tempo moderato)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Thema%20(Tempo%20moderato)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var I",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20I&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var II",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20II&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var III",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20III&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var IV",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20IV&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "5 Variations in D, WoO 79 on 'Rule Britannia': Var V - Coda",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%205%20Variations%20in%20D%2C%20WoO%2079%20on%20'Rule%20Britannia'%3A%20Var%20V%20-%20Coda&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Thema (Adagio)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Thema%20(Adagio)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var I",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20I&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var II (Allegro ma non troppo)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20II%20(Allegro%20ma%20non%20troppo)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var III (Allegretto)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20III%20(Allegretto)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var IV (Tempo di menuetto)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20IV%20(Tempo%20di%20menuetto)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var V (Marcia. Allegretto)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20V%20(Marcia.%20Allegretto)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in F, op. 34: Var VI (Allegretto) - Coda",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20F%2C%20op.%2034%3A%20Var%20VI%20(Allegretto)%20-%20Coda&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Thema (Andantino)",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Thema%20(Andantino)&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var I",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20I&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var II",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20II&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "6 Variations in G, WoO 70 on 'Nel cor piu non mi sento': Var III",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%206%20Variations%20in%20G%2C%20WoO%2070%20on%20'Nel%20cor%20piu%20non%20mi%20sento'%3A%20Var%20III&search_type=track",
-        "artist": "Ludwig van Beethoven",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -894,7 +894,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "294",
+        "plays": "297",
         "image": ""
       },
       {
@@ -946,6 +946,12 @@
         "image": ""
       },
       {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "61",
+        "image": ""
+      },
+      {
         "name": "Carl Nielsen",
         "url": "https://listenbrainz.org/search/?search_term=Carl%20Nielsen&search_type=artist",
         "plays": "58",
@@ -958,18 +964,6 @@
         "image": ""
       },
       {
-        "name": "Siouxsie and the Banshees",
-        "url": "https://listenbrainz.org/artist/78ea5ea1-3c4d-4b7e-ac5d-68900319ebe2/",
-        "plays": "58",
-        "image": ""
-      },
-      {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "53",
-        "image": ""
-      },
-      {
         "name": "Claude Debussy",
         "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
         "plays": "52",
@@ -978,6 +972,12 @@
       {
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
+        "plays": "51",
+        "image": ""
+      },
+      {
+        "name": "George Balanchine's The Nutcracker",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker&search_type=artist",
         "plays": "51",
         "image": ""
       },
@@ -1012,6 +1012,12 @@
         "image": ""
       },
       {
+        "name": "Siouxsie and the Banshees",
+        "url": "https://listenbrainz.org/artist/78ea5ea1-3c4d-4b7e-ac5d-68900319ebe2/",
+        "plays": "38",
+        "image": ""
+      },
+      {
         "name": "God Lives Underwater",
         "url": "https://listenbrainz.org/artist/dda71dfb-3df9-48f9-90ac-577d3d2b2a01/",
         "plays": "34",
@@ -1042,14 +1048,20 @@
         "image": ""
       },
       {
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "30",
+        "image": ""
+      },
+      {
         "name": "Александр Николаевич Черепнин",
         "url": "https://listenbrainz.org/search/?search_term=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%BD%D0%B8%D0%BD&search_type=artist",
         "plays": "30",
         "image": ""
       },
       {
-        "name": "Sofia Gubaidulina",
-        "url": "https://listenbrainz.org/search/?search_term=Sofia%20Gubaidulina&search_type=artist",
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
         "plays": "29",
         "image": ""
       },
@@ -1072,12 +1084,6 @@
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "24",
-        "image": ""
-      },
-      {
         "name": "Ottorino Respighi",
         "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
         "plays": "23",
@@ -1087,12 +1093,6 @@
         "name": "Witold Lutosławski",
         "url": "https://listenbrainz.org/artist/180c07bf-5a33-4d54-b9bb-be7f83b26309/",
         "plays": "23",
-        "image": ""
-      },
-      {
-        "name": "George Enescu",
-        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
-        "plays": "22",
         "image": ""
       },
       {
@@ -1169,6 +1169,13 @@
         "image": "https://coverartarchive.org/release/8ad10f73-923a-4c2e-8973-81dc3e8259da/20792224358-250.jpg"
       },
       {
+        "name": "George Balanchine's The Nutcracker - Music From The Original Soundtrack",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20George%20Balanchine's%20The%20Nutcracker%20-%20Music%20From%20The%20Original%20Soundtrack&search_type=album",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "51",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/3c/e1/91/mzi.dwjiaxyo.jpg/300x300bb.jpg"
+      },
+      {
         "name": "Anna Clyne: Abstractions",
         "url": "https://listenbrainz.org/album/2b1f383d-75d2-4335-95fa-bdc832335cf3/",
         "artist": "Anna Clyne",
@@ -1198,10 +1205,10 @@
       },
       {
         "name": "Arturo Benedetti Michelangeli plays Debussy",
-        "url": "https://listenbrainz.org/album/8a07973e-2828-3818-abd9-6fb73983a082/",
+        "url": "https://listenbrainz.org/album/a937107b-9d87-4bcd-b8ab-adfeb9ca3206/",
         "artist": "Claude Debussy",
         "plays": "36",
-        "image": "https://coverartarchive.org/release/910493a2-1457-3738-8850-2a85d3ea720c/27691530653-250.jpg"
+        "image": "https://coverartarchive.org/release/5c6ebf88-64b8-4eb0-afc9-213000c073a8/32342296074-250.jpg"
       },
       {
         "name": "Elastica",
@@ -1254,10 +1261,10 @@
       },
       {
         "name": "Complete Piano Concertos",
-        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%20Complete%20Piano%20Concertos&search_type=album",
+        "url": "https://listenbrainz.org/album/32ce8745-1066-3b66-a102-ac8a3caaeb30/",
         "artist": "Ludwig van Beethoven",
         "plays": "24",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/1e/1b/d21e1bea-4511-a818-a760-13050067a4e1/06UMGIM36643.rgb.jpg/300x300bb.jpg"
+        "image": "https://coverartarchive.org/release/5744181e-8127-4bf7-9994-ddcf71ed90e7/6316300423-250.jpg"
       },
       {
         "name": "Symphony no. 5 / The Year 1941",
@@ -1288,13 +1295,6 @@
         "image": ""
       },
       {
-        "name": "Juju",
-        "url": "https://listenbrainz.org/album/844bfb05-2b51-35e2-8063-1c8e6746c781/",
-        "artist": "Siouxsie and the Banshees",
-        "plays": "21",
-        "image": "https://coverartarchive.org/release/3d8e6ee7-b4f9-4dc6-bb7a-2ea5e53d5d01/7976593755-250.jpg"
-      },
-      {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
         "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
         "artist": "Sergei Prokofiev",
@@ -1307,6 +1307,13 @@
         "artist": "Igor Stravinsky",
         "plays": "20",
         "image": "https://coverartarchive.org/release/d8bf12c5-ea03-4d19-b5ab-6c3c19610612/6704510051-250.jpg"
+      },
+      {
+        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "20",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
       },
       {
         "name": "Piano Concertos Nos. 1-5",
@@ -1324,10 +1331,10 @@
       },
       {
         "name": "Theme and Variations II",
-        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%20Theme%20and%20Variations%20II&search_type=album",
         "artist": "Ludwig van Beethoven",
         "plays": "20",
-        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
+        "image": ""
       },
       {
         "name": "Earth, Sea & Air",
@@ -1370,13 +1377,6 @@
         "artist": "Robert Schumann",
         "plays": "18",
         "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
-      },
-      {
-        "name": "Complete String Quartets / Reflections on the theme B-A-C-H / Quintet / Trio / Freue Dich!",
-        "url": "https://listenbrainz.org/search/?search_term=Sofia%20Gubaidulina%20Complete%20String%20Quartets%20%2F%20Reflections%20on%20the%20theme%20B-A-C-H%20%2F%20Quintet%20%2F%20Trio%20%2F%20Freue%20Dich!&search_type=album",
-        "artist": "Sofia Gubaidulina",
-        "plays": "17",
-        "image": ""
       },
       {
         "name": "Kodaly: Orchestral Works",
@@ -1465,6 +1465,13 @@
         "image": ""
       },
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "9",
+        "image": ""
+      },
+      {
         "name": "Don't Delay Heaven",
         "url": "https://musicbrainz.org/recording/0f9a827f-5337-4363-9187-c86ec591c0ad",
         "artist": "Emma Ruth Rundle",
@@ -1489,13 +1496,6 @@
         "name": "Anvil",
         "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
         "artist": "Emma Ruth Rundle",
-        "plays": "8",
-        "image": ""
-      },
-      {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
         "plays": "8",
         "image": ""
       },
@@ -1612,6 +1612,13 @@
         "image": ""
       },
       {
+        "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "5",
+        "image": ""
+      },
+      {
         "name": "Piano Concerto No. 2 in G minor, Op. 16: IV. Finale: Allegro tempestoso",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Piano%20Concerto%20No.%202%20in%20G%20minor%2C%20Op.%2016%3A%20IV.%20Finale%3A%20Allegro%20tempestoso&search_type=track",
         "artist": "Sergei Prokofiev",
@@ -1687,13 +1694,6 @@
         "artist": "Anna Clyne",
         "plays": "4",
         "image": ""
-      },
-      {
-        "name": "Color Field: II. Red",
-        "url": "https://listenbrainz.org/search/?search_term=Anna%20Clyne%20Color%20Field%3A%20II.%20Red&search_type=track",
-        "artist": "Anna Clyne",
-        "plays": "4",
-        "image": ""
       }
     ]
   },
@@ -1702,7 +1702,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "794",
+        "plays": "773",
         "image": ""
       },
       {
@@ -1750,12 +1750,6 @@
       {
         "name": "Anna Clyne",
         "url": "https://listenbrainz.org/artist/896c0134-6aa8-46ff-b5b7-f332aa4a6145/",
-        "plays": "128",
-        "image": ""
-      },
-      {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
         "plays": "128",
         "image": ""
       },
@@ -1811,6 +1805,12 @@
         "name": "William Walton",
         "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
         "plays": "106",
+        "image": ""
+      },
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "103",
         "image": ""
       },
       {
@@ -1898,6 +1898,12 @@
         "image": ""
       },
       {
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
+        "plays": "66",
+        "image": ""
+      },
+      {
         "name": "Sophia Jani",
         "url": "https://listenbrainz.org/artist/b436b16f-dc93-4a61-a6fb-80d01c706ffa/",
         "plays": "66",
@@ -1919,12 +1925,6 @@
         "name": "Philip Glass",
         "url": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
         "plays": "60",
-        "image": ""
-      },
-      {
-        "name": "George Enescu",
-        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
-        "plays": "59",
         "image": ""
       },
       {
@@ -1998,13 +1998,6 @@
         "image": "https://coverartarchive.org/release/50950b7b-db98-4a4f-9a96-1240cc159016/39876093854-250.jpg"
       },
       {
-        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
-        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "72",
-        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
-      },
-      {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
         "url": "https://listenbrainz.org/album/57237125-7ba5-4e8c-b96b-77a28a115b7f/",
         "artist": "Sergei Prokofiev",
@@ -2033,13 +2026,6 @@
         "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
       },
       {
-        "name": "Prokofiev: Winter Bonfire (World Premiere with the Original Text)",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Prokofiev%3A%20Winter%20Bonfire%20(World%20Premiere%20with%20the%20Original%20Text)&search_type=album",
-        "artist": "Sergei Prokofiev",
-        "plays": "57",
-        "image": ""
-      },
-      {
         "name": "Boulez Conducts Bartók",
         "url": "https://listenbrainz.org/album/fe5001d0-6da2-49d0-87a8-2f148365c109/",
         "artist": "Béla Bartók",
@@ -2059,6 +2045,13 @@
         "artist": "Bohuslav Martinů",
         "plays": "54",
         "image": "https://coverartarchive.org/release/f37b362c-e1b9-4318-8df0-20ceb3f1efae/42365782932-250.jpg"
+      },
+      {
+        "name": "George Balanchine's The Nutcracker - Music From The Original Soundtrack",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Balanchine's%20The%20Nutcracker%20George%20Balanchine's%20The%20Nutcracker%20-%20Music%20From%20The%20Original%20Soundtrack&search_type=album",
+        "artist": "George Balanchine's The Nutcracker",
+        "plays": "51",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/3c/e1/91/mzi.dwjiaxyo.jpg/300x300bb.jpg"
       },
       {
         "name": "Grundstück",
@@ -2089,6 +2082,13 @@
         "image": "https://coverartarchive.org/release/75e29dd8-36f7-4fca-9252-b9e53bbeeb04/33131700504-250.jpg"
       },
       {
+        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
+        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "50",
+        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
+      },
+      {
         "name": "Digster Live Session",
         "url": "https://listenbrainz.org/album/4734c7c0-05ab-4941-b4a9-3ee0e3156c38/",
         "artist": "Zella Day",
@@ -2111,10 +2111,10 @@
       },
       {
         "name": "Theme and Variations II",
-        "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
+        "url": "https://listenbrainz.org/search/?search_term=Ludwig%20van%20Beethoven%20Theme%20and%20Variations%20II&search_type=album",
         "artist": "Ludwig van Beethoven",
         "plays": "47",
-        "image": "https://coverartarchive.org/release/1b79eef2-db99-4032-b0a2-d1ab198279ee/25104618515-250.jpg"
+        "image": ""
       },
       {
         "name": "Kicker",
@@ -2139,10 +2139,10 @@
       },
       {
         "name": "The Three-Cornered Hat",
-        "url": "https://listenbrainz.org/search/?search_term=Frederica%20von%20Stade%2C%20Andr%C3%A9%20Previn%2C%20Pittsburgh%20Symphony%20Orchestra%20The%20Three-Cornered%20Hat&search_type=album",
+        "url": "https://listenbrainz.org/album/fdc36ccd-e714-4636-851f-4ee81fd46ac9/",
         "artist": "Frederica von Stade, André Previn, Pittsburgh Symphony Orchestra",
         "plays": "45",
-        "image": ""
+        "image": "https://coverartarchive.org/release/6efa46f0-7bea-4b8b-a767-124e82b98832/7097527855-250.jpg"
       },
       {
         "name": "Orange",
