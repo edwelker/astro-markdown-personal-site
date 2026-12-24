@@ -2,7 +2,7 @@
 title: "Haluski Kapusta (Polish Cabbage and Noodles)"
 description: "Comfort food at its best: homemade noodles tossed with buttery sautéed cabbage and onions. A Polish classic refined with notes on texture and essential acidity."
 date: 2020-02-18T16:17:00
-updatedDate: 2026-12-05T13:50:00-05:00
+updatedDate: 2026-12-24T17:49:00-05:00
 prepTime: "PT20M"
 cookTime: "PT25M"
 totalTime: "PT45M"
@@ -46,3 +46,28 @@ draft: false
 * For a quick version, just use a 1lb bag of egg noodles.
 * Authentic Variation (Bacon or Kielbasa): Fry 4oz of chopped bacon first. Use the rendered fat instead of some butter to cook the onions/cabbage for better flavor.
 * Authentic Variation (Sauerkraut): Replace half the fresh cabbage with rinsed sauerkraut to add natural acidity and texture.
+
+## 2026 Version & Polish-Style Updates
+
+*A quick note before diving in: I'm Polish-American, not Polish, and I can't read or write Polish. I'm always trying to play with this recipe, improve how it eats, and learn more about where it actually came from.*
+
+These updates bridge the original Polish-American haluski above with traditional Polish *łazanki z kapustą*:
+
+* **Alternate Dough Variant (Rolled Łazanki Squares):** Use the exact same base dough ratio (1.5 cups all-purpose flour, 1 egg, 1/2 tsp salt, 2 to 3 tbsp warm water instead of milk). Knead until smooth and stiff, rest 15 to 20 minutes to relax the gluten, roll thin, and cut into 1-inch squares. Warm water rolls cleaner and gives a chewier bite, and flat 1-inch squares match the shape and texture of chopped cabbage rather than clumping or turning soft. For softer spoon-dropped dumplings instead, increase the liquid to 1/3 to 1/2 cup milk or water for a thick batter, with no kneading or resting required.
+* **Cabbage Cut & Weight:** Specify 2 lbs of cabbage (for reliable 0.5x/2x scaling) and cut it into 1-inch squares instead of thin shreds so it matches the noodle texture and browns evenly without tangling.
+* **Fat Ratio:** Increase the fat from 1/2 stick of butter to 4 tbsp butter plus 2 tbsp neutral oil (or a full stick of butter over medium-low heat) so a full head of cabbage actually browns instead of steaming.
+* **Noodle Water Instead of Broth:** Replace the 1/2 cup chicken broth with 1/2 cup reserved starchy noodle cooking water. It emulsifies with the butter to glaze the noodles and keeps the base recipe vegetarian.
+* **Spice Timing:** Move whole caraway seeds to step 4 so they bloom in the butter with the onions instead of tasting raw and woody. Keep dried marjoram in the last 5 minutes so it does not turn bitter.
+* **Built-in Acidity:** Replace half the fresh cabbage (1 lb fresh, 1 lb sauerkraut) with squeezed lacto-fermented sauerkraut simmered for 20 minutes with 2 bay leaves and 2 to 3 allspice berries. If using 100% fresh cabbage, deglaze the pan with 1 to 2 tbsp apple cider vinegar at the end.
+* **Meatless Umami:** Add 8 oz sliced cremini mushrooms (or a handful of rehydrated dried porcini) sautéed with the onions to provide the savory depth that bacon or kiełbasa adds in non-fasting versions.
+* **Seasoning & Condiments:** Omit garlic and remove yellow mustard from the required acid list. Treat freshly cracked black pepper (1 to 1.5 tsp) as a primary seasoning, and use sour cream (*śmietana*) as the traditional tabletop addition. Clarify salt type (kosher vs. table) for consistent salinity.
+
+## Research & History
+
+* **Haluski vs. Łazanki vs. Strapačky:** "Haluski kapusta" is a Polish-American / Rust Belt immigrant hybrid. In Poland, cabbage and noodles is called *łazanki z kapustą* (flat square egg noodles with fresh cabbage and/or sauerkraut, onions, mushrooms, black pepper, marjoram or dill, and optionally smoked pork). In Slovakia, *halušky* are dumplings made from finely grated raw potatoes, flour, and salt (no egg), and the sauerkraut version is called *strapačky* (*kapustové halušky*).
+* **What Kluski Actually Means:** *Kluski* is the broad Polish umbrella term for soft dumplings and thick homemade noodles, distinct from dried extruded pasta (*makaron*). In the US, the term narrowed to mean thick, dense, wavy bagged egg noodles (such as Mrs. Weiss' or Inn Maid) used as a shortcut for American haluski.
+* **Noodle Shapes from the Same Dough:**
+  * *Łazanki:* Flat 1-inch squares rolled and cut from stiff egg dough; sits between *kluski* and *makaron* and is the traditional choice for cabbage.
+  * *Zacierki:* Small pinched bits of stiff flour-and-egg dough dropped into boiling water (what the original version of this recipe makes; traditionally served in milk soup or broths).
+  * *Kluski kładzione:* Literally "laid dumplings," made by increasing the liquid in the same base dough to form a thick batter dropped by the spoonful for a softer, puffier texture.
+* **Potato Kluski (Not Used Here):** *Kluski śląskie* (chewy round boiled potato and potato starch dumplings with a thumbprint for gravy) and *kopytka* (diamond-cut boiled potato dumplings) are side dishes for braised meats and sauces, not cabbage and noodles.
