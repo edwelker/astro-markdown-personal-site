@@ -198,6 +198,24 @@ const ldJson = buildRecipeJsonLd({
         <button type="button" id="recipe-reset-btn" class="recipe-reset-btn is-hidden">
           Reset
         </button>
+        <div class="recipe-font-group" role="group" aria-label="Adjust recipe text size">
+          <button
+            type="button"
+            data-font-step="-1"
+            aria-label="Decrease recipe text size"
+            class="recipe-font-btn"
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            data-font-step="1"
+            aria-label="Increase recipe text size"
+            class="recipe-font-btn"
+          >
+            A+
+          </button>
+        </div>
       </div>
 
       {data.coverPhoto &&
@@ -676,6 +694,61 @@ const ldJson = buildRecipeJsonLd({
       },
       { signal }
     );
+
+    // Font size toggle (A- / A+), persisted in localStorage
+    const fontScaleKey = 'recipe-font-scale';
+    const fontSteps = [0.9, 1, 1.125, 1.25, 1.4];
+    const fontButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-font-step]')
+    );
+
+    const loadFontScale = (): number => {
+      try {
+        const stored = Number(localStorage.getItem(fontScaleKey));
+        return fontSteps.includes(stored) ? stored : 1;
+      } catch {
+        return 1;
+      }
+    };
+
+    let currentFontScale = loadFontScale();
+
+    const applyFontScale = (scale: number) => {
+      currentFontScale = scale;
+      main.style.setProperty('--recipe-font-scale', String(scale));
+      const idx = fontSteps.indexOf(scale);
+      for (const btn of fontButtons) {
+        const step = Number(btn.dataset.fontStep);
+        btn.disabled = (step < 0 && idx <= 0) || (step > 0 && idx >= fontSteps.length - 1);
+      }
+    };
+
+    applyFontScale(currentFontScale);
+
+    for (const btn of fontButtons) {
+      btn.addEventListener(
+        'click',
+        () => {
+          const step = Number(btn.dataset.fontStep);
+          const idx = fontSteps.indexOf(currentFontScale);
+          const nextIdx = Math.max(0, Math.min(fontSteps.length - 1, idx + step));
+          const nextScale = fontSteps[nextIdx];
+          if (nextScale === currentFontScale) return;
+          applyFontScale(nextScale);
+          try {
+            localStorage.setItem(fontScaleKey, String(nextScale));
+          } catch {
+            // Ignore storage quota/privacy failures
+          }
+          trackEvent('recipe_tool_used', {
+            recipe_slug: slug,
+            tool_action: 'font_size',
+            tool_value: String(nextScale),
+          });
+        },
+        { signal }
+      );
+    }
 
     // Screen Wake Lock toggle
     const wakeBtn = document.getElementById('wake-lock-btn');
