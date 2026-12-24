@@ -19,10 +19,13 @@ interface AnalyticsRunOptions {
   webdriver?: boolean;
   initialOptOut?: string | null;
   visibilityState?: 'visible' | 'hidden';
+  outerWidth?: number;
+  outerHeight?: number;
   initialQueue?: Array<[string, Record<string, string | number | boolean>]>;
 }
 
-type ListenerEntry = { fn: () => void; capture: boolean };
+type MockEvent = { isTrusted?: boolean } | null;
+type ListenerEntry = { fn: (evt?: MockEvent) => void; capture: boolean };
 
 function loadAnalyticsInlineScript(): string {
   const source = readFileSync(resolve(process.cwd(), 'src/components/Analytics.astro'), 'utf8');
@@ -123,7 +126,7 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   const addListener = (
     map: Map<string, ListenerEntry[]>,
     event: string,
-    fn: () => void,
+    fn: (evt?: MockEvent) => void,
     opts?: boolean | { capture?: boolean }
   ) => {
     const capture = getCaptureFlag(opts);
@@ -137,7 +140,7 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   const removeListener = (
     map: Map<string, ListenerEntry[]>,
     event: string,
-    fn: () => void,
+    fn: (evt?: MockEvent) => void,
     opts?: boolean | { capture?: boolean }
   ) => {
     const capture = getCaptureFlag(opts);
@@ -151,10 +154,18 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
 
   const mockWindow: Record<string, unknown> = {
     location: locationObj,
-    addEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
-      addListener(windowListeners, event, fn, opts),
-    removeEventListener: (event: string, fn: () => void, opts?: boolean | { capture?: boolean }) =>
-      removeListener(windowListeners, event, fn, opts),
+    outerWidth: options.outerWidth ?? 1440,
+    outerHeight: options.outerHeight ?? 900,
+    addEventListener: (
+      event: string,
+      fn: (evt?: MockEvent) => void,
+      opts?: boolean | { capture?: boolean }
+    ) => addListener(windowListeners, event, fn, opts),
+    removeEventListener: (
+      event: string,
+      fn: (evt?: MockEvent) => void,
+      opts?: boolean | { capture?: boolean }
+    ) => removeListener(windowListeners, event, fn, opts),
     setTimeout: (fn: () => void, delay: number) => {
       const id = nextTimerId++;
       timers.set(id, { fn, delay });
@@ -210,9 +221,9 @@ function runAnalyticsScript(options: AnalyticsRunOptions = {}) {
   );
   fn('G-19CWWGK0FL', 'v3zc1i6h5v', mockWindow, mockNavigator, mockLocalStorage, mockDocument);
 
-  const triggerWindowEvent = (event: string) => {
+  const triggerWindowEvent = (event: string, evt: MockEvent = { isTrusted: true }) => {
     for (const entry of [...(windowListeners.get(event) ?? [])]) {
-      entry.fn();
+      entry.fn(evt);
     }
   };
   const triggerDocEvent = (event: string) => {
@@ -497,6 +508,10 @@ describe('Analytics.astro inline script', () => {
     { label: 'webdriver bot', options: { hostname: 'eddiewelker.com', webdriver: true } },
     { label: 'opted-out user', options: { hostname: 'eddiewelker.com', initialOptOut: '1' } },
     { label: 'localhost dev', options: { hostname: 'localhost' } },
+    {
+      label: 'zero-chrome headless window',
+      options: { hostname: 'eddiewelker.com', outerWidth: 0, outerHeight: 0 },
+    },
   ])('never flushes queued events or tracks soft navs for $label', ({ options }) => {
     const { mockWindow, triggerWindowEvent, navigateTo, flushTimers } = runAnalyticsScript({
       ...options,
@@ -510,6 +525,45 @@ describe('Analytics.astro inline script', () => {
     expect(mockWindow.gtag).toBeUndefined();
     expect(mockWindow.dataLayer).toBeUndefined();
     expect(mockWindow.__analyticsQueue).toHaveLength(1);
+  });
+
+  // Guards against: synthetic script-dispatched events (isTrusted: false) loading GA4/Clarity
+  // or detaching listeners before a real user interacts.
+  it('ignores untrusted synthetic events and still loads on a subsequent trusted interaction', () => {
+    const { mockWindow, appendedScripts, windowListeners, triggerWindowEvent } = runAnalyticsScript(
+      {
+        hostname: 'eddiewelker.com',
+      }
+    );
+
+    triggerWindowEvent('pointermove', { isTrusted: false });
+    triggerWindowEvent('scroll', null);
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(appendedScripts).toHaveLength(0);
+    expect(windowListeners.get('pointerdown') ?? []).toHaveLength(1);
+
+    triggerWindowEvent('pointerdown', { isTrusted: true });
+    expect(typeof mockWindow.gtag).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
+  });
+
+  // Guards against: background or prerendered hidden tabs loading GA4/Clarity before becoming visible.
+  it('ignores events while document is hidden and loads once visible and interacted with', () => {
+    const { mockWindow, appendedScripts, windowListeners, triggerWindowEvent, setVisibility } =
+      runAnalyticsScript({
+        hostname: 'eddiewelker.com',
+        visibilityState: 'hidden',
+      });
+
+    triggerWindowEvent('scroll', { isTrusted: true });
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(appendedScripts).toHaveLength(0);
+    expect(windowListeners.get('scroll') ?? []).toHaveLength(1);
+
+    setVisibility('visible');
+    triggerWindowEvent('scroll', { isTrusted: true });
+    expect(typeof mockWindow.gtag).toBe('function');
+    expect(appendedScripts).toHaveLength(2);
   });
 });
 

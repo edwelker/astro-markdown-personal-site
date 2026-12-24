@@ -26,7 +26,6 @@ These come straight from the December 2026 content audit and monthly digest. Eac
 
 ## Things to check on a phone and in analytics
 
-- [ ] Test the new mobile recipe layout on your iPhone. Open a recipe like [Instant Pot Chili](https://eddiewelker.com/recipes/instant_pot_chili/) and try the "Keep screen awake" switch, tapping ingredients to check them off, tapping steps to dim them, the floating "Ingredients" drawer while scrolled down, and the `0.5x` / `1x` / `2x` scaler. Template lives in [RecipeItem.astro](src/templates/RecipeItem.astro).
 - [ ] Check recipe results in about 30 days (early January 2027). The [Monthly Ideas Digest](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml) will automatically compare before and after search numbers for every recipe whose `updatedDate` changed on December 5. Leave `frozen_pelmeni.md` and `irish-boxty.md` alone until then. Early 7-day check (Nov 28 to Dec 4 vs. Dec 5 to Dec 11):
   - `/recipes/frozen_pelmeni/`: 53 to 70 impressions (+32%), weighted avg pos 8.5 to 4.2, 9 to 13 queries, 0 clicks.
   - `/recipes/irish-boxty/`: 15 to 27 impressions (+80%), `boxty wedges` 3 to 9 impressions (pos 6.7 to 7.4), broad `boxty` pos 87.5 to 61.6, 0 clicks.

@@ -63,8 +63,11 @@ const CLARITY_PROJECT_ID = 'v3zc1i6h5v';
       );
     }
 
-    function loadAnalytics() {
+    function loadAnalytics(evt) {
       if (loaded) return;
+      if (!evt || !evt.isTrusted) return;
+      if (document.visibilityState !== 'visible') return;
+      if (window.outerWidth === 0 && window.outerHeight === 0) return;
       loaded = true;
       detachListeners();
 
