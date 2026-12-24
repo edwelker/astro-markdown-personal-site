@@ -47,7 +47,7 @@ draft: false
 * Authentic Variation (Bacon or Kielbasa): Fry 4oz of chopped bacon first. Use the rendered fat instead of some butter to cook the onions/cabbage for better flavor.
 * Authentic Variation (Sauerkraut): Replace half the fresh cabbage with rinsed sauerkraut to add natural acidity and texture.
 
-## 2026 Version & Polish-Style Updates
+## Polish-Style Updates (2026 Version)
 
 *A quick note before diving in: I'm Polish-American, not Polish, and I can't read or write Polish. I'm always trying to play with this recipe, improve how it eats, and learn more about where it actually came from.*
 
