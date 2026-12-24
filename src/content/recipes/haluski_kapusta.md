@@ -18,7 +18,7 @@ nutrition:
   fatContent: "18 g"
 recipeIngredient:
   - "Dough: 1.5 cups flour (all-purpose)"
-  - "Dough: 1/2 tbsp salt"
+  - "Dough: 1/2 tsp salt"
   - "Dough: 1 egg"
   - "Dough: 2 tbsp milk or water (adjust for shaggy texture)"
   - "1/2 stick butter (European or Amish creamery preferred)"
