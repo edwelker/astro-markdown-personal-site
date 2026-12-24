@@ -18,6 +18,6 @@
     "src/types/**/*.ts"
   ],
   "ignore": ["public/**", "venv/**"],
-  "ignoreDependencies": ["path-browserify", "@astrojs/markdown-satteri", "cloudflare"],
-  "ignoreBinaries": ["lychee"]
+  "ignoreDependencies": ["path-browserify", "@astrojs/markdown-satteri", "cloudflare", "@lhci/cli"],
+  "ignoreBinaries": ["lychee", "lhci"]
 }
