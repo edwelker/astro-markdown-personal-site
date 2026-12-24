@@ -61,6 +61,7 @@ These updates bridge the original Polish-American haluski above with traditional
 * **Built-in Acidity:** Replace half the fresh cabbage (1 lb fresh, 1 lb sauerkraut) with squeezed lacto-fermented sauerkraut simmered for 20 minutes with 2 bay leaves and 2 to 3 allspice berries. If using 100% fresh cabbage, deglaze the pan with 1 to 2 tbsp apple cider vinegar at the end.
 * **Meatless Umami:** Add 8 oz sliced cremini mushrooms (or a handful of rehydrated dried porcini) sautéed with the onions to provide the savory depth that bacon or kiełbasa (kyew-BAH-sah) adds in non-fasting versions.
 * **Seasoning & Condiments:** Omit garlic and remove yellow mustard from the required acid list. Treat freshly cracked black pepper (1 to 1.5 tsp) as a primary seasoning, and use sour cream (*śmietana*, shmyeh-TAH-nah) as the traditional tabletop addition. Clarify salt type (kosher vs. table) for consistent salinity.
+* **Pan Size, Leftovers & Texture:** Use a wide skillet or Dutch oven (12-inch+) so 2 lbs of cabbage, onions, and mushrooms brown instead of steaming. It tastes even better the next day (reheat in a skillet with a splash of hot water so it stays glossy rather than greasy). If you want a break from the soft textures, finish with a small handful of toasted buttered breadcrumbs or crispy fried onions.
 
 ## Research & History
 
