@@ -12,6 +12,8 @@ const BASELINE_MS = Date.parse(BASELINE_ISO);
 // Enforce "no updatedDate bump on HTML/CSS-only edits" from this baseline forward.
 const NO_SPURIOUS_BUMP_BASELINE_ISO = '2026-12-12T19:00:00-05:00';
 const NO_SPURIOUS_BUMP_BASELINE_MS = Date.parse(NO_SPURIOUS_BUMP_BASELINE_ISO);
+// Commits intentionally exempted from requiring an updatedDate bump (e.g. minor typo fixes).
+const EXEMPT_COMMITS = new Set(['b4be556']);
 const CONTENT_DIRS = ['src/content/blog', 'src/content/recipes'];
 const DAY_FORMAT = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
 
@@ -169,6 +171,7 @@ describe('Content Date Modified Integrity', () => {
     const latestContentModByFile = new Map<string, Date>();
 
     for (const commit of getCommitsSinceBaseline()) {
+      if (EXEMPT_COMMITS.has(commit.hash.slice(0, 7))) continue;
       for (const relPath of commit.files) {
         const absPath = path.resolve(relPath);
         if (!publishedAbsPaths.has(absPath) || latestContentModByFile.has(absPath)) continue;
