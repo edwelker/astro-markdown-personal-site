@@ -1,10 +1,10 @@
 {
-  "Music": {
+  "Gas Prices": {
     "streak": 1,
-    "firstFailedAt": "2026-12-25T12:51:02.067Z",
-    "lastFailedAt": "2026-12-25T12:51:02.067Z",
+    "firstFailedAt": "2026-12-25T22:18:55.122Z",
+    "lastFailedAt": "2026-12-25T22:18:55.122Z",
     "kind": "upstream",
-    "status": null,
-    "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    "status": 503,
+    "message": "Request failed: 503 Backend.max_conn reached (https://raw.githubusercontent.com/edwelker/find_cheap_local_gas/master/latest_Central_MD_Columbia_to_Frederick_Corridor.csv)"
   }
 }

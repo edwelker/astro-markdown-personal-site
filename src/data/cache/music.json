@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280280
+    "scrobbles": 280313
   },
   "history": [
-    {
-      "dayName": "Thu",
-      "date": "2026-12-17",
-      "hours": "3.4",
-      "lastHours": "1.0",
-      "topArtist": "Pyotr Ilyich Tchaikovsky",
-      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
-      "topAlbum": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
-      "topAlbumArtist": "Pyotr Ilyich Tchaikovsky",
-      "topAlbumUrl": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/"
-    },
     {
       "dayName": "Fri",
       "date": "2026-12-18",
@@ -72,13 +61,24 @@
     {
       "dayName": "Wed",
       "date": "2026-12-23",
-      "hours": "2.8",
+      "hours": "2.9",
       "lastHours": "5.2",
       "topArtist": "Skinny Puppy",
       "topArtistUrl": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
       "topAlbum": "The Greater Wrong of the Right (Remastered)",
       "topAlbumArtist": "Skinny Puppy",
       "topAlbumUrl": "https://listenbrainz.org/album/c2c7c3b6-e6d7-3979-b798-a8479698afb4/"
+    },
+    {
+      "dayName": "Thu",
+      "date": "2026-12-24",
+      "hours": "1.9",
+      "lastHours": "3.4",
+      "topArtist": "Ottorino Respighi",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
+      "topAlbum": "Respighi: Orchestral Works",
+      "topAlbumArtist": "Ottorino Respighi",
+      "topAlbumUrl": "https://listenbrainz.org/album/80ec2c75-8e0b-4857-b7c3-b5bd882f2260/"
     }
   ],
   "week": {
@@ -90,9 +90,21 @@
         "image": ""
       },
       {
+        "name": "Ottorino Respighi",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
+        "plays": "36",
+        "image": ""
+      },
+      {
         "name": "Skinny Puppy",
         "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
         "plays": "36",
+        "image": ""
+      },
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
+        "plays": "25",
         "image": ""
       },
       {
@@ -108,27 +120,9 @@
         "image": ""
       },
       {
-        "name": "Ottorino Respighi",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
-        "plays": "18",
-        "image": ""
-      },
-      {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
-        "plays": "16",
-        "image": ""
-      },
-      {
-        "name": "Arthur Honegger",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
-        "plays": "12",
-        "image": ""
-      },
-      {
         "name": "Samuel Barber",
         "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "11",
+        "plays": "14",
         "image": ""
       },
       {
@@ -138,15 +132,9 @@
         "image": ""
       },
       {
-        "name": "Ralph Vaughan Williams",
-        "url": "https://listenbrainz.org/search/?search_term=Ralph%20Vaughan%20Williams&search_type=artist",
-        "plays": "8",
-        "image": ""
-      },
-      {
         "name": "Vince Guaraldi Trio",
         "url": "https://listenbrainz.org/artist/744b52c8-509b-4451-abfd-a17d18d4bd1d/",
-        "plays": "8",
+        "plays": "9",
         "image": ""
       },
       {
@@ -168,9 +156,21 @@
         "image": ""
       },
       {
+        "name": "Arthur Honegger",
+        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger&search_type=artist",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "Michael Praetorius",
         "url": "https://listenbrainz.org/artist/2f625459-d284-4e00-a3e8-3906b589a9b3/",
         "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Gayla Peevey",
+        "url": "https://listenbrainz.org/artist/86df6230-6dbb-43f7-8b15-1bb99f75b9b2/",
+        "plays": "2",
         "image": ""
       },
       {
@@ -275,11 +275,11 @@
         "image": "https://coverartarchive.org/release/46855e73-615e-4a47-bb59-face175574fc/5873944558-250.jpg"
       },
       {
-        "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
-        "url": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/",
-        "artist": "Arthur Honegger",
-        "plays": "12",
-        "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
+        "name": "Respighi: Orchestral Works",
+        "url": "https://listenbrainz.org/album/80ec2c75-8e0b-4857-b7c3-b5bd882f2260/",
+        "artist": "Ottorino Respighi",
+        "plays": "18",
+        "image": "https://coverartarchive.org/release/30c33da1-d7e9-4732-ae54-fbeea171ea49/9968340937-250.jpg"
       },
       {
         "name": "Violin Concertos / Mythes",
@@ -289,11 +289,25 @@
         "image": "https://coverartarchive.org/release/2b90d34c-f81c-4d0f-bfaa-10fd6256a1fe/21194485650-250.jpg"
       },
       {
+        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "10",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
+      },
+      {
         "name": "A Charlie Brown Christmas [2012 Remastered & Expanded Edition]",
         "url": "https://listenbrainz.org/search/?search_term=Vince%20Guaraldi%20Trio%20A%20Charlie%20Brown%20Christmas%20%5B2012%20Remastered%20%26%20Expanded%20Edition%5D&search_type=album",
         "artist": "Vince Guaraldi Trio",
-        "plays": "8",
+        "plays": "9",
         "image": ""
+      },
+      {
+        "name": "Tchaikovsky: The Nutcracker (Remastered 2026)",
+        "url": "https://listenbrainz.org/album/6e777c95-2ae0-45bb-89d2-b9846a19cb13/",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "plays": "9",
+        "image": "https://coverartarchive.org/release/f93b519b-0504-47fd-94b6-1b02faa5e4fc/22231682964-250.jpg"
       },
       {
         "name": "Ballet Suites",
@@ -303,25 +317,11 @@
         "image": "https://coverartarchive.org/release/cc106bd6-3e2a-457b-a95a-c964804dfbb2/28273822680-250.jpg"
       },
       {
-        "name": "Symphony No. 2 \"A London Symphony\" / Concerto Accademico in D minor / The Wasps: Overture",
-        "url": "https://listenbrainz.org/search/?search_term=Ralph%20Vaughan%20Williams%20Symphony%20No.%202%20%22A%20London%20Symphony%22%20%2F%20Concerto%20Accademico%20in%20D%20minor%20%2F%20The%20Wasps%3A%20Overture&search_type=album",
-        "artist": "Ralph Vaughan Williams",
-        "plays": "8",
-        "image": ""
-      },
-      {
         "name": "Tchaikovsky: Nutcracker Suite",
         "url": "https://listenbrainz.org/album/65219cf0-da34-447f-bdec-b67588b91c03/",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "8",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/aa/53/1c/aa531c8f-77e4-f532-ecc6-b4fad93e4cbf/09UMGIM12371.rgb.jpg/300x300bb.jpg"
-      },
-      {
-        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
-        "artist": "Samuel Barber",
-        "plays": "7",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
       },
       {
         "name": "Symphony 4 / Chamber Symphony / Nuages D'Automne Sur Les Forêts",
@@ -415,6 +415,13 @@
         "image": ""
       },
       {
+        "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
+        "url": "https://listenbrainz.org/album/ed02c9e2-878d-4791-846d-defdd8d9f789/",
+        "artist": "Arthur Honegger",
+        "plays": "3",
+        "image": "https://coverartarchive.org/release/e9c781dd-3375-46b5-88de-c1576fe0567a/29941487438-250.jpg"
+      },
+      {
         "name": "Symphonie Concertante / Symphony no. 1",
         "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphonie%20Concertante%20%2F%20Symphony%20no.%201&search_type=album",
         "artist": "George Enescu",
@@ -448,6 +455,13 @@
         "artist": "Johann Sebastian Bach",
         "plays": "2",
         "image": ""
+      },
+      {
+        "name": "I Want A Hippopotamus For Christmas (Hippo The Hero)",
+        "url": "https://listenbrainz.org/album/c93f081d-a9e8-45af-aa93-32f559145585/",
+        "artist": "Gayla Peevey",
+        "plays": "2",
+        "image": "https://coverartarchive.org/release/e793f800-57d2-41ed-9009-4990f3065d75/18664098776-250.jpg"
       },
       {
         "name": "Music as a Mirror",
@@ -518,20 +532,6 @@
         "artist": "Victor Hely-Hutchinson",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "Relive",
-        "url": "https://listenbrainz.org/album/1634b550-33f9-4195-9361-b9bcd3237881/",
-        "artist": "Carlos Cipa & Sophia Jani",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/b7b7ebd8-9190-4fd9-8f10-74fd0b6ce29c/42824322783-250.jpg"
-      },
-      {
-        "name": "Roaring 2020s (RenaiDance)",
-        "url": "https://listenbrainz.org/album/4150aa4d-22c3-4a1c-8d42-93fc048b208a/",
-        "artist": "Gogol Bordello",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/9747ebec-2722-4839-8da3-18552d984fba/34556064701-250.jpg"
       }
     ],
     "tracks": [
@@ -546,7 +546,7 @@
         "name": "Die natali, Op. 37",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "6",
+        "plays": "7",
         "image": ""
       },
       {
@@ -732,6 +732,13 @@
         "image": ""
       },
       {
+        "name": "Commando March",
+        "url": "https://musicbrainz.org/recording/456f2e62-f333-446c-8b60-6e2964aa7600",
+        "artist": "Samuel Barber",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "dOwnsizer",
         "url": "https://musicbrainz.org/recording/3f13e4eb-6517-4c2a-b435-f43eb248aefc",
         "artist": "Skinny Puppy",
@@ -753,6 +760,20 @@
         "image": ""
       },
       {
+        "name": "I Want a Hippopotamus for Christmas (Hippo the Hero)",
+        "url": "https://musicbrainz.org/recording/1ae9102b-b168-41e9-a795-be172266cfd0",
+        "artist": "Gayla Peevey",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Neuwerld",
         "url": "https://musicbrainz.org/recording/b08b5ed8-1fea-4595-8bad-4476c6350d16",
         "artist": "Skinny Puppy",
@@ -763,13 +784,6 @@
         "name": "Past Present",
         "url": "https://musicbrainz.org/recording/f532e580-59ae-454d-8270-d10b9554f712",
         "artist": "Skinny Puppy",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Pastorale d'été (Summer Pastoral)",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Pastorale%20d'%C3%A9t%C3%A9%20(Summer%20Pastoral)&search_type=track",
-        "artist": "Arthur Honegger",
         "plays": "2",
         "image": ""
       },
@@ -798,20 +812,6 @@
         "name": "Symphonie Concertante for Cello and Orchestra in B-flat minor, op. 8: Assez lent -",
         "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphonie%20Concertante%20for%20Cello%20and%20Orchestra%20in%20B-flat%20minor%2C%20op.%208%3A%20Assez%20lent%20-&search_type=track",
         "artist": "George Enescu",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Symphony no. 4 ('Deliciae Basiliensis'): Lento e misterioso - Allegro",
-        "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Symphony%20no.%204%20('Deliciae%20Basiliensis')%3A%20Lento%20e%20misterioso%20-%20Allegro&search_type=track",
-        "artist": "Arthur Honegger",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Three Botticelli Pictures: I. Spring",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20I.%20Spring&search_type=track",
-        "artist": "Ottorino Respighi",
         "plays": "2",
         "image": ""
       }
@@ -868,15 +868,15 @@
         "image": ""
       },
       {
-        "name": "Nine Inch Nails",
-        "url": "https://listenbrainz.org/artist/b7ffd2af-418f-4be2-bdd1-22f8b48613da/",
-        "plays": "62",
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "70",
         "image": ""
       },
       {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "61",
+        "name": "Nine Inch Nails",
+        "url": "https://listenbrainz.org/artist/b7ffd2af-418f-4be2-bdd1-22f8b48613da/",
+        "plays": "62",
         "image": ""
       },
       {
@@ -934,6 +934,12 @@
         "image": ""
       },
       {
+        "name": "Ottorino Respighi",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
+        "plays": "41",
+        "image": ""
+      },
+      {
         "name": "Dmitri Shostakovich",
         "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
         "plays": "39",
@@ -958,6 +964,12 @@
         "image": ""
       },
       {
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "34",
+        "image": ""
+      },
+      {
         "name": "Elastica",
         "url": "https://listenbrainz.org/artist/46693641-1e2e-4aae-80ed-6b28170de63a/",
         "plays": "33",
@@ -978,12 +990,6 @@
       {
         "name": "Franz Schubert",
         "url": "https://listenbrainz.org/artist/dee5df27-3e69-41c2-a327-1ca9beef194e/",
-        "plays": "31",
-        "image": ""
-      },
-      {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
         "plays": "31",
         "image": ""
       },
@@ -1015,12 +1021,6 @@
         "name": "Rasputina",
         "url": "https://listenbrainz.org/artist/2ee6f445-005e-40dd-8bb8-474849216a38/",
         "plays": "24",
-        "image": ""
-      },
-      {
-        "name": "Ottorino Respighi",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi&search_type=artist",
-        "plays": "23",
         "image": ""
       },
       {
@@ -1189,10 +1189,10 @@
       },
       {
         "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
-        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Tchaikovsky%3A%20The%20Nutcracker%20%2F%20L%C3%B8venskiold%3A%20La%20Sylphide&search_type=album",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "25",
-        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
+        "image": ""
       },
       {
         "name": "Complete Piano Concertos",
@@ -1200,6 +1200,13 @@
         "artist": "Ludwig van Beethoven",
         "plays": "24",
         "image": "https://coverartarchive.org/release/5744181e-8127-4bf7-9994-ddcf71ed90e7/6316300423-250.jpg"
+      },
+      {
+        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "24",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
       },
       {
         "name": "Symphony no. 5 / The Year 1941",
@@ -1228,13 +1235,6 @@
         "artist": "Mieczysław Weinberg",
         "plays": "22",
         "image": ""
-      },
-      {
-        "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
-        "artist": "Samuel Barber",
-        "plays": "21",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
       },
       {
         "name": "Prokofiev: Piano Concerto no. 2 / Tchaikovsky: Piano Concerto no. 1",
@@ -1307,6 +1307,13 @@
         "image": "https://coverartarchive.org/release/46855e73-615e-4a47-bb59-face175574fc/5873944558-250.jpg"
       },
       {
+        "name": "Respighi: Orchestral Works",
+        "url": "https://listenbrainz.org/album/80ec2c75-8e0b-4857-b7c3-b5bd882f2260/",
+        "artist": "Ottorino Respighi",
+        "plays": "18",
+        "image": "https://coverartarchive.org/release/30c33da1-d7e9-4732-ae54-fbeea171ea49/9968340937-250.jpg"
+      },
+      {
         "name": "Theme and variations II",
         "url": "https://listenbrainz.org/album/ea736bdc-386c-4b73-82d6-790362cbd082/",
         "artist": "Robert Schumann",
@@ -1333,13 +1340,6 @@
         "artist": "Manuel de Falla",
         "plays": "16",
         "image": ""
-      },
-      {
-        "name": "Live: And All That Could Have Been",
-        "url": "https://listenbrainz.org/album/fc4d7589-a6b9-35ca-a6b6-8c8e70c3baaa/",
-        "artist": "Nine Inch Nails",
-        "plays": "16",
-        "image": "https://coverartarchive.org/release/2d410836-5add-3661-b0b0-168ba1696611/2546761764-250.jpg"
       }
     ],
     "tracks": [
@@ -1379,17 +1379,17 @@
         "image": ""
       },
       {
-        "name": "Powerless",
-        "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
-        "artist": "Emma Ruth Rundle",
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
         "plays": "11",
         "image": ""
       },
       {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
-        "plays": "10",
+        "name": "Powerless",
+        "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
+        "artist": "Emma Ruth Rundle",
+        "plays": "11",
         "image": ""
       },
       {
@@ -1498,6 +1498,13 @@
         "image": ""
       },
       {
+        "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "6",
+        "image": ""
+      },
+      {
         "name": "Oration, H. 180 \"Concerto elegiaco\": VIII. Epilogue. Andante tranquillo",
         "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge%20Oration%2C%20H.%20180%20%22Concerto%20elegiaco%22%3A%20VIII.%20Epilogue.%20Andante%20tranquillo&search_type=track",
         "artist": "Frank Bridge",
@@ -1557,13 +1564,6 @@
         "name": "Goneja",
         "url": "https://musicbrainz.org/recording/2533bf70-312a-4ba2-af2a-484cbbf961ef",
         "artist": "Skinny Puppy",
-        "plays": "5",
-        "image": ""
-      },
-      {
-        "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
-        "artist": "Samuel Barber",
         "plays": "5",
         "image": ""
       },
@@ -1736,12 +1736,6 @@
         "image": ""
       },
       {
-        "name": "Pyotr Ilyich Tchaikovsky",
-        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
-        "plays": "103",
-        "image": ""
-      },
-      {
         "name": "Miklós Rózsa",
         "url": "https://listenbrainz.org/artist/0008af7d-2aa1-4b4d-80af-b3b64ee3cac6/",
         "plays": "99",
@@ -1787,6 +1781,12 @@
         "name": "Dobrinka Tabakova",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
         "plays": "90",
+        "image": ""
+      },
+      {
+        "name": "Pyotr Ilyich Tchaikovsky",
+        "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
+        "plays": "87",
         "image": ""
       },
       {
@@ -1838,6 +1838,12 @@
         "image": ""
       },
       {
+        "name": "Ottorino Respighi",
+        "url": "https://listenbrainz.org/artist/788c380d-247b-42f0-b7a9-64881e1f0fd9/",
+        "plays": "65",
+        "image": ""
+      },
+      {
         "name": "Rasputina",
         "url": "https://listenbrainz.org/artist/2ee6f445-005e-40dd-8bb8-474849216a38/",
         "plays": "65",
@@ -1859,12 +1865,6 @@
         "name": "Skinny Puppy",
         "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
         "plays": "60",
-        "image": ""
-      },
-      {
-        "name": "Grateful Dead",
-        "url": "https://listenbrainz.org/artist/6faa7ca7-0d99-4a5e-bfa6-1fd5037520c6/",
-        "plays": "59",
         "image": ""
       }
     ],
@@ -2010,13 +2010,6 @@
         "image": "https://coverartarchive.org/release/75e29dd8-36f7-4fca-9252-b9e53bbeeb04/33131700504-250.jpg"
       },
       {
-        "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
-        "url": "https://listenbrainz.org/album/fb2361c4-80b9-4d10-85c3-83c392596fa4/",
-        "artist": "Pyotr Ilyich Tchaikovsky",
-        "plays": "50",
-        "image": "https://coverartarchive.org/release/a8458474-7409-4508-a876-1696f5a261d1/18596223105-250.jpg"
-      },
-      {
         "name": "Digster Live Session",
         "url": "https://listenbrainz.org/album/4734c7c0-05ab-4941-b4a9-3ee0e3156c38/",
         "artist": "Zella Day",
@@ -2148,6 +2141,13 @@
         "artist": "Ralph Vaughan Williams",
         "plays": "39",
         "image": "https://coverartarchive.org/release/c1e09cff-88b7-48ef-8eb7-8ec8515ff3e5/32414994992-250.jpg"
+      },
+      {
+        "name": "Violin Concertos / Mythes",
+        "url": "https://listenbrainz.org/album/6d2b19aa-5a08-4245-a264-2108c69f11e4/",
+        "artist": "Karol Szymanowski",
+        "plays": "39",
+        "image": "https://coverartarchive.org/release/2b90d34c-f81c-4d0f-bfaa-10fd6256a1fe/21194485650-250.jpg"
       }
     ],
     "tracks": [
@@ -2390,6 +2390,13 @@
         "image": ""
       },
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "11",
+        "image": ""
+      },
+      {
         "name": "Loser - Live at the Knickerbocker Arena, Albany, NY, March 24, 1990",
         "url": "https://musicbrainz.org/recording/ce70c8c3-863d-4b7b-b30b-18a5ab58bc9e",
         "artist": "Grateful Dead",
@@ -2414,13 +2421,6 @@
         "name": "Concerto for Cello and Orchestra: III. Tema ed improvvisazioni",
         "url": "https://listenbrainz.org/search/?search_term=William%20Walton%20Concerto%20for%20Cello%20and%20Orchestra%3A%20III.%20Tema%20ed%20improvvisazioni&search_type=track",
         "artist": "William Walton",
-        "plays": "10",
-        "image": ""
-      },
-      {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
         "plays": "10",
         "image": ""
       },
