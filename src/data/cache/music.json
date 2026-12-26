@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280299
+    "scrobbles": 280325
   },
   "history": [
-    {
-      "dayName": "Sat",
-      "date": "2026-12-19",
-      "hours": "2.2",
-      "lastHours": "1.1",
-      "topArtist": "Karol Szymanowski",
-      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
-      "topAlbum": "Violin Concertos / Mythes",
-      "topAlbumArtist": "Karol Szymanowski",
-      "topAlbumUrl": "https://listenbrainz.org/album/6d2b19aa-5a08-4245-a264-2108c69f11e4/"
-    },
     {
       "dayName": "Sun",
       "date": "2026-12-20",
@@ -79,6 +68,17 @@
       "topAlbum": "Ancient Airs and Dances I & III / Three Botticelli Pictures / The Birds",
       "topAlbumArtist": "Ottorino Respighi",
       "topAlbumUrl": "https://listenbrainz.org/album/c0981874-3de4-4236-83fd-e11e7ec99767/"
+    },
+    {
+      "dayName": "Sat",
+      "date": "2026-12-26",
+      "hours": "1.5",
+      "lastHours": "2.2",
+      "topArtist": "Jean Sibelius",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
+      "topAlbum": "The Symphonies / Tone Poems",
+      "topAlbumArtist": "Jean Sibelius",
+      "topAlbumUrl": "https://listenbrainz.org/album/88138064-e588-4179-a342-a36ed15599b5/"
     }
   ],
   "week": {
@@ -102,6 +102,12 @@
         "image": ""
       },
       {
+        "name": "Jean Sibelius",
+        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
+        "plays": "20",
+        "image": ""
+      },
+      {
         "name": "Pyotr Ilyich Tchaikovsky",
         "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
         "plays": "17",
@@ -110,13 +116,13 @@
       {
         "name": "Samuel Barber",
         "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "14",
+        "plays": "15",
         "image": ""
       },
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev&search_type=artist",
-        "plays": "11",
+        "plays": "14",
         "image": ""
       },
       {
@@ -162,6 +168,12 @@
         "image": ""
       },
       {
+        "name": "Bing Crosby",
+        "url": "https://listenbrainz.org/artist/2437980f-513a-44fc-80f1-b90d9d7fcf8f/",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Gayla Peevey",
         "url": "https://listenbrainz.org/artist/86df6230-6dbb-43f7-8b15-1bb99f75b9b2/",
         "plays": "2",
@@ -186,14 +198,14 @@
         "image": ""
       },
       {
-        "name": "Benjamin Britten",
-        "url": "https://listenbrainz.org/search/?search_term=Benjamin%20Britten&search_type=artist",
+        "name": "Alexander Glazunov",
+        "url": "https://listenbrainz.org/search/?search_term=Alexander%20Glazunov&search_type=artist",
         "plays": "1",
         "image": ""
       },
       {
-        "name": "Bing Crosby",
-        "url": "https://listenbrainz.org/artist/2437980f-513a-44fc-80f1-b90d9d7fcf8f/",
+        "name": "Benjamin Britten",
+        "url": "https://listenbrainz.org/search/?search_term=Benjamin%20Britten&search_type=artist",
         "plays": "1",
         "image": ""
       },
@@ -282,6 +294,13 @@
         "image": "https://coverartarchive.org/release/30c33da1-d7e9-4732-ae54-fbeea171ea49/9968340937-250.jpg"
       },
       {
+        "name": "The Symphonies / Tone Poems",
+        "url": "https://listenbrainz.org/album/88138064-e588-4179-a342-a36ed15599b5/",
+        "artist": "Jean Sibelius",
+        "plays": "14",
+        "image": "https://coverartarchive.org/release/fa914e22-5bc5-458d-8a22-4330982a85f8/18102874241-250.jpg"
+      },
+      {
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
         "artist": "Samuel Barber",
@@ -303,6 +322,13 @@
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/30/d2/6130d2bb-6b57-f9aa-ed34-32aa127a5c03/26UMGIM85659.rgb.jpg/300x300bb.jpg"
       },
       {
+        "name": "Violin Concertos",
+        "url": "https://listenbrainz.org/album/9056c990-3c34-405c-b8d5-8a99ccdd4916/",
+        "artist": "Sergei Prokofiev",
+        "plays": "9",
+        "image": "https://coverartarchive.org/release/6a099fd6-e5ea-411a-b06e-204ffc81f8d6/35673076724-250.jpg"
+      },
+      {
         "name": "Ballet Suites",
         "url": "https://listenbrainz.org/album/5077fd93-068b-340a-8be2-af2803842ae0/",
         "artist": "Pyotr Ilyich Tchaikovsky",
@@ -311,10 +337,10 @@
       },
       {
         "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
-        "url": "https://listenbrainz.org/album/4c21613d-a195-434b-b228-32ada3102d9a/",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
         "artist": "George Enescu",
         "plays": "8",
-        "image": "https://coverartarchive.org/release/89297945-b88b-4192-8867-df30e851496d/41693288154-250.jpg"
+        "image": ""
       },
       {
         "name": "The Birds / Three Botticelli Pictures",
@@ -338,9 +364,9 @@
         "image": ""
       },
       {
-        "name": "Violin Concertos",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concertos&search_type=album",
-        "artist": "Sergei Prokofiev",
+        "name": "Violin Concerto / Serenades / Humoresque",
+        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius%20Violin%20Concerto%20%2F%20Serenades%20%2F%20Humoresque&search_type=album",
+        "artist": "Jean Sibelius",
         "plays": "6",
         "image": ""
       },
@@ -415,6 +441,20 @@
         "image": "https://coverartarchive.org/release/cc3ddbdf-1f06-4e72-b47c-192e50678171/20203093481-250.jpg"
       },
       {
+        "name": "BARBER: Piano Concerto / Die Natali / Medea's Meditation",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20BARBER%3A%20Piano%20Concerto%20%2F%20Die%20Natali%20%2F%20Medea's%20Meditation&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Christmas Greetings",
+        "url": "https://listenbrainz.org/album/7459426f-f6cd-4cbc-b93a-38a26211dc25/",
+        "artist": "Bing Crosby",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Devils In My Details",
         "url": "https://listenbrainz.org/album/0c3930e9-71b5-38d5-8047-464e136b6c3b/",
         "artist": "ohGr",
@@ -457,23 +497,9 @@
         "image": "https://coverartarchive.org/release/8d2fd215-259d-4ee1-9b9a-fb55d5f625b8/38564669892-250.jpg"
       },
       {
-        "name": "BARBER: Piano Concerto / Die Natali / Medea's Meditation",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20BARBER%3A%20Piano%20Concerto%20%2F%20Die%20Natali%20%2F%20Medea's%20Meditation&search_type=album",
-        "artist": "Samuel Barber",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "Bridge: Piano Quartet, Violin Sonata, Cello Sonata & Other Chamber Works",
         "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge%20Bridge%3A%20Piano%20Quartet%2C%20Violin%20Sonata%2C%20Cello%20Sonata%20%26%20Other%20Chamber%20Works&search_type=album",
         "artist": "Frank Bridge",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Christmas Greetings",
-        "url": "https://listenbrainz.org/album/7459426f-f6cd-4cbc-b93a-38a26211dc25/",
-        "artist": "Bing Crosby",
         "plays": "1",
         "image": ""
       },
@@ -518,20 +544,6 @@
         "artist": "Benjamin Britten",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "Orchestral Music for Christmas",
-        "url": "https://listenbrainz.org/search/?search_term=Victor%20Hely-Hutchinson%20Orchestral%20Music%20for%20Christmas&search_type=album",
-        "artist": "Victor Hely-Hutchinson",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Relive",
-        "url": "https://listenbrainz.org/album/1634b550-33f9-4195-9361-b9bcd3237881/",
-        "artist": "Carlos Cipa & Sophia Jani",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/b7b7ebd8-9190-4fd9-8f10-74fd0b6ce29c/42824322783-250.jpg"
       }
     ],
     "tracks": [
@@ -553,7 +565,7 @@
         "name": "Die natali, Op. 37",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "5",
+        "plays": "6",
         "image": ""
       },
       {
@@ -595,6 +607,27 @@
         "name": "Three Botticelli Pictures: III. The Birth of Venus",
         "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20III.%20The%20Birth%20of%20Venus&search_type=track",
         "artist": "Ottorino Respighi",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Violin Concerto no. 1, op. 19: I. Andantino - Andante Assai",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20I.%20Andantino%20-%20Andante%20Assai&search_type=track",
+        "artist": "Sergei Prokofiev",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Violin Concerto no. 1, op. 19: II. Scherzo - Vivacissimo",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20II.%20Scherzo%20-%20Vivacissimo&search_type=track",
+        "artist": "Sergei Prokofiev",
+        "plays": "3",
+        "image": ""
+      },
+      {
+        "name": "Violin Concerto no. 1, op. 19: III. Moderato",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20III.%20Moderato&search_type=track",
+        "artist": "Sergei Prokofiev",
         "plays": "3",
         "image": ""
       },
@@ -732,23 +765,9 @@
         "image": ""
       },
       {
-        "name": "Violin Concerto no. 1, op. 19: I. Andantino - Andante Assai",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20I.%20Andantino%20-%20Andante%20Assai&search_type=track",
-        "artist": "Sergei Prokofiev",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Violin Concerto no. 1, op. 19: II. Scherzo - Vivacissimo",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20II.%20Scherzo%20-%20Vivacissimo&search_type=track",
-        "artist": "Sergei Prokofiev",
-        "plays": "2",
-        "image": ""
-      },
-      {
-        "name": "Violin Concerto no. 1, op. 19: III. Moderato",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concerto%20no.%201%2C%20op.%2019%3A%20III.%20Moderato&search_type=track",
-        "artist": "Sergei Prokofiev",
+        "name": "Twelve Days of Christmas",
+        "url": "https://musicbrainz.org/recording/7da00af1-bf41-4232-a110-5a71f662d2ba",
+        "artist": "Bing Crosby",
         "plays": "2",
         "image": ""
       },
@@ -807,13 +826,6 @@
         "artist": "Ottorino Respighi",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "Ancient Airs and Dances (1996 Digital Remaster), Suite No. 1: III. Villanella (anon.)",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Ancient%20Airs%20and%20Dances%20(1996%20Digital%20Remaster)%2C%20Suite%20No.%201%3A%20III.%20Villanella%20(anon.)&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -822,7 +834,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "297",
+        "plays": "300",
         "image": ""
       },
       {
@@ -940,15 +952,15 @@
         "image": ""
       },
       {
-        "name": "System of a Down",
-        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
         "plays": "39",
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "38",
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "plays": "39",
         "image": ""
       },
       {
@@ -984,6 +996,12 @@
       {
         "name": "Franz Schubert",
         "url": "https://listenbrainz.org/artist/dee5df27-3e69-41c2-a327-1ca9beef194e/",
+        "plays": "31",
+        "image": ""
+      },
+      {
+        "name": "Jean Sibelius",
+        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
         "plays": "31",
         "image": ""
       },
@@ -1051,12 +1069,6 @@
         "name": "William Walton",
         "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
         "plays": "20",
-        "image": ""
-      },
-      {
-        "name": "Switchblade Symphony",
-        "url": "https://listenbrainz.org/artist/e20c20e9-8b3d-4dc3-b8d9-374869cfa12a/",
-        "plays": "19",
         "image": ""
       }
     ],
@@ -1182,10 +1194,10 @@
       },
       {
         "name": "Violin Concertos / Mythes",
-        "url": "https://listenbrainz.org/album/6d2b19aa-5a08-4245-a264-2108c69f11e4/",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Violin%20Concertos%20%2F%20Mythes&search_type=album",
         "artist": "Karol Szymanowski",
         "plays": "26",
-        "image": "https://coverartarchive.org/release/2b90d34c-f81c-4d0f-bfaa-10fd6256a1fe/21194485650-250.jpg"
+        "image": ""
       },
       {
         "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
@@ -1358,6 +1370,13 @@
         "image": ""
       },
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "14",
+        "image": ""
+      },
+      {
         "name": "Witness",
         "url": "https://musicbrainz.org/recording/405b249f-b38a-4b01-964f-a51aff034530",
         "artist": "ohGr",
@@ -1368,13 +1387,6 @@
         "name": "DaddyuWarbash",
         "url": "https://musicbrainz.org/recording/20d85726-342d-4679-9e53-f788c5a6ff9f",
         "artist": "Skinny Puppy",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
         "plays": "13",
         "image": ""
       },
@@ -1630,7 +1642,7 @@
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/artist/0e43fe9d-c472-4b62-be9e-55f971a023e1/",
-        "plays": "714",
+        "plays": "717",
         "image": ""
       },
       {
@@ -1832,12 +1844,6 @@
         "image": ""
       },
       {
-        "name": "Franz Schubert",
-        "url": "https://listenbrainz.org/artist/dee5df27-3e69-41c2-a327-1ca9beef194e/",
-        "plays": "67",
-        "image": ""
-      },
-      {
         "name": "Sophia Jani",
         "url": "https://listenbrainz.org/artist/b436b16f-dc93-4a61-a6fb-80d01c706ffa/",
         "plays": "66",
@@ -1853,6 +1859,12 @@
         "name": "Henri Dutilleux",
         "url": "https://listenbrainz.org/artist/ee79471f-3ae5-426e-a469-d9f2aa312986/",
         "plays": "63",
+        "image": ""
+      },
+      {
+        "name": "Jean Sibelius",
+        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
+        "plays": "60",
         "image": ""
       },
       {
@@ -2137,10 +2149,10 @@
       },
       {
         "name": "Violin Concertos / Mythes",
-        "url": "https://listenbrainz.org/album/6d2b19aa-5a08-4245-a264-2108c69f11e4/",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Violin%20Concertos%20%2F%20Mythes&search_type=album",
         "artist": "Karol Szymanowski",
         "plays": "39",
-        "image": "https://coverartarchive.org/release/2b90d34c-f81c-4d0f-bfaa-10fd6256a1fe/21194485650-250.jpg"
+        "image": ""
       },
       {
         "name": "Ben Hur (Original Motion Picture Soundtrack) [Deluxe Version]",
@@ -2264,6 +2276,13 @@
         "image": ""
       },
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "14",
+        "image": ""
+      },
+      {
         "name": "Oceans Of Time",
         "url": "https://musicbrainz.org/recording/0608392a-310a-479f-ba04-1346adee504b",
         "artist": "Emma Ruth Rundle",
@@ -2302,13 +2321,6 @@
         "name": "DaddyuWarbash",
         "url": "https://musicbrainz.org/recording/20d85726-342d-4679-9e53-f788c5a6ff9f",
         "artist": "Skinny Puppy",
-        "plays": "13",
-        "image": ""
-      },
-      {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
         "plays": "13",
         "image": ""
       },
