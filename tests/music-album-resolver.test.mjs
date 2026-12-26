@@ -76,6 +76,39 @@ describe('Music Album Resolver', () => {
     expect(match?.creditArtists).toEqual(['Prokofiev', 'Beatrice Rana']);
   });
 
+  it('prefers MusicBrainz release groups that credit the artist over title-only matches', async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce(
+      jsonResponse({
+        'release-groups': [
+          {
+            id: 'rg-title-only',
+            score: 100,
+            title: 'Tchaikovsky: Nutcracker Suite',
+            'artist-credit': [{ name: 'Pop Network Orchestra' }],
+          },
+          {
+            id: 'rg-credited',
+            score: 95,
+            title: 'Tchaikovsky: Nutcracker Suite',
+            'artist-credit': [
+              { name: 'Pyotr Ilyich Tchaikovsky' },
+              { name: 'Mstislav Rostropovich' },
+            ],
+          },
+        ],
+      })
+    );
+
+    const match = await searchMusicBrainzReleaseGroup(
+      'Pyotr Ilyich Tchaikovsky',
+      'Tchaikovsky: Nutcracker Suite',
+      { fetchFn, sleepFn: vi.fn() }
+    );
+
+    expect(match?.releaseGroupMbid).toBe('rg-credited');
+    expect(match?.creditArtists).toEqual(['Pyotr Ilyich Tchaikovsky', 'Mstislav Rostropovich']);
+  });
+
   it('upgrades matched iTunes cover art to 300x300 and uses extra performer credits', async () => {
     const fetchFn = vi.fn().mockResolvedValueOnce(
       jsonResponse({

@@ -498,6 +498,13 @@ describe('Music Logic (ListenBrainz)', () => {
           'Sergei Prokofiev'
         )
       ).toBe(false);
+      expect(
+        albumTitlesMatch(
+          'Tchaikovsky: Nutcracker Suite',
+          "Tchaikovsky's Nutcracker Suite",
+          'Pyotr Ilyich Tchaikovsky'
+        )
+      ).toBe(false);
 
       expect(
         artistMatchesCandidate(
@@ -521,6 +528,13 @@ describe('Music Logic (ListenBrainz)', () => {
       expect(artistMatchesCandidate('Sergei Prokofiev', 'AC/DC', '"Bonfire" World Premiere')).toBe(
         false
       );
+      expect(
+        artistMatchesCandidate(
+          'Pyotr Ilyich Tchaikovsky',
+          'Pop Network Orchestra',
+          "Tchaikovsky's Nutcracker Suite"
+        )
+      ).toBe(false);
     });
 
     it('rejects mismatched mbid_mappings using releaseGroupMeta and applies albumResolutions', () => {

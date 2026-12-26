@@ -169,13 +169,19 @@ export async function searchMusicBrainzReleaseGroup(
     matches.push({
       releaseGroupMbid: rg.id,
       creditArtists,
+      artistInCredit: artistMatchesCandidate(artist, creditText),
       similarity,
       score: Number(rg.score) || 0,
     });
   }
 
   if (matches.length === 0) return null;
-  matches.sort((a, b) => b.similarity - a.similarity || b.score - a.score);
+  matches.sort(
+    (a, b) =>
+      Number(b.artistInCredit) - Number(a.artistInCredit) ||
+      b.similarity - a.similarity ||
+      b.score - a.score
+  );
   return {
     ...matches[0],
     candidateReleaseGroupMbids: matches.map((m) => m.releaseGroupMbid),
