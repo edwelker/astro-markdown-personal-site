@@ -1,6 +1,6 @@
 {
   "user": {
-    "scrobbles": 280325
+    "scrobbles": 280341
   },
   "history": [
     {
@@ -72,13 +72,13 @@
     {
       "dayName": "Sat",
       "date": "2026-12-26",
-      "hours": "1.5",
+      "hours": "2.4",
       "lastHours": "2.2",
       "topArtist": "Jean Sibelius",
       "topArtistUrl": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
-      "topAlbum": "The Symphonies / Tone Poems",
-      "topAlbumArtist": "Jean Sibelius",
-      "topAlbumUrl": "https://listenbrainz.org/album/88138064-e588-4179-a342-a36ed15599b5/"
+      "topAlbum": "Toxicity",
+      "topAlbumArtist": "System of a Down",
+      "topAlbumUrl": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/"
     }
   ],
   "week": {
@@ -116,6 +116,12 @@
       {
         "name": "Samuel Barber",
         "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "16",
+        "image": ""
+      },
+      {
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
         "plays": "15",
         "image": ""
       },
@@ -222,20 +228,8 @@
         "image": ""
       },
       {
-        "name": "Gogol Bordello",
-        "url": "https://listenbrainz.org/artist/f47fc54d-b334-4321-8218-00c5b11d4dd1/",
-        "plays": "1",
-        "image": ""
-      },
-      {
         "name": "Joseph Haydn",
         "url": "https://listenbrainz.org/search/?search_term=Joseph%20Haydn&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Korn",
-        "url": "https://listenbrainz.org/artist/ac865b2e-bba8-4f5a-8756-dd40d5e39f46/",
         "plays": "1",
         "image": ""
       },
@@ -299,6 +293,13 @@
         "artist": "Jean Sibelius",
         "plays": "14",
         "image": "https://coverartarchive.org/release/fa914e22-5bc5-458d-8a22-4330982a85f8/18102874241-250.jpg"
+      },
+      {
+        "name": "Toxicity",
+        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
+        "artist": "System of a Down",
+        "plays": "14",
+        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
       },
       {
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
@@ -385,6 +386,13 @@
         "image": "https://coverartarchive.org/release/9faaf128-2ad2-4764-9a1b-df3c8922aa6a/15025204657-250.jpg"
       },
       {
+        "name": "BARBER: Piano Concerto / Die Natali / Medea's Meditation",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20BARBER%3A%20Piano%20Concerto%20%2F%20Die%20Natali%20%2F%20Medea's%20Meditation&search_type=album",
+        "artist": "Samuel Barber",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "Cello Sonatas",
         "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonatas&search_type=album",
         "artist": "George Enescu",
@@ -439,13 +447,6 @@
         "artist": "ohGr",
         "plays": "3",
         "image": "https://coverartarchive.org/release/cc3ddbdf-1f06-4e72-b47c-192e50678171/20203093481-250.jpg"
-      },
-      {
-        "name": "BARBER: Piano Concerto / Die Natali / Medea's Meditation",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20BARBER%3A%20Piano%20Concerto%20%2F%20Die%20Natali%20%2F%20Medea's%20Meditation&search_type=album",
-        "artist": "Samuel Barber",
-        "plays": "2",
-        "image": ""
       },
       {
         "name": "Christmas Greetings",
@@ -511,13 +512,6 @@
         "image": ""
       },
       {
-        "name": "Follow the Leader",
-        "url": "https://listenbrainz.org/album/e47ad139-89f6-39e8-aa84-fe84c45aeb7d/",
-        "artist": "Korn",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/1e8f0eda-b120-4495-aec6-416d83820697/3366759968-250.jpg"
-      },
-      {
         "name": "Four Centuries Of Christmas Music",
         "url": "https://listenbrainz.org/search/?search_term=Otto%20Nicolai%20Four%20Centuries%20Of%20Christmas%20Music&search_type=album",
         "artist": "Otto Nicolai",
@@ -555,17 +549,17 @@
         "image": ""
       },
       {
-        "name": "Three Botticelli Pictures: II. The Adoration of the Magi",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20II.%20The%20Adoration%20of%20the%20Magi&search_type=track",
-        "artist": "Ottorino Respighi",
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
         "plays": "7",
         "image": ""
       },
       {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
-        "plays": "6",
+        "name": "Three Botticelli Pictures: II. The Adoration of the Magi",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Three%20Botticelli%20Pictures%3A%20II.%20The%20Adoration%20of%20the%20Magi&search_type=track",
+        "artist": "Ottorino Respighi",
+        "plays": "7",
         "image": ""
       },
       {
@@ -800,6 +794,13 @@
         "image": ""
       },
       {
+        "name": "Aerials",
+        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
+        "artist": "System of a Down",
+        "plays": "1",
+        "image": ""
+      },
+      {
         "name": "Amen, das ist es werde wahr: Polyhymnia Caduceatrix and Panegyrica, In dulci jubilo",
         "url": "https://listenbrainz.org/search/?search_term=Michael%20Praetorius%20Amen%2C%20das%20ist%20es%20werde%20wahr%3A%20Polyhymnia%20Caduceatrix%20and%20Panegyrica%2C%20In%20dulci%20jubilo&search_type=track",
         "artist": "Michael Praetorius",
@@ -816,13 +817,6 @@
       {
         "name": "Ancient Airs and Dances (1996 Digital Remaster), Suite No. 1: I. Il Conte Orlando: Balletto (Simone Molinaro)",
         "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Ancient%20Airs%20and%20Dances%20(1996%20Digital%20Remaster)%2C%20Suite%20No.%201%3A%20I.%20Il%20Conte%20Orlando%3A%20Balletto%20(Simone%20Molinaro)&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Ancient Airs and Dances (1996 Digital Remaster), Suite No. 1: II. Gagliarda (Vincenzo Galilei)",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Ancient%20Airs%20and%20Dances%20(1996%20Digital%20Remaster)%2C%20Suite%20No.%201%3A%20II.%20Gagliarda%20(Vincenzo%20Galilei)&search_type=track",
         "artist": "Ottorino Respighi",
         "plays": "1",
         "image": ""
@@ -906,7 +900,13 @@
       {
         "name": "Einstürzende Neubauten",
         "url": "https://listenbrainz.org/artist/6e9ac29b-798c-4af7-8d9e-55cdc72a999c/",
-        "plays": "58",
+        "plays": "57",
+        "image": ""
+      },
+      {
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "plays": "54",
         "image": ""
       },
       {
@@ -946,20 +946,14 @@
         "image": ""
       },
       {
-        "name": "Dmitri Shostakovich",
-        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
-        "plays": "39",
-        "image": ""
-      },
-      {
         "name": "Samuel Barber",
         "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "39",
+        "plays": "40",
         "image": ""
       },
       {
-        "name": "System of a Down",
-        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "name": "Dmitri Shostakovich",
+        "url": "https://listenbrainz.org/artist/b4b839dd-dcc8-49a8-9ea6-3305aa4e3b1b/",
         "plays": "39",
         "image": ""
       },
@@ -1168,7 +1162,7 @@
         "name": "Grundstück",
         "url": "https://listenbrainz.org/album/0cbf3494-b540-3e6a-ad1c-a2e9dcbe2130/",
         "artist": "Einstürzende Neubauten",
-        "plays": "31",
+        "plays": "30",
         "image": "https://coverartarchive.org/release/884717b4-42fb-4872-a0ba-aaa77cc45731/27679669148-250.jpg"
       },
       {
@@ -1191,6 +1185,13 @@
         "artist": "Samuel Barber",
         "plays": "27",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
+      },
+      {
+        "name": "Toxicity",
+        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
+        "artist": "System of a Down",
+        "plays": "27",
+        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
       },
       {
         "name": "Violin Concertos / Mythes",
@@ -1345,13 +1346,6 @@
         "artist": "Kennedy Center Chamber Players",
         "plays": "17",
         "image": ""
-      },
-      {
-        "name": "Asturiana: Songs from Spain and Argentina",
-        "url": "https://listenbrainz.org/search/?search_term=Manuel%20de%20Falla%20Asturiana%3A%20Songs%20from%20Spain%20and%20Argentina&search_type=album",
-        "artist": "Manuel de Falla",
-        "plays": "16",
-        "image": ""
       }
     ],
     "tracks": [
@@ -1373,7 +1367,7 @@
         "name": "Die natali, Op. 37",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "14",
+        "plays": "15",
         "image": ""
       },
       {
@@ -1447,6 +1441,13 @@
         "image": ""
       },
       {
+        "name": "Aerials",
+        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
+        "artist": "System of a Down",
+        "plays": "7",
+        "image": ""
+      },
+      {
         "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
         "artist": "Samuel Barber",
@@ -1471,6 +1472,13 @@
         "name": "Piano Concerto No. 2 in G minor, Op. 16: III. Intermezzo: Allegro moderato",
         "url": "https://musicbrainz.org/recording/44a9770b-8ecf-4ac7-817c-a4c5b8ba29e0",
         "artist": "Sergei Prokofiev",
+        "plays": "7",
+        "image": ""
+      },
+      {
+        "name": "Streamline",
+        "url": "https://musicbrainz.org/recording/9a21f281-e36d-4a49-ac58-07e04d36a12b",
+        "artist": "System of a Down",
         "plays": "7",
         "image": ""
       },
@@ -1503,23 +1511,9 @@
         "image": ""
       },
       {
-        "name": "Aerials",
-        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
-        "artist": "System of a Down",
-        "plays": "6",
-        "image": ""
-      },
-      {
         "name": "Amnesia",
         "url": "https://musicbrainz.org/recording/12bcbfc8-d278-4693-8d80-0e93d436b548",
         "artist": "Austra",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "Good Morning Everybody",
-        "url": "https://musicbrainz.org/recording/5c03ec94-8230-4627-9a0d-9e486c92fe64",
-        "artist": "Einstürzende Neubauten",
         "plays": "6",
         "image": ""
       },
@@ -1534,13 +1528,6 @@
         "name": "Spem In Alium",
         "url": "https://musicbrainz.org/recording/45501883-ad0d-4e39-9abb-1fbeeff76ba6",
         "artist": "Kronos Quartet",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "Streamline",
-        "url": "https://musicbrainz.org/recording/9a21f281-e36d-4a49-ac58-07e04d36a12b",
-        "artist": "System of a Down",
         "plays": "6",
         "image": ""
       },
@@ -1576,6 +1563,13 @@
         "name": "Goneja",
         "url": "https://musicbrainz.org/recording/2533bf70-312a-4ba2-af2a-484cbbf961ef",
         "artist": "Skinny Puppy",
+        "plays": "5",
+        "image": ""
+      },
+      {
+        "name": "Good Morning Everybody",
+        "url": "https://musicbrainz.org/recording/5c03ec94-8230-4627-9a0d-9e486c92fe64",
+        "artist": "Einstürzende Neubauten",
         "plays": "5",
         "image": ""
       },
@@ -1844,6 +1838,12 @@
         "image": ""
       },
       {
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "plays": "67",
+        "image": ""
+      },
+      {
         "name": "Sophia Jani",
         "url": "https://listenbrainz.org/artist/b436b16f-dc93-4a61-a6fb-80d01c706ffa/",
         "plays": "66",
@@ -1870,12 +1870,6 @@
       {
         "name": "Philip Glass",
         "url": "https://listenbrainz.org/artist/5ae54dee-4dba-49c0-802a-a3b3b3adfe9b/",
-        "plays": "60",
-        "image": ""
-      },
-      {
-        "name": "Skinny Puppy",
-        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
         "plays": "60",
         "image": ""
       }
@@ -2262,6 +2256,13 @@
         "image": ""
       },
       {
+        "name": "Die natali, Op. 37",
+        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
+        "artist": "Samuel Barber",
+        "plays": "15",
+        "image": ""
+      },
+      {
         "name": "I'm Shipping Up to Boston",
         "url": "https://musicbrainz.org/recording/45315453-afeb-4015-b06e-c3aefed1f1f2",
         "artist": "Dropkick Murphys",
@@ -2273,13 +2274,6 @@
         "url": "https://musicbrainz.org/recording/4b4d494a-70ca-44cb-89dc-ec1320880c84",
         "artist": "Emma Ruth Rundle",
         "plays": "15",
-        "image": ""
-      },
-      {
-        "name": "Die natali, Op. 37",
-        "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
-        "artist": "Samuel Barber",
-        "plays": "14",
         "image": ""
       },
       {
