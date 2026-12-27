@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280341
+    "scrobbles": 280376
   },
   "history": [
-    {
-      "dayName": "Sun",
-      "date": "2026-12-20",
-      "hours": "2.0",
-      "lastHours": "1.5",
-      "topArtist": "George Enescu",
-      "topArtistUrl": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
-      "topAlbum": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
-      "topAlbumArtist": "Heitor Villa-Lobos",
-      "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album"
-    },
     {
       "dayName": "Mon",
       "date": "2026-12-21",
@@ -72,21 +61,32 @@
     {
       "dayName": "Sat",
       "date": "2026-12-26",
-      "hours": "2.4",
+      "hours": "2.5",
       "lastHours": "2.2",
       "topArtist": "Jean Sibelius",
       "topArtistUrl": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
       "topAlbum": "Toxicity",
       "topAlbumArtist": "System of a Down",
       "topAlbumUrl": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/"
+    },
+    {
+      "dayName": "Sun",
+      "date": "2026-12-27",
+      "hours": "2.0",
+      "lastHours": "2.0",
+      "topArtist": "María Grand",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Mar%C3%ADa%20Grand&search_type=artist",
+      "topAlbum": "Both Sides",
+      "topAlbumArtist": "María Grand",
+      "topAlbumUrl": "https://listenbrainz.org/album/61bffcb4-aec6-484f-81b3-718d37824ccc/"
     }
   ],
   "week": {
     "artists": [
       {
         "name": "Ottorino Respighi",
-        "url": "https://listenbrainz.org/artist/3feca643-6f29-4dea-af8c-b36238cc251e/",
-        "plays": "62",
+        "url": "https://listenbrainz.org/artist/a33e4200-c388-488d-b35f-476716b55065/",
+        "plays": "71",
         "image": ""
       },
       {
@@ -96,15 +96,15 @@
         "image": ""
       },
       {
-        "name": "George Enescu",
-        "url": "https://listenbrainz.org/artist/30f53666-aa3b-44c1-80c1-4d09929e28e8/",
-        "plays": "27",
-        "image": ""
-      },
-      {
         "name": "Jean Sibelius",
         "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
         "plays": "20",
+        "image": ""
+      },
+      {
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
+        "plays": "19",
         "image": ""
       },
       {
@@ -114,21 +114,27 @@
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "16",
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "plays": "17",
         "image": ""
       },
       {
-        "name": "System of a Down",
-        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
-        "plays": "15",
+        "name": "María Grand",
+        "url": "https://listenbrainz.org/search/?search_term=Mar%C3%ADa%20Grand&search_type=artist",
+        "plays": "12",
+        "image": ""
+      },
+      {
+        "name": "George Enescu",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu&search_type=artist",
+        "plays": "11",
         "image": ""
       },
       {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev&search_type=artist",
-        "plays": "14",
+        "plays": "9",
         "image": ""
       },
       {
@@ -138,9 +144,9 @@
         "image": ""
       },
       {
-        "name": "Heitor Villa-Lobos",
-        "url": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos&search_type=artist",
-        "plays": "6",
+        "name": "London Symphony Orchestra, André Previn",
+        "url": "https://listenbrainz.org/artist/38712b4c-0fd4-4c65-8c7a-45676fecc973/",
+        "plays": "5",
         "image": ""
       },
       {
@@ -156,8 +162,8 @@
         "image": ""
       },
       {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "name": "Béla Bartók",
+        "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
         "plays": "3",
         "image": ""
       },
@@ -234,6 +240,12 @@
         "image": ""
       },
       {
+        "name": "Keith Jarrett",
+        "url": "https://listenbrainz.org/artist/061c4920-3ea6-4835-98f6-02f3b82f5e3a/",
+        "plays": "1",
+        "image": ""
+      },
+      {
         "name": "Max Reger",
         "url": "https://listenbrainz.org/search/?search_term=Max%20Reger&search_type=artist",
         "plays": "1",
@@ -270,7 +282,7 @@
         "name": "Ancient Airs and Dances I & III / Three Botticelli Pictures / The Birds",
         "url": "https://listenbrainz.org/album/c0981874-3de4-4236-83fd-e11e7ec99767/",
         "artist": "Ottorino Respighi",
-        "plays": "18",
+        "plays": "27",
         "image": "https://coverartarchive.org/release/d6f1b7ab-f0c0-43b2-97cc-9683c9fa60dd/20295323127-250.jpg"
       },
       {
@@ -288,6 +300,13 @@
         "image": "https://coverartarchive.org/release/30c33da1-d7e9-4732-ae54-fbeea171ea49/9968340937-250.jpg"
       },
       {
+        "name": "Toxicity",
+        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
+        "artist": "System of a Down",
+        "plays": "16",
+        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
+      },
+      {
         "name": "The Symphonies / Tone Poems",
         "url": "https://listenbrainz.org/album/88138064-e588-4179-a342-a36ed15599b5/",
         "artist": "Jean Sibelius",
@@ -295,18 +314,18 @@
         "image": "https://coverartarchive.org/release/fa914e22-5bc5-458d-8a22-4330982a85f8/18102874241-250.jpg"
       },
       {
-        "name": "Toxicity",
-        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
-        "artist": "System of a Down",
-        "plays": "14",
-        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
-      },
-      {
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
         "artist": "Samuel Barber",
         "plays": "13",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
+      },
+      {
+        "name": "Both Sides",
+        "url": "https://listenbrainz.org/album/61bffcb4-aec6-484f-81b3-718d37824ccc/",
+        "artist": "María Grand",
+        "plays": "12",
+        "image": "https://coverartarchive.org/release/7af70691-7e30-4e29-b56b-f28cd20ea98e/45010570767-250.jpg"
       },
       {
         "name": "A Charlie Brown Christmas [2012 Remastered & Expanded Edition]",
@@ -324,10 +343,10 @@
       },
       {
         "name": "Violin Concertos",
-        "url": "https://listenbrainz.org/album/9056c990-3c34-405c-b8d5-8a99ccdd4916/",
+        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concertos&search_type=album",
         "artist": "Sergei Prokofiev",
         "plays": "9",
-        "image": "https://coverartarchive.org/release/6a099fd6-e5ea-411a-b06e-204ffc81f8d6/35673076724-250.jpg"
+        "image": ""
       },
       {
         "name": "Ballet Suites",
@@ -335,13 +354,6 @@
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "8",
         "image": "https://coverartarchive.org/release/a5765dc6-e99e-4927-b092-c18648ab5e6f/45249481040-250.jpg"
-      },
-      {
-        "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
-        "artist": "George Enescu",
-        "plays": "8",
-        "image": ""
       },
       {
         "name": "The Birds / Three Botticelli Pictures",
@@ -358,13 +370,6 @@
         "image": ""
       },
       {
-        "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
-        "url": "https://listenbrainz.org/search/?search_term=Heitor%20Villa-Lobos%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
-        "artist": "Heitor Villa-Lobos",
-        "plays": "6",
-        "image": ""
-      },
-      {
         "name": "Violin Concerto / Serenades / Humoresque",
         "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius%20Violin%20Concerto%20%2F%20Serenades%20%2F%20Humoresque&search_type=album",
         "artist": "Jean Sibelius",
@@ -372,10 +377,17 @@
         "image": ""
       },
       {
-        "name": "Enescu / Prokofiev / Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
-        "artist": "Sergei Prokofiev",
+        "name": "[standalone recordings]",
+        "url": "https://listenbrainz.org/album/ffd39ad7-9b5a-4764-9532-a25b170e3b46/",
+        "artist": "London Symphony Orchestra, André Previn",
         "plays": "5",
+        "image": "https://coverartarchive.org/release/49fe7098-b732-40a3-ba13-646db437f6c0/26106940293-250.jpg"
+      },
+      {
+        "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
+        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%3A%20Cello%20Sonata%2C%20op.%2026%20no.%201%20%2F%20Villa-Lobos%3A%20Divaga%C3%A7ao%20%2F%20O%20Canto%20da%20Nossa%20Terra%20%2F%20O%20Canto%20do%20Capadocio%20%2F%20O%20Canto%20do%20Cisne%20Negro%20%2F%20Sonhar%20%2F%20Berceuse&search_type=album",
+        "artist": "George Enescu",
+        "plays": "4",
         "image": ""
       },
       {
@@ -393,23 +405,16 @@
         "image": ""
       },
       {
-        "name": "Cello Sonatas",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonatas&search_type=album",
-        "artist": "George Enescu",
+        "name": "Barber/Bartók",
+        "url": "https://listenbrainz.org/album/30ac2ebe-05ab-4622-89fe-1f35a6176b80/",
+        "artist": "Béla Bartók",
         "plays": "3",
-        "image": ""
+        "image": "https://coverartarchive.org/release/f208a524-3d36-4b04-86d0-2f4d603fb0d9/41356116728-250.jpg"
       },
       {
-        "name": "Enescu / Prokofiev / Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
-        "artist": "Karol Szymanowski",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Enescu / Prokofiev / Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Enescu%20%2F%20Prokofiev%20%2F%20Szymanowski&search_type=album",
-        "artist": "George Enescu",
+        "name": "Barber/Bartók",
+        "url": "https://listenbrainz.org/album/9b1ea073-e61b-37ae-aa71-cb1b2225aee9/",
+        "artist": "Samuel Barber",
         "plays": "3",
         "image": ""
       },
@@ -424,13 +429,6 @@
         "name": "Pastorale d'été / Symphony no. 4 / Une cantate de Noël",
         "url": "https://listenbrainz.org/search/?search_term=Arthur%20Honegger%20Pastorale%20d'%C3%A9t%C3%A9%20%2F%20Symphony%20no.%204%20%2F%20Une%20cantate%20de%20No%C3%ABl&search_type=album",
         "artist": "Arthur Honegger",
-        "plays": "3",
-        "image": ""
-      },
-      {
-        "name": "Symphonie Concertante / Symphony no. 1",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphonie%20Concertante%20%2F%20Symphony%20no.%201&search_type=album",
-        "artist": "George Enescu",
         "plays": "3",
         "image": ""
       },
@@ -491,23 +489,16 @@
         "image": "https://coverartarchive.org/release/3ed3b219-454d-4552-9590-f25cf5ba27d5/43731422348-250.jpg"
       },
       {
-        "name": "Symphonies 1–3 / Romanian Rhapsodies 1 & 2",
-        "url": "https://listenbrainz.org/album/e0ccf6c7-24d1-4e4f-917e-b5177a709234/",
-        "artist": "George Enescu",
-        "plays": "2",
-        "image": "https://coverartarchive.org/release/8d2fd215-259d-4ee1-9b9a-fb55d5f625b8/38564669892-250.jpg"
+        "name": "Barber/Bartók",
+        "url": "https://listenbrainz.org/album/69c2a2b4-874c-419f-93d8-d36733d1498b/",
+        "artist": "Keith Jarrett",
+        "plays": "1",
+        "image": "https://coverartarchive.org/release/e1d0c8bf-c3e3-4222-be73-574370c29c91/25918430719-250.jpg"
       },
       {
         "name": "Bridge: Piano Quartet, Violin Sonata, Cello Sonata & Other Chamber Works",
         "url": "https://listenbrainz.org/search/?search_term=Frank%20Bridge%20Bridge%3A%20Piano%20Quartet%2C%20Violin%20Sonata%2C%20Cello%20Sonata%20%26%20Other%20Chamber%20Works&search_type=album",
         "artist": "Frank Bridge",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Destination Paris",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Destination%20Paris&search_type=album",
-        "artist": "George Enescu",
         "plays": "1",
         "image": ""
       },
@@ -538,6 +529,27 @@
         "artist": "Benjamin Britten",
         "plays": "1",
         "image": ""
+      },
+      {
+        "name": "Orchestral Music for Christmas",
+        "url": "https://listenbrainz.org/search/?search_term=Victor%20Hely-Hutchinson%20Orchestral%20Music%20for%20Christmas&search_type=album",
+        "artist": "Victor Hely-Hutchinson",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Relive",
+        "url": "https://listenbrainz.org/album/1634b550-33f9-4195-9361-b9bcd3237881/",
+        "artist": "Carlos Cipa & Sophia Jani",
+        "plays": "1",
+        "image": "https://coverartarchive.org/release/b7b7ebd8-9190-4fd9-8f10-74fd0b6ce29c/42824322783-250.jpg"
+      },
+      {
+        "name": "Steal This Album!",
+        "url": "https://listenbrainz.org/album/3351730c-7853-38f3-8d56-1bf627de4523/",
+        "artist": "System of a Down",
+        "plays": "1",
+        "image": "https://coverartarchive.org/release/edcb9c4a-8a39-3e07-b19d-ac5be340b35a/15656567290-250.jpg"
       }
     ],
     "tracks": [
@@ -626,30 +638,37 @@
         "image": ""
       },
       {
-        "name": "Cello Sonata in F minor, Op. 26 No. 1: I. Allegro molto moderato",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonata%20in%20F%20minor%2C%20Op.%2026%20No.%201%3A%20I.%20Allegro%20molto%20moderato&search_type=track",
-        "artist": "George Enescu",
+        "name": "Aerials",
+        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
+        "artist": "System of a Down",
         "plays": "2",
         "image": ""
       },
       {
-        "name": "Cello Sonata in F minor, op. 26 no. 1: II. Allegretto scherzando",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonata%20in%20F%20minor%2C%20op.%2026%20no.%201%3A%20II.%20Allegretto%20scherzando&search_type=track",
-        "artist": "George Enescu",
+        "name": "Antiche danze ed arie, Suite I: 1. Balletto detto \"Il Conte Orlando\"",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Antiche%20danze%20ed%20arie%2C%20Suite%20I%3A%201.%20Balletto%20detto%20%22Il%20Conte%20Orlando%22&search_type=track",
+        "artist": "Ottorino Respighi",
         "plays": "2",
         "image": ""
       },
       {
-        "name": "Cello Sonata in F minor, Op. 26 No. 1: III. Molto andante",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonata%20in%20F%20minor%2C%20Op.%2026%20No.%201%3A%20III.%20Molto%20andante&search_type=track",
-        "artist": "George Enescu",
+        "name": "Antiche danze ed arie, Suite I: 2. Gagliarda",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Antiche%20danze%20ed%20arie%2C%20Suite%20I%3A%202.%20Gagliarda&search_type=track",
+        "artist": "Ottorino Respighi",
         "plays": "2",
         "image": ""
       },
       {
-        "name": "Cello Sonata in F minor, op. 26 no. 1: IV. Finale: Presto",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Cello%20Sonata%20in%20F%20minor%2C%20op.%2026%20no.%201%3A%20IV.%20Finale%3A%20Presto&search_type=track",
-        "artist": "George Enescu",
+        "name": "Antiche danze ed arie, Suite I: 3. Villanella",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Antiche%20danze%20ed%20arie%2C%20Suite%20I%3A%203.%20Villanella&search_type=track",
+        "artist": "Ottorino Respighi",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Antiche danze ed arie, Suite I: 4. Passo mezzo e mascherada",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Antiche%20danze%20ed%20arie%2C%20Suite%20I%3A%204.%20Passo%20mezzo%20e%20mascherada&search_type=track",
+        "artist": "Ottorino Respighi",
         "plays": "2",
         "image": ""
       },
@@ -685,6 +704,41 @@
         "name": "Ghostman",
         "url": "https://musicbrainz.org/recording/e2c03221-87e5-422e-858f-a046f6774656",
         "artist": "Skinny Puppy",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Gli uccelli: 1. Preludio",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Gli%20uccelli%3A%201.%20Preludio&search_type=track",
+        "artist": "Ottorino Respighi",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Gli uccelli: 2. La colomba",
+        "url": "https://musicbrainz.org/recording/c1d871ad-2d97-4763-930a-384981cc73a8",
+        "artist": "Ottorino Respighi",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Gli uccelli: 3. La gallina",
+        "url": "https://musicbrainz.org/recording/a2a77440-d236-4cad-9539-b6526785178a",
+        "artist": "Ottorino Respighi",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Gli uccelli: 4. L'usignoulo",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Gli%20uccelli%3A%204.%20L'usignoulo&search_type=track",
+        "artist": "Ottorino Respighi",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Gli uccelli: 5. Il cucù",
+        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Gli%20uccelli%3A%205.%20Il%20cuc%C3%B9&search_type=track",
+        "artist": "Ottorino Respighi",
         "plays": "2",
         "image": ""
       },
@@ -731,9 +785,9 @@
         "image": ""
       },
       {
-        "name": "Symphonie Concertante for Cello and Orchestra in B-flat minor, op. 8: Assez lent -",
-        "url": "https://listenbrainz.org/search/?search_term=George%20Enescu%20Symphonie%20Concertante%20for%20Cello%20and%20Orchestra%20in%20B-flat%20minor%2C%20op.%208%3A%20Assez%20lent%20-&search_type=track",
-        "artist": "George Enescu",
+        "name": "Symphony no. 1 in B-flat minor: I. Allegro assai",
+        "url": "https://musicbrainz.org/recording/efd7f710-cfde-47e1-8546-01492d38d3f7",
+        "artist": "London Symphony Orchestra, André Previn",
         "plays": "2",
         "image": ""
       },
@@ -778,48 +832,6 @@
         "artist": "ohGr",
         "plays": "2",
         "image": ""
-      },
-      {
-        "name": "12 deutsche geistliche: Gesänge No. 6, WoO \"O Jesulein suss\" (Arr. For Choir)",
-        "url": "https://listenbrainz.org/search/?search_term=Max%20Reger%2012%20deutsche%20geistliche%3A%20Ges%C3%A4nge%20No.%206%2C%20WoO%20%22O%20Jesulein%20suss%22%20(Arr.%20For%20Choir)&search_type=track",
-        "artist": "Max Reger",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Adagio with Variations for Cello and Orchestra",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Adagio%20with%20Variations%20for%20Cello%20and%20Orchestra&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Aerials",
-        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
-        "artist": "System of a Down",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Amen, das ist es werde wahr: Polyhymnia Caduceatrix and Panegyrica, In dulci jubilo",
-        "url": "https://listenbrainz.org/search/?search_term=Michael%20Praetorius%20Amen%2C%20das%20ist%20es%20werde%20wahr%3A%20Polyhymnia%20Caduceatrix%20and%20Panegyrica%2C%20In%20dulci%20jubilo&search_type=track",
-        "artist": "Michael Praetorius",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Amen, das ist es werde wahr: Wachet auf",
-        "url": "https://listenbrainz.org/search/?search_term=Michael%20Praetorius%20Amen%2C%20das%20ist%20es%20werde%20wahr%3A%20Wachet%20auf&search_type=track",
-        "artist": "Michael Praetorius",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Ancient Airs and Dances (1996 Digital Remaster), Suite No. 1: I. Il Conte Orlando: Balletto (Simone Molinaro)",
-        "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Ancient%20Airs%20and%20Dances%20(1996%20Digital%20Remaster)%2C%20Suite%20No.%201%3A%20I.%20Il%20Conte%20Orlando%3A%20Balletto%20(Simone%20Molinaro)&search_type=track",
-        "artist": "Ottorino Respighi",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -858,7 +870,13 @@
       {
         "name": "Béla Bartók",
         "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
-        "plays": "75",
+        "plays": "78",
+        "image": ""
+      },
+      {
+        "name": "Ottorino Respighi",
+        "url": "https://listenbrainz.org/artist/a33e4200-c388-488d-b35f-476716b55065/",
+        "plays": "76",
         "image": ""
       },
       {
@@ -877,12 +895,6 @@
         "name": "Pyotr Ilyich Tchaikovsky",
         "url": "https://listenbrainz.org/artist/9ddd7abc-9e1b-471d-8031-583bc6bc8be9/",
         "plays": "70",
-        "image": ""
-      },
-      {
-        "name": "Ottorino Respighi",
-        "url": "https://listenbrainz.org/artist/3feca643-6f29-4dea-af8c-b36238cc251e/",
-        "plays": "67",
         "image": ""
       },
       {
@@ -906,7 +918,7 @@
       {
         "name": "System of a Down",
         "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
-        "plays": "54",
+        "plays": "56",
         "image": ""
       },
       {
@@ -948,7 +960,7 @@
       {
         "name": "Samuel Barber",
         "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "40",
+        "plays": "43",
         "image": ""
       },
       {
@@ -1006,12 +1018,6 @@
         "image": ""
       },
       {
-        "name": "Александр Николаевич Черепнин",
-        "url": "https://listenbrainz.org/search/?search_term=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%BD%D0%B8%D0%BD&search_type=artist",
-        "plays": "30",
-        "image": ""
-      },
-      {
         "name": "Dobrinka Tabakova",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
         "plays": "24",
@@ -1057,6 +1063,12 @@
         "name": "Robert Schumann",
         "url": "https://listenbrainz.org/artist/b90c4001-4c7d-4de2-a3e0-1afbc548af54/",
         "plays": "21",
+        "image": ""
+      },
+      {
+        "name": "María Grand",
+        "url": "https://listenbrainz.org/search/?search_term=Mar%C3%ADa%20Grand&search_type=artist",
+        "plays": "20",
         "image": ""
       },
       {
@@ -1166,11 +1178,11 @@
         "image": "https://coverartarchive.org/release/884717b4-42fb-4872-a0ba-aaa77cc45731/27679669148-250.jpg"
       },
       {
-        "name": "The Symphonies and Piano Concertos",
-        "url": "https://listenbrainz.org/search/?search_term=%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%BD%D0%B8%D0%BD%20The%20Symphonies%20and%20Piano%20Concertos&search_type=album",
-        "artist": "Александр Николаевич Черепнин",
-        "plays": "30",
-        "image": ""
+        "name": "Toxicity",
+        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
+        "artist": "System of a Down",
+        "plays": "29",
+        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
       },
       {
         "name": "Bridge: Oration / Frances Hoad: Earth, Sea, Air / Walton: Cello Concerto",
@@ -1180,18 +1192,18 @@
         "image": "https://coverartarchive.org/release/351e0b1c-346b-4a7c-a9e3-11a4ad464487/38963748139-250.jpg"
       },
       {
+        "name": "Ancient Airs and Dances I & III / Three Botticelli Pictures / The Birds",
+        "url": "https://listenbrainz.org/album/c0981874-3de4-4236-83fd-e11e7ec99767/",
+        "artist": "Ottorino Respighi",
+        "plays": "27",
+        "image": "https://coverartarchive.org/release/d6f1b7ab-f0c0-43b2-97cc-9683c9fa60dd/20295323127-250.jpg"
+      },
+      {
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Piano%20Concerto%20%2F%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance&search_type=album",
         "artist": "Samuel Barber",
         "plays": "27",
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2003/m11/d06/h23/s05.oavamhjd.jpg/300x300bb.jpg"
-      },
-      {
-        "name": "Toxicity",
-        "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
-        "artist": "System of a Down",
-        "plays": "27",
-        "image": "https://coverartarchive.org/release/8a3f60ff-5b9b-4918-b20a-de16589a0629/21505269729-250.jpg"
       },
       {
         "name": "Violin Concertos / Mythes",
@@ -1250,6 +1262,13 @@
         "image": "https://coverartarchive.org/release/e2aa0ce6-5eeb-43df-ac37-6d0abb930040/38187855708-250.jpg"
       },
       {
+        "name": "Both Sides",
+        "url": "https://listenbrainz.org/album/61bffcb4-aec6-484f-81b3-718d37824ccc/",
+        "artist": "María Grand",
+        "plays": "20",
+        "image": "https://coverartarchive.org/release/7af70691-7e30-4e29-b56b-f28cd20ea98e/45010570767-250.jpg"
+      },
+      {
         "name": "L’Oiseau de feu / Feu d’artifice / Quatre Etudes pour orchestre",
         "url": "https://listenbrainz.org/album/277791b7-135f-425a-bb95-f1d6c8388c34/",
         "artist": "Igor Stravinsky",
@@ -1304,13 +1323,6 @@
         "artist": "Rasputina",
         "plays": "19",
         "image": "https://coverartarchive.org/release/6dc66f34-266e-4e80-a91d-51aae609ea5c/29504888842-250.jpg"
-      },
-      {
-        "name": "Ancient Airs and Dances I & III / Three Botticelli Pictures / The Birds",
-        "url": "https://listenbrainz.org/album/c0981874-3de4-4236-83fd-e11e7ec99767/",
-        "artist": "Ottorino Respighi",
-        "plays": "18",
-        "image": "https://coverartarchive.org/release/d6f1b7ab-f0c0-43b2-97cc-9683c9fa60dd/20295323127-250.jpg"
       },
       {
         "name": "Respighi: Ballad of the Gnomes and Three Botticelli Pictures",
@@ -1434,17 +1446,17 @@
         "image": ""
       },
       {
-        "name": "Anvil",
-        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
-        "artist": "Emma Ruth Rundle",
+        "name": "Aerials",
+        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
+        "artist": "System of a Down",
         "plays": "8",
         "image": ""
       },
       {
-        "name": "Aerials",
-        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
-        "artist": "System of a Down",
-        "plays": "7",
+        "name": "Anvil",
+        "url": "https://musicbrainz.org/recording/c061a732-bec7-4699-ae77-31292ff0fffc",
+        "artist": "Emma Ruth Rundle",
+        "plays": "8",
         "image": ""
       },
       {
@@ -1658,15 +1670,15 @@
         "image": ""
       },
       {
-        "name": "Claude Debussy",
-        "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
-        "plays": "177",
-        "image": ""
-      },
-      {
         "name": "Ludwig van Beethoven",
         "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
         "plays": "174",
+        "image": ""
+      },
+      {
+        "name": "Claude Debussy",
+        "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
+        "plays": "170",
         "image": ""
       },
       {
@@ -1708,7 +1720,7 @@
       {
         "name": "Béla Bartók",
         "url": "https://listenbrainz.org/artist/fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988/",
-        "plays": "114",
+        "plays": "117",
         "image": ""
       },
       {
@@ -1738,7 +1750,13 @@
       {
         "name": "William Walton",
         "url": "https://listenbrainz.org/artist/d019a8cc-060f-4491-83d6-76e1211a1a08/",
-        "plays": "106",
+        "plays": "103",
+        "image": ""
+      },
+      {
+        "name": "Ottorino Respighi",
+        "url": "https://listenbrainz.org/artist/a33e4200-c388-488d-b35f-476716b55065/",
+        "plays": "100",
         "image": ""
       },
       {
@@ -1778,21 +1796,15 @@
         "image": ""
       },
       {
-        "name": "Benjamin Britten",
-        "url": "https://listenbrainz.org/artist/49ae5227-605a-47a8-9b8e-cd89bf01a97c/",
-        "plays": "91",
-        "image": ""
-      },
-      {
-        "name": "Ottorino Respighi",
-        "url": "https://listenbrainz.org/artist/3feca643-6f29-4dea-af8c-b36238cc251e/",
-        "plays": "91",
-        "image": ""
-      },
-      {
         "name": "Dobrinka Tabakova",
         "url": "https://listenbrainz.org/search/?search_term=Dobrinka%20Tabakova&search_type=artist",
         "plays": "90",
+        "image": ""
+      },
+      {
+        "name": "Benjamin Britten",
+        "url": "https://listenbrainz.org/artist/49ae5227-605a-47a8-9b8e-cd89bf01a97c/",
+        "plays": "88",
         "image": ""
       },
       {
@@ -1832,14 +1844,14 @@
         "image": ""
       },
       {
-        "name": "Ani DiFranco",
-        "url": "https://listenbrainz.org/artist/a7bdc71f-697a-45d9-92b2-a01fbbe50272/",
-        "plays": "67",
+        "name": "System of a Down",
+        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "plays": "69",
         "image": ""
       },
       {
-        "name": "System of a Down",
-        "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
+        "name": "Ani DiFranco",
+        "url": "https://listenbrainz.org/artist/a7bdc71f-697a-45d9-92b2-a01fbbe50272/",
         "plays": "67",
         "image": ""
       },
@@ -2424,16 +2436,16 @@
         "image": ""
       },
       {
-        "name": "Concerto for Cello and Orchestra: III. Tema ed improvvisazioni",
-        "url": "https://listenbrainz.org/search/?search_term=William%20Walton%20Concerto%20for%20Cello%20and%20Orchestra%3A%20III.%20Tema%20ed%20improvvisazioni&search_type=track",
-        "artist": "William Walton",
+        "name": "Aerials",
+        "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
+        "artist": "System of a Down",
         "plays": "10",
         "image": ""
       },
       {
-        "name": "Loser - Live; 2008 Remaster",
-        "url": "https://musicbrainz.org/recording/ce70c8c3-863d-4b7b-b30b-18a5ab58bc9e",
-        "artist": "Grateful Dead",
+        "name": "Concerto for Cello and Orchestra: III. Tema ed improvvisazioni",
+        "url": "https://listenbrainz.org/search/?search_term=William%20Walton%20Concerto%20for%20Cello%20and%20Orchestra%3A%20III.%20Tema%20ed%20improvvisazioni&search_type=track",
+        "artist": "William Walton",
         "plays": "10",
         "image": ""
       }
