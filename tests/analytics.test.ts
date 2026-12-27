@@ -527,6 +527,21 @@ describe('Analytics.astro inline script', () => {
     expect(mockWindow.__analyticsQueue).toHaveLength(1);
   });
 
+  // Guards against: headless browsers firing trusted CDP pointermove on load triggering GA4/Clarity.
+  it('does not register or load GA4/Clarity on pointermove', () => {
+    const { mockWindow, appendedScripts, windowListeners, triggerWindowEvent } = runAnalyticsScript(
+      {
+        hostname: 'eddiewelker.com',
+      }
+    );
+
+    expect(windowListeners.get('pointermove') ?? []).toHaveLength(0);
+    triggerWindowEvent('pointermove', { isTrusted: true });
+    expect(mockWindow.gtag).toBeUndefined();
+    expect(mockWindow.clarity).toBeUndefined();
+    expect(appendedScripts).toHaveLength(0);
+  });
+
   // Guards against: synthetic script-dispatched events (isTrusted: false) loading GA4/Clarity
   // or detaching listeners before a real user interacts.
   it('ignores untrusted synthetic events and still loads on a subsequent trusted interaction', () => {
@@ -536,7 +551,7 @@ describe('Analytics.astro inline script', () => {
       }
     );
 
-    triggerWindowEvent('pointermove', { isTrusted: false });
+    triggerWindowEvent('pointerdown', { isTrusted: false });
     triggerWindowEvent('scroll', null);
     expect(mockWindow.gtag).toBeUndefined();
     expect(appendedScripts).toHaveLength(0);
