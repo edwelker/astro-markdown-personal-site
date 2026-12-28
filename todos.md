@@ -7,7 +7,7 @@ This is the running to-do list for [eddiewelker.com](https://eddiewelker.com). P
 - Live site: [eddiewelker.com](https://eddiewelker.com)
 - Monthly digest workflow: [Monthly Ideas Digest on GitHub Actions](https://github.com/edwelker/astro-markdown-personal-site/actions/workflows/ideas-digest.yml)
 - Google Search Console: [Performance report](https://search.google.com/search-console?resource_id=sc-domain:eddiewelker.com)
-- Google Analytics: [GA4 property 392365637](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome)
+- Google Analytics: [GA4 property 392365637](https://analytics.google.com/analytics/web/#/p392365637/reports/intelligenthome) (Explore data starts Oct 5, 2026 because 14-month event retention was enabled Dec 5, 2026; use Standard Reports like Acquisition -> Traffic acquisition for 12-month history, and full-match regex `.*(github|linkedin|lnkd\.in|greenhouse|ashby|lever).*` in Explore vs. partially matches regex in Standard Reports)
 - Microsoft Clarity: [Clarity dashboard](https://clarity.microsoft.com/)
 - Run the content audit locally: `npm run audit:content`
 - Run the ideas digest locally: `npm run ideas`
