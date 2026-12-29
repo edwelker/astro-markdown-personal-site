@@ -9,6 +9,7 @@ interface Props {
   showDescription?: boolean;
   titleClass?: string;
   underlineOnHover?: boolean;
+  headingTag?: 'h2' | 'h3' | 'h4';
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   showDescription = true,
   titleClass = '',
   underlineOnHover = false,
+  headingTag: Heading = 'h2',
 } = Astro.props;
 
 function formatTime(pt: string | undefined) {
@@ -72,11 +74,11 @@ function formatTime(pt: string | undefined) {
   </div>
 
   <div class="recipe-card__body stack stack--2xs">
-    <h2
+    <Heading
       class={`recipe-card__title ${underlineOnHover ? 'recipe-card__title--hover-underline' : ''} ${titleClass}`}
     >
       {recipe.data.title}
-    </h2>
+    </Heading>
 
     {showMetadata && (
       <div class="recipe-card__meta">

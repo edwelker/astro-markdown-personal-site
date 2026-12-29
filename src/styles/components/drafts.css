@@ -103,6 +103,106 @@
     transform: translateX(0.125rem);
   }
 
+  .drafts-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .drafts-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .drafts-pill {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-pill);
+    background-color: transparent;
+    padding: 0.25rem 0.625rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: 500;
+    color: var(--ink-body-neutral);
+    transition:
+      color 150ms var(--ease-default),
+      background-color 150ms var(--ease-default),
+      border-color 150ms var(--ease-default);
+  }
+
+  .drafts-pill:hover {
+    border-color: var(--ink-faint);
+    color: var(--ink-strong);
+  }
+
+  .drafts-pill.is-active,
+  .drafts-pill.is-active:hover {
+    border-color: var(--bg-inverse);
+    background-color: var(--bg-inverse);
+    color: var(--ink-inverse);
+  }
+
+  .drafts-pill__count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-subtle);
+  }
+
+  .drafts-pill.is-active .drafts-pill__count {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .drafts-filter-input {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    background-color: transparent;
+    padding: 0.4375rem 0.75rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--ink-strong);
+  }
+
+  .drafts-filter-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .drafts-filter-input:focus {
+    outline: none;
+    border-color: var(--ink-faint);
+  }
+
+  .drafts-bucket__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-faint);
+    padding-bottom: 0.375rem;
+  }
+
+  .drafts-bucket__title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .drafts-bucket__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--ink-subtle);
+  }
+
   .drafts-recipes-grid {
     gap: 2.5rem 1.5rem;
   }
