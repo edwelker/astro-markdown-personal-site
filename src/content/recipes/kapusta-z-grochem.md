@@ -5,7 +5,7 @@ date: 2026-12-24T00:00:00-05:00
 draft: true
 prepTime: "PT15M"
 cookTime: "PT1H"
-totalTime: "PT1H15M"
+totalTime: "PT13H15M"
 recipeYield: "6 to 8 servings"
 recipeCategory: "Side Dish"
 recipeCuisine: "Polish"

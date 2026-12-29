@@ -4,7 +4,7 @@ description: "A flourless, high-protein clam chowder thickened with grated russe
 date: 2026-11-06T00:00:00-05:00
 prepTime: "PT20M"
 cookTime: "PT25M"
-totalTime: "PT45M"
+totalTime: "PT25H30M"
 recipeYield: "4 pints (8 servings)"
 recipeCategory: "Soup"
 recipeCuisine: "American"

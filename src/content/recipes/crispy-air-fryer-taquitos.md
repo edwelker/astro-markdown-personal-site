@@ -51,7 +51,7 @@ Homemade taquitos don't need three pans or toothpicks. This batch makes 16-18 ta
 
 ## Notes and Tips
 
-Keep moisture low to prevent blowouts: drain green chiles or strain jarred salsa for 30 seconds, fork-mash 70% of the beans into a binder paste so they don't roll out the ends, and stick to 1.5 level tablespoons of filling per 6-inch tortilla.
+Keep moisture low to prevent blowouts: drain green chiles or strain jarred salsa for 30 seconds, fork-mash 70% of the beans into a thick paste so they don't roll out the ends, and stick to 1.5 level tablespoons of filling per 6-inch tortilla.
 
 Standard 6-inch corn tortillas save about 250-350mg sodium compared to flour tortillas. If using thin 6-inch flour tortillas, microwave 4 at a time for 15 seconds (no damp towel needed).
 

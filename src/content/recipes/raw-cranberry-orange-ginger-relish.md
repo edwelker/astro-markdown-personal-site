@@ -5,7 +5,7 @@ date: 2026-11-06T00:00:00-05:00
 draft: true
 prepTime: "PT5M"
 cookTime: "PT0M"
-totalTime: "PT5M"
+totalTime: "PT2H5M"
 recipeYield: "3 cups (9 servings)"
 recipeCategory: "Condiment"
 recipeCuisine: "American"
