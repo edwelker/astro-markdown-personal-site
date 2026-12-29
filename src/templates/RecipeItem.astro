@@ -245,6 +245,12 @@ const ldJson = buildRecipeJsonLd({
         </p>
       )}
 
+      {data.headsUp && (
+        <aside aria-label="Before you start" data-recipe-headsup class="not-prose recipe-headsup">
+          <span class="recipe-headsup__label">Before you start:</span> {data.headsUp}
+        </aside>
+      )}
+
       <section id="ingredients" class="recipe-section">
         <div class="not-prose recipe-section__head">
           <div class="recipe-section__title-wrap">

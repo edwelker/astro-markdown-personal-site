@@ -207,6 +207,23 @@
     color: var(--ink-body-neutral);
   }
 
+  .recipe-headsup {
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--border-default);
+    background-color: var(--bg-subtle);
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink-body-neutral);
+  }
+
+  .recipe-headsup__label {
+    font-weight: 600;
+    color: var(--ink-heading);
+  }
+
   .recipe-section {
     scroll-margin-top: 6rem;
   }

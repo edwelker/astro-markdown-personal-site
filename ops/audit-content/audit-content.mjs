@@ -9,7 +9,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import matter from 'gray-matter';
-import { auditBlogEntry, auditRecipeEntry, parseLintPyOutput } from './audit-content-logic.mjs';
+import {
+  auditBlogEntry,
+  auditRecipeEntry,
+  findActiveRefreshWindows,
+  parseLintPyOutput,
+} from './audit-content-logic.mjs';
 
 function resolveLintPyPath() {
   const home = os.homedir();
@@ -64,9 +69,65 @@ function runLintPy(files) {
   return { skipped: false, byFile: parseLintPyOutput(res.stdout || '') };
 }
 
+function loadTrackedRefreshes() {
+  const file = path.join('ops', 'ideas', 'tracked-refreshes.json');
+  if (!fs.existsSync(file)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return [];
+  }
+}
+
+function deriveUrlPath(file, data) {
+  const normalized = file.replace(/\\/g, '/');
+  if (normalized.startsWith('src/content/recipes/')) {
+    const base = path.basename(normalized).replace(/\.(md|mdx)$/, '');
+    const slug = typeof data?.slug === 'string' && data.slug.trim() ? data.slug.trim() : base;
+    return `/recipes/${slug}/`;
+  }
+  if (normalized.startsWith('src/content/blog/')) {
+    const slug = typeof data?.slug === 'string' && data.slug.trim() ? data.slug.trim() : '';
+    return slug ? `/blog/${slug.replace(/^\/+|\/+$/g, '')}/` : '';
+  }
+  return '';
+}
+
 function main() {
-  const blogFiles = collectMarkdownFiles('src/content/blog');
-  const recipeFiles = collectMarkdownFiles('src/content/recipes');
+  const rawArgs = process.argv.slice(2).filter((arg) => arg !== '--');
+  const checkWindowsFlag = rawArgs.includes('--check-window');
+  const fileArgs = rawArgs
+    .filter((arg) => !arg.startsWith('-'))
+    .map((arg) => path.relative(process.cwd(), path.resolve(arg)).replace(/\\/g, '/'));
+
+  const isTargeted = fileArgs.length > 0;
+  let blogFiles = [];
+  let recipeFiles = [];
+
+  if (isTargeted) {
+    for (const file of fileArgs) {
+      if (!fs.existsSync(file)) {
+        console.error(`File not found: ${file}`);
+        process.exit(1);
+      }
+      if (file.startsWith('src/content/recipes/')) {
+        recipeFiles.push(file);
+      } else if (file.startsWith('src/content/blog/')) {
+        blogFiles.push(file);
+      } else {
+        console.error(
+          `Unsupported content path (expected src/content/recipes/ or src/content/blog/): ${file}`
+        );
+        process.exit(1);
+      }
+    }
+  } else {
+    blogFiles = collectMarkdownFiles('src/content/blog');
+    recipeFiles = collectMarkdownFiles('src/content/recipes');
+  }
+
+  const shouldCheckWindows = isTargeted || checkWindowsFlag;
+  const trackedRefreshes = shouldCheckWindows ? loadTrackedRefreshes() : [];
 
   const resultsByFile = new Map();
   const lintTargets = [];
@@ -77,6 +138,15 @@ function main() {
     const parsed = matter(raw);
     const result = auditBlogEntry({ file, data: parsed.data, body: parsed.content });
     if (result.skipped) continue;
+    if (shouldCheckWindows && parsed.data?.draft !== true) {
+      const urlPath = deriveUrlPath(file, parsed.data);
+      for (const win of findActiveRefreshWindows({ urlPath, trackedRefreshes })) {
+        result.warnings.push({
+          rule: 'active-refresh-window',
+          message: `${urlPath} is inside an active 28-day tracking window ("${win.title}", ends ${win.endsOn}, ${win.daysRemaining}d left)`,
+        });
+      }
+    }
     checkedCount++;
     resultsByFile.set(file, result);
     if (result.needsLintPy) lintTargets.push(file);
@@ -87,6 +157,15 @@ function main() {
     const parsed = matter(raw);
     const result = auditRecipeEntry({ file, data: parsed.data, body: parsed.content });
     if (result.skipped) continue;
+    if (shouldCheckWindows && parsed.data?.draft !== true) {
+      const urlPath = deriveUrlPath(file, parsed.data);
+      for (const win of findActiveRefreshWindows({ urlPath, trackedRefreshes })) {
+        result.warnings.push({
+          rule: 'active-refresh-window',
+          message: `${urlPath} is inside an active 28-day tracking window ("${win.title}", ends ${win.endsOn}, ${win.daysRemaining}d left)`,
+        });
+      }
+    }
     checkedCount++;
     resultsByFile.set(file, result);
     if (result.needsLintPy) lintTargets.push(file);

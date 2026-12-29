@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
 import {
   formatIsoDuration,
   scaleIngredientLine,
@@ -75,6 +78,53 @@ describe('scaleIngredientLine', () => {
     expect(scaleIngredientLine('1 cup plain 0% Greek yogurt', 2)).toBe(
       '2 cup plain 0% Greek yogurt'
     );
+  });
+
+  it('protects container sizes while scaling counts and total equivalents', () => {
+    // Guards against: double-scaling container sizes like 2 (15 oz) cans -> 4 (30 oz) cans.
+    expect(scaleIngredientLine('2 (15 oz) cans black beans', 2)).toBe('4 (15 oz) cans black beans');
+    expect(scaleIngredientLine('1 can (15 oz) black or pinto beans, rinsed', 2)).toBe(
+      '2 can (15 oz) black or pinto beans, rinsed'
+    );
+    expect(scaleIngredientLine('1 bag (12 oz / 340g) fresh cranberries', 2)).toBe(
+      '2 bag (12 oz / 340g) fresh cranberries'
+    );
+    expect(scaleIngredientLine('3 cans (6.5 oz each) chopped sea clams', 2)).toBe(
+      '6 cans (6.5 oz each) chopped sea clams'
+    );
+    expect(scaleIngredientLine('2 cans (4 oz each, 225g total) diced green chiles', 2)).toBe(
+      '4 cans (4 oz each, 450g total) diced green chiles'
+    );
+    expect(scaleIngredientLine('1.5 cups (6 oz) shredded Monterey Jack cheese', 2)).toBe(
+      '3 cups (12 oz) shredded Monterey Jack cheese'
+    );
+  });
+
+  it('scales every real recipe ingredient line cleanly at 0.5x and 2x', () => {
+    // Guards against: NaN, undefined, or leaked mask tokens in real site recipes.
+    const recipesDir = path.resolve(process.cwd(), 'src/content/recipes');
+    const files = fs
+      .readdirSync(recipesDir)
+      .filter((f) => f.endsWith('.md') || f.endsWith('.mdx'))
+      .sort();
+
+    expect(files.length).toBeGreaterThan(0);
+
+    for (const file of files) {
+      const { data } = matter(fs.readFileSync(path.join(recipesDir, file), 'utf-8'));
+      const ingredients: string[] = Array.isArray(data.recipeIngredient)
+        ? data.recipeIngredient
+        : [];
+      for (const line of ingredients) {
+        for (const factor of [0.5, 2]) {
+          const scaled = scaleIngredientLine(line, factor);
+          expect(scaled, `${file} (${factor}x): ${line}`).not.toMatch(
+            /NaN|undefined|\uE000|\uE001/
+          );
+          expect(scaled.length, `${file} (${factor}x): ${line}`).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });
 

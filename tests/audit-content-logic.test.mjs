@@ -2,8 +2,12 @@ import { describe, it, expect } from 'vitest';
 import {
   auditBlogEntry,
   auditRecipeEntry,
+  findActiveRefreshWindows,
+  findDurationIssues,
   findKosherSaltIssues,
+  findNutritionIssues,
   findPunctuationIssues,
+  parseIsoDurationMinutes,
   parseLintPyOutput,
   stripMarkdownCode,
 } from '../ops/audit-content/audit-content-logic.mjs';
@@ -135,6 +139,135 @@ describe('audit-content-logic', () => {
     const parsed = parseLintPyOutput('src/content/blog/post.md:60: [contrastive-reframe] bad\n');
     expect(parsed.get('src/content/blog/post.md')).toEqual([
       { rule: 'lint:contrastive-reframe', message: 'line 60: bad' },
+    ]);
+  });
+
+  it('parses ISO 8601 durations and flags invalid formats, impossible totals, and missing inactive time', () => {
+    expect(parseIsoDurationMinutes('PT15M')).toBe(15);
+    expect(parseIsoDurationMinutes('PT1H30M')).toBe(90);
+    expect(parseIsoDurationMinutes('P1DT2H')).toBe(1560);
+    expect(parseIsoDurationMinutes('20 minutes')).toBeNull();
+    expect(parseIsoDurationMinutes('PT')).toBeNull();
+
+    const invalid = findDurationIssues({
+      data: { prepTime: '15m', cookTime: 'PT10M', totalTime: 'PT25M' },
+    });
+    expect(invalid.errors.map((e) => e.rule)).toEqual(['iso-duration']);
+
+    const tooShort = findDurationIssues({
+      data: { prepTime: 'PT20M', cookTime: 'PT30M', totalTime: 'PT40M' },
+    });
+    expect(tooShort.errors.map((e) => e.rule)).toEqual(['duration-math']);
+
+    const missingWait = findDurationIssues({
+      data: { prepTime: 'PT20M', cookTime: 'PT30M', totalTime: 'PT50M' },
+      instructions: ['Cover and refrigerate for 12 hours overnight.'],
+    });
+    expect(missingWait.errors).toEqual([]);
+    expect(missingWait.warnings.map((w) => w.rule)).toEqual(['inactive-time']);
+
+    const includesWait = findDurationIssues({
+      data: { prepTime: 'PT20M', cookTime: 'PT30M', totalTime: 'PT14H' },
+      instructions: ['Cover and refrigerate for 12 hours overnight.'],
+    });
+    expect(includesWait.errors).toEqual([]);
+    expect(includesWait.warnings).toEqual([]);
+  });
+
+  it('validates nutrition units and fiber-adjusted Atwater calorie consistency', () => {
+    const clean = findNutritionIssues({
+      calories: '110 calories',
+      proteinContent: '4.6 g',
+      carbohydrateContent: '22.3 g',
+      fiberContent: '2.9 g',
+      fatContent: '0.7 g',
+      sodiumContent: '245 mg',
+    });
+    expect(clean.errors).toEqual([]);
+    expect(clean.warnings).toEqual([]);
+
+    const badUnits = findNutritionIssues({
+      calories: '110',
+      sodiumContent: '245 g',
+    });
+    expect(badUnits.errors.map((e) => e.rule)).toEqual(['nutrition-unit', 'nutrition-unit']);
+
+    const badAtwater = findNutritionIssues({
+      calories: '450 calories',
+      proteinContent: '5 g',
+      carbohydrateContent: '20 g',
+      fatContent: '2 g',
+    });
+    expect(badAtwater.errors).toEqual([]);
+    expect(badAtwater.warnings.map((w) => w.rule)).toEqual(['nutrition-math']);
+  });
+
+  it('detects active 28-day refresh tracking windows for exact and prefix matches', () => {
+    const trackedRefreshes = [
+      {
+        title: 'Plov Refresh',
+        urlPath: '/recipes/instant-pot-plov/',
+        updatedDate: '2026-04-10',
+      },
+      {
+        title: 'All Recipes Meta',
+        urlPath: '/recipes/',
+        match: 'prefix',
+        updatedDate: '2026-04-15',
+      },
+      {
+        title: 'Expired Refresh',
+        urlPath: '/recipes/old-one/',
+        updatedDate: '2026-02-01',
+      },
+    ];
+
+    const now = new Date('2026-04-20T12:00:00Z');
+    const active = findActiveRefreshWindows({
+      urlPath: '/recipes/instant-pot-plov',
+      trackedRefreshes,
+      now,
+    });
+    expect(active).toHaveLength(2);
+    expect(active.map((a) => a.title)).toEqual(['Plov Refresh', 'All Recipes Meta']);
+
+    const expired = findActiveRefreshWindows({
+      urlPath: '/recipes/old-one/',
+      trackedRefreshes,
+      now,
+    });
+    expect(expired.map((a) => a.title)).toEqual(['All Recipes Meta']);
+  });
+
+  it('flags draft Flickr covers, ALL-CAPS headers, backtick measures, culinary buzzwords, and headsUp punctuation', () => {
+    const res = auditRecipeEntry({
+      file: 'src/content/recipes/draft-check.md',
+      data: {
+        title: 'Draft Check',
+        description: 'Clean desc.',
+        headsUp: 'Chill overnight—plan ahead.',
+        coverPhoto: 'https://live.staticflickr.com/65535/12345_b.jpg',
+        prepTime: 'PT10M',
+        cookTime: 'PT10M',
+        totalTime: 'PT20M',
+        recipeYield: '2 servings',
+        recipeIngredient: ['=== DRY MIX ===', '`225g` flour'],
+        recipeInstructions: ['=== PREP STEP ===', 'Stir in `10g` salt to form a binder paste.'],
+        draft: true,
+      },
+      body: 'Use `50g` slices as an anchor for breakfast.',
+    });
+
+    expect(res.errors.map((e) => e.rule)).toEqual(['dash']);
+    expect(res.warnings.map((w) => w.rule)).toEqual([
+      'draft-flickr-cover',
+      'section-header-caps',
+      'backtick-measure',
+      'section-header-caps',
+      'backtick-measure',
+      'culinary-buzzword',
+      'backtick-measure',
+      'culinary-buzzword',
     ]);
   });
 });

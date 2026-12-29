@@ -54,9 +54,10 @@ describe('Recipe Schema', () => {
       description: 'Everything included',
       date: new Date(),
       coverPhoto: 'https://example.com/photo.jpg',
-      prepTime: '10m',
-      cookTime: '20m',
-      totalTime: '30m',
+      headsUp: 'Plan ahead for a 12-hour overnight fridge proof.',
+      prepTime: 'PT10M',
+      cookTime: 'PT20M',
+      totalTime: 'PT30M',
       recipeYield: '4 servings',
       recipeCategory: 'Dinner',
       recipeCuisine: 'American',
@@ -127,5 +128,19 @@ describe('Recipe Schema', () => {
 
     const result = RecipeSchema.safeParse(relativePhoto);
     expect(result.success).toBe(true);
+  });
+
+  it('rejects non-ISO 8601 duration strings', () => {
+    for (const bad of ['10m', '20 minutes', 'PT', 'P']) {
+      const result = RecipeSchema.safeParse({
+        title: 'Test',
+        description: 'Desc',
+        date: new Date(),
+        prepTime: bad,
+        recipeIngredient: ['a'],
+        recipeInstructions: ['b'],
+      });
+      expect(result.success, `Expected "${bad}" to fail ISO 8601 check`).toBe(false);
+    }
   });
 });

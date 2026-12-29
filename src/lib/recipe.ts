@@ -161,14 +161,28 @@ export function scaleIngredientLine(line: string, factor: number): string {
     body = prefixMatch[2];
   }
 
-  // Protect non-scalable tokens like "(or 320g for half size)", "1:1", "82.5%", "12-oz", "6-inch".
+  // Protect non-scalable tokens like "(or 320g for half size)", "1:1", "82.5%", "12-oz", "6-inch",
+  // and fixed container sizes like "2 (15 oz) cans", "1 can (15 oz)", or "3 cans (6.5 oz each)".
   const preserved: string[] = [];
-  const mask = (str: string, re: RegExp) =>
-    str.replace(re, (m) => {
-      const idx = preserved.length;
-      preserved.push(m);
-      return `\uE000${idx}\uE001`;
-    });
+  const maskToken = (m: string) => {
+    const idx = preserved.length;
+    preserved.push(m);
+    return `\uE000${idx}\uE001`;
+  };
+  const mask = (str: string, re: RegExp) => str.replace(re, maskToken);
+
+  const containerNoun =
+    '(?:cans?|jars?|bottles?|packages?|packs?|bags?|boxes?|cartons?|tins?|containers?|pouches?|bricks?)';
+  const sizeMeas = String.raw`\d+(?:\.\d+)?\s*(?:fl\s+oz|oz|ounces?|g|kg|ml|mL|lbs?|pounds?|inch|inches|qt|quarts?)`;
+  const perEachRe = new RegExp(String.raw`\b${sizeMeas}\s+each\b`, 'gi');
+  const preContainerSizeRe = new RegExp(
+    String.raw`\(\s*${sizeMeas}(?:\s*\/\s*${sizeMeas})?\s*\)(?=\s+${containerNoun}\b)`,
+    'gi'
+  );
+  const postContainerSizeRe = new RegExp(
+    String.raw`(\b${containerNoun}\s+)(\(\s*${sizeMeas}(?:\s*\/\s*${sizeMeas})?\s*\))`,
+    'gi'
+  );
 
   let masked = mask(body, /\(or\b[^)]*\bfor\s+(?:half|double)\b[^)]*\)/gi);
   masked = mask(masked, /\b\d+\s*:\s*\d+\b/g);
@@ -176,6 +190,12 @@ export function scaleIngredientLine(line: string, factor: number): string {
   masked = mask(
     masked,
     /(?:\b\d+\s+\d+\/\d+|\b\d+\/\d+|\b\d+(?:\.\d+)?)(?:-(?:\d+\/\d+|\d+(?:\.\d+)?))?-(?:oz|inch|inches|qt|quart|cm|mm|less)\b/gi
+  );
+  masked = mask(masked, perEachRe);
+  masked = mask(masked, preContainerSizeRe);
+  masked = masked.replace(
+    postContainerSizeRe,
+    (_, container: string, sizeParen: string) => `${container}${maskToken(sizeParen)}`
   );
 
   let leadLength = 0;
