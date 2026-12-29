@@ -1,6 +1,7 @@
 ---
 title: "Fresh-Milled 75% Whole-Grain & Quinoa-Amaranth Boule (v2)"
-description: "Version 2 of the 75% fresh-milled Dutch-oven loaf (hard red wheat, dark rye, spelt, quinoa, amaranth, basic bread flour, and a small calibrated dose of vital wheat gluten), rebuilt for a 50F house with firm checkpoints."
+description: "Version 2 of the 75% fresh-milled Dutch-oven loaf using basic bread flour and calibrated vital wheat gluten, rebuilt for a 50F house."
+headsUp: "Start in the morning or early afternoon so warm bulk finishes while you are awake, then cold-proof in the fridge overnight (12 to 16 hours). Needs a grain mill, instant-read thermometer, straight-sided Cambro with painter's tape, 5-qt Dutch oven, and parchment paper."
 date: 2026-11-21T23:15:00-05:00
 updatedDate: 2026-12-29T12:35:00-05:00
 draft: true
@@ -11,6 +12,15 @@ recipeYield: "19 slices (50g each, about 950g loaf)"
 recipeCategory: "Bread"
 recipeCuisine: "American"
 keywords: ["bread", "fresh-milled", "dutch oven", "whole grain", "spelt", "rye", "quinoa", "amaranth", "cold house"]
+nutrition:
+  servingSize: "1 slice (50g)"
+  calories: "110 calories"
+  proteinContent: "4.4 g"
+  carbohydrateContent: "22.8 g"
+  fiberContent: "3.1 g"
+  sugarContent: "0.3 g"
+  fatContent: "0.6 g"
+  sodiumContent: "246 mg"
 recipeIngredient:
   - "=== Grains to Mill ==="
   - "300g hard red wheat berries (50%)"
@@ -21,26 +31,25 @@ recipeIngredient:
   - "=== Dough Base ==="
   - "150g bread flour (25%)"
   - "10g (about 1 tbsp + 1/2 tsp) vital wheat gluten"
-  - "440g warm water, 95 to 105F (hold back 20g below)"
+  - "440g warm water (95 to 105F), for autolyse"
   - "=== Salt and Yeast ==="
   - "12g (2 tsp) fine sea salt"
   - "3g (about 1 tsp) instant yeast"
-  - "20g warm water, 95 to 105F"
+  - "20g warm water (95 to 105F), for salt and yeast"
 recipeInstructions:
   - "=== Autolyse and Mix ==="
   - "Mill the hard red wheat, dark rye, spelt, quinoa, and amaranth together in one pass on the finest clean bread setting of your NutriMill Impact (Setting 1 or 2). Pour the warm milled flour straight into your mixing bowl; in a 50F house, do not let it sit and cool down."
   - "Whisk the bread flour and vital wheat gluten thoroughly into the freshly milled flour for 30 seconds so the gluten powder distributes evenly and cannot clump when wet."
-  - "Pour in 440g of warm water (about 95 to 105F, cooler if the milled flour feels hot to the touch) and stir with a stiff spatula or wet hand until no dry pockets remain. Cover and rest 30 minutes so the sharp fresh-milled bran softens and the vital wheat gluten hydrates evenly."
-  - "Sprinkle the salt, instant yeast, and reserved 20g warm water over the rested dough. Pinch, squeeze, and fold by hand for 2 to 3 minutes until fully smooth and cohesive."
+  - "Pour in the autolyse warm water (about 95 to 105F, slightly cooler if the milled flour feels hot to the touch) and stir with a stiff spatula or wet hand until no dry pockets remain. Cover and rest 30 minutes so the sharp fresh-milled bran softens and the vital wheat gluten hydrates evenly."
+  - "Sprinkle the salt, instant yeast, and remaining warm water over the rested dough. Pinch, squeeze, and fold by hand for 2 to 3 minutes until fully smooth and cohesive."
   - "Probe the center of the dough with an instant-read thermometer right now. It must read 76 to 78F. If it is under 74F, set the covered Cambro in your warm proofing spot right away; if it is over 82F, leave the lid cracked on the counter for 10 minutes before proofing."
   - "=== Warm Bulk Ferment (Same Day Only) ==="
-  - "Start this dough in the morning or early afternoon so bulk finishes while you are awake. Never leave warm fresh-milled dough unattended overnight on a heating mat, or it will over-ferment and collapse flat."
-  - "Move the dough into a straight-sided Cambro and place it in an enclosed 75 to 78F spot. In a 50F house, either use a turned-off oven with the oven light on (put a sticky note over the controls and crack the door if it climbs over 80F), or put a folded cotton towel directly on your variable-temp heat mat, set the Cambro directly on the towel with no air gap, and cover the whole setup with an inverted cardboard box or cooler."
-  - "Do 4 sets of stretch-and-folds spaced 25 to 30 minutes apart during the first 2 hours. Wet your hands, lift one side of the dough until it resists, fold it over the center, rotate 90 degrees, and repeat 4 times per set."
+  - "Move the dough into a straight-sided Cambro and place it in an enclosed 75 to 78F spot while you are awake (never leave warm fresh-milled dough unattended overnight on a heating mat, or it will over-ferment and collapse flat). In a 50F house, either use a turned-off oven with the oven light on (put a sticky note over the controls and crack the door if it climbs over 80F), or put a folded cotton towel directly on your variable-temp heat mat, set the Cambro directly on the towel with no air gap, and cover the whole setup with an inverted cardboard box or cooler."
+  - "Perform 4 sets of stretch-and-folds spaced 25 to 30 minutes apart during the first 2 hours. Wet your hands, lift one side of the dough until it resists, fold it over the center, rotate 90 degrees, and repeat 4 times per set."
   - "Check the dough temperature with your thermometer 1 hour into bulk if using the variable-temp heat mat. Adjust the dial so the dough itself holds 75 to 78F, never over 80F."
-  - "Right after the 4th fold, gently press the dough top flat. Stick one piece of painter's tape on the outside of the Cambro at the starting line (1.0x) and a second piece at 65% rise (1.65x). Stop bulk between 60% and 70% rise (1.6x to 1.7x), typically 2.5 to 4 hours total from mixing, when the top is domed, small bubbles show along the walls, and the dough jiggles slightly. Do not wait for 2x."
+  - "Press the dough top gently flat right after the 4th fold. Stick one piece of painter's tape on the outside of the Cambro at the starting line (1.0x) and a second piece at 65% rise (1.65x). Stop bulk between 60% and 70% rise (1.6x to 1.7x), typically 2.5 to 4 hours total from mixing, when the top is domed, small bubbles show along the walls, and the dough jiggles slightly. Do not wait for 2x."
   - "=== Shape and Overnight Fridge Proof ==="
-  - "Do not pre-chill before shaping. Turn the dough straight onto a lightly floured counter, fold the edges gently into the center to form a rough round, flip seam-side down, and rest uncovered 15 minutes."
+  - "Turn the warm dough straight onto a lightly floured counter (skip any pre-chill), fold the edges gently into the center to form a rough round, flip seam-side down, and rest uncovered 15 minutes."
   - "Shape tightly into a round boule by cupping your hands around the back edge and dragging it gently toward you across an unfloured spot on the counter in short rotations until the surface skin feels taut. Stop before the skin tears."
   - "Dust a snug 7.5 to 8 inch bowl lined with a cotton towel (or an 8-inch banneton) generously with a 50/50 mix of rice flour and whole wheat flour. Place the boule seam-side up, pinch the seam closed gently, dust the top, cover tightly with a shower cap or plastic bag, and put it straight into the fridge (38 to 40F) for 12 to 16 hours. Do not skip the fridge and do not push past 18 hours."
   - "=== Bake and Cool ==="
@@ -52,9 +61,7 @@ recipeInstructions:
   - "Lift the loaf out by the parchment sling and cool completely on a wire rack for 2.5 to 3 hours before slicing into 50g slices. Freeze half for quick toasting."
 ---
 
-Yield: 19 slices (50g each, about 950g loaf). Active time: 25 minutes across the first 2.5 hours. Total time: about 18 hours, including a mandatory 12 to 16 hour overnight fridge proof. Special equipment: NutriMill Impact grain mill, instant-read thermometer, straight-sided Cambro with painter's tape, 5-qt Dutch oven, and parchment paper.
-
-This v2 rebuilds the original 75% fresh-milled nutritionist blend for a 50F winter kitchen using basic bread flour plus a small, properly hydrated dose of vital wheat gluten (10g, half of v1's max) instead of expensive specialty high-gluten flour. If you have not dialed in your rise feel yet, bake the simpler 50% baseline boule or the two-grain 75% training boule two or three times first, then come back to this full multi-grain version.
+This v2 rebuilds the original 75% fresh-milled blend for a 50F winter kitchen using basic bread flour plus a small, properly hydrated dose of vital wheat gluten (10g, half of v1's max) instead of expensive specialty high-gluten flour. If you have not dialed in your rise feel yet, bake the Simple 50% Fresh-Milled Baseline Boule or the Two-Grain 75% Fresh-Milled Training Boule two or three times first, then come back to this full multi-grain version.
 
 ## Non-Negotiable Rules (50F House)
 
@@ -82,4 +89,4 @@ If you ever want the 30g rolled oats back for soluble beta-glucan fiber, drop ha
 
 If your instant yeast jar has been open for more than a few months, bloom a pinch in 2 tbsp warm water with a pinch of sugar for 5 minutes before mixing. If it does not foam, replace the yeast.
 
-Per 50g slice (about 19 slices total): about 110 kcal, 4.6g protein, 22.3g carbs (2.9g fiber, 19.4g net), 0.7g fat, and about 245mg sodium.
+Per 50g slice (about 19 slices total): about 110 kcal, 4.4g protein, 22.8g carbs (3.1g fiber, 19.7g net), 0.6g fat, and about 246mg sodium.
