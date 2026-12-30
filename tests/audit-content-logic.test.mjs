@@ -7,6 +7,7 @@ import {
   findKosherSaltIssues,
   findNutritionIssues,
   findPunctuationIssues,
+  findRelatedCalloutIssues,
   parseIsoDurationMinutes,
   parseLintPyOutput,
   stripMarkdownCode,
@@ -268,6 +269,47 @@ describe('audit-content-logic', () => {
       'culinary-buzzword',
       'backtick-measure',
       'culinary-buzzword',
+    ]);
+  });
+
+  it('requires recipe-related callouts with multiple links to put each link in its own <li>', () => {
+    const singleLink = `
+      <aside class="not-prose recipe-related">
+        <span>More:</span> <a href="/recipes/a/">Recipe A</a>
+      </aside>
+    `;
+    expect(findRelatedCalloutIssues(singleLink)).toEqual([]);
+
+    const multilineList = `
+      <aside class="not-prose recipe-related">
+        <span>More:</span>
+        <ul>
+          <li><a href="/recipes/a/">Recipe A</a></li>
+          <li><a href="/recipes/b/">Recipe B</a></li>
+        </ul>
+      </aside>
+    `;
+    expect(findRelatedCalloutIssues(multilineList)).toEqual([]);
+
+    const inlineMultiple = `
+      <aside class="not-prose recipe-related">
+        <span>More:</span> <a href="/recipes/a/">Recipe A</a> or <a href="/recipes/b/">Recipe B</a>
+      </aside>
+    `;
+    expect(findRelatedCalloutIssues(inlineMultiple).map((i) => i.rule)).toEqual([
+      'recipe-related-multiline',
+    ]);
+
+    const sharedListItem = `
+      <aside class="not-prose recipe-related">
+        <span>More:</span>
+        <ul>
+          <li><a href="/recipes/a/">Recipe A</a> or <a href="/recipes/b/">Recipe B</a></li>
+        </ul>
+      </aside>
+    `;
+    expect(findRelatedCalloutIssues(sharedListItem).map((i) => i.rule)).toEqual([
+      'recipe-related-multiline',
     ]);
   });
 });

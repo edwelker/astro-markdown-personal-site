@@ -40,7 +40,11 @@ Classic 18th-century shrubs apparently used equal parts sugar and vinegar to pre
 In theory, it looks like *way* too much vinegar for just 1.5 tbsp of maple syrup, but... I promise that it's enough. Totally delicious, no matter what your goal is. Oh, and if you want more sugar? Just taste and add some.
 
 <aside aria-label="Related cranberry recipes" class="not-prose recipe-related">
-  <span>More cranberry recipes:</span> Try <a href="/recipes/fannie-farmer-two-cranberry-sauces/">My Fannie Farmer Cranberry Sauce &amp; Raw Relish Variants &rarr;</a> or <a href="/recipes/fannie-farmer-cranberry-orange-bread/">Fannie Farmer's Cranberry Orange Bread &rarr;</a>
+  <span>More cranberry recipes:</span>
+  <ul>
+    <li><a href="/recipes/fannie-farmer-two-cranberry-sauces/">My Fannie Farmer Cranberry Sauce &amp; Raw Relish Variants &rarr;</a></li>
+    <li><a href="/recipes/fannie-farmer-cranberry-orange-bread/">Fannie Farmer's Cranberry Orange Bread &rarr;</a></li>
+  </ul>
 </aside>
 
 ![Top-down close-up of freshly blended cranberry ginger shrub in a Mason jar, bright red and frothy on top](https://live.staticflickr.com/65535/55734866565_abf558b21d_b.jpg)

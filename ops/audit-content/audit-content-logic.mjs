@@ -23,6 +23,10 @@ const PASSIVE_WAIT_RE =
 const CULINARY_BUZZWORD_RE = /\b(?:anchor|binder|mortar)\b/i;
 const BACKTICK_MEASURE_RE = /`\d[^`]{0,20}`/;
 const SECTION_MARKER_RE = /^===\s*(.+?)\s*===$/;
+const RELATED_ASIDE_RE =
+  /<aside\b[^>]*class="[^"]*\brecipe-related\b[^"]*"[^>]*>([\s\S]*?)<\/aside>/gi;
+const LIST_ITEM_RE = /<li\b[^>]*>([\s\S]*?)<\/li>/gi;
+const ANCHOR_TAG_RE = /<a\b[^>]*>/gi;
 
 const NUTRITION_UNIT_RULES = {
   calories: /^\d+(?:\.\d+)?\s*(?:calories|kcal)$/i,
@@ -295,6 +299,38 @@ export function findKosherSaltIssues({ ingredients = [], instructions = [], body
 }
 
 /**
+ * Check `.recipe-related` callouts with 2+ links so each link sits on its own `<li>` line.
+ * @param {string} body
+ * @returns {Array<{ rule: string, message: string }>}
+ */
+export function findRelatedCalloutIssues(body) {
+  if (!body || typeof body !== 'string') return [];
+  const issues = [];
+
+  for (const match of body.matchAll(RELATED_ASIDE_RE)) {
+    const inner = match[1];
+    const links = inner.match(ANCHOR_TAG_RE) ?? [];
+    if (links.length < 2) continue;
+
+    const listItems = [...inner.matchAll(LIST_ITEM_RE)].map((m) => m[1]);
+    const outsideListItems = inner.replace(LIST_ITEM_RE, '');
+    const hasBareLink = ANCHOR_TAG_RE.test(outsideListItems);
+    ANCHOR_TAG_RE.lastIndex = 0;
+    const hasMultiLinkItem = listItems.some((item) => (item.match(ANCHOR_TAG_RE) ?? []).length > 1);
+
+    if (hasBareLink || hasMultiLinkItem) {
+      issues.push({
+        rule: 'recipe-related-multiline',
+        message:
+          'body: recipe-related callout with multiple links must place each link in its own <li> inside a <ul>',
+      });
+    }
+  }
+
+  return issues;
+}
+
+/**
  * Audit a single parsed recipe entry.
  * @param {{ file: string, data: Record<string, any>, body?: string }} entry
  */
@@ -399,6 +435,7 @@ export function auditRecipeEntry({ file, data, body = '' }) {
   const cleanBody = stripMarkdownCode(body);
   errors.push(...findPunctuationIssues(cleanBody, 'body'));
   errors.push(...findKosherSaltIssues({ ingredients, instructions, body }));
+  errors.push(...findRelatedCalloutIssues(cleanBody));
   if (BACKTICK_MEASURE_RE.test(body)) {
     warnings.push({
       rule: 'backtick-measure',

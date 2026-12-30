@@ -48,7 +48,11 @@ recipeInstructions:
 I like making both of these for the same table: one warm-spiced boiled sauce, and one bright raw relish with crisp berry pops.
 
 <aside aria-label="Related cranberry recipes" class="not-prose recipe-related">
-  <span>Leftover cranberries?</span> Try <a href="/recipes/fannie-farmer-cranberry-orange-bread/">Fannie Farmer's Cranberry Orange Bread &rarr;</a> or my <a href="/recipes/cranberry-ginger-shrub/">5-Minute Cranberry Ginger Shrub &rarr;</a>
+  <span>Leftover cranberries?</span>
+  <ul>
+    <li><a href="/recipes/fannie-farmer-cranberry-orange-bread/">Fannie Farmer's Cranberry Orange Bread &rarr;</a></li>
+    <li><a href="/recipes/cranberry-ginger-shrub/">5-Minute Cranberry Ginger Shrub &rarr;</a></li>
+  </ul>
 </aside>
 
 ![Raw chili-citrus cranberry relish in the food processor bowl showing the coarse pebbled texture](https://live.staticflickr.com/65535/55678073167_6f6ee3777c_b.jpg)
