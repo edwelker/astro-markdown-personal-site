@@ -145,6 +145,9 @@ export default defineConfig({
     pagefind(),
   ],
   vite: {
+    server: {
+      allowedHosts: true,
+    },
     plugins: [
       ...(isBuild
         ? [
