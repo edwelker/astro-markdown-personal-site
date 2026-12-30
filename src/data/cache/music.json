@@ -1,19 +1,8 @@
 {
   "user": {
-    "scrobbles": 280483
+    "scrobbles": 280503
   },
   "history": [
-    {
-      "dayName": "Wed",
-      "date": "2026-12-23",
-      "hours": "2.9",
-      "lastHours": "5.2",
-      "topArtist": "Skinny Puppy",
-      "topArtistUrl": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
-      "topAlbum": "The Greater Wrong of the Right (Remastered)",
-      "topAlbumArtist": "Skinny Puppy",
-      "topAlbumUrl": "https://listenbrainz.org/album/c2c7c3b6-e6d7-3979-b798-a8479698afb4/"
-    },
     {
       "dayName": "Thu",
       "date": "2026-12-24",
@@ -79,6 +68,17 @@
       "topAlbum": "Insects & Machines: Quartets of Vivian Fung",
       "topAlbumArtist": "Vivian Fung",
       "topAlbumUrl": "https://listenbrainz.org/search/?search_term=Vivian%20Fung%20Insects%20%26%20Machines%3A%20Quartets%20of%20Vivian%20Fung&search_type=album"
+    },
+    {
+      "dayName": "Wed",
+      "date": "2026-12-30",
+      "hours": "1.2",
+      "lastHours": "2.9",
+      "topArtist": "Grażyna Bacewicz",
+      "topArtistUrl": "https://listenbrainz.org/search/?search_term=Gra%C5%BCyna%20Bacewicz&search_type=artist",
+      "topAlbum": "Orchestral Works, Vol. 1: Symphonies nos. 3 and 4 / Overture",
+      "topAlbumArtist": "Grażyna Bacewicz",
+      "topAlbumUrl": "https://listenbrainz.org/album/b95516bf-8100-4064-a234-1e19451981e9/"
     }
   ],
   "week": {
@@ -96,26 +96,20 @@
         "image": ""
       },
       {
-        "name": "Skinny Puppy",
-        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
-        "plays": "20",
-        "image": ""
-      },
-      {
         "name": "System of a Down",
         "url": "https://listenbrainz.org/artist/cc0b7089-c08d-4c10-b6b0-873582c17fd6/",
         "plays": "17",
         "image": ""
       },
       {
-        "name": "Samuel Barber",
-        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
-        "plays": "13",
+        "name": "María Grand",
+        "url": "https://listenbrainz.org/search/?search_term=Mar%C3%ADa%20Grand&search_type=artist",
+        "plays": "12",
         "image": ""
       },
       {
-        "name": "María Grand",
-        "url": "https://listenbrainz.org/search/?search_term=Mar%C3%ADa%20Grand&search_type=artist",
+        "name": "Samuel Barber",
+        "url": "https://listenbrainz.org/artist/74ed34ce-ee95-44e9-a87d-4d2d5056c24a/",
         "plays": "12",
         "image": ""
       },
@@ -128,13 +122,25 @@
       {
         "name": "Missy Mazzoli",
         "url": "https://listenbrainz.org/artist/7957b889-2d8c-4f36-bbb6-33830cc87833/",
-        "plays": "10",
+        "plays": "11",
         "image": ""
       },
       {
         "name": "Pēteris Vasks",
         "url": "https://listenbrainz.org/search/?search_term=P%C4%93teris%20Vasks&search_type=artist",
         "plays": "10",
+        "image": ""
+      },
+      {
+        "name": "Skinny Puppy",
+        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
+        "plays": "10",
+        "image": ""
+      },
+      {
+        "name": "Grażyna Bacewicz",
+        "url": "https://listenbrainz.org/search/?search_term=Gra%C5%BCyna%20Bacewicz&search_type=artist",
+        "plays": "9",
         "image": ""
       },
       {
@@ -162,21 +168,21 @@
         "image": ""
       },
       {
-        "name": "Reel Big Fish",
-        "url": "https://listenbrainz.org/artist/5e5480be-eded-44ad-9c45-f6136ec2f5db/",
-        "plays": "6",
-        "image": ""
-      },
-      {
         "name": "Caroline Shaw",
         "url": "https://listenbrainz.org/artist/cb0f316f-3d51-4f21-a2ed-bf623f7deb51/",
-        "plays": "5",
+        "plays": "6",
         "image": ""
       },
       {
         "name": "Judd Greenstein",
         "url": "https://listenbrainz.org/search/?search_term=Judd%20Greenstein&search_type=artist",
-        "plays": "5",
+        "plays": "6",
+        "image": ""
+      },
+      {
+        "name": "Reel Big Fish",
+        "url": "https://listenbrainz.org/artist/5e5480be-eded-44ad-9c45-f6136ec2f5db/",
+        "plays": "6",
         "image": ""
       },
       {
@@ -222,6 +228,12 @@
         "image": ""
       },
       {
+        "name": "Jody Redhage",
+        "url": "https://listenbrainz.org/search/?search_term=Jody%20Redhage&search_type=artist",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "Sergei Prokofiev",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev&search_type=artist",
         "plays": "3",
@@ -240,6 +252,12 @@
         "image": ""
       },
       {
+        "name": "David Lang",
+        "url": "https://listenbrainz.org/search/?search_term=David%20Lang&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Gayla Peevey",
         "url": "https://listenbrainz.org/artist/86df6230-6dbb-43f7-8b15-1bb99f75b9b2/",
         "plays": "2",
@@ -248,6 +266,12 @@
       {
         "name": "Giacinto Scelsi",
         "url": "https://listenbrainz.org/search/?search_term=Giacinto%20Scelsi&search_type=artist",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
         "plays": "2",
         "image": ""
       },
@@ -276,6 +300,12 @@
         "image": ""
       },
       {
+        "name": "Annie Gosfield",
+        "url": "https://listenbrainz.org/search/?search_term=Annie%20Gosfield&search_type=artist",
+        "plays": "1",
+        "image": ""
+      },
+      {
         "name": "B.N.J.C",
         "url": "https://listenbrainz.org/search/?search_term=B.N.J.C&search_type=artist",
         "plays": "1",
@@ -292,36 +322,6 @@
         "url": "https://listenbrainz.org/search/?search_term=Caitlin%20Sullivan&search_type=artist",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "David Lang",
-        "url": "https://listenbrainz.org/search/?search_term=David%20Lang&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Dropkick Murphys",
-        "url": "https://listenbrainz.org/artist/e8374874-4178-4869-b92e-fef6bf30dc04/",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Edward Elgar",
-        "url": "https://listenbrainz.org/search/?search_term=Edward%20Elgar&search_type=artist",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Gabriel Kahane",
-        "url": "https://listenbrainz.org/artist/e9daee58-676b-4456-b7c6-df09563355d2/",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Gabriella Smith & Gabriel Cabezas",
-        "url": "https://listenbrainz.org/search/?search_term=Gabriella%20Smith%20%26%20Gabriel%20Cabezas&search_type=artist",
-        "plays": "1",
-        "image": ""
       }
     ],
     "albums": [
@@ -331,13 +331,6 @@
         "artist": "Ottorino Respighi",
         "plays": "32",
         "image": "https://coverartarchive.org/release/d6f1b7ab-f0c0-43b2-97cc-9683c9fa60dd/20295323127-250.jpg"
-      },
-      {
-        "name": "The Greater Wrong of the Right (Remastered)",
-        "url": "https://listenbrainz.org/album/c2c7c3b6-e6d7-3979-b798-a8479698afb4/",
-        "artist": "Skinny Puppy",
-        "plays": "20",
-        "image": "https://coverartarchive.org/release/d3f95c9c-f7a3-42a4-9f20-05d11f21913f/32685205544-250.jpg"
       },
       {
         "name": "Respighi: Orchestral Works",
@@ -382,6 +375,13 @@
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/91/70/8f/91708fab-4d23-fc00-87b0-4e79be051367/886445399370.jpg/300x300bb.jpg"
       },
       {
+        "name": "The Greater Wrong of the Right (Remastered)",
+        "url": "https://listenbrainz.org/album/c2c7c3b6-e6d7-3979-b798-a8479698afb4/",
+        "artist": "Skinny Puppy",
+        "plays": "10",
+        "image": "https://coverartarchive.org/release/d3f95c9c-f7a3-42a4-9f20-05d11f21913f/32685205544-250.jpg"
+      },
+      {
         "name": "A Charlie Brown Christmas [2012 Remastered & Expanded Edition]",
         "url": "https://listenbrainz.org/search/?search_term=Vince%20Guaraldi%20Trio%20A%20Charlie%20Brown%20Christmas%20%5B2012%20Remastered%20%26%20Expanded%20Edition%5D&search_type=album",
         "artist": "Vince Guaraldi Trio",
@@ -389,11 +389,18 @@
         "image": ""
       },
       {
+        "name": "Orchestral Works, Vol. 1: Symphonies nos. 3 and 4 / Overture",
+        "url": "https://listenbrainz.org/album/b95516bf-8100-4064-a234-1e19451981e9/",
+        "artist": "Grażyna Bacewicz",
+        "plays": "9",
+        "image": "https://coverartarchive.org/release/908fa18d-9c3c-432e-bf33-57c9c264d63f/37123329617-250.jpg"
+      },
+      {
         "name": "Tchaikovsky: The Nutcracker (Remastered 2026)",
-        "url": "https://listenbrainz.org/album/5077fd93-068b-340a-8be2-af2803842ae0/",
+        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Tchaikovsky%3A%20The%20Nutcracker%20(Remastered%202026)&search_type=album",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "9",
-        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/30/d2/6130d2bb-6b57-f9aa-ed34-32aa127a5c03/26UMGIM85659.rgb.jpg/300x300bb.jpg"
+        "image": ""
       },
       {
         "name": "The Birds / Three Botticelli Pictures",
@@ -413,7 +420,7 @@
         "name": "Piano Concerto / Medea's Meditation and Dance of Vengeance",
         "url": "https://listenbrainz.org/album/f8a9d4bc-743e-4cc0-a58e-90607788adb1/",
         "artist": "Samuel Barber",
-        "plays": "7",
+        "plays": "6",
         "image": "https://coverartarchive.org/release/116daf08-6829-4654-84ca-c3e5416a0e20/24275358607-250.jpg"
       },
       {
@@ -508,6 +515,13 @@
         "image": ""
       },
       {
+        "name": "Of Minutiae and Memory",
+        "url": "https://listenbrainz.org/search/?search_term=Jody%20Redhage%20Of%20Minutiae%20and%20Memory&search_type=album",
+        "artist": "Jody Redhage",
+        "plays": "3",
+        "image": ""
+      },
+      {
         "name": "Violin Concertos",
         "url": "https://listenbrainz.org/search/?search_term=Sergei%20Prokofiev%20Violin%20Concertos&search_type=album",
         "artist": "Sergei Prokofiev",
@@ -541,6 +555,13 @@
         "artist": "Эдисон Васильевич Денисов",
         "plays": "2",
         "image": ""
+      },
+      {
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "2",
+        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
       },
       {
         "name": "Elgar, Walton: Cello Concertos / Delius: Caprice & Elegy",
@@ -583,27 +604,6 @@
         "artist": "NOFX",
         "plays": "2",
         "image": "https://coverartarchive.org/release/d6677b3e-757b-38eb-9961-07799bc22215/4801803195-250.jpg"
-      },
-      {
-        "name": "Turn the Radio Off",
-        "url": "https://listenbrainz.org/album/eeb1deee-f871-3485-baa8-9cff373ee573/",
-        "artist": "Reel Big Fish",
-        "plays": "2",
-        "image": "https://coverartarchive.org/release/40050aa4-b05f-4630-9ff1-44c35986b2f0/5719472157-250.jpg"
-      },
-      {
-        "name": "...And Out Come the Wolves",
-        "url": "https://listenbrainz.org/album/5e85636b-0a09-377e-a37c-2fe8ab52d49f/",
-        "artist": "Rancid",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/a4326c18-4cf9-4e16-a289-2e6e7508d450/4208016520-250.jpg"
-      },
-      {
-        "name": "(Do It On My) Twin Bed",
-        "url": "https://listenbrainz.org/album/8a37d028-165e-47ef-9e6b-66a405b06f4d/",
-        "artist": "Saturday Night Live",
-        "plays": "1",
-        "image": "https://coverartarchive.org/release/d5e6ce6c-bff0-4a95-bd6b-c331c256d12c/42506169343-250.jpg"
       }
     ],
     "tracks": [
@@ -611,13 +611,6 @@
         "name": "Die natali, Op. 37",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Die%20natali%2C%20Op.%2037&search_type=track",
         "artist": "Samuel Barber",
-        "plays": "6",
-        "image": ""
-      },
-      {
-        "name": "DaddyuWarbash",
-        "url": "https://musicbrainz.org/recording/20d85726-342d-4679-9e53-f788c5a6ff9f",
-        "artist": "Skinny Puppy",
         "plays": "5",
         "image": ""
       },
@@ -625,20 +618,6 @@
         "name": "Christmas Wrapping",
         "url": "https://musicbrainz.org/recording/a9eb72b7-f631-4e02-b40b-50f51cf543d1",
         "artist": "The Waitresses",
-        "plays": "4",
-        "image": ""
-      },
-      {
-        "name": "Goneja",
-        "url": "https://musicbrainz.org/recording/2533bf70-312a-4ba2-af2a-484cbbf961ef",
-        "artist": "Skinny Puppy",
-        "plays": "4",
-        "image": ""
-      },
-      {
-        "name": "Use Less",
-        "url": "https://musicbrainz.org/recording/71257f43-7e41-4031-afbe-9f71c0a74d2a",
-        "artist": "Skinny Puppy",
         "plays": "4",
         "image": ""
       },
@@ -667,6 +646,13 @@
         "name": "Aerials",
         "url": "https://musicbrainz.org/recording/9adfcfc0-4c5b-4bae-9f8b-e9c877e95b01",
         "artist": "System of a Down",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Almost All the Time",
+        "url": "https://listenbrainz.org/search/?search_term=David%20Lang%20Almost%20All%20the%20Time&search_type=track",
+        "artist": "David Lang",
         "plays": "2",
         "image": ""
       },
@@ -741,6 +727,20 @@
         "image": ""
       },
       {
+        "name": "Death Valley Junction",
+        "url": "https://listenbrainz.org/search/?search_term=Missy%20Mazzoli%20Death%20Valley%20Junction&search_type=track",
+        "artist": "Missy Mazzoli",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Four on the Floor",
+        "url": "https://listenbrainz.org/search/?search_term=Judd%20Greenstein%20Four%20on%20the%20Floor&search_type=track",
+        "artist": "Judd Greenstein",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "Gli uccelli: 1. Preludio",
         "url": "https://listenbrainz.org/search/?search_term=Ottorino%20Respighi%20Gli%20uccelli%3A%201.%20Preludio&search_type=track",
         "artist": "Ottorino Respighi",
@@ -786,6 +786,13 @@
         "name": "Medea's Meditation and Dance of Vengeance, Op. 29A",
         "url": "https://listenbrainz.org/search/?search_term=Samuel%20Barber%20Medea's%20Meditation%20and%20Dance%20of%20Vengeance%2C%20Op.%2029A&search_type=track",
         "artist": "Samuel Barber",
+        "plays": "2",
+        "image": ""
+      },
+      {
+        "name": "Paint Box",
+        "url": "https://listenbrainz.org/search/?search_term=Jody%20Redhage%20Paint%20Box&search_type=track",
+        "artist": "Jody Redhage",
         "plays": "2",
         "image": ""
       },
@@ -839,6 +846,13 @@
         "image": ""
       },
       {
+        "name": "Valencia",
+        "url": "https://musicbrainz.org/recording/16df114c-e93b-44b8-9e9c-5c70a19690c5",
+        "artist": "Caroline Shaw",
+        "plays": "2",
+        "image": ""
+      },
+      {
         "name": "\"Grāmata čellam - The Book\" for cello solo: I. Fortissimo",
         "url": "https://listenbrainz.org/search/?search_term=P%C4%93teris%20Vasks%20%22Gr%C4%81mata%20%C4%8Dellam%20-%20The%20Book%22%20for%20cello%20solo%3A%20I.%20Fortissimo&search_type=track",
         "artist": "Pēteris Vasks",
@@ -872,20 +886,6 @@
         "artist": "Anna Clyne",
         "plays": "1",
         "image": ""
-      },
-      {
-        "name": "Alleluja",
-        "url": "https://listenbrainz.org/search/?search_term=Giacinto%20Scelsi%20Alleluja&search_type=track",
-        "artist": "Giacinto Scelsi",
-        "plays": "1",
-        "image": ""
-      },
-      {
-        "name": "Almost All the Time",
-        "url": "https://listenbrainz.org/search/?search_term=David%20Lang%20Almost%20All%20the%20Time&search_type=track",
-        "artist": "David Lang",
-        "plays": "1",
-        "image": ""
       }
     ]
   },
@@ -905,8 +905,8 @@
       },
       {
         "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
-        "plays": "98",
+        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
+        "plays": "100",
         "image": ""
       },
       {
@@ -970,12 +970,6 @@
         "image": ""
       },
       {
-        "name": "Einstürzende Neubauten",
-        "url": "https://listenbrainz.org/artist/6e9ac29b-798c-4af7-8d9e-55cdc72a999c/",
-        "plays": "53",
-        "image": ""
-      },
-      {
         "name": "Frank Bridge",
         "url": "https://listenbrainz.org/artist/9ec25689-958a-49ef-a37d-45909331a60b/",
         "plays": "51",
@@ -988,21 +982,27 @@
         "image": ""
       },
       {
+        "name": "Einstürzende Neubauten",
+        "url": "https://listenbrainz.org/artist/6e9ac29b-798c-4af7-8d9e-55cdc72a999c/",
+        "plays": "50",
+        "image": ""
+      },
+      {
         "name": "Claude Debussy",
         "url": "https://listenbrainz.org/artist/5761282a-0965-4ff6-9796-7b9ba0ed70e2/",
         "plays": "49",
         "image": ""
       },
       {
-        "name": "Karol Szymanowski",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "name": "Skinny Puppy",
+        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
         "plays": "47",
         "image": ""
       },
       {
-        "name": "Skinny Puppy",
-        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
-        "plays": "47",
+        "name": "Karol Szymanowski",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski&search_type=artist",
+        "plays": "44",
         "image": ""
       },
       {
@@ -1054,15 +1054,15 @@
         "image": ""
       },
       {
-        "name": "Jean Sibelius",
-        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
-        "plays": "31",
-        "image": ""
-      },
-      {
         "name": "György Ligeti",
         "url": "https://listenbrainz.org/artist/da5e774b-026a-4117-82a4-11d246c05a8b/",
         "plays": "30",
+        "image": ""
+      },
+      {
+        "name": "Jean Sibelius",
+        "url": "https://listenbrainz.org/search/?search_term=Jean%20Sibelius&search_type=artist",
+        "plays": "26",
         "image": ""
       },
       {
@@ -1253,6 +1253,13 @@
         "image": "https://coverartarchive.org/release/116daf08-6829-4654-84ca-c3e5416a0e20/24275358607-250.jpg"
       },
       {
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "26",
+        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
+      },
+      {
         "name": "Grundstück",
         "url": "https://listenbrainz.org/album/0cbf3494-b540-3e6a-ad1c-a2e9dcbe2130/",
         "artist": "Einstürzende Neubauten",
@@ -1260,25 +1267,11 @@
         "image": "https://coverartarchive.org/release/884717b4-42fb-4872-a0ba-aaa77cc45731/27679669148-250.jpg"
       },
       {
-        "name": "Violin Concertos / Mythes",
-        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Violin%20Concertos%20%2F%20Mythes&search_type=album",
-        "artist": "Karol Szymanowski",
-        "plays": "26",
-        "image": ""
-      },
-      {
         "name": "Tchaikovsky: The Nutcracker / Løvenskiold: La Sylphide",
         "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Tchaikovsky%3A%20The%20Nutcracker%20%2F%20L%C3%B8venskiold%3A%20La%20Sylphide&search_type=album",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "25",
         "image": ""
-      },
-      {
-        "name": "Complete Piano Concertos",
-        "url": "https://listenbrainz.org/album/32ce8745-1066-3b66-a102-ac8a3caaeb30/",
-        "artist": "Ludwig van Beethoven",
-        "plays": "24",
-        "image": "https://coverartarchive.org/release/5744181e-8127-4bf7-9994-ddcf71ed90e7/6316300423-250.jpg"
       },
       {
         "name": "Symphony no. 5 / The Year 1941",
@@ -1300,6 +1293,13 @@
         "artist": "Nine Inch Nails",
         "plays": "23",
         "image": "https://coverartarchive.org/release/c162e9d3-b9f8-38ab-972e-c900dae920e5/17883486398-250.jpg"
+      },
+      {
+        "name": "Violin Concertos / Mythes",
+        "url": "https://listenbrainz.org/search/?search_term=Karol%20Szymanowski%20Violin%20Concertos%20%2F%20Mythes&search_type=album",
+        "artist": "Karol Szymanowski",
+        "plays": "23",
+        "image": ""
       },
       {
         "name": "Symphonies nos. 3 & 7 / Flute Concerto no. 1",
@@ -1719,8 +1719,8 @@
       },
       {
         "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/f0eca52a-cece-4844-9902-46c55f82aa5a/",
-        "plays": "174",
+        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
+        "plays": "176",
         "image": ""
       },
       {
@@ -1870,7 +1870,7 @@
       {
         "name": "Caroline Shaw",
         "url": "https://listenbrainz.org/artist/cb0f316f-3d51-4f21-a2ed-bf623f7deb51/",
-        "plays": "78",
+        "plays": "79",
         "image": ""
       },
       {
