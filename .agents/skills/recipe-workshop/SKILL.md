@@ -61,6 +61,7 @@ Keep each role in its own lane so reviews do not repeat themselves:
 - **Mode:** Create, Troubleshoot, Audit & Publish, or SEO Refresh.
 - **Intent:** `everyday` (low-toil + nutrition-informed) vs. `classic` (authentic, no diet swaps).
 - **Kitchen:** MD, NY, or both.
+- **Skill & environment check:** Before drafting a recipe that relies on a finicky or unfamiliar technique (such as fresh-milled fermentation, lamination, emulsion sauces, or temperature-sensitive proofing), ask in one line how comfortable Eddie is with that technique right now and whether current kitchen conditions (like a 50F winter house) affect it. Ask in the moment rather than storing rigid skill profiles, and offer a forgiving baseline first if he wants to build feel.
 - **Classic cookbook gate:** If adapting a named classic cookbook (such as Fannie Farmer), verify the exact edition, year, and primary text from Eddie or primary public-domain sources before treating it as publish-ready. Never quote or blend editions from memory.
 - **SEO Refresh guard:** Before editing a published recipe for SEO, run `npm run audit:content -- <file>` to confirm it is not inside an active 28-day `tracked-refreshes.json` window, and record the 28-day GSC baseline first.
 
@@ -72,7 +73,8 @@ Keep each role in its own lane so reviews do not repeat themselves:
    npm run audit:content -- src/content/recipes/<slug>.md
    ```
 4. Preview in the real site layout via `npm run dev` at `http://localhost:4321/recipes/<slug>/` to check `headsUp`, section headers, checkboxes, and `0.5x / 1x / 2x` scaling.
-5. Let Eddie cook or bake it in real life and capture actual timing, temperatures, yield, salt/acid balance, and equipment tweaks before publishing.
+5. **Pre-cook coaching brief (when a technique is new or finicky):** Alongside the draft in chat (not cluttering the public recipe), give 3 to 5 brief bullets covering where playing loose is safe vs. where it breaks the dish, what "right" looks and feels like at the make-or-break checkpoint, and any quick dry-run check to do before starting.
+6. Let Eddie cook or bake it in real life and capture actual timing, temperatures, yield, salt/acid balance, and equipment tweaks before publishing.
 
 ### Step 3: Audit & Refine
 1. Run the 5-role review (main thread by default; subagents only if troubleshooting or requested).
