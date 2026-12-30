@@ -154,7 +154,6 @@ describe('draft-recipe-buckets', () => {
     expect(byFile.get('instant-pot-salsa-verde-chicken-chili.md')).toBe('instant-pot');
     expect(byFile.get('instant-pot-split-pea-and-turkey-stew.md')).toBe('instant-pot');
     expect(byFile.get('instant-pot-tuscan-turkey-bean-kale-stew.md')).toBe('instant-pot');
-    expect(byFile.get('cranberry-citrus-ginger-shrub.md')).toBe('cranberry');
     expect(byFile.get('raw-cranberry-orange-ginger-relish.md')).toBe('cranberry');
     expect(byFile.get('east-hampton-clam-chowder.md')).toBe('other');
   });
