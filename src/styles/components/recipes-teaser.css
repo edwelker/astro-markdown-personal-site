@@ -6,9 +6,18 @@
     gap: 1rem;
   }
 
+  /* Avoid a lone trailing tile in the 2-column mobile grid when an odd number renders for 3-column desktop. */
+  .recipes-teaser-grid .recipe-tile:nth-child(odd):last-child {
+    display: none;
+  }
+
   @media (min-width: 40rem) {
     .recipes-teaser-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .recipes-teaser-grid .recipe-tile:nth-child(odd):last-child {
+      display: block;
     }
   }
 

@@ -8,6 +8,7 @@ describe('Constants', () => {
     expect(SITE.DESCRIPTION.trim().length).toBeGreaterThan(0);
     expect(SITE.EMAIL.trim().length).toBeGreaterThan(0);
     expect(SITE.NUM_POSTS_ON_HOMEPAGE).toBeGreaterThan(0);
+    expect(SITE.NUM_RECIPES_ON_HOMEPAGE).toBeGreaterThan(0);
     expect(SITE.NUM_HIGHLIGHTS_ON_HOMEPAGE).toBeGreaterThan(0);
     expect(SITE.AMAZON_ASSOCIATES_TAG.trim().length).toBeGreaterThan(0);
   });

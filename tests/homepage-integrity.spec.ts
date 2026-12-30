@@ -21,6 +21,11 @@ test.describe('Homepage Component & Data Integrity', () => {
       SITE.NUM_POSTS_ON_HOMEPAGE
     );
 
+    // 1b. Recipes (from SITE.NUM_RECIPES_ON_HOMEPAGE)
+    await expect(page.locator('[data-testid="recipes-section"] .recipe-tile')).toHaveCount(
+      SITE.NUM_RECIPES_ON_HOMEPAGE
+    );
+
     // 2. Flickr Photos (10)
     await expect(page.locator('[data-testid="flickr-section"] img')).toHaveCount(10);
 

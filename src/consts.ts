@@ -5,6 +5,7 @@ export const SITE = {
   DESCRIPTION: "Eddie Welker's digital things. Coding, biking, and making things.",
   EMAIL: 'no-email-published@example.com',
   NUM_POSTS_ON_HOMEPAGE: 4,
+  NUM_RECIPES_ON_HOMEPAGE: 9,
   NUM_HIGHLIGHTS_ON_HOMEPAGE: 3,
   AMAZON_ASSOCIATES_TAG: 'eddwelsblo-20',
 };
