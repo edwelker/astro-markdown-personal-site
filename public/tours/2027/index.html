@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Bike Tour & PTO Overlap Calendar</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --text: #18212b;
+    --muted: #5c6a79;
+    --border: #dde2e8;
+    --holiday-bg: #e6f4ea;
+    --holiday-text: #137333;
+    --holiday-border: #34a853;
+    --pto-block-bg: #ede9fe;
+    --pto-block-border: #7c3aed;
+    --ny-bg: #fff8e1;
+    --ny-border: #f59e0b;
+    --t718-classic: #ea580c;
+    --t718-medium: #ea580c;
+    --t718-micro: #ea580c;
+    --tlichen: #14532d;
+    --recovery: #64748b;
+    --overlap: #dc2626;
+    --overlap-bg: #fef2f2;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  header .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .stat-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stat-pill.warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+  .stat-pill.danger { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+  .stat-pill.good { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+
+  .share-btn {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 1px solid #1d4ed8;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .share-btn:hover { background: #1e40af; }
+  .share-btn.copied { background: #15803d; border-color: #15803d; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 18px;
+    padding: 18px 20px 40px;
+    max-width: 1680px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .share-btn {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 1px solid #1d4ed8;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .share-btn:hover { background: #1e40af; }
+  .share-btn.copied { background: #15803d; border-color: #15803d; }
+
+  .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; max-height: none !important; }
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 74px;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 4px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card.collapsed .card-header {
+    margin-bottom: 0;
+  }
+
+  .card.collapsed .card-body {
+    display: none;
+  }
+
+  .collapse-toggle {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    padding: 2px 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .collapse-toggle:hover {
+    color: var(--text);
+  }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  button.mini {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  button.mini:hover { background: #e8edf2; }
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 10px 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    transition: background 0.12s;
+  }
+
+  .check-item:hover { background: var(--bg); }
+
+  .check-item input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: #1d4ed8;
+    cursor: pointer;
+  }
+
+  .check-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .check-name {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .check-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-left: 4px;
+  }
+
+  .badge-holiday { background: var(--holiday-bg); color: var(--holiday-text); }
+  .badge-sister { background: #fce7f3; color: #9d174d; }
+  .badge-pto { background: #ede9fe; color: #5b21b6; }
+  .badge-overlap { background: #fee2e2; color: #991b1b; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 14px;
+  }
+
+  .month {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+  }
+
+  .month-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .month-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .weekdays, .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  .weekday {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-bottom: 3px;
+  }
+
+  .day {
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1px solid #edf0f3;
+    padding: 3px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    cursor: default;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+
+  .day.empty {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .day.weekend {
+    background: #f8fafc;
+  }
+
+  .day.june-ny {
+    background: var(--ny-bg);
+    border-color: #fde68a;
+  }
+
+  .day.holiday {
+    background: var(--holiday-bg);
+    border-color: var(--holiday-border);
+  }
+
+  .day.pto-block {
+    background: var(--pto-block-bg);
+    border-color: var(--pto-block-border);
+    border-style: dashed;
+  }
+
+  .day.overlap {
+    background: var(--overlap-bg) !important;
+    border: 2px solid var(--overlap) !important;
+  }
+
+  .day.hover-preview {
+    z-index: 4;
+    outline: 1.5px solid rgba(219, 39, 119, 0.55);
+    outline-offset: -1px;
+    background: #fdf2f8 !important;
+  }
+
+  .day.active:hover {
+    z-index: 5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    transform: translateY(-1px);
+  }
+
+  .day-num {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .day.holiday .day-num { color: var(--holiday-text); }
+
+  .day-flag {
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 0 3px;
+    border-radius: 3px;
+    background: rgba(0,0,0,0.06);
+  }
+
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 1px;
+  }
+
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    width: 100%;
+  }
+
+  .bar.recovery {
+    height: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #94a3b8,
+      #94a3b8 3px,
+      #e2e8f0 3px,
+      #e2e8f0 6px
+    );
+  }
+
+  .overlap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .overlap-item {
+    background: var(--overlap-bg);
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+
+  .overlap-item strong { color: #991b1b; }
+
+  .empty-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted #94a3b8;
+  }
+
+  .card-title a:hover {
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+
+  .subtitle a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+  }
+
+  .pto-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 6px 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+
+  .pto-input-row input[type="number"] {
+    width: 72px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .holiday-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .holiday-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: var(--bg);
+  }
+
+  .holiday-row-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .holiday-row-info span:first-child { font-weight: 600; }
+  .holiday-row-info span:last-child { font-size: 10.5px; color: var(--muted); }
+
+  .holiday-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .holiday-form-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .holiday-form input {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 4px;
+    padding: 0 3px;
+    line-height: 1.2;
+  }
+
+  .ext-link:hover {
+    color: #1d4ed8;
+    background: #e2e8f0;
+  }
+
+  .travel-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .travel-btn {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .travel-btn:hover { background: #e8edf2; color: var(--text); }
+  .travel-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+
+  .travel-free {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    line-height: 1.35;
+  }
+
+  .bar.travel {
+    height: 5px;
+    background: #0284c7;
+    opacity: 0.75;
+    border-radius: 3px;
+  }
+
+  .detail-bar {
+    position: fixed;
+    bottom: 14px;
+    right: 20px;
+    max-width: 440px;
+    background: #18212b;
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    z-index: 40;
+    display: none;
+  }
+
+  .detail-bar.visible { display: block; }
+  .detail-bar .d-date { font-weight: 700; margin-bottom: 4px; color: #fde68a; }
+  .detail-bar ul { margin: 4px 0 0 16px; padding: 0; }
+  .detail-bar li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>2027 Bike Tour & PTO Overlap Calendar</h1>
+    <div class="subtitle"><a href="https://www.718outdoors.com/2027tours" target="_blank" rel="noopener">718 Outdoors</a> (registration Tue Jan 5 at 9:00 AM) and <a href="https://lichenbiketours.com/collections/2027-trips" target="_blank" rel="noopener">Lichen Bike Tours</a> vs your 2027 company holidays</div>
+  </div>
+  <div class="stats" id="statsBar"></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="card" data-card="overlays">
+      <div class="card-header" data-toggle-card="overlays">
+        <div class="card-title">Overlays & Holiday PTO Blocks</div>
+        <button type="button" class="collapse-toggle" aria-label="Toggle section">▾</button>
+      </div>
+      <div class="card-body">
+        <label class="pto-input-row">
+          <span>Annual PTO Days</span>
+          <input type="number" id="optPtoAnnual" min="0" max="365" step="1" value="20">
+        </label>
+        <div class="group-header">
+          <span>Optimal Holiday PTO Stretches</span>
+        </div>
+        <div id="blocksList"></div>
+      </div>
+    </div>
+
+    <div class="card" data-card="718">
+      <div class="card-header" data-toggle-card="718">
+        <div class="card-title">
+          <span class="dot" style="background: var(--t718-classic);"></span>
+          <a href="https://www.718outdoors.com/2027tours" target="_blank" rel="noopener" onclick="event.stopPropagation()">718 Outdoors</a>
+        </div>
+        <button type="button" class="collapse-toggle" aria-label="Toggle section">▾</button>
+      </div>
+      <div class="card-body">
+        <div id="vendor718List"></div>
+      </div>
+    </div>
+
+    <div class="card" data-card="lichen">
+      <div class="card-header" data-toggle-card="lichen">
+        <div class="card-title">
+          <span class="dot" style="background: var(--tlichen);"></span>
+          <a href="https://lichenbiketours.com/collections/2027-trips" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lichen Bike Tours</a>
+        </div>
+        <button type="button" class="collapse-toggle" aria-label="Toggle section">▾</button>
+      </div>
+      <div class="card-body">
+        <div id="vendorLichenList"></div>
+      </div>
+    </div>
+
+    <div class="card" data-card="holidays">
+      <div class="card-header" data-toggle-card="holidays">
+        <div class="card-title">
+          <span class="dot" style="background: var(--holiday-border);"></span>
+          Company Holidays
+        </div>
+        <div class="btn-row">
+          <button class="mini" id="resetHolidaysBtn" title="Restore default US holidays" onclick="event.stopPropagation()">Defaults</button>
+          <button type="button" class="collapse-toggle" aria-label="Toggle section">▾</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="holidayList" class="holiday-list"></div>
+        <form id="holidayForm" class="holiday-form">
+          <div class="holiday-form-row">
+            <input type="date" id="holDate" min="2027-01-01" max="2027-12-31" required>
+          </div>
+          <div class="holiday-form-row">
+            <input type="text" id="holName" placeholder="Holiday name (e.g. MLK Day)" required>
+            <button type="submit" class="mini">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background: var(--holiday-bg); border: 1px solid var(--holiday-border);"></span> Company Holiday</div>
+      <div class="legend-item"><span class="dot" style="background: var(--pto-block-bg); border: 1px dashed var(--pto-block-border);"></span> Holiday PTO Block</div>
+      <div class="legend-item"><span class="dot" style="background: var(--t718-medium);"></span> 718 Outdoors</div>
+      <div class="legend-item"><span class="dot" style="background: var(--tlichen);"></span> Lichen Bike Tours</div>
+      <div class="legend-item"><span class="dot" style="background: #0284c7; opacity: 0.75;"></span> Travel / Return Day (1 PTO)</div>
+      <div class="legend-item"><span class="dot" style="background: var(--overlap-bg); border: 2px solid var(--overlap);"></span> Tour Overlap (2+ selected)</div>
+    </div>
+    <div class="months-grid" id="calendarGrid"></div>
+  </main>
+</div>
+
+<div class="detail-bar" id="detailBar"></div>
+
+<script>
+const DEFAULT_PTO_ANNUAL = 20;
+
+const DEFAULT_HOLIDAYS = {
+  "2027-01-01": "New Year's Day 2027",
+  "2027-05-31": "Memorial Day",
+  "2027-07-05": "Independence Day (Observed)",
+  "2027-09-06": "Labor Day",
+  "2027-11-25": "Thanksgiving",
+  "2027-11-26": "Day After Thanksgiving",
+  "2027-12-24": "Christmas Eve",
+  "2027-12-27": "Christmas Day (Observed)",
+  "2027-12-31": "New Year's Day 2028 (Observed)"
+};
+
+const PTO_BLOCKS = [
+  { id: "blk-mem", name: "Memorial Day Week", dates: ["2027-06-01","2027-06-02","2027-06-03","2027-06-04"], label: "4 PTO -> 9 days off (May 29 to Jun 6)" },
+  { id: "blk-jul", name: "Independence Day Week", dates: ["2027-07-06","2027-07-07","2027-07-08","2027-07-09"], label: "4 PTO -> 9 days off (Jul 3 to Jul 11)" },
+  { id: "blk-lab", name: "Labor Day Week", dates: ["2027-09-07","2027-09-08","2027-09-09","2027-09-10"], label: "4 PTO -> 9 days off (Sep 4 to Sep 12)" },
+  { id: "blk-thx", name: "Thanksgiving Week", dates: ["2027-11-22","2027-11-23","2027-11-24"], label: "3 PTO -> 9 days off (Nov 20 to Nov 28)" },
+  { id: "blk-xms", name: "Christmas & NYE", dates: ["2027-12-28","2027-12-29","2027-12-30"], label: "3 PTO -> 10 days off (Dec 24 to Jan 2)" }
+];
+
+const TOURS = [
+  // 718 Classic
+  { id: "718-ne5", vendor: "718", tier: "Classic (7+ Days)", color: "#ea580c", name: "New England 5-State", start: "2027-06-20", end: "2027-06-27", price: "$549", elev: 21535, elevLabel: "21,535 ft", miles: "319 mi" },
+  { id: "718-vt",  vendor: "718", tier: "Classic (7+ Days)", color: "#ea580c", name: "Vermont Tour", start: "2027-07-11", end: "2027-07-18", price: "$549", elev: 17527, elevLabel: "17,527 ft", miles: "329.9 mi" },
+  { id: "718-qc",  vendor: "718", tier: "Classic (7+ Days)", color: "#ea580c", name: "Quebec Tour", start: "2027-08-07", end: "2027-08-15", price: "$599", elev: 16093, elevLabel: "16,093 ft", miles: "399 mi" },
+  { id: "718-pei", vendor: "718", tier: "Classic (7+ Days)", color: "#ea580c", name: "Prince Edward Island", start: "2027-08-18", end: "2027-08-26", price: "$649", elev: 12866, elevLabel: "12,866 ft", miles: "285 mi" },
+
+  // 718 Medium Salsa
+  { id: "718-pagc1", vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "PA Grand Canyon 1 (East/West)", start: "2027-05-02", end: "2027-05-06", price: "$449", elev: 8919, elevLabel: "8,919 ft", miles: "171.9 mi" },
+  { id: "718-gapco", vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "GAP / C&O (Pittsburgh to DC)", start: "2027-06-07", end: "2027-06-12", price: "$499", elev: 7264, elevLabel: "7,264 ft", miles: "342 mi" },
+  { id: "718-pagc2", vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "PA Grand Canyon 2 (Pine Creek)", start: "2027-07-25", end: "2027-07-28", price: "$399", elev: 4339, elevLabel: "4,339 ft", miles: "141 mi" },
+  { id: "718-pagc3", vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "PA Grand Canyon 3 (East/West)", start: "2027-09-12", end: "2027-09-16", price: "$449", elev: 8919, elevLabel: "8,919 ft", miles: "171.9 mi" },
+  { id: "718-pagc4", vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "PA Grand Canyon 4 (Pine Creek)", start: "2027-09-26", end: "2027-09-29", price: "$399", elev: 4339, elevLabel: "4,339 ft", miles: "141 mi" },
+  { id: "718-ct",    vendor: "718", tier: "Medium Salsa (4-6 Days)", color: "#ea580c", name: "Connecticut Roundabout", start: "2027-10-02", end: "2027-10-07", price: "$499", elev: 13958, elevLabel: "13,958 ft", miles: "253 mi" },
+
+  // 718 Micro-Tours
+  { id: "718-m1", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 1: Mountain Lakes", start: "2027-04-17", end: "2027-04-18", price: "$75", elev: 3946, elevLabel: "3,946 ft", miles: "116 mi" },
+  { id: "718-m2", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 2: Ward Pound Ridge to Croton", start: "2027-05-28", end: "2027-05-30", price: "$150", elev: 5030, elevLabel: "5,030 ft", miles: "131 mi", note: "Memorial Day weekend" },
+  { id: "718-m3", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 3: Croton", start: "2027-07-03", end: "2027-07-04", price: "$75", elev: 2984, elevLabel: "2,984 ft", miles: "86 mi", note: "July 4th weekend" },
+  { id: "718-m4", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 4: Croton", start: "2027-07-31", end: "2027-08-01", price: "$75", elev: 2984, elevLabel: "2,984 ft", miles: "86 mi" },
+  { id: "718-m5", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 5: Mountain Lakes to Croton", start: "2027-09-03", end: "2027-09-05", price: "$150", elev: 5024, elevLabel: "5,024 ft", miles: "131 mi", note: "Labor Day weekend" },
+  { id: "718-m6", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 6: Croton", start: "2027-09-18", end: "2027-09-19", price: "$75", elev: 2984, elevLabel: "2,984 ft", miles: "86 mi" },
+  { id: "718-m7", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 7: Croton", start: "2027-10-16", end: "2027-10-17", price: "$75", elev: 2984, elevLabel: "2,984 ft", miles: "86 mi" },
+  { id: "718-m8", vendor: "718", tier: "Micro-Tours (2-3 Days)", color: "#ea580c", name: "Micro 8: Croton", start: "2027-10-23", end: "2027-10-24", price: "$75", elev: 2984, elevLabel: "2,984 ft", miles: "86 mi" },
+
+  // Lichen Bike Tours
+  { id: "lic-spring", vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Spring Catskills Overnight (Sailboat)", start: "2027-05-08", end: "2027-05-09", price: "$125", elev: 4500, elevLabel: "4,500 ft", miles: "65 mi" },
+  { id: "lic-cs1",    vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Cycling & Splashing #1 (Hudson)", start: "2027-07-03", end: "2027-07-05", price: "$190", elev: 3000, elevLabel: "~3,000 ft", miles: "~70 mi", note: "July 4th weekend" },
+  { id: "lic-cs2",    vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Cycling & Splashing #2 (Wassaic)", start: "2027-07-09", end: "2027-07-11", price: "$190", elev: 500, elevLabel: "≤500 ft hills", partial: true, miles: "~70 mi" },
+  { id: "lic-ncats",  vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Northern Catskills Long Weekend", start: "2027-08-27", end: "2027-08-29", price: "$220", elev: 2000, elevLabel: "2,000 ft+", partial: true, miles: "40 mi+" },
+  { id: "lic-hunt",   vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Catskills Huntersfield Overnight", start: "2027-09-04", end: "2027-09-05", price: "$125", elev: 7500, elevLabel: "7,500 ft", miles: "80 mi", note: "Labor Day weekend" },
+  { id: "lic-fern",   vendor: "lichen", tier: "2027 Trips", color: "#14532d", name: "Ferncliff Forest Overnight", start: "2027-10-02", end: "2027-10-03", price: "$85", elev: 2000, elevLabel: "2,000 ft", miles: "~75 mi" }
+];
+
+const VENDOR_URLS = {
+  "718": "https://www.718outdoors.com/2027tours",
+  "lichen": "https://lichenbiketours.com/collections/2027-trips"
+};
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WEEKDAYS = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+const STORAGE_KEY = "kb-2027-tour-cal-v1";
+
+function pad(n) { return String(n).padStart(2, "0"); }
+function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function parseISO(s) { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function addDays(s, n) { const d = parseISO(s); d.setDate(d.getDate() + n); return toISO(d); }
+function isWeekday(s) { const day = parseISO(s).getDay(); return day >= 1 && day <= 5; }
+function formatShort(s) {
+  const d = parseISO(s);
+  return `${d.toLocaleString("en-US", { weekday: "short" })} ${d.toLocaleString("en-US", { month: "short" })} ${d.getDate()}`;
+}
+
+function dateRange(start, end) {
+  const out = [];
+  let cur = start;
+  while (cur <= end) { out.push(cur); cur = addDays(cur, 1); }
+  return out;
+}
+
+function formatTiny(s) {
+  const d = parseISO(s);
+  return `${d.toLocaleString("en-US", { weekday: "short" })} ${d.getMonth() + 1}/${d.getDate()}`;
+}
+
+function tourPTOCount(tour) {
+  return dateRange(tour.start, tour.end).filter(d => isWeekday(d) && !state.holidays[d]).length;
+}
+
+function defaultState() {
+  return {
+    selectedTours: ["718-pagc1", "718-m2", "lic-cs1", "718-pagc2", "718-m5", "718-ct"],
+    selectedBlocks: ["blk-xms"],
+    preTravel: [],
+    postTravel: [],
+    ptoAnnual: DEFAULT_PTO_ANNUAL,
+    holidays: { ...DEFAULT_HOLIDAYS },
+    collapsedCards: []
+  };
+}
+
+function holidaysMatchDefault(hols) {
+  const keys = Object.keys(hols).sort();
+  const defKeys = Object.keys(DEFAULT_HOLIDAYS).sort();
+  if (keys.length !== defKeys.length) return false;
+  return keys.every((k, i) => k === defKeys[i] && hols[k] === DEFAULT_HOLIDAYS[k]);
+}
+
+function loadStateFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  if (!["t", "b", "pt", "at", "p", "h"].some(k => params.has(k))) return null;
+  const s = defaultState();
+  const validTours = new Set(TOURS.map(t => t.id));
+  const validBlocks = new Set(PTO_BLOCKS.map(b => b.id));
+  if (params.has("t")) {
+    const raw = params.get("t");
+    s.selectedTours = raw ? raw.split(",").filter(id => validTours.has(id)) : [];
+  }
+  if (params.has("b")) {
+    const raw = params.get("b");
+    s.selectedBlocks = raw ? raw.split(",").filter(id => validBlocks.has(id)) : [];
+  }
+  if (params.has("pt")) {
+    const raw = params.get("pt");
+    s.preTravel = raw ? raw.split(",").filter(id => validTours.has(id)) : [];
+  }
+  if (params.has("at")) {
+    const raw = params.get("at");
+    s.postTravel = raw ? raw.split(",").filter(id => validTours.has(id)) : [];
+  }
+  if (params.has("p")) {
+    const p = parseInt(params.get("p"), 10);
+    if (!Number.isNaN(p) && p >= 0 && p <= 365) s.ptoAnnual = p;
+  }
+  if (params.has("h")) {
+    try {
+      const parsed = JSON.parse(params.get("h"));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) s.holidays = parsed;
+    } catch {}
+  }
+  return s;
+}
+
+function syncStateToURL() {
+  try {
+    const params = new URLSearchParams();
+    params.set("t", state.selectedTours.join(","));
+    if (state.selectedBlocks.length) params.set("b", state.selectedBlocks.join(","));
+    if (state.preTravel.length) params.set("pt", state.preTravel.join(","));
+    if (state.postTravel.length) params.set("at", state.postTravel.join(","));
+    if (state.ptoAnnual !== DEFAULT_PTO_ANNUAL) params.set("p", String(state.ptoAnnual));
+    if (!holidaysMatchDefault(state.holidays)) params.set("h", JSON.stringify(state.holidays));
+    const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", newUrl);
+  } catch {}
+}
+
+function loadState() {
+  const fromUrl = loadStateFromURL();
+  if (fromUrl) return fromUrl;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const merged = { ...defaultState(), ...parsed };
+    if (typeof merged.ptoAnnual !== "number" || Number.isNaN(merged.ptoAnnual)) merged.ptoAnnual = DEFAULT_PTO_ANNUAL;
+    if (!merged.holidays || typeof merged.holidays !== "object") merged.holidays = { ...DEFAULT_HOLIDAYS };
+    if (!Array.isArray(merged.collapsedCards)) merged.collapsedCards = [];
+    if (!Array.isArray(merged.preTravel)) merged.preTravel = [];
+    if (!Array.isArray(merged.postTravel)) merged.postTravel = [];
+    return merged;
+  } catch {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  syncStateToURL();
+}
+
+function renderHolidays() {
+  const listEl = document.getElementById("holidayList");
+  const entries = Object.entries(state.holidays).sort((a, b) => a[0].localeCompare(b[0]));
+  if (!entries.length) {
+    listEl.innerHTML = `<div class="empty-note">No holidays entered. Add one below.</div>`;
+    return;
+  }
+  listEl.innerHTML = entries.map(([d, name]) => `
+    <div class="holiday-row">
+      <div class="holiday-row-info">
+        <span>${name}</span>
+        <span>${formatShort(d)}, 2027</span>
+      </div>
+      <button class="mini" data-del-hol="${d}" title="Remove holiday">×</button>
+    </div>
+  `).join("");
+  listEl.querySelectorAll("button[data-del-hol]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      delete state.holidays[btn.dataset.delHol];
+      renderSidebar();
+      update();
+    });
+  });
+}
+
+function renderSidebar() {
+  document.getElementById("optPtoAnnual").value = state.ptoAnnual;
+  renderHolidays();
+
+  // Blocks
+  const blocksEl = document.getElementById("blocksList");
+  blocksEl.innerHTML = "";
+  for (const b of PTO_BLOCKS) {
+    const label = document.createElement("label");
+    label.className = "check-item";
+    const checked = state.selectedBlocks.includes(b.id) ? "checked" : "";
+    label.innerHTML = `
+      <input type="checkbox" data-block="${b.id}" ${checked}>
+      <div class="check-meta">
+        <span class="check-name">${b.name}</span>
+        <span class="check-sub">${b.label}</span>
+      </div>`;
+    blocksEl.appendChild(label);
+  }
+
+  // Vendors
+  renderVendorList("718", "vendor718List");
+  renderVendorList("lichen", "vendorLichenList");
+
+  // Bind listeners
+  blocksEl.querySelectorAll("input[data-block]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const id = inp.dataset.block;
+      state.selectedBlocks = inp.checked
+        ? [...new Set([...state.selectedBlocks, id])]
+        : state.selectedBlocks.filter(x => x !== id);
+      update();
+    });
+  });
+
+  document.querySelectorAll("input[data-tour]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const id = inp.dataset.tour;
+      state.selectedTours = inp.checked
+        ? [...new Set([...state.selectedTours, id])]
+        : state.selectedTours.filter(x => x !== id);
+      update();
+    });
+  });
+
+  document.querySelectorAll("button[data-travel]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const [kind, id] = btn.dataset.travel.split(":");
+      const arrKey = kind === "pre" ? "preTravel" : "postTravel";
+      if (state[arrKey].includes(id)) {
+        state[arrKey] = state[arrKey].filter(x => x !== id);
+      } else {
+        state[arrKey] = [...state[arrKey], id];
+        if (!state.selectedTours.includes(id)) state.selectedTours.push(id);
+      }
+      renderSidebar();
+      update();
+    });
+  });
+}
+
+function renderVendorList(vendor, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  const tours = TOURS.filter(t => t.vendor === vendor);
+  const tiers = [...new Set(tours.map(t => t.tier))];
+
+  for (const tier of tiers) {
+    const tierKey = `${vendor}:${tier}`;
+    const gh = document.createElement("div");
+    gh.className = "group-header";
+    gh.innerHTML = `<span>${tier}</span>`;
+    el.appendChild(gh);
+
+    for (const t of tours.filter(x => x.tier === tier)) {
+      const pto = tourPTOCount(t);
+      const checked = state.selectedTours.includes(t.id) ? "checked" : "";
+      const badges = [];
+      if (t.note) badges.push(`<span class="badge badge-holiday">${t.note}</span>`);
+      const priceText = t.price ? ` · ${t.price}` : "";
+      const milesPart = t.miles ? `<b>${t.miles}</b> · ` : "";
+      const eventUrl = t.url || VENDOR_URLS[t.vendor];
+      const preDate = addDays(t.start, -1);
+      const postDate = addDays(t.end, 1);
+      const preReason = state.holidays[preDate] ? "holiday" : (!isWeekday(preDate) ? "weekend" : null);
+      const postReason = state.holidays[postDate] ? "holiday" : (!isWeekday(postDate) ? "weekend" : null);
+      const preOn = state.preTravel.includes(t.id);
+      const postOn = state.postTravel.includes(t.id);
+
+      const preControl = preReason
+        ? `<span class="travel-free" title="Already off (${preReason})">${formatTiny(preDate)}: ${preReason}</span>`
+        : `<button type="button" class="travel-btn ${preOn ? "active" : ""}" data-travel="pre:${t.id}" title="Toggle travel day before (uses 1 PTO)">${preOn ? "✓ " : "+ "}Travel ${formatTiny(preDate)}</button>`;
+      const postControl = postReason
+        ? `<span class="travel-free" title="Already off (${postReason})">${formatTiny(postDate)}: ${postReason}</span>`
+        : `<button type="button" class="travel-btn ${postOn ? "active" : ""}" data-travel="post:${t.id}" title="Toggle return day after (uses 1 PTO)">${postOn ? "✓ " : "+ "}Return ${formatTiny(postDate)}</button>`;
+
+      const label = document.createElement("label");
+      label.className = "check-item";
+      label.dataset.previewTour = t.id;
+      label.innerHTML = `
+        <input type="checkbox" data-tour="${t.id}" ${checked}>
+        <div class="check-meta">
+          <span class="check-name">
+            <span class="dot" style="background:${t.color}; width:8px; height:8px; margin-right:3px;"></span>${t.name}<a class="ext-link" href="${eventUrl}" target="_blank" rel="noopener" title="Open event page" onclick="event.stopPropagation()">↗</a>${badges.join("")}
+          </span>
+          <span class="check-sub">${formatShort(t.start)} to ${formatShort(t.end)} · <b>${pto} PTO</b>${priceText}</span>
+          <span class="check-sub">${milesPart}<b>${t.elevLabel}</b></span>
+          <div class="travel-toggles">${preControl}${postControl}</div>
+        </div>`;
+      label.addEventListener("mouseenter", () => highlightTourDates(t, true));
+      label.addEventListener("mouseleave", () => highlightTourDates(t, false));
+      el.appendChild(label);
+    }
+  }
+}
+
+function computeDayMap() {
+  const dayMap = {};
+  const ensure = d => (dayMap[d] ||= { tours: [], travelFor: [], blocks: [], holiday: null });
+
+  for (const [d, name] of Object.entries(state.holidays)) {
+    ensure(d).holiday = name;
+  }
+
+  for (const b of PTO_BLOCKS) {
+    if (!state.selectedBlocks.includes(b.id)) continue;
+    for (const d of b.dates) ensure(d).blocks.push(b);
+  }
+
+  for (const t of TOURS) {
+    if (!state.selectedTours.includes(t.id)) continue;
+    for (const d of dateRange(t.start, t.end)) ensure(d).tours.push(t);
+    if (state.preTravel.includes(t.id)) {
+      const pre = addDays(t.start, -1);
+      if (pre >= "2027-01-01") ensure(pre).travelFor.push({ tour: t, kind: "to" });
+    }
+    if (state.postTravel.includes(t.id)) {
+      const post = addDays(t.end, 1);
+      if (post <= "2027-12-31") ensure(post).travelFor.push({ tour: t, kind: "from" });
+    }
+  }
+
+  return dayMap;
+}
+
+function update() {
+  saveState();
+  const dayMap = computeDayMap();
+
+  // PTO calculation (deduplicated weekdays excluding company holidays)
+  const ptoDates = new Set();
+  const overlapDates = [];
+  for (const [d, info] of Object.entries(dayMap)) {
+    const isHol = Boolean(state.holidays[d]);
+    if (isWeekday(d) && !isHol) {
+      if (info.tours.length > 0 || info.travelFor.length > 0 || info.blocks.length > 0) {
+        ptoDates.add(d);
+      }
+    }
+    if (info.tours.length >= 2) {
+      overlapDates.push({ date: d, tours: info.tours });
+    }
+  }
+  overlapDates.sort((a, b) => a.date.localeCompare(b.date));
+
+  const used = ptoDates.size;
+  const remaining = state.ptoAnnual - used;
+  const remClass = remaining < 0 ? "danger" : (remaining <= 3 ? "warn" : "good");
+
+  const selectedTourObjs = TOURS.filter(t => state.selectedTours.includes(t.id));
+  const totalElev = selectedTourObjs.reduce((sum, t) => sum + (t.elev || 0), 0);
+  const hasPartialElev = selectedTourObjs.some(t => t.partial);
+  const elevSuffix = hasPartialElev ? "+" : "";
+
+  const totalMiles = selectedTourObjs.reduce((sum, t) => {
+    const m = (t.miles || "").match(/[\d.]+/);
+    return sum + (m ? parseFloat(m[0]) : 0);
+  }, 0);
+  const hasPlusMiles = selectedTourObjs.some(t => (t.miles || "").includes("+"));
+  const milesLabel = `${Math.round(totalMiles).toLocaleString()}${hasPlusMiles ? "+" : ""} mi`;
+
+  const totalCost = selectedTourObjs.reduce((sum, t) => {
+    const p = (t.price || "").match(/[\d.]+/);
+    return sum + (p ? parseFloat(p[0]) : 0);
+  }, 0);
+
+  document.getElementById("statsBar").innerHTML = `
+    <span class="stat-pill">Tours: ${state.selectedTours.length}</span>
+    <span class="stat-pill">Dist: ${milesLabel}</span>
+    <span class="stat-pill">Climb: ${totalElev.toLocaleString()}${elevSuffix} ft</span>
+    <span class="stat-pill">Cost: $${Math.round(totalCost).toLocaleString()}</span>
+    <span class="stat-pill">PTO Used: ${used} / ${state.ptoAnnual}</span>
+    <span class="stat-pill ${remClass}">PTO Left: ${remaining}</span>
+    <span class="stat-pill ${overlapDates.length ? "danger" : ""}">Overlap Days: ${overlapDates.length}</span>
+    <button type="button" class="share-btn" id="shareBtn" title="Copy shareable link with current selections">Share link</button>
+  `;
+
+  document.getElementById("shareBtn").addEventListener("click", async e => {
+    const btn = e.currentTarget;
+    syncStateToURL();
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = "Share link"; btn.classList.remove("copied"); }, 1600);
+    } catch {
+      window.prompt("Copy this shareable link:", url);
+    }
+  });
+
+  // Calendar Grid
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+
+  for (let m = 0; m < 12; m++) {
+    const monthEl = document.createElement("div");
+    monthEl.className = "month";
+
+    const first = new Date(2027, m, 1);
+    const daysInMonth = new Date(2027, m + 1, 0).getDate();
+    const startDow = first.getDay();
+
+    let monthPto = 0;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `2027-${pad(m+1)}-${pad(day)}`;
+      if (ptoDates.has(iso)) monthPto++;
+    }
+
+    monthEl.innerHTML = `
+      <div class="month-title">
+        <span>${MONTHS[m]} 2027</span>
+        <span class="month-meta">${monthPto ? monthPto + " PTO" : ""}</span>
+      </div>
+      <div class="weekdays">${WEEKDAYS.map(w => `<div class="weekday">${w}</div>`).join("")}</div>
+      <div class="days"></div>`;
+
+    const daysEl = monthEl.querySelector(".days");
+    for (let i = 0; i < startDow; i++) {
+      const blank = document.createElement("div");
+      blank.className = "day empty";
+      daysEl.appendChild(blank);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `2027-${pad(m+1)}-${pad(day)}`;
+      const info = dayMap[iso];
+      const dow = new Date(2027, m, day).getDay();
+      const cell = document.createElement("div");
+      cell.className = "day";
+      cell.dataset.iso = iso;
+      if (dow === 0 || dow === 6) cell.classList.add("weekend");
+
+      const hasDetails = Boolean(info && (info.holiday || info.blocks.length || info.tours.length || info.travelFor.length));
+      if (hasDetails) cell.classList.add("active");
+      if (info?.holiday) cell.classList.add("holiday");
+      if (info?.blocks.length) cell.classList.add("pto-block");
+      if (info && info.tours.length >= 2) cell.classList.add("overlap");
+
+      let flag = "";
+      if (info?.tours.length >= 2) flag = `<span class="day-flag" style="color:#991b1b;background:#fee2e2;">${info.tours.length}x</span>`;
+      else if (info?.holiday) flag = `<span class="day-flag" style="color:#137333;background:#cce8d4;">H</span>`;
+      else if (ptoDates.has(iso)) flag = `<span class="day-flag" style="color:#5b21b6;background:#ddd6fe;">P</span>`;
+
+      let bars = "";
+      if (info) {
+        const tourBars = info.tours.map(t => `<div class="bar" style="background:${t.color};" title="${t.name}"></div>`).join("");
+        const travelBar = info.travelFor.length
+          ? `<div class="bar travel" title="Travel / Return day"></div>` : "";
+        bars = `<div class="bars">${tourBars}${travelBar}</div>`;
+      }
+
+      cell.innerHTML = `<div class="day-num"><span>${day}</span>${flag}</div>${bars}`;
+
+      if (hasDetails) {
+        cell.addEventListener("mouseenter", () => showDetail(iso, info, ptoDates.has(iso)));
+        cell.addEventListener("mouseleave", hideDetail);
+      }
+
+      daysEl.appendChild(cell);
+    }
+
+    grid.appendChild(monthEl);
+  }
+}
+
+function highlightTourDates(tour, on) {
+  const dates = dateRange(tour.start, tour.end);
+  if (state.preTravel.includes(tour.id)) dates.push(addDays(tour.start, -1));
+  if (state.postTravel.includes(tour.id)) dates.push(addDays(tour.end, 1));
+  for (const d of dates) {
+    const cell = document.querySelector(`.day[data-iso="${d}"]`);
+    if (cell) cell.classList.toggle("hover-preview", on);
+  }
+}
+
+const detailBar = document.getElementById("detailBar");
+function showDetail(iso, info, isPto) {
+  const lines = [];
+  if (info.holiday) lines.push(`<li>Holiday: <b>${info.holiday}</b></li>`);
+  if (isPto) lines.push(`<li>Uses <b>1 PTO day</b></li>`);
+  for (const b of info.blocks) lines.push(`<li>PTO Block: ${b.name}</li>`);
+  for (const t of info.tours) {
+    lines.push(`<li>${t.vendor === "718" ? "718 Outdoors" : "Lichen"}: <b>${t.name}</b> (${t.elevLabel})</li>`);
+  }
+  for (const tr of info.travelFor) {
+    lines.push(`<li>Travel ${tr.kind === "to" ? "to" : "home from"}: <b>${tr.tour.name}</b></li>`);
+  }
+  if (info.tours.length >= 2) lines.push(`<li style="color:#fca5a5;"><b>OVERLAP: ${info.tours.length} tours on this date</b></li>`);
+
+  detailBar.innerHTML = `<div class="d-date">${formatShort(iso)}, 2027</div><ul>${lines.join("")}</ul>`;
+  detailBar.classList.add("visible");
+}
+
+function hideDetail() {
+  detailBar.classList.remove("visible");
+}
+
+document.getElementById("optPtoAnnual").addEventListener("input", e => {
+  const val = parseInt(e.target.value, 10);
+  state.ptoAnnual = Number.isNaN(val) ? 0 : Math.max(0, val);
+  update();
+});
+
+document.getElementById("holidayForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = document.getElementById("holDate").value;
+  const name = document.getElementById("holName").value.trim();
+  if (!d || !name) return;
+  state.holidays[d] = name;
+  document.getElementById("holDate").value = "";
+  document.getElementById("holName").value = "";
+  renderSidebar();
+  update();
+});
+
+document.getElementById("resetHolidaysBtn").addEventListener("click", () => {
+  state.holidays = { ...DEFAULT_HOLIDAYS };
+  renderSidebar();
+  update();
+});
+
+function applyCollapsedState() {
+  document.querySelectorAll(".card[data-card]").forEach(card => {
+    const isCollapsed = state.collapsedCards.includes(card.dataset.card);
+    card.classList.toggle("collapsed", isCollapsed);
+    const toggle = card.querySelector(".collapse-toggle");
+    if (toggle) toggle.textContent = isCollapsed ? "▸" : "▾";
+  });
+}
+
+document.querySelectorAll(".card-header[data-toggle-card]").forEach(hdr => {
+  hdr.addEventListener("click", () => {
+    const key = hdr.dataset.toggleCard;
+    if (state.collapsedCards.includes(key)) {
+      state.collapsedCards = state.collapsedCards.filter(x => x !== key);
+    } else {
+      state.collapsedCards = [...state.collapsedCards, key];
+    }
+    applyCollapsedState();
+    saveState();
+  });
+});
+
+applyCollapsedState();
+renderSidebar();
+update();
+</script>
+</body>
+</html>
