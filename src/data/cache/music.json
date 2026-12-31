@@ -1,6 +1,6 @@
 {
   "user": {
-    "scrobbles": 280503
+    "scrobbles": 280506
   },
   "history": [
     {
@@ -72,7 +72,7 @@
     {
       "dayName": "Wed",
       "date": "2026-12-30",
-      "hours": "1.2",
+      "hours": "1.3",
       "lastHours": "2.9",
       "topArtist": "Grażyna Bacewicz",
       "topArtistUrl": "https://listenbrainz.org/search/?search_term=Gra%C5%BCyna%20Bacewicz&search_type=artist",
@@ -132,12 +132,6 @@
         "image": ""
       },
       {
-        "name": "Skinny Puppy",
-        "url": "https://listenbrainz.org/artist/5a24bc1a-c093-4a82-84ed-8d7f2da0570d/",
-        "plays": "10",
-        "image": ""
-      },
-      {
         "name": "Grażyna Bacewicz",
         "url": "https://listenbrainz.org/search/?search_term=Gra%C5%BCyna%20Bacewicz&search_type=artist",
         "plays": "9",
@@ -146,12 +140,6 @@
       {
         "name": "Pyotr Ilyich Tchaikovsky",
         "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky&search_type=artist",
-        "plays": "9",
-        "image": ""
-      },
-      {
-        "name": "Vince Guaraldi Trio",
-        "url": "https://listenbrainz.org/artist/744b52c8-509b-4451-abfd-a17d18d4bd1d/",
         "plays": "9",
         "image": ""
       },
@@ -188,6 +176,12 @@
       {
         "name": "London Symphony Orchestra, André Previn",
         "url": "https://listenbrainz.org/artist/38712b4c-0fd4-4c65-8c7a-45676fecc973/",
+        "plays": "5",
+        "image": ""
+      },
+      {
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
         "plays": "5",
         "image": ""
       },
@@ -270,12 +264,6 @@
         "image": ""
       },
       {
-        "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
-        "plays": "2",
-        "image": ""
-      },
-      {
         "name": "Saturday Night Live",
         "url": "https://listenbrainz.org/artist/778b6a90-4dff-41e1-90ba-7b3ad14013a5/",
         "plays": "2",
@@ -320,6 +308,18 @@
       {
         "name": "Caitlin Sullivan",
         "url": "https://listenbrainz.org/search/?search_term=Caitlin%20Sullivan&search_type=artist",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Donnacha Dennehy",
+        "url": "https://listenbrainz.org/search/?search_term=Donnacha%20Dennehy&search_type=artist",
+        "plays": "1",
+        "image": ""
+      },
+      {
+        "name": "Dropkick Murphys",
+        "url": "https://listenbrainz.org/artist/e8374874-4178-4869-b92e-fef6bf30dc04/",
         "plays": "1",
         "image": ""
       }
@@ -375,20 +375,6 @@
         "image": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/91/70/8f/91708fab-4d23-fc00-87b0-4e79be051367/886445399370.jpg/300x300bb.jpg"
       },
       {
-        "name": "The Greater Wrong of the Right (Remastered)",
-        "url": "https://listenbrainz.org/album/c2c7c3b6-e6d7-3979-b798-a8479698afb4/",
-        "artist": "Skinny Puppy",
-        "plays": "10",
-        "image": "https://coverartarchive.org/release/d3f95c9c-f7a3-42a4-9f20-05d11f21913f/32685205544-250.jpg"
-      },
-      {
-        "name": "A Charlie Brown Christmas [2012 Remastered & Expanded Edition]",
-        "url": "https://listenbrainz.org/search/?search_term=Vince%20Guaraldi%20Trio%20A%20Charlie%20Brown%20Christmas%20%5B2012%20Remastered%20%26%20Expanded%20Edition%5D&search_type=album",
-        "artist": "Vince Guaraldi Trio",
-        "plays": "9",
-        "image": ""
-      },
-      {
         "name": "Orchestral Works, Vol. 1: Symphonies nos. 3 and 4 / Overture",
         "url": "https://listenbrainz.org/album/b95516bf-8100-4064-a234-1e19451981e9/",
         "artist": "Grażyna Bacewicz",
@@ -397,10 +383,10 @@
       },
       {
         "name": "Tchaikovsky: The Nutcracker (Remastered 2026)",
-        "url": "https://listenbrainz.org/search/?search_term=Pyotr%20Ilyich%20Tchaikovsky%20Tchaikovsky%3A%20The%20Nutcracker%20(Remastered%202026)&search_type=album",
+        "url": "https://listenbrainz.org/album/5077fd93-068b-340a-8be2-af2803842ae0/",
         "artist": "Pyotr Ilyich Tchaikovsky",
         "plays": "9",
-        "image": ""
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/30/d2/6130d2bb-6b57-f9aa-ed34-32aa127a5c03/26UMGIM85659.rgb.jpg/300x300bb.jpg"
       },
       {
         "name": "The Birds / Three Botticelli Pictures",
@@ -436,6 +422,13 @@
         "artist": "London Symphony Orchestra, André Previn",
         "plays": "5",
         "image": "https://coverartarchive.org/release/49fe7098-b732-40a3-ba13-646db437f6c0/26106940293-250.jpg"
+      },
+      {
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "5",
+        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
       },
       {
         "name": "Enescu: Cello Sonata, op. 26 no. 1 / Villa-Lobos: Divagaçao / O Canto da Nossa Terra / O Canto do Capadocio / O Canto do Cisne Negro / Sonhar / Berceuse",
@@ -557,13 +550,6 @@
         "image": ""
       },
       {
-        "name": "Complete Piano Concertos",
-        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
-        "artist": "Ludwig van Beethoven",
-        "plays": "2",
-        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
-      },
-      {
         "name": "Elgar, Walton: Cello Concertos / Delius: Caprice & Elegy",
         "url": "https://listenbrainz.org/search/?search_term=Sir%20Edward%20Elgar%20Elgar%2C%20Walton%3A%20Cello%20Concertos%20%2F%20Delius%3A%20Caprice%20%26%20Elegy&search_type=album",
         "artist": "Sir Edward Elgar",
@@ -604,6 +590,20 @@
         "artist": "NOFX",
         "plays": "2",
         "image": "https://coverartarchive.org/release/d6677b3e-757b-38eb-9961-07799bc22215/4801803195-250.jpg"
+      },
+      {
+        "name": "Turn the Radio Off",
+        "url": "https://listenbrainz.org/album/eeb1deee-f871-3485-baa8-9cff373ee573/",
+        "artist": "Reel Big Fish",
+        "plays": "2",
+        "image": "https://coverartarchive.org/release/40050aa4-b05f-4630-9ff1-44c35986b2f0/5719472157-250.jpg"
+      },
+      {
+        "name": "Unbound",
+        "url": "https://listenbrainz.org/search/?search_term=David%20Lang%20Unbound&search_type=album",
+        "artist": "David Lang",
+        "plays": "2",
+        "image": ""
       }
     ],
     "tracks": [
@@ -898,15 +898,15 @@
         "image": ""
       },
       {
-        "name": "Igor Stravinsky",
-        "url": "https://listenbrainz.org/artist/c278de2c-9696-4fdf-a919-0781cd945e2c/",
-        "plays": "101",
+        "name": "Ludwig van Beethoven",
+        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
+        "plays": "103",
         "image": ""
       },
       {
-        "name": "Ludwig van Beethoven",
-        "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
-        "plays": "100",
+        "name": "Igor Stravinsky",
+        "url": "https://listenbrainz.org/artist/c278de2c-9696-4fdf-a919-0781cd945e2c/",
+        "plays": "101",
         "image": ""
       },
       {
@@ -1232,6 +1232,13 @@
         "image": "https://coverartarchive.org/release/76c4b437-5af1-46aa-946b-fadd2d378003/45124521191-250.jpg"
       },
       {
+        "name": "Complete Piano Concertos",
+        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
+        "artist": "Ludwig van Beethoven",
+        "plays": "29",
+        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
+      },
+      {
         "name": "Toxicity",
         "url": "https://listenbrainz.org/album/f50fbcb4-bfcd-3784-b4c9-44f4793e66b2/",
         "artist": "System of a Down",
@@ -1251,13 +1258,6 @@
         "artist": "Samuel Barber",
         "plays": "27",
         "image": "https://coverartarchive.org/release/116daf08-6829-4654-84ca-c3e5416a0e20/24275358607-250.jpg"
-      },
-      {
-        "name": "Complete Piano Concertos",
-        "url": "https://listenbrainz.org/album/e17e333a-9c68-441e-9e6d-254ec7aee35e/",
-        "artist": "Ludwig van Beethoven",
-        "plays": "26",
-        "image": "https://coverartarchive.org/release/aeb54c09-e41c-43ee-b5e7-01ffa2470c90/34996867380-250.jpg"
       },
       {
         "name": "Grundstück",
@@ -1720,7 +1720,7 @@
       {
         "name": "Ludwig van Beethoven",
         "url": "https://listenbrainz.org/artist/efe2a206-090d-41b0-971f-579155bd8708/",
-        "plays": "176",
+        "plays": "179",
         "image": ""
       },
       {
