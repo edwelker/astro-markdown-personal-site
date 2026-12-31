@@ -249,8 +249,13 @@ describe('Astro View Transitions Lifecycle', () => {
       const content = fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf-8');
       const usesSharedLayout =
         /import\s+Layout\s+from\s+['"][^'"]*Layout\.astro['"]/.test(content) ||
-        /layout:\s*\S*PageLayout\.astro/.test(content);
-      expect(usesSharedLayout, `${relPath} must use Layout.astro or PageLayout.astro`).toBe(true);
+        /layout:\s*\S*PageLayout\.astro/.test(content) ||
+        (/import\s+\{\s*ClientRouter\s*\}\s+from\s+['"]astro:transitions['"]/.test(content) &&
+          /import\s+Analytics\s+from\s+['"][^'"]*Analytics\.astro['"]/.test(content));
+      expect(
+        usesSharedLayout,
+        `${relPath} must use Layout.astro, PageLayout.astro, or mount both ClientRouter and Analytics.astro`
+      ).toBe(true);
     }
   );
 

@@ -1668,9 +1668,11 @@ import Analytics from '../../components/Analytics.astro';
             await navigator.clipboard.writeText(url);
             btn.textContent = 'Copied!';
             btn.classList.add('copied');
-            setTimeout(() => {
+            if (shareResetTimer) clearTimeout(shareResetTimer);
+            shareResetTimer = setTimeout(() => {
               btn.textContent = 'Share link';
               btn.classList.remove('copied');
+              shareResetTimer = null;
             }, 1600);
           } catch {
             window.prompt('Copy this shareable link:', url);
@@ -1802,30 +1804,6 @@ import Analytics from '../../components/Analytics.astro';
         detailBar.classList.remove('visible');
       }
 
-      document.getElementById('optPtoAnnual').addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        state.ptoAnnual = Number.isNaN(val) ? 0 : Math.max(0, val);
-        update();
-      });
-
-      document.getElementById('holidayForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const d = document.getElementById('holDate').value;
-        const name = document.getElementById('holName').value.trim();
-        if (!d || !name) return;
-        state.holidays[d] = name;
-        document.getElementById('holDate').value = '';
-        document.getElementById('holName').value = '';
-        renderSidebar();
-        update();
-      });
-
-      document.getElementById('resetHolidaysBtn').addEventListener('click', () => {
-        state.holidays = { ...DEFAULT_HOLIDAYS };
-        renderSidebar();
-        update();
-      });
-
       function applyCollapsedState() {
         document.querySelectorAll('.card[data-card]').forEach((card) => {
           const isCollapsed = state.collapsedCards.includes(card.dataset.card);
@@ -1835,22 +1813,65 @@ import Analytics from '../../components/Analytics.astro';
         });
       }
 
-      document.querySelectorAll('.card-header[data-toggle-card]').forEach((hdr) => {
-        hdr.addEventListener('click', () => {
-          const key = hdr.dataset.toggleCard;
-          if (state.collapsedCards.includes(key)) {
-            state.collapsedCards = state.collapsedCards.filter((x) => x !== key);
-          } else {
-            state.collapsedCards = [...state.collapsedCards, key];
-          }
-          applyCollapsedState();
-          saveState();
-        });
-      });
+      function initTourCalendar() {
+        const optPtoAnnual = document.getElementById('optPtoAnnual');
+        if (!optPtoAnnual || optPtoAnnual.dataset.tourBound === '1') return;
+        optPtoAnnual.dataset.tourBound = '1';
 
-      applyCollapsedState();
-      renderSidebar();
-      update();
+        optPtoAnnual.addEventListener('input', (e) => {
+          const val = parseInt(e.target.value, 10);
+          state.ptoAnnual = Number.isNaN(val) ? 0 : Math.max(0, val);
+          update();
+        });
+
+        document.getElementById('holidayForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const d = document.getElementById('holDate').value;
+          const name = document.getElementById('holName').value.trim();
+          if (!d || !name) return;
+          state.holidays[d] = name;
+          document.getElementById('holDate').value = '';
+          document.getElementById('holName').value = '';
+          renderSidebar();
+          update();
+        });
+
+        document.getElementById('resetHolidaysBtn').addEventListener('click', () => {
+          state.holidays = { ...DEFAULT_HOLIDAYS };
+          renderSidebar();
+          update();
+        });
+
+        document.querySelectorAll('.card-header[data-toggle-card]').forEach((hdr) => {
+          hdr.addEventListener('click', () => {
+            const key = hdr.dataset.toggleCard;
+            if (state.collapsedCards.includes(key)) {
+              state.collapsedCards = state.collapsedCards.filter((x) => x !== key);
+            } else {
+              state.collapsedCards = [...state.collapsedCards, key];
+            }
+            applyCollapsedState();
+            saveState();
+          });
+        });
+
+        applyCollapsedState();
+        renderSidebar();
+        update();
+      }
+
+      let shareResetTimer = null;
+      if (!window.__tourCalendarLifecycleBound) {
+        window.__tourCalendarLifecycleBound = true;
+        document.addEventListener('astro:page-load', initTourCalendar);
+        document.addEventListener('astro:before-swap', () => {
+          if (shareResetTimer) {
+            clearTimeout(shareResetTimer);
+            shareResetTimer = null;
+          }
+        });
+      }
+      initTourCalendar();
     </script>
   </body>
 </html>
