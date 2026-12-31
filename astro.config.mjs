@@ -83,7 +83,8 @@ export default defineConfig({
       },
     },
     sitemap({
-      filter: (page) => !page.includes('/dash') && !page.includes('/drafts'),
+      filter: (page) =>
+        !page.includes('/dash') && !page.includes('/drafts') && !page.includes('/tours/2027'),
       serialize(item) {
         try {
           const url = new URL(item.url);
