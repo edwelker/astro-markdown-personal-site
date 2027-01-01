@@ -840,6 +840,18 @@ import Analytics from '../../components/Analytics.astro';
             </form>
           </div>
         </div>
+
+        <div class="clear-row" style="text-align: center; padding: 4px 0 8px;">
+          <button
+            type="button"
+            class="mini"
+            id="clearAllBtn"
+            title="Clear all saved selections and reset to defaults"
+            style="color: var(--muted);"
+          >
+            Clear selections
+          </button>
+        </div>
       </aside>
 
       <main>
@@ -1840,6 +1852,24 @@ import Analytics from '../../components/Analytics.astro';
           state.holidays = { ...DEFAULT_HOLIDAYS };
           renderSidebar();
           update();
+        });
+
+        document.getElementById('clearAllBtn').addEventListener('click', () => {
+          state = defaultState();
+          optPtoAnnual.value = state.ptoAnnual;
+          applyCollapsedState();
+          renderSidebar();
+          update();
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          try {
+            window.history.replaceState(
+              null,
+              '',
+              `${window.location.pathname}${window.location.hash}`
+            );
+          } catch {}
         });
 
         document.querySelectorAll('.card-header[data-toggle-card]').forEach((hdr) => {
